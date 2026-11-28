@@ -279,6 +279,26 @@ class TalabaSahifalariTest(TestCase):
         self.assertContains(r, m.nomi.replace("'", "&#x27;"))
         self.assertContains(r, '/mavzu/' + Mavzu.objects.get(tartib=3).slug + '/')
 
+    def test_mavzu_7_bolim(self):
+        from .bolimlar import BOLIMLAR
+        from .models import Atama
+        m = Mavzu.objects.get(tartib=2)
+        m.bayon = '<p>Bayon matni</p>'
+        m.nazorat_savollari = "Birinchi savol?\nIkkinchi savol?"
+        m.save()
+        Atama.objects.create(mavzu=m, atama='Protsessor', inglizcha='Processor', tarifi="Markaziy hisoblash qurilmasi")
+        r = self.client.get(m.get_absolute_url())
+        self.assertEqual(len(r.context['bolimlar']), 7)
+        for b in BOLIMLAR:
+            url = f'/mavzu/{m.slug}/{b["slug"]}/'
+            self.assertContains(r, f'href="{url}"')
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        self.assertContains(self.client.get(f'/mavzu/{m.slug}/mavzular-toplami/'), 'Bayon matni')
+        self.assertContains(self.client.get(f'/mavzu/{m.slug}/glossariy/'), 'Protsessor')
+        r = self.client.get(f'/mavzu/{m.slug}/baholash/')
+        self.assertContains(r, 'Ikkinchi savol?')
+        self.assertEqual(self.client.get(f'/mavzu/{m.slug}/yoq-bolim/').status_code, 404)
+
     def test_bosh_sahifadan_havola(self):
         r = self.client.get('/')
         self.assertContains(r, 'href="/dastur/"')

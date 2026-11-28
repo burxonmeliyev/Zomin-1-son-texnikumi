@@ -322,6 +322,7 @@ class Material(models.Model):
         PLAKAT = 'plakat', "Plakat"
         RASM = 'rasm', "Rasm"
         MASHQ = 'mashq', "Mashq va masalalar"
+        TEST = 'test', "Test / nazorat topshiriqlari"
         QOSHIMCHA = 'qoshimcha', "Qo'shimcha material"
 
     mavzu = models.ForeignKey(
@@ -371,6 +372,89 @@ class Material(models.Model):
     @property
     def hajm_matn(self):
         return odam_oqiydigan_hajm(self.hajm)
+
+
+# ==========================================================================
+# 6a. Glossariy atamasi
+# ==========================================================================
+class Atama(models.Model):
+    mavzu = models.ForeignKey(
+        Mavzu, verbose_name="Mavzu", on_delete=models.CASCADE, related_name='atamalar',
+    )
+    atama = models.CharField("Atama", max_length=200)
+    tarifi = models.TextField("Ta'rifi (izohi)")
+    inglizcha = models.CharField("Inglizcha / ruscha muqobili", max_length=200, blank=True)
+
+    class Meta:
+        verbose_name = "Glossariy atamasi"
+        verbose_name_plural = "Glossariy (atamalar lug'ati)"
+        ordering = ['atama']
+
+    def __str__(self):
+        return self.atama
+
+
+# ==========================================================================
+# 6b. Amaliy mashq / topshiriq / test savoli (Baholash vositalari)
+# ==========================================================================
+def mashq_yuklash_yoli(instance, filename):
+    return f"mashqlar/{instance.mavzu.tartib}/{filename}"
+
+
+class AmaliyMashq(models.Model):
+
+    class Turi(models.TextChoices):
+        AMALIY = 'amaliy', "Amaliy mashq"
+        MUSTAQIL = 'mustaqil', "Mustaqil topshiriq"
+        TEST = 'test', "Test savoli"
+
+    mavzu = models.ForeignKey(
+        Mavzu, verbose_name="Mavzu", on_delete=models.CASCADE, related_name='mashqlar',
+    )
+    turi = models.CharField("Turi", max_length=10, choices=Turi.choices, default=Turi.AMALIY)
+    sarlavha = models.CharField("Sarlavha", max_length=255)
+    topshiriq = models.TextField("Topshiriq / savol matni")
+    bajarish_tartibi = models.TextField(
+        "Bajarish tartibi", blank=True, help_text="Har bir qadamni yangi qatordan yozing.",
+    )
+    kutilgan_natija = models.TextField("Kutilgan natija / baholash mezoni", blank=True)
+    variantlar = models.TextField(
+        "Javob variantlari (test uchun)", blank=True, help_text="Har bir variantni yangi qatordan yozing.",
+    )
+    togri_javob = models.PositiveSmallIntegerField(
+        "To'g'ri variant raqami", null=True, blank=True, help_text="Masalan: 2 (ikkinchi variant).",
+    )
+    fayl = models.FileField(
+        "Ilova fayl (ixtiyoriy)", upload_to=mashq_yuklash_yoli, blank=True, max_length=300,
+        validators=[FileExtensionValidator(RUXSAT_ETILGAN_KENGAYTMALAR)],
+    )
+    ball = models.PositiveSmallIntegerField("Ball", null=True, blank=True)
+    tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)
+
+    class Meta:
+        verbose_name = "Amaliy mashq / topshiriq"
+        verbose_name_plural = "Amaliy mashqlar va topshiriqlar"
+        ordering = ['mavzu__tartib', 'turi', 'tartib', 'id']
+
+    def __str__(self):
+        return f"{self.get_turi_display()}: {self.sarlavha}"
+
+    @property
+    def qadamlar(self):
+        return _qatorlar(self.bajarish_tartibi)
+
+    @property
+    def variantlar_royxati(self):
+        return _qatorlar(self.variantlar)
+
+    def clean(self):
+        super().clean()
+        if self.turi == self.Turi.TEST:
+            v = self.variantlar_royxati
+            if len(v) < 2:
+                raise ValidationError({'variantlar': "Test uchun kamida 2 ta variant yozing (har biri yangi qatordan)."})
+            if not self.togri_javob or not 1 <= self.togri_javob <= len(v):
+                raise ValidationError({'togri_javob': f"1 dan {len(v)} gacha bo'lgan raqam kiriting."})
 
 
 # ==========================================================================

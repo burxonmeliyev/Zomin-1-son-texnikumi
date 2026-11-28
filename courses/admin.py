@@ -8,7 +8,7 @@ from django.utils.html import format_html, format_html_join
 from django.utils.text import Truncator
 
 from .models import (
-    Adabiyot, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
+    Adabiyot, Atama, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
     Material, Mavzu, Modul, OqitishNatijasi,
 )
 from .statistika import tayyorlik_hisoboti
@@ -250,6 +250,13 @@ class MaterialInline(admin.TabularInline):
         return "—"
 
 
+class AtamaInline(admin.TabularInline):
+    model = Atama
+    extra = 1
+    fields = ('atama', 'inglizcha', 'tarifi')
+    formfield_overrides = {models.TextField: {'widget': forms.Textarea(attrs={'rows': 2, 'cols': 40})}}
+
+
 class MavzuAdminForm(forms.ModelForm):
     class Meta:
         model = Mavzu
@@ -265,7 +272,7 @@ class MavzuAdminForm(forms.ModelForm):
 @admin.register(Mavzu)
 class MavzuAdmin(admin.ModelAdmin):
     form = MavzuAdminForm
-    inlines = [MaterialInline]
+    inlines = [MaterialInline, AtamaInline]
     save_on_top = True
     list_per_page = 100
     autocomplete_fields = ('indikator',)

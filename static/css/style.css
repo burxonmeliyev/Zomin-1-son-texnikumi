@@ -1090,3 +1090,52 @@ a.contact-item:hover { border-color: var(--c-primary); color: var(--c-text); }
   .hero-title { color: #000; }
   .js [data-animate] { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- 25. Mavzu bo'limlari (7 ta resurs) ---------- */
+.section-title-sm { font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; margin: 0 0 .25rem; }
+.bolim-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .bolim-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .bolim-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+.bolim-grid > div { display: flex; }
+.bolim-tile { display: flex; flex-direction: column; width: 100%; padding: 1.35rem 1.35rem 1.1rem; color: var(--c-text); border-top: 4px solid var(--c-primary); }
+.bolim-tile:hover { color: var(--c-text); }
+.bolim-tile--bosh { border-top-color: var(--c-border-strong); }
+.bolim-tile-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .9rem; }
+.bolim-tile-icon { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--r-card); background: var(--c-primary-soft); color: var(--c-primary-text); font-size: 1.4rem; }
+.bolim-tile-num { font-family: var(--font-head); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--c-accent); }
+.bolim-tile-title { font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; line-height: 1.35; margin: 0 0 .4rem; }
+.bolim-tile-text { font-size: .9rem; color: var(--c-muted); margin: 0 0 1rem; }
+.bolim-tile-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-top: .8rem; border-top: 1px solid var(--c-border); }
+.bolim-badge { display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; font-weight: 600; padding: .2rem .55rem; border-radius: var(--r-btn); background: var(--c-bg-alt); color: var(--c-muted); }
+.bolim-badge--ok { background: var(--c-secondary-soft); color: var(--c-secondary-text); }
+.bolim-tile-go { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary-text); }
+.bolim-tile-go .bi { transition: transform .2s var(--ease); }
+.bolim-tile:hover .bolim-tile-go .bi { transform: translateX(3px); }
+.outcome-nav-title a { color: inherit; }
+
+.res-grid { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+.res-grid--gallery { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .res-grid--gallery { grid-template-columns: repeat(2, 1fr); } }
+.res-item { margin: 0; overflow: hidden; display: flex; flex-direction: column; }
+.res-media { display: block; background: var(--c-bg-alt); border-bottom: 1px solid var(--c-border); }
+.res-media img { display: block; width: 100%; max-height: 520px; object-fit: contain; }
+.res-media video { display: block; width: 100%; max-height: 520px; background: #000; }
+.res-media--audio { padding: 1rem; }
+.res-media--audio audio { width: 100%; }
+.res-media--pdf iframe { display: block; width: 100%; height: 70vh; min-height: 420px; border: 0; background: #fff; }
+.res-cap { display: flex; align-items: center; gap: .85rem; padding: .9rem 1rem; flex-wrap: wrap; }
+.res-cap b { display: block; }
+.res-cap small { display: block; color: var(--c-muted); }
+.res-izoh { display: block; font-size: .88rem; margin-top: .3rem; color: var(--c-text); }
+.btn-sm-rtr { padding: .35rem .75rem !important; font-size: .82rem !important; }
+.empty-bolim { text-align: center; padding: 2.5rem 1.5rem; color: var(--c-muted); }
+.empty-bolim .bi { font-size: 2.2rem; color: var(--c-border-strong); display: block; margin-bottom: .5rem; }
+.plan-list--dot { list-style: disc; }
+
+.glos-qidiruv { max-width: 260px; }
+.glos-list { margin: 0; display: grid; gap: 0; }
+.glos-item { padding: .85rem 0; border-top: 1px solid var(--c-border); }
+.glos-item:first-child { border-top: 0; }
+.glos-item dt { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--c-primary-text); }
+.glos-en { font-family: var(--font-body); font-weight: 400; font-size: .85rem; color: var(--c-muted); font-style: italic; }
+.glos-item dd { margin: .25rem 0 0; }

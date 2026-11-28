@@ -8,4 +8,5 @@ urlpatterns = [
     path('dastur/', views.dastur, name='dastur'),
     path('dastur/natija/<int:raqami>/', views.natija, name='natija'),
     path('mavzu/<slug:slug>/', views.mavzu, name='mavzu'),
+    path('mavzu/<slug:slug>/<slug:bolim>/', views.mavzu_bolim, name='mavzu_bolim'),
 ]

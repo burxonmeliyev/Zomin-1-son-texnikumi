@@ -17,13 +17,13 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from courses.models import (
-    Adabiyot, BaholashIndikatori, ImtihonTalabi, Material, Mavzu, Modul, OqitishNatijasi,
+    Adabiyot, Atama, BaholashIndikatori, ImtihonTalabi, Material, Mavzu, Modul, OqitishNatijasi,
 )
 from courses.statistika import tayyorlik_hisoboti
 
 from .decorators import oqituvchi_kerak
 from .forms import (
-    AdabiyotForm, ImportForm, ImtihonForm, IndikatorForm, MaterialForm, MavzuForm, ModulForm, NatijaForm,
+    AdabiyotForm, AtamaForm, ImportForm, ImtihonForm, IndikatorForm, MaterialForm, MavzuForm, ModulForm, NatijaForm,
 )
 
 IMPORT_PAPKA = Path(tempfile.gettempdir()) / 'rtr_import'
@@ -210,6 +210,8 @@ def mavzu_forma(request, pk=None):
         'form': form, 'obj': obj,
         'material_form': MaterialForm(mavzu=obj) if obj else None,
         'materiallar': obj.materiallar.all() if obj else [],
+        'atama_form': AtamaForm() if obj else None,
+        'atamalar': obj.atamalar.all() if obj else [],
     })
 
 
@@ -256,7 +258,40 @@ def material_qoshish(request, mavzu_pk):
     return render(request, 'panel/mavzu.html', {
         'form': MavzuForm(instance=mavzu), 'obj': mavzu,
         'material_form': form, 'materiallar': mavzu.materiallar.all(), 'material_xato': True,
+        'atama_form': AtamaForm(), 'atamalar': mavzu.atamalar.all(),
     })
+
+
+# ==========================================================================
+# Glossariy
+# ==========================================================================
+@oqituvchi_kerak
+@require_POST
+def atama_qoshish(request, mavzu_pk):
+    mavzu = get_object_or_404(Mavzu, pk=mavzu_pk)
+    form = AtamaForm(request.POST)
+    if form.is_valid():
+        a = form.save(commit=False)
+        a.mavzu = mavzu
+        a.save()
+        messages.success(request, f"«{a.atama}» atamasi glossariyga qo'shildi.")
+        return redirect(reverse('panel:mavzu', args=[mavzu.pk]) + '#glossariy')
+    messages.error(request, "Atama qo'shilmadi — xatolarni tuzating.")
+    return render(request, 'panel/mavzu.html', {
+        'form': MavzuForm(instance=mavzu), 'obj': mavzu,
+        'material_form': MaterialForm(mavzu=mavzu), 'materiallar': mavzu.materiallar.all(),
+        'atama_form': form, 'atamalar': mavzu.atamalar.all(),
+    })
+
+
+@oqituvchi_kerak
+@require_POST
+def atama_ochirish(request, pk):
+    a = get_object_or_404(Atama, pk=pk)
+    mavzu_pk = a.mavzu_id
+    a.delete()
+    messages.success(request, f"«{a.atama}» atamasi o'chirildi.")
+    return redirect(reverse('panel:mavzu', args=[mavzu_pk]) + '#glossariy')
 
 
 @oqituvchi_kerak

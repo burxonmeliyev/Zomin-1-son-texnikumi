@@ -66,7 +66,7 @@
 
   {# ---------------- Materiallar ---------------- #}
   <div class="rtr-card panel mt-4" id="materiallar">
-    <div class="panel-head"><h2 class="panel-title">4. Materiallar</h2><span class="text-muted-rtr small">Taqdimot, texnologik xarita, video, plakat ...</span></div>
+    <div class="panel-head"><h2 class="panel-title">4. Materiallar</h2><span class="text-muted-rtr small">Turi bo'yicha 7 bo'limga tarqaladi: ta'lim texnologiyalari, media, vizual, taqdimot, baholash ...</span></div>
     {% if obj %}
       {% if materiallar %}
         <ul class="material-list mb-4">
@@ -102,6 +102,41 @@
       </form>
     {% else %}
       <p class="text-muted-rtr mb-0">Materiallarni yuklash uchun avval mavzuni saqlang.</p>
+    {% endif %}
+  </div>
+
+  {# ---------------- Glossariy ---------------- #}
+  <div class="rtr-card panel mt-4" id="glossariy">
+    <div class="panel-head"><h2 class="panel-title">5. Glossariy (atamalar lug'ati)</h2><span class="text-muted-rtr small">{{ atamalar|length }} ta atama</span></div>
+    {% if obj %}
+      {% if atamalar %}
+        <ul class="material-list mb-4">
+          {% for a in atamalar %}
+            <li class="material-admin-row">
+              <div class="material-row flex-grow-1">
+                <span class="material-ext"><i class="bi bi-book-half" aria-hidden="true"></i></span>
+                <span class="min-w-0"><b>{{ a.atama }}{% if a.inglizcha %} <span class="text-muted-rtr fw-normal">({{ a.inglizcha }})</span>{% endif %}</b><small>{{ a.tarifi|truncatechars:140 }}</small></span>
+              </div>
+              <form method="post" action="{% url 'panel:atama_ochirish' a.pk %}" onsubmit="return window.confirm('Atama o\'chirilsinmi?');">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn icon-btn--danger" title="O'chirish" aria-label="«{{ a.atama }}» atamasini o'chirish"><i class="bi bi-trash" aria-hidden="true"></i></button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      <form method="post" action="{% url 'panel:atama_qoshish' obj.pk %}" class="auth-form upload-box" novalidate>
+        {% csrf_token %}
+        <h3 class="auth-section-title mt-0">Yangi atama qo'shish</h3>
+        <div class="row g-3">
+          <div class="col-sm-6">{% include 'accounts/_field.html' with field=atama_form.atama %}</div>
+          <div class="col-sm-6">{% include 'accounts/_field.html' with field=atama_form.inglizcha %}</div>
+          <div class="col-12">{% include 'accounts/_field.html' with field=atama_form.tarifi %}</div>
+        </div>
+        <button type="submit" class="btn-rtr"><i class="bi bi-plus-lg" aria-hidden="true"></i> Atamani qo'shish</button>
+      </form>
+    {% else %}
+      <p class="text-muted-rtr mb-0">Atama qo'shish uchun avval mavzuni saqlang.</p>
     {% endif %}
   </div>
 {% endblock %}

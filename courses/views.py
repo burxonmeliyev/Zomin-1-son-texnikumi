@@ -6,8 +6,10 @@ Talaba uchun o'quv sahifalari:
 """
 
 from django.db.models import Count, Prefetch, Q, Sum
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
+from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
 from .models import BaholashIndikatori, BaholashKriteriyasi, Mavzu, OqitishNatijasi
 
 T = Mavzu.MashgulotTuri
@@ -92,13 +94,52 @@ def natija(request, raqami):
     return render(request, 'courses/natija.html', context)
 
 
-def mavzu(request, slug):
+def _mavzu_konteksti(slug):
     mavzu = get_object_or_404(
         Mavzu.objects.select_related('indikator__natija').prefetch_related('materiallar'), slug=slug,
     )
-    oldingi = Mavzu.objects.filter(tartib__lt=mavzu.tartib).order_by('-tartib').only('slug', 'nomi', 'tartib').first()
-    keyingi = Mavzu.objects.filter(tartib__gt=mavzu.tartib).order_by('tartib').only('slug', 'nomi', 'tartib').first()
-    return render(request, 'courses/mavzu.html', {
-        'mavzu': mavzu, 'oldingi': oldingi, 'keyingi': keyingi,
-        'materiallar': mavzu.materiallar.all(),
+    materiallar = list(mavzu.materiallar.all())
+    kriteriyalar = list(mavzu.indikator.kriteriyalar.order_by('-baho')) if mavzu.indikator else []
+    return {
+        'mavzu': mavzu,
+        'materiallar': materiallar,
+        'kriteriyalar': kriteriyalar,
+        'bolimlar': bolimlar_holati(mavzu, materiallar, bool(kriteriyalar)),
+        'oldingi': Mavzu.objects.filter(tartib__lt=mavzu.tartib).order_by('-tartib').only('slug', 'nomi', 'tartib').first(),
+        'keyingi': Mavzu.objects.filter(tartib__gt=mavzu.tartib).order_by('tartib').only('slug', 'nomi', 'tartib').first(),
+    }
+
+
+def mavzu(request, slug):
+    """Mavzu bosh sahifasi: 7 ta bo'lim kartochkasi."""
+    return render(request, 'courses/mavzu.html', _mavzu_konteksti(slug))
+
+
+RASM_KENGAYTMALARI = {'jpg', 'jpeg', 'png', 'gif', 'svg'}
+VIDEO_KENGAYTMALARI = {'mp4', 'webm', 'mov'}
+AUDIO_KENGAYTMALARI = {'mp3', 'wav'}
+
+
+def mavzu_bolim(request, slug, bolim):
+    """Mavzuning bitta bo'limi alohida sahifada."""
+    b = BOLIM_BY_SLUG.get(bolim)
+    if b is None:
+        raise Http404("Bunday bo'lim yo'q")
+    ctx = _mavzu_konteksti(slug)
+    royxat = [m for m in ctx['materiallar'] if m.turi in b['turlar']]
+    for m in royxat:
+        k = m.kengaytma
+        m.korinish = ('rasm' if k in RASM_KENGAYTMALARI else
+                      'video' if k in VIDEO_KENGAYTMALARI else
+                      'audio' if k in AUDIO_KENGAYTMALARI else
+                      'pdf' if k == 'pdf' else 'fayl')
+    i = BOLIMLAR.index(b)
+    ctx.update({
+        'bolim': next(x for x in ctx['bolimlar'] if x['slug'] == b['slug']),
+        'bolim_materiallari': royxat,
+        'oldingi_bolim': BOLIMLAR[i - 1] if i > 0 else None,
+        'keyingi_bolim': BOLIMLAR[i + 1] if i + 1 < len(BOLIMLAR) else None,
+        'atamalar': ctx['mavzu'].atamalar.all() if b['slug'] == 'glossariy' else [],
+        'mashqlar': list(ctx['mavzu'].mashqlar.all()) if b['slug'] == 'baholash' else [],
     })
+    return render(request, 'courses/mavzu_bolim.html', ctx)

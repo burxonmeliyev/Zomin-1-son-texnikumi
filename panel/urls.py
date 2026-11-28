@@ -23,6 +23,8 @@ urlpatterns = [
     path('mavzu/<int:pk>/holat/', views.mavzu_holat, name='mavzu_holat'),
     path('mavzu/<int:mavzu_pk>/material/', views.material_qoshish, name='material_qoshish'),
     path('material/<int:pk>/ochirish/', views.material_ochirish, name='material_ochirish'),
+    path('mavzu/<int:mavzu_pk>/atama/', views.atama_qoshish, name='atama_qoshish'),
+    path('atama/<int:pk>/ochirish/', views.atama_ochirish, name='atama_ochirish'),
 
     path('royxat/<str:tur>/', views.royxat, name='royxat'),
     path('royxat/<str:tur>/<int:pk>/', views.royxat, name='royxat_tahrir'),

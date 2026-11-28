@@ -13,6 +13,7 @@ OQITUVCHI_HUQUQLARI = {
     'courses': {
         'mavzu': ['view', 'add', 'change'],
         'material': ['view', 'add', 'change', 'delete'],
+        'atama': ['view', 'add', 'change', 'delete'],
         'oqitishnatijasi': ['view', 'add', 'change'],
         'baholashindikatori': ['view', 'add', 'change'],
         'baholashkriteriyasi': ['view', 'add', 'change', 'delete'],

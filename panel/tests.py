@@ -132,6 +132,17 @@ class OqituvchiJarayoniTest(TestCase):
         self.client.post(reverse('panel:material_ochirish', args=[m.pk]))
         self.assertEqual(mavzu.materiallar.count(), 1)
 
+        # 6a. Glossariy
+        self.client.post(reverse('panel:atama_qoshish', args=[mavzu.pk]), {
+            'atama': 'Kesh', 'inglizcha': 'Cache', 'tarifi': "Tezkor bufer xotira",
+        })
+        r = self.client.post(reverse('panel:atama_qoshish', args=[mavzu.pk]), {'atama': '', 'tarifi': ''})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(mavzu.atamalar.count(), 1)
+        self.assertContains(self.client.get(f'/mavzu/{mavzu.slug}/glossariy/'), 'Kesh')
+        self.client.post(reverse('panel:atama_ochirish', args=[mavzu.atamalar.get().pk]))
+        self.assertEqual(mavzu.atamalar.count(), 0)
+
         # 7. Holatni almashtirish
         self.client.post(reverse('panel:mavzu_holat', args=[mavzu.pk]))
         mavzu.refresh_from_db()

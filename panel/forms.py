@@ -3,9 +3,10 @@ from django.db.models import Max
 
 from accounts.forms import BootstrapMixin
 from courses.models import (
-    Adabiyot, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
+    Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
     Material, Mavzu, Modul, OqitishNatijasi,
 )
+from courses.bolimlar import BOLIMLAR
 from courses.widgets import BoyMatnWidget
 
 MAX_FAYL_MB = 300
@@ -161,19 +162,101 @@ class MavzuForm(_Asos, forms.ModelForm):
 
 
 # --------------------------------------------------------------------------
+class AtamaForm(_Asos, forms.ModelForm):
+    class Meta:
+        model = Atama
+        fields = ['atama', 'inglizcha', 'tarifi']
+        widgets = {'tarifi': matn_maydon(2)}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['atama'].widget.attrs['placeholder'] = "Masalan: Protsessor"
+        self.fields['inglizcha'].widget.attrs['placeholder'] = "Processor / Процессор"
+        self._tayyorla()
+
+
+class MashqForm(_Asos, forms.ModelForm):
+    class Meta:
+        model = AmaliyMashq
+        fields = ['turi', 'sarlavha', 'topshiriq', 'variantlar', 'togri_javob',
+                  'bajarish_tartibi', 'kutilgan_natija', 'ball', 'fayl', 'tartib']
+        widgets = {
+            'topshiriq': matn_maydon(3, "Topshiriq yoki savol matni"),
+            'variantlar': matn_maydon(4, "A) ...\nB) ...\nC) ...\nD) ..."),
+            'bajarish_tartibi': matn_maydon(4, "1-qadam\n2-qadam\n3-qadam"),
+            'kutilgan_natija': matn_maydon(2),
+        }
+
+    def __init__(self, *args, mavzu=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if mavzu is not None and not self.instance.pk:
+            self.fields['tartib'].initial = mavzu.mashqlar.count() + 1
+        self.fields['sarlavha'].widget.attrs['placeholder'] = "Masalan: 1-amaliy mashq. Kompyuterni yig'ish"
+        self._tayyorla()
+
+    def clean_fayl(self):
+        return MaterialForm.clean_fayl(self)
+
+
+class OmmaviyAtamaForm(_Asos, forms.Form):
+    matn = forms.CharField(
+        label="Bir nechta atamani birdaniga qo'shish",
+        widget=matn_maydon(6, "Protsessor — kompyuterning markaziy hisoblash qurilmasi\n"
+                              "RAM — tezkor xotira qurilmasi\nBIOS - kompyuterning asosiy kiritish-chiqarish tizimi"),
+        help_text="Har qatorda bitta: «Atama — ta'rifi» (chiziqcha, tire yoki ikki nuqta bilan ajrating).",
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._tayyorla()
+
+    def clean_matn(self):
+        import re
+        juftlar, xato = [], []
+        for i, q in enumerate(self.cleaned_data['matn'].splitlines(), 1):
+            q = q.strip()
+            if not q:
+                continue
+            m = re.match(r'^(.+?)\s*(?:—|–|-|:)\s+(.+)$', q) or re.match(r'^(.+?)\s*(?:—|–|:)\s*(.+)$', q)
+            if m:
+                juftlar.append((m.group(1).strip()[:200], m.group(2).strip()))
+            else:
+                xato.append(str(i))
+        if xato:
+            raise forms.ValidationError(f"{', '.join(xato)}-qatorda ajratuvchi topilmadi (masalan: «RAM — tezkor xotira»).")
+        if not juftlar:
+            raise forms.ValidationError("Kamida bitta atama yozing.")
+        return juftlar
+
+
 class MaterialForm(_Asos, forms.ModelForm):
     class Meta:
         model = Material
         fields = ['turi', 'sarlavha', 'fayl', 'havola', 'izoh', 'tartib']
         widgets = {'izoh': matn_maydon(2)}
 
-    def __init__(self, *args, mavzu=None, **kwargs):
+    def __init__(self, *args, mavzu=None, bolim=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.mavzu = mavzu
         if mavzu is not None and not self.instance.pk:
             self.fields['tartib'].initial = mavzu.materiallar.count() + 1
         self.fields['sarlavha'].widget.attrs['placeholder'] = "Masalan: 1-mavzu taqdimoti"
         self.fields['havola'].widget.attrs['placeholder'] = "https://youtube.com/..."
+        nomlar = dict(Material.Turi.choices)
+        if bolim is not None:
+            # Faqat shu bo'limga tegishli turlar
+            self.fields['turi'].choices = [(t, nomlar[t]) for t in bolim['turlar']]
+            if not self.instance.pk:
+                self.fields['turi'].initial = bolim['turlar'][0]
+        else:
+            # Turlarni talaba sahifasidagi 7 bo'lim bo'yicha guruhlab ko'rsatamiz
+            self.fields['turi'].choices = [('', '— Turini tanlang —')] + [
+                (f"{b['raqam']}. {b['nomi']}", [(t, nomlar[t]) for t in b['turlar']])
+                for b in BOLIMLAR if b['turlar']
+            ]
+            self.fields['turi'].help_text = "Material talaba sahifasida tanlangan bo'limda chiqadi."
+        if self.instance.pk:
+            self.fields['fayl'].help_text = "Faylni almashtirmoqchi bo'lsangiz, yangisini tanlang."
         self._tayyorla()
 
     def clean_fayl(self):
