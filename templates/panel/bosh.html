@@ -1,0 +1,86 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sarlavha %}Dastur tuzilmasi{% endblock %}
+{% block tepa_tugmalar %}
+  <a class="btn-rtr btn-rtr--gold" href="{% url 'panel:natija_yangi' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Natija</a>
+  <a class="btn-rtr btn-rtr--ghost" href="{% url 'panel:mavzu_yangi' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Mavzu</a>
+{% endblock %}
+
+{% block panel %}
+  {# Ko'rsatkichlar #}
+  <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Mavzular</span><span class="kpi-value">{{ hisobot.jami }}</span><span class="kpi-note">tayyor: {{ hisobot.tayyor }}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Tayyorlik</span><span class="kpi-value">{{ hisobot.tayyorlik_foizi }}%</span><span class="kpi-note">tayyor / jami</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Materiallar</span><span class="kpi-value">{{ hisobot.materiallar }}</span><span class="kpi-note">video: {{ hisobot.videolar }}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">To'liqlik</span><span class="kpi-value">{{ hisobot.umumiy_toliqlik }}%</span><span class="kpi-note">7 tarkibiy qism</span></div></div>
+  </div>
+
+  {# Qanday ishlash kerak #}
+  <details class="rtr-card panel guide mb-4" {% if not natijalar %}open{% endif %}>
+    <summary><i class="bi bi-info-circle" aria-hidden="true"></i> Dasturni qanday to'ldirish kerak?</summary>
+    <ol class="guide-steps">
+      <li><b>Modul pasporti</b> — mutaxassislik, modul nomi va soatlarni kiriting.</li>
+      <li><b>O'qitish natijasi</b> qo'shing (1, 2, 3 ...). Har bir natija — talaba modul oxirida bajara oladigan ish.</li>
+      <li>Har bir natijaga <b>baholash indikatorlarini</b> (1.1, 1.2 ...) va ularning <b>4 ta kriteriyasini</b> (5/4/3/2) yozing.</li>
+      <li>Har bir indikatorga <b>mavzular</b> qo'shing: nazariy, amaliy va mustaqil ta'lim, soati bilan.</li>
+      <li>Mavzu sahifasida <b>bayon</b> yozing va <b>materiallar</b> (taqdimot, video, plakat ...) yuklang, so'ng holatini <b>«Tayyor»</b> qiling.</li>
+    </ol>
+    <p class="mb-0 text-muted-rtr">Tez yo'l: butun dasturni <a href="{% url 'panel:import' %}">Excel fayldan import</a> qilish mumkin.</p>
+  </details>
+
+  {# Soatlar #}
+  {% if hisobot.soatlar %}
+    <div class="hours-strip {% if hisobot.soatlar_mos %}hours-strip--ok{% else %}hours-strip--bad{% endif %} mb-4">
+      <b>{% if hisobot.soatlar_mos %}<i class="bi bi-check-circle" aria-hidden="true"></i> Soatlar pasportga mos{% else %}<i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Soatlar pasportga mos emas{% endif %}</b>
+      {% for q in hisobot.soatlar %}<span>{{ q.nomi }}: <b>{{ q.amalda }}</b> / {{ q.rejada }}</span>{% endfor %}
+    </div>
+  {% endif %}
+  {% if bogsiz_mavzular %}
+    <div class="flash flash--warning mb-4"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ bogsiz_mavzular }} ta mavzu hech bir indikatorga biriktirilmagan. <a href="{% url 'panel:mavzular' %}?natija=yoq">Ko'rish</a></span></div>
+  {% endif %}
+
+  {# Daraxt: natija → indikator #}
+  {% for n in natijalar %}
+    <article class="rtr-card tree-card mb-3">
+      <header class="tree-head">
+        <span class="tree-num">{{ n.raqami }}</span>
+        <div class="min-w-0 flex-grow-1">
+          <span class="indicator-label">{{ n.raqami }}-o'qitish natijasi</span>
+          <h2 class="tree-title">{{ n.matni }}</h2>
+        </div>
+        <div class="tree-actions">
+          <a class="icon-btn" href="{% url 'panel:natija' n.pk %}" title="Tahrirlash" aria-label="{{ n.raqami }}-natijani tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+          <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'panel:indikator_yangi' %}?natija={{ n.pk }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Indikator</a>
+        </div>
+      </header>
+      {% if n.indikatorlar.all %}
+        <ul class="tree-list">
+          {% for i in n.indikatorlar.all %}
+            <li class="tree-row">
+              <span class="indicator-code indicator-code--sm">{{ i.kodi }}</span>
+              <a class="tree-row-text" href="{% url 'panel:indikator' i.pk %}">{{ i.matni }}</a>
+              <span class="tree-row-meta">
+                <a href="{% url 'panel:mavzular' %}?natija={{ n.raqami }}" class="meta-chip" title="Mavzular: tayyor / jami"><i class="bi bi-journal-text" aria-hidden="true"></i> {{ i.tayyor_soni }}/{{ i.mavzu_soni }}</a>
+                <span class="meta-chip {% if i.kriteriya_soni < 4 %}meta-chip--bad{% endif %}" title="Kriteriyalar"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {{ i.kriteriya_soni }}/4</span>
+                <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'panel:mavzu_yangi' %}?indikator={{ i.pk }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Mavzu</a>
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="tree-empty">Indikatorlar yo'q. <a href="{% url 'panel:indikator_yangi' %}?natija={{ n.pk }}">Birinchisini qo'shing</a>.</p>
+      {% endif %}
+    </article>
+  {% empty %}
+    <div class="empty-note">
+      <p class="mb-3">Hali o'qitish natijalari kiritilmagan.</p>
+      <a class="btn-rtr" href="{% url 'panel:natija_yangi' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Birinchi natijani qo'shish</a>
+      <a class="btn-rtr-outline" href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> Excel'dan import</a>
+    </div>
+  {% endfor %}
+
+  <div class="row row-cols-1 row-cols-md-2 g-3 mt-2">
+    <div class="col"><a class="quick-link" href="{% url 'panel:royxat' 'imtihon' %}"><i class="bi bi-patch-question" aria-hidden="true"></i><span><b>Imtihon talablari</b><small>{{ imtihon_soni }} ta</small></span></a></div>
+    <div class="col"><a class="quick-link" href="{% url 'panel:royxat' 'adabiyot' %}"><i class="bi bi-book" aria-hidden="true"></i><span><b>Adabiyotlar</b><small>{{ adabiyot_soni }} ta</small></span></a></div>
+  </div>
+{% endblock %}

@@ -1,0 +1,32 @@
+from django.urls import path
+
+from . import views
+
+app_name = 'panel'
+
+urlpatterns = [
+    path('', views.bosh, name='bosh'),
+    path('pasport/', views.pasport, name='pasport'),
+
+    path('natija/yangi/', views.natija_forma, name='natija_yangi'),
+    path('natija/<int:pk>/', views.natija_forma, name='natija'),
+    path('natija/<int:pk>/ochirish/', views.natija_ochirish, name='natija_ochirish'),
+
+    path('indikator/yangi/', views.indikator_forma, name='indikator_yangi'),
+    path('indikator/<int:pk>/', views.indikator_forma, name='indikator'),
+    path('indikator/<int:pk>/ochirish/', views.indikator_ochirish, name='indikator_ochirish'),
+
+    path('mavzular/', views.mavzular, name='mavzular'),
+    path('mavzu/yangi/', views.mavzu_forma, name='mavzu_yangi'),
+    path('mavzu/<int:pk>/', views.mavzu_forma, name='mavzu'),
+    path('mavzu/<int:pk>/ochirish/', views.mavzu_ochirish, name='mavzu_ochirish'),
+    path('mavzu/<int:pk>/holat/', views.mavzu_holat, name='mavzu_holat'),
+    path('mavzu/<int:mavzu_pk>/material/', views.material_qoshish, name='material_qoshish'),
+    path('material/<int:pk>/ochirish/', views.material_ochirish, name='material_ochirish'),
+
+    path('royxat/<str:tur>/', views.royxat, name='royxat'),
+    path('royxat/<str:tur>/<int:pk>/', views.royxat, name='royxat_tahrir'),
+
+    path('import/', views.excel_import, name='import'),
+    path('import/shablon/', views.shablon_yuklash, name='shablon'),
+]

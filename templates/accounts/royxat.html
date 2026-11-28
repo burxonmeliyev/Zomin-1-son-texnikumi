@@ -40,8 +40,13 @@
       <h2 class="auth-section-title">Ish joyi</h2>
       {% include 'accounts/_field.html' with field=form.lavozim %}
       <div class="auth-note">
-        <i class="bi bi-shield-lock" aria-hidden="true"></i>
-        <span>O'qituvchi hisobi administrator tasdiqlagandan keyin boshqaruv paneliga kirish huquqini oladi.</span>
+        {% if oqituvchi_avto_tasdiq %}
+          <i class="bi bi-patch-check" aria-hidden="true"></i>
+          <span>Ro'yxatdan o'tishingiz bilan <b>O'qituvchi paneli</b> ochiladi: natija, indikator, mavzu va materiallarni qo'shishingiz mumkin.</span>
+        {% else %}
+          <i class="bi bi-shield-lock" aria-hidden="true"></i>
+          <span>O'qituvchi hisobi administrator tasdiqlagandan keyin o'qituvchi paneliga kirish huquqini oladi.</span>
+        {% endif %}
       </div>
     </div>
 

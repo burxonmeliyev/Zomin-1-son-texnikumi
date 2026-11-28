@@ -2,6 +2,8 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, UserCreationForm
 
+from core.models import SaytMalumoti
+
 from .models import Profil
 from .permissions import profil_olish
 
@@ -56,6 +58,8 @@ class RolliKirishForm(BootstrapMixin, AuthenticationForm):
 
     def confirm_login_allowed(self, user):
         super().confirm_login_allowed(user)
+        if user.is_superuser:          # super admin istalgan rol bilan kira oladi
+            return
         profil = profil_olish(user)
         if profil.rol != self.cleaned_data.get('rol'):
             raise forms.ValidationError(
@@ -137,7 +141,8 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
                 guruh=d.get('guruh', '').strip() if talaba else '',
                 kurs=d.get('kurs') if talaba else None,
                 lavozim='' if talaba else d.get('lavozim', '').strip(),
-                tasdiqlangan=talaba,          # o'qituvchini admin tasdiqlaydi
+                # O'qituvchi: Super admin → Sozlamalar → "avtomatik tasdiqlash" yoqilgan bo'lsa darhol tasdiqlanadi
+                tasdiqlangan=talaba or SaytMalumoti.load().oqituvchi_avto_tasdiq,
             )
         return user
 

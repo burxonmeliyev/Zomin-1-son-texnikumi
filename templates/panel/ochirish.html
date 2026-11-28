@@ -1,0 +1,18 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}O'chirish{% endblock %}
+{% block sarlavha %}O'chirishni tasdiqlang{% endblock %}
+{% block crumbs %}<li aria-current="page">O'chirish</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel danger-panel">
+    <h2 class="panel-title mb-3"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ nomi }} o'chirilsinmi?</h2>
+    <ul class="mb-3">{% for o in oqibat %}<li>{{ o }}</li>{% endfor %}</ul>
+    <p class="text-muted-rtr">Bu amalni ortga qaytarib bo'lmaydi.</p>
+    <form method="post" class="form-actions">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger-rtr"><i class="bi bi-trash" aria-hidden="true"></i> Ha, o'chirish</button>
+      <a class="btn-rtr-outline" href="{{ qaytish }}">Bekor qilish</a>
+    </form>
+  </div>
+{% endblock %}

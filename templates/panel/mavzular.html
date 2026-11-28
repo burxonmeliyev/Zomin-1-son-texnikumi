@@ -1,0 +1,90 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Mavzular{% endblock %}
+{% block sarlavha %}Mavzular{% endblock %}
+{% block crumbs %}<li aria-current="page">Mavzular</li>{% endblock %}
+{% block tepa_tugmalar %}<a class="btn-rtr btn-rtr--gold" href="{% url 'panel:mavzu_yangi' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi mavzu</a>{% endblock %}
+
+{% block panel %}
+  <form method="get" class="rtr-card panel filter-bar mb-3 auth-form" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-sm-6 col-xl-3">
+        <label class="form-label" for="f-natija">Natija</label>
+        <select class="form-select" id="f-natija" name="natija">
+          <option value="">Barchasi</option>
+          {% for n in natijalar %}<option value="{{ n.raqami }}" {% if f.natija == n.raqami|stringformat:"s" %}selected{% endif %}>{{ n.raqami }}-natija</option>{% endfor %}
+          <option value="yoq" {% if f.natija == 'yoq' %}selected{% endif %}>Indikatorsiz</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <label class="form-label" for="f-turi">Mashg'ulot turi</label>
+        <select class="form-select" id="f-turi" name="turi">
+          <option value="">Barchasi</option>
+          {% for v, l in turlar %}<option value="{{ v }}" {% if f.turi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <label class="form-label" for="f-holat">Holati</label>
+        <select class="form-select" id="f-holat" name="holat">
+          <option value="">Barchasi</option>
+          {% for v, l in holatlar %}<option value="{{ v }}" {% if f.holat == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-6 col-xl-4">
+        <label class="form-label" for="f-q">Qidirish</label>
+        <div class="d-flex gap-2">
+          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="Mavzu nomi">
+          <button class="btn-rtr" type="submit" aria-label="Qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-muted-rtr small mb-2">Topildi: <b>{{ mavzular|length }}</b> ta mavzu{% if f.natija or f.turi or f.holat or f.q %} · <a href="{% url 'panel:mavzular' %}">filtrni tozalash</a>{% endif %}</p>
+
+  <div class="rtr-card table-card">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">№</th><th scope="col">Indikator</th><th scope="col">Turi</th><th scope="col">Mavzu nomi</th>
+            <th scope="col" class="num">Soat</th><th scope="col" class="num">Material</th><th scope="col">To'liqlik</th><th scope="col">Holati</th><th scope="col"><span class="visually-hidden">Amallar</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in mavzular %}
+            {% with foiz=m.toliqlik_foizi %}
+            <tr>
+              <td class="fw-bold">{{ m.tartib }}</td>
+              <td>{% if m.indikator %}<span class="outcome-code">{{ m.indikator.kodi }}</span>{% else %}<span class="status status--bad">yo'q</span>{% endif %}</td>
+              <td><span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span></td>
+              <td class="cell-wide"><a href="{% url 'panel:mavzu' m.pk %}" class="fw-semibold">{{ m.nomi }}</a></td>
+              <td class="num">{{ m.soat }}</td>
+              <td class="num">{{ m.mat_soni }}</td>
+              <td>
+                <div class="mini-bar {% if foiz >= 100 %}mini-bar--ok{% elif foiz >= 50 %}mini-bar--mid{% else %}mini-bar--low{% endif %}" title="{{ foiz }}%"><span style="width:{{ foiz }}%"></span></div>
+                <small class="text-muted-rtr">{{ foiz }}%</small>
+              </td>
+              <td>
+                <form method="post" action="{% url 'panel:mavzu_holat' m.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="keyingi" value="{{ request.get_full_path }}">
+                  <button type="submit" class="status-toggle {% if m.holati == 'tayyor' %}is-on{% endif %}" title="Holatni almashtirish">
+                    {% if m.holati == 'tayyor' %}<i class="bi bi-check-circle-fill" aria-hidden="true"></i> Tayyor{% else %}<i class="bi bi-circle" aria-hidden="true"></i> Qoralama{% endif %}
+                  </button>
+                </form>
+              </td>
+              <td class="text-nowrap">
+                <a class="icon-btn icon-btn--sm" href="{% url 'panel:mavzu' m.pk %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                <a class="icon-btn icon-btn--sm" href="{{ m.get_absolute_url }}" target="_blank" rel="noopener" title="Saytda ko'rish" aria-label="Saytda ko'rish"><i class="bi bi-eye" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+            {% endwith %}
+          {% empty %}
+            <tr><td colspan="9" class="text-center text-muted-rtr py-4">Mavzular topilmadi.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

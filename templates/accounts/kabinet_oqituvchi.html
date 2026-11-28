@@ -41,12 +41,12 @@
 
   <div class="rtr-card panel">
     <div class="panel-head"><h2 class="panel-title">Kontentni boshqarish</h2></div>
-    {% if profil.tasdiqlangan and user.is_staff %}
+    {% if profil.faol_oqituvchi or user.is_superuser %}
       <div class="row row-cols-1 row-cols-md-2 g-3">
-        <div class="col"><a class="quick-link" href="{% url 'admin:courses_mavzu_changelist' %}"><i class="bi bi-journal-text" aria-hidden="true"></i><span><b>Mavzular</b><small>Bayon, reja, nazorat savollari, materiallar</small></span></a></div>
-        <div class="col"><a class="quick-link" href="{% url 'admin:courses_oqitishnatijasi_changelist' %}"><i class="bi bi-bullseye" aria-hidden="true"></i><span><b>O'qitish natijalari</b><small>Natijalar va indikatorlar</small></span></a></div>
-        <div class="col"><a class="quick-link" href="{% url 'admin:courses_baholashindikatori_changelist' %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span><b>Baholash indikatorlari</b><small>Kriteriyalar (5 / 4 / 3 / 2)</small></span></a></div>
-        <div class="col"><a class="quick-link" href="{% url 'admin:courses_material_changelist' %}"><i class="bi bi-folder2-open" aria-hidden="true"></i><span><b>Materiallar</b><small>Taqdimot, video, plakat va boshqalar</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'panel:bosh' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i><span><b>Dastur tuzilmasi</b><small>Natijalar, indikatorlar va mavzular bir joyda</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'panel:mavzular' %}"><i class="bi bi-journal-text" aria-hidden="true"></i><span><b>Mavzular</b><small>Bayon, reja, nazorat savollari, materiallar</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'panel:natija_yangi' %}"><i class="bi bi-bullseye" aria-hidden="true"></i><span><b>Natija qo'shish</b><small>O'qitish natijasi va indikatorlari</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span><b>Excel'dan import</b><small>Butun dasturni bitta faylda yuklash</small></span></a></div>
       </div>
     {% else %}
       <p class="text-muted-rtr mb-0">Kontentni boshqarish bo'limlari hisobingiz tasdiqlangandan keyin ochiladi.</p>

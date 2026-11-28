@@ -1,0 +1,72 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Excel'dan import{% endblock %}
+{% block sarlavha %}Ishchi dasturni Excel'dan import qilish{% endblock %}
+{% block crumbs %}<li aria-current="page">Excel import</li>{% endblock %}
+
+{% block panel %}
+  {% if tekshiruv %}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head">
+        <h2 class="panel-title">2-qadam: tekshiruv natijasi</h2>
+        <span class="text-muted-rtr small">{{ fayl_nomi }}</span>
+      </div>
+      {% if xato_bor %}
+        <div class="flash flash--warning mb-3"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>Faylda xatolar bor. Xatoli qatorlar o'tkazib yuboriladi — Excel'ni tuzatib qayta yuklash tavsiya etiladi.</span></div>
+      {% else %}
+        <div class="flash flash--success mb-3"><i class="bi bi-check-circle" aria-hidden="true"></i><span>Fayl to'g'ri. Hali bazaga hech narsa yozilmadi — tasdiqlang.</span></div>
+      {% endif %}
+      <pre class="import-log">{{ natija }}</pre>
+      <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" name="tasdiqlash" class="btn-rtr"><i class="bi bi-database-check" aria-hidden="true"></i> Tasdiqlash va bazaga yozish</button>
+        <a class="btn-rtr-outline" href="{% url 'panel:import' %}">Bekor qilish</a>
+      </form>
+    </div>
+  {% elif yakun %}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">Import yakunlandi</h2></div>
+      <pre class="import-log">{{ natija }}</pre>
+      <div class="form-actions">
+        <a class="btn-rtr" href="{% url 'panel:bosh' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasiga o'tish</a>
+        <a class="btn-rtr-outline" href="{% url 'panel:mavzular' %}">Mavzular</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="row g-4">
+      <div class="col-xl-7">
+        <div class="rtr-card panel">
+          <div class="panel-head"><h2 class="panel-title">1-qadam: faylni yuklang</h2></div>
+          <form method="post" enctype="multipart/form-data" class="auth-form" novalidate>
+            {% csrf_token %}
+            {% include 'accounts/_field.html' with field=form.fayl %}
+            <p class="form-text">Avval fayl <b>tekshiriladi</b> va natija ko'rsatiladi. Bazaga faqat siz tasdiqlaganingizdan keyin yoziladi.</p>
+            <button type="submit" class="btn-rtr"><i class="bi bi-upload" aria-hidden="true"></i> Yuklash va tekshirish</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-xl-5">
+        <div class="rtr-card panel">
+          <div class="panel-head"><h2 class="panel-title">Fayl tuzilishi</h2></div>
+          <p><a class="btn-rtr-outline btn-sm-rtr" href="{% url 'panel:shablon' %}"><i class="bi bi-download" aria-hidden="true"></i> Bo'sh shablonni yuklab olish</a></p>
+          <table class="criteria-table small">
+            <tbody>
+              <tr><td><b>Modul</b></td><td>Maydon | Qiymat</td></tr>
+              <tr><td><b>Natijalar</b></td><td>№ | O'qitish natijasi</td></tr>
+              <tr><td><b>Indikatorlar</b></td><td>Kod | Natija № | Indikator</td></tr>
+              <tr><td><b>Mavzular</b></td><td>Tartib № | Indikator kodi | Turi | Nomi | Soat</td></tr>
+              <tr><td><b>Kriteriylar</b></td><td>Indikator kodi | Baho | Kriteriya</td></tr>
+              <tr><td><b>Imtihon talablari</b></td><td>Turi | Talab</td></tr>
+              <tr><td><b>Adabiyotlar</b></td><td>Turi | Manba</td></tr>
+            </tbody>
+          </table>
+          <ul class="small text-muted-rtr mt-3 mb-0">
+            <li>Qayta import dublikat yaratmaydi — mavjudlari yangilanadi.</li>
+            <li>Mavzularning bayoni, materiallari va holatiga tegilmaydi.</li>
+            <li>Indikator kodi ustunini "Matn" formatida saqlang (1.10 → 1.1 bo'lib qolmasin).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

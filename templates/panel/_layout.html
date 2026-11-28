@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% block sahifa_nomi %}O'qituvchi paneli{% endblock %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block extra_css %}{{ block.super }}{% block panel_css %}{% endblock %}{% endblock %}
+
+{% block content %}
+{% with j=request.resolver_match.url_name %}
+<section class="panel-top">
+  <div class="container">
+    <div class="panel-top-row">
+      <div class="min-w-0">
+        <nav aria-label="Joylashuv" class="crumbs crumbs--light">
+          <ol>
+            <li><a href="{% url 'accounts:kabinet' %}">Kabinet</a></li>
+            <li><a href="{% url 'panel:bosh' %}">O'qituvchi paneli</a></li>
+            {% block crumbs %}{% endblock %}
+          </ol>
+        </nav>
+        <h1 class="panel-top-title">{% block sarlavha %}O'qituvchi paneli{% endblock %}</h1>
+      </div>
+      <div class="panel-top-actions">{% block tepa_tugmalar %}{% endblock %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section panel-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
+          <div class="panel-side-title">Dastur</div>
+          <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' %}active{% endif %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
+          <a href="{% url 'panel:pasport' %}" class="{% if j == 'pasport' %}active{% endif %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Modul pasporti</a>
+          <a href="{% url 'panel:mavzular' %}" class="{% if j == 'mavzular' or j == 'mavzu' %}active{% endif %}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzular</a>
+          <div class="panel-side-title">Qo'shish</div>
+          <a href="{% url 'panel:natija_yangi' %}" class="{% if j == 'natija_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> O'qitish natijasi</a>
+          <a href="{% url 'panel:indikator_yangi' %}" class="{% if j == 'indikator_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Baholash indikatori</a>
+          <a href="{% url 'panel:mavzu_yangi' %}" class="{% if j == 'mavzu_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Mavzu</a>
+          <div class="panel-side-title">Boshqa</div>
+          <a href="{% url 'panel:royxat' 'imtihon' %}" class="{% if j == 'royxat' and tur == 'imtihon' or j == 'royxat_tahrir' and tur == 'imtihon' %}active{% endif %}"><i class="bi bi-patch-question" aria-hidden="true"></i> Imtihon talablari</a>
+          <a href="{% url 'panel:royxat' 'adabiyot' %}" class="{% if j == 'royxat' and tur == 'adabiyot' or j == 'royxat_tahrir' and tur == 'adabiyot' %}active{% endif %}"><i class="bi bi-book" aria-hidden="true"></i> Adabiyotlar</a>
+          <a href="{% url 'panel:import' %}" class="{% if j == 'import' %}active{% endif %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> Excel'dan import</a>
+          <div class="panel-side-title">Sayt</div>
+          <a href="{% url 'courses:dastur' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Talaba ko'rinishi</a>
+        </nav>
+      </div>
+      <div class="col-lg-9">
+        {% block panel %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/auth.js' %}"></script>
+  {% block panel_js %}{% endblock %}
+{% endblock %}

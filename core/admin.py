@@ -5,10 +5,7 @@ from django.utils.html import format_html
 
 from .models import SaytMalumoti
 
-# --- Admin panel sarlavhalari ----------------------------------------------
-admin.site.site_header = "RTR boshqaruv paneli"
-admin.site.site_title = "RTR LMS"
-admin.site.index_title = "Boshqaruv"
+# Admin panel sarlavhalari va bosh sahifasi: config/admin.py (RTRAdminSite)
 
 
 def _rasm_korinishi(fayl, doira=False):
@@ -61,6 +58,9 @@ class SaytMalumotiAdmin(admin.ModelAdmin):
         }),
         ("Ko'rik-tanlov", {
             'fields': ('tanlov_nomi', 'tanlov_yili'),
+        }),
+        ("Tizim", {
+            'fields': ('oqituvchi_avto_tasdiq', 'royxatdan_otish_ochiq'),
         }),
     )
 

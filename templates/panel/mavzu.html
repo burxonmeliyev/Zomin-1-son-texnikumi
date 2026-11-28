@@ -1,0 +1,109 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{% if obj %}{{ obj.tartib }}-mavzu{% else %}Yangi mavzu{% endif %}{% endblock %}
+{% block panel_css %}{{ form.media.css }}{% endblock %}
+{% block sarlavha %}{% if obj %}{{ obj.tartib }}-mavzu: {{ obj.nomi }}{% else %}Yangi mavzu{% endif %}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:mavzular' %}">Mavzular</a></li><li aria-current="page">{% if obj %}{{ obj.tartib }}-mavzu{% else %}Yangi{% endif %}</li>{% endblock %}
+{% block tepa_tugmalar %}
+  {% if obj %}<a class="btn-rtr btn-rtr--ghost" href="{{ obj.get_absolute_url }}" target="_blank" rel="noopener"><i class="bi bi-eye" aria-hidden="true"></i> Saytda ko'rish</a>{% endif %}
+{% endblock %}
+
+{% block panel %}
+  {% if obj %}
+    {# To'liqlik: 7 qism #}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head">
+        <h2 class="panel-title">Tayyorlik: {{ obj.toliqlik_foizi }}%</h2>
+        <span class="status {% if obj.holati == 'tayyor' %}status--ok{% else %}status--bad{% endif %}">{{ obj.get_holati_display }}</span>
+      </div>
+      <ul class="check-grid">
+        {% for nomi, bor in obj.tarkib_holati %}
+          <li class="{% if bor %}is-done{% endif %}"><i class="bi {% if bor %}bi-check-square-fill{% else %}bi-square{% endif %}" aria-hidden="true"></i> {{ nomi }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" class="auth-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">1. Asosiy ma'lumotlar</h2></div>
+      <div class="row g-3">
+        <div class="col-12">{% include 'accounts/_field.html' with field=form.indikator %}</div>
+        <div class="col-sm-4">{% include 'accounts/_field.html' with field=form.tartib %}</div>
+        <div class="col-sm-5">{% include 'accounts/_field.html' with field=form.mashgulot_turi %}</div>
+        <div class="col-sm-3">{% include 'accounts/_field.html' with field=form.soat %}</div>
+        <div class="col-12">{% include 'accounts/_field.html' with field=form.nomi %}</div>
+        <div class="col-sm-5">{% include 'accounts/_field.html' with field=form.holati %}</div>
+      </div>
+    </div>
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">2. Mazmun</h2></div>
+      {% include 'accounts/_field.html' with field=form.maqsad %}
+      {% include 'accounts/_field.html' with field=form.reja %}
+      <div class="auth-field editor-field">
+        <label class="form-label" for="{{ form.bayon.id_for_label }}">{{ form.bayon.label }}</label>
+        {{ form.bayon }}
+        {% for e in form.bayon.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">3. Nazorat</h2></div>
+      {% include 'accounts/_field.html' with field=form.nazorat_savollari %}
+    </div>
+
+    <div class="form-actions form-actions--sticky">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      <button type="submit" name="va_yangi" class="btn-rtr-outline"><i class="bi bi-plus-lg" aria-hidden="true"></i> Saqlash va yangi mavzu</button>
+      <a class="btn-rtr-outline" href="{% url 'panel:mavzular' %}">Ro'yxatga qaytish</a>
+      {% if obj %}<a class="btn-danger-rtr ms-sm-auto" href="{% url 'panel:mavzu_ochirish' obj.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>{% endif %}
+    </div>
+  </form>
+
+  {# ---------------- Materiallar ---------------- #}
+  <div class="rtr-card panel mt-4" id="materiallar">
+    <div class="panel-head"><h2 class="panel-title">4. Materiallar</h2><span class="text-muted-rtr small">Taqdimot, texnologik xarita, video, plakat ...</span></div>
+    {% if obj %}
+      {% if materiallar %}
+        <ul class="material-list mb-4">
+          {% for m in materiallar %}
+            <li class="material-admin-row">
+              <a href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}" target="_blank" rel="noopener" class="material-row flex-grow-1">
+                <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
+                <span class="min-w-0"><b>{{ m.sarlavha }}</b><small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small></span>
+              </a>
+              <form method="post" action="{% url 'panel:material_ochirish' m.pk %}" onsubmit="return window.confirm('Material o\'chirilsinmi?');">
+                {% csrf_token %}
+                <button type="submit" class="icon-btn icon-btn--danger" title="O'chirish" aria-label="«{{ m.sarlavha }}» materialini o'chirish"><i class="bi bi-trash" aria-hidden="true"></i></button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <form method="post" action="{% url 'panel:material_qoshish' obj.pk %}" enctype="multipart/form-data" class="auth-form upload-box" novalidate>
+        {% csrf_token %}
+        <h3 class="auth-section-title mt-0">Yangi material qo'shish</h3>
+        {% if material_form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ material_form.non_field_errors|join:" " }}</span></div>{% endif %}
+        <div class="row g-3">
+          <div class="col-sm-5">{% include 'accounts/_field.html' with field=material_form.turi %}</div>
+          <div class="col-sm-7">{% include 'accounts/_field.html' with field=material_form.sarlavha %}</div>
+          <div class="col-sm-7">{% include 'accounts/_field.html' with field=material_form.fayl %}</div>
+          <div class="col-sm-5">{% include 'accounts/_field.html' with field=material_form.havola %}</div>
+          <div class="col-sm-9">{% include 'accounts/_field.html' with field=material_form.izoh %}</div>
+          <div class="col-sm-3">{% include 'accounts/_field.html' with field=material_form.tartib %}</div>
+        </div>
+        <p class="form-text">Fayl yuklang <b>yoki</b> havola kiriting (masalan YouTube). Katta video yuklanishi biroz vaqt olishi mumkin.</p>
+        <button type="submit" class="btn-rtr"><i class="bi bi-upload" aria-hidden="true"></i> Yuklash</button>
+      </form>
+    {% else %}
+      <p class="text-muted-rtr mb-0">Materiallarni yuklash uchun avval mavzuni saqlang.</p>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block panel_js %}{{ form.media.js }}{% endblock %}

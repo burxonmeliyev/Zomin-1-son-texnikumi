@@ -260,6 +260,42 @@ Mavzu bayoni saqlanganda server tomonida tozalanadi (`courses/sanitize.py`): skr
 
 ---
 
+## 5a-4. Admin panel (`/admin/`, faqat administrator)
+
+Sayt uslubidagi moslashtirilgan admin (`config/admin.py` → `RTRAdminSite`, `templates/admin/`,
+`static/css/admin.css`):
+
+- **Bosh sahifa:** talabalar, o'qituvchilar, mavzular, natijalar, materiallar soni va dastur tayyorligi;
+  tasdiq kutayotgan o'qituvchilar va soatlar nomuvofiqligi haqida ogohlantirish;
+  **tezkor amallar** (O'qituvchi paneli, Excel import, Sayt ma'lumotlari, Modul pasporti,
+  foydalanuvchi qo'shish); **yangi ro'yxatdan o'tganlar** jadvali.
+- **Bo'limlar tartibi:** Asosiy sozlamalar → Fan dasturi → Foydalanuvchilar → Huquqlar;
+  har bir modelda tezkor «+» (qo'shish) tugmasi.
+- Yuqorida «O'qituvchi paneli» va «Talaba ko'rinishi» havolalari; yorug'/qorong'i rejim.
+
+---
+
+## 5a-3. O'qituvchi paneli (`/oqituvchi/`)
+
+Tasdiqlangan o'qituvchi (va administrator) dasturni **admin panelga kirmasdan**, sayt ichida boshqaradi.
+Kirish: header'dagi ism → **O'qituvchi paneli** yoki kabinetdagi havola.
+
+| Bo'lim | Nima qilinadi |
+|---|---|
+| **Dastur tuzilmasi** | Natija → indikatorlar daraxti; har birida «+ Indikator», «+ Mavzu» tugmalari; soatlar mosligi; kriteriyasi to'liq bo'lmagan indikatorlar qizil |
+| **Modul pasporti** | Pasport, soatlar, mazmun va usullar, tuzuvchilar |
+| **O'qitish natijasi** | Qo'shish / tahrirlash / o'chirish; «Saqlash va indikator qo'shish» |
+| **Baholash indikatori** | Natija, kod (keyingi kod avtomatik taklif qilinadi), matn va **4 ta kriteriya (5/4/3/2) bitta formada**; «Saqlash va mavzu qo'shish» |
+| **Mavzular** | Filtr (natija, tur, holat, qidiruv), to'liqlik ko'rsatkichi, holatni bir bosishda «Tayyor» qilish |
+| **Mavzu sahifasi** | Asosiy ma'lumotlar, maqsad, reja, **bayon (rich text muharrir)**, nazorat savollari; **materiallarni yuklash** (fayl yoki havola) va o'chirish; 7 qismli tayyorlik ro'yxati |
+| **Imtihon talablari, Adabiyotlar** | Qo'shish, tahrirlash, o'chirish |
+| **Excel'dan import** | Faylni yuklash → avval **tekshiruv** (bazaga yozilmaydi) → «Tasdiqlash» → import; bo'sh shablonni yuklab olish |
+
+O'chirishda nima o'chishi oldindan ko'rsatiladi (masalan natija o'chirilsa — indikator va
+kriteriyalar o'chadi, mavzular esa saqlanib indikatorsiz qoladi).
+
+---
+
 ## 5b. Kirish va ro'yxatdan o'tish (talaba / o'qituvchi)
 
 | Manzil | Vazifasi |
@@ -272,9 +308,10 @@ Mavzu bayoni saqlanganda server tomonida tozalanadi (`courses/sanitize.py`): skr
 | `/chiqish/` | Chiqish (faqat POST, header menyusidagi tugma) |
 
 - **Talaba:** familiya, ism, guruh va kurs majburiy; ro'yxatdan o'tgach darhol kabinetga kiradi.
-- **O'qituvchi:** hisob yaratiladi, lekin **administrator tasdiqlamaguncha** boshqaruv paneliga
-  kira olmaydi. Tasdiqlash: `/admin/` → *Profillar* → o'qituvchini belgilab → amal
-  **"Tanlangan o'qituvchilarni tasdiqlash"** (yoki "Tasdiqlangan" ustunini belgilab "Saqlash").
+- **O'qituvchi:** ro'yxatdan o'tishi bilan **avtomatik tasdiqlanadi** va darhol O'qituvchi paneliga
+  o'tadi (`config/settings.py` → `OQITUVCHI_AVTO_TASDIQ = True`). Qo'lda tasdiqlash kerak bo'lsa
+  `False` qiling — shunda `/admin/` → *Profillar* → amal **"Tanlangan o'qituvchilarni tasdiqlash"**.
+  Istalgan o'qituvchining huquqini **"Tasdiqni bekor qilish"** amali bilan yopish mumkin.
 - Tasdiqlangan o'qituvchi avtomatik **"O'qituvchilar"** guruhiga qo'shiladi: mavzular, materiallar,
   natijalar, indikatorlar, kriteriyalar, imtihon talablari, adabiyotlar va modulni boshqara oladi;
   foydalanuvchilar va sayt sozlamalariga ruxsat yo'q.

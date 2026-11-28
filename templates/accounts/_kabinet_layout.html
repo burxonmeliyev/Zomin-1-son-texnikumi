@@ -34,7 +34,8 @@
           <a href="{% url 'accounts:kabinet' %}" class="{% if joriy == 'kabinet' %}active{% endif %}"{% if joriy == 'kabinet' %} aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i> Umumiy ko'rinish</a>
           <a href="{% url 'accounts:profil' %}" class="{% if joriy == 'profil' %}active{% endif %}"{% if joriy == 'profil' %} aria-current="page"{% endif %}><i class="bi bi-person-lines-fill" aria-hidden="true"></i> Profil</a>
           <a href="{% url 'accounts:parol' %}" class="{% if joriy == 'parol' %}active{% endif %}"{% if joriy == 'parol' %} aria-current="page"{% endif %}><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a>
-          {% if user.is_staff %}<a href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Boshqaruv paneli</a>{% endif %}
+          {% if user.is_superuser or profil.faol_oqituvchi %}<a href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a>{% endif %}
+          {% if user.is_superuser %}<a href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Admin panel</a>{% endif %}
           <form method="post" action="{% url 'accounts:chiqish' %}">
             {% csrf_token %}
             <button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button>

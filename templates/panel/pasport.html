@@ -1,0 +1,27 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Modul pasporti{% endblock %}
+{% block sarlavha %}Modul pasporti{% endblock %}
+{% block crumbs %}<li aria-current="page">Modul pasporti</li>{% endblock %}
+
+{% block panel %}
+  <form method="post" class="auth-form" novalidate>
+    {% csrf_token %}
+    {% for nom, maydonlar in form.guruhlar %}
+      <div class="rtr-card panel mb-4">
+        <div class="panel-head"><h2 class="panel-title">{{ nom }}</h2></div>
+        <div class="row g-3">
+          {% for field in maydonlar %}
+            <div class="{% if field.widget_type == 'textarea' %}col-12{% else %}col-sm-6{% if nom == 'Soatlar' %} col-lg-4{% endif %}{% endif %}">
+              {% include 'accounts/_field.html' with field=field %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+    <div class="form-actions form-actions--sticky">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      <a class="btn-rtr-outline" href="{% url 'panel:bosh' %}">Bekor qilish</a>
+    </div>
+  </form>
+{% endblock %}

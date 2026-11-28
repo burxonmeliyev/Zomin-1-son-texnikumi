@@ -57,7 +57,7 @@
           <div class="d-lg-none mt-4 d-grid gap-2">
             {% if user.is_authenticated %}
               <a class="btn-rtr" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> Shaxsiy kabinet</a>
-              {% if user.is_staff %}<a class="btn-rtr-outline" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Boshqaruv paneli</a>{% endif %}
+              {% if user.is_superuser or user.profil.faol_oqituvchi %}<a class="btn-rtr-outline" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a>{% endif %}
               <form method="post" action="{% url 'accounts:chiqish' %}" class="d-grid">
                 {% csrf_token %}
                 <button type="submit" class="btn-rtr-outline"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button>
@@ -88,7 +88,8 @@
               <li><a class="dropdown-item" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> Shaxsiy kabinet</a></li>
               <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Profilni tahrirlash</a></li>
               <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
-              {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Boshqaruv paneli</a></li>{% endif %}
+              {% if user.is_superuser or user.profil.faol_oqituvchi %}<li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>{% endif %}
+              {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Admin panel</a></li>{% endif %}
               <li><hr class="dropdown-divider"></li>
               <li>
                 <form method="post" action="{% url 'accounts:chiqish' %}">

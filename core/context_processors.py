@@ -22,4 +22,8 @@ def sayt_malumoti(request):
         modul = Modul.joriy()
     except DatabaseError:
         modul = None
-    return {'sayt': sayt, 'modul': modul}
+    return {
+        'sayt': sayt,
+        'modul': modul,
+        'oqituvchi_avto_tasdiq': sayt.oqituvchi_avto_tasdiq,
+    }

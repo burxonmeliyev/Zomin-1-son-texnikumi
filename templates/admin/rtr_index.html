@@ -1,0 +1,123 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<div id="content-main" class="rtr-dash">
+  {% if dashboard %}
+    {% with d=dashboard h=dashboard.hisobot %}
+
+    {# ---------- Ko'rsatkichlar ---------- #}
+    <div class="rtr-kpis">
+      <a class="rtr-kpi" href="{% url 'admin:accounts_profil_changelist' %}?rol__exact=talaba">
+        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+        <span class="rtr-kpi-value">{{ d.talabalar }}</span><span class="rtr-kpi-label">Talabalar</span>
+      </a>
+      <a class="rtr-kpi" href="{% url 'admin:accounts_profil_changelist' %}?rol__exact=oqituvchi">
+        <i class="bi bi-person-workspace" aria-hidden="true"></i>
+        <span class="rtr-kpi-value">{{ d.oqituvchilar }}</span><span class="rtr-kpi-label">O'qituvchilar</span>
+      </a>
+      <a class="rtr-kpi" href="{% url 'admin:courses_mavzu_changelist' %}">
+        <i class="bi bi-journal-text" aria-hidden="true"></i>
+        <span class="rtr-kpi-value">{{ h.jami }}</span><span class="rtr-kpi-label">Mavzular · tayyor {{ h.tayyor }}</span>
+      </a>
+      <a class="rtr-kpi" href="{% url 'admin:courses_oqitishnatijasi_changelist' %}">
+        <i class="bi bi-bullseye" aria-hidden="true"></i>
+        <span class="rtr-kpi-value">{{ h.natijalar }}</span><span class="rtr-kpi-label">O'qitish natijalari</span>
+      </a>
+      <a class="rtr-kpi" href="{% url 'admin:courses_material_changelist' %}">
+        <i class="bi bi-folder2-open" aria-hidden="true"></i>
+        <span class="rtr-kpi-value">{{ h.materiallar }}</span><span class="rtr-kpi-label">Materiallar · video {{ h.videolar }}</span>
+      </a>
+      <div class="rtr-kpi rtr-kpi--progress">
+        <span class="rtr-kpi-label">Dastur tayyorligi</span>
+        <span class="rtr-kpi-value">{{ h.tayyorlik_foizi }}%</span>
+        <span class="rtr-bar"><span style="width:{{ h.tayyorlik_foizi }}%"></span></span>
+      </div>
+    </div>
+
+    {% if d.kutayotganlar %}
+      <div class="rtr-alert rtr-alert--warn">
+        <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+        <span><b>{{ d.kutayotganlar }} ta o'qituvchi</b> tasdiqlashni kutmoqda.</span>
+        <a class="rtr-btn" href="{% url 'admin:accounts_profil_changelist' %}?rol__exact=oqituvchi&amp;tasdiqlangan__exact=0">Ko'rish va tasdiqlash</a>
+      </div>
+    {% endif %}
+    {% if h.soatlar and not h.soatlar_mos %}
+      <div class="rtr-alert rtr-alert--bad">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        <span>Mavzulardagi soatlar Modul pasportiga mos kelmaydi:
+          {% for q in h.soatlar %}{% if not q.mos %}<b>{{ q.nomi }}</b> {{ q.amalda }}/{{ q.rejada }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}
+        </span>
+        <a class="rtr-btn" href="{% url 'admin:courses_mavzu_changelist' %}">Mavzular</a>
+      </div>
+    {% endif %}
+
+    <div class="rtr-grid">
+      {# ---------- Tezkor amallar ---------- #}
+      <section class="rtr-card">
+        <h2 class="rtr-card-title"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Tezkor amallar</h2>
+        <div class="rtr-actions">
+          <a href="{% url 'panel:bosh' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i><span><b>O'qituvchi paneli</b><small>Dasturni qulay to'ldirish</small></span></a>
+          <a href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span><b>Excel'dan import</b><small>Ishchi dasturni yuklash</small></span></a>
+          <a href="{% url 'admin:core_saytmalumoti_changelist' %}"><i class="bi bi-building" aria-hidden="true"></i><span><b>Sayt ma'lumotlari</b><small>Muassasa, muallif, logotip</small></span></a>
+          <a href="{% if d.modul %}{% url 'admin:courses_modul_change' d.modul.pk %}{% else %}{% url 'admin:courses_modul_add' %}{% endif %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span><b>Modul pasporti</b><small>{% if d.modul %}{{ d.modul.modul_nomi }}{% else %}Hali kiritilmagan{% endif %}</small></span></a>
+          <a href="{% url 'admin:auth_user_add' %}"><i class="bi bi-person-plus" aria-hidden="true"></i><span><b>Foydalanuvchi qo'shish</b><small>Talaba yoki o'qituvchi</small></span></a>
+          <a href="{% url 'core:home' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span><b>Saytni ochish</b><small>Bosh sahifa</small></span></a>
+        </div>
+      </section>
+
+      {# ---------- Yangi ro'yxatdan o'tganlar ---------- #}
+      <section class="rtr-card">
+        <h2 class="rtr-card-title">
+          <i class="bi bi-person-check" aria-hidden="true"></i> Yangi foydalanuvchilar
+          <a class="rtr-card-link" href="{% url 'admin:accounts_profil_changelist' %}">Barchasi</a>
+        </h2>
+        {% if d.yangilar %}
+          <table class="rtr-table">
+            <tbody>
+              {% for p in d.yangilar %}
+                <tr>
+                  <td><a href="{% url 'admin:accounts_profil_change' p.pk %}"><b>{{ p.toliq_ism }}</b></a><br><small>{{ p.user.username }}{% if p.guruh %} · {{ p.guruh }}{% endif %}</small></td>
+                  <td>
+                    {% if p.talabami %}<span class="rtr-pill">Talaba</span>
+                    {% elif p.tasdiqlangan %}<span class="rtr-pill rtr-pill--ok">O'qituvchi</span>
+                    {% else %}<span class="rtr-pill rtr-pill--warn">O'qituvchi · kutilmoqda</span>{% endif %}
+                  </td>
+                  <td class="rtr-muted">{{ p.yaratilgan|date:"d.m.Y H:i" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <p class="rtr-muted">Hali hech kim ro'yxatdan o'tmagan.</p>
+        {% endif %}
+        <p class="rtr-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          {% if d.avto_tasdiq %}O'qituvchilar ro'yxatdan o'tganda <b>avtomatik tasdiqlanadi</b>. O'zgartirish: <a href="{% url 'superadmin:sozlamalar' %}">Super admin → Sayt sozlamalari</a>.
+          {% else %}O'qituvchilarni <b>qo'lda tasdiqlash</b> rejimi yoqilgan.{% endif %}
+        </p>
+      </section>
+    </div>
+    {% endwith %}
+  {% endif %}
+
+  {# ---------- Bo'limlar (modellar ro'yxati) ---------- #}
+  <h2 class="rtr-section-title">Bo'limlar</h2>
+  <div class="rtr-apps">
+    {% for app in app_list %}
+      <section class="rtr-card rtr-app">
+        <h3 class="rtr-card-title"><i class="bi {{ app.ikonka }}" aria-hidden="true"></i> {{ app.name }}</h3>
+        <ul>
+          {% for model in app.models %}
+            <li>
+              {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}<span>{{ model.name }}</span>{% endif %}
+              {% if model.add_url %}<a class="rtr-add" href="{{ model.add_url }}" title="Qo'shish" aria-label="{{ model.name }}: qo'shish"><i class="bi bi-plus-lg" aria-hidden="true"></i></a>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% empty %}
+      <p>Sizda hech qanday bo'limni ko'rish huquqi yo'q.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

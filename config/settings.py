@@ -23,7 +23,7 @@ ALLOWED_HOSTS = ['*'] if DEBUG else ['127.0.0.1', 'localhost']
 
 # --- Ilovalar ---------------------------------------------------------------
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'config.admin.RTRAdminConfig',      # moslashtirilgan admin panel (django.contrib.admin o'rniga)
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'core.apps.CoreConfig',
     'courses.apps.CoursesConfig',
     'accounts.apps.AccountsConfig',
+    'panel.apps.PanelConfig',
 ]
 
 MIDDLEWARE = [
@@ -109,6 +110,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'      # collectstatic uchun
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+
+# O'qituvchilarni avtomatik tasdiqlash va ro'yxatdan o'tishni yoqish/o'chirish:
+# Super admin panel → Sayt sozlamalari → "Tizim" (bazada saqlanadi).
 
 # --- Kirish / chiqish -------------------------------------------------------
 LOGIN_URL = 'accounts:kirish'

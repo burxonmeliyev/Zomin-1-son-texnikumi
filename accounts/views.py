@@ -4,7 +4,10 @@ from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+
+from core.models import SaytMalumoti
 from django.views.decorators.http import require_http_methods
 
 from courses.models import ImtihonTalabi, OqitishNatijasi
@@ -32,6 +35,14 @@ class KirishView(auth_views.LoginView):
         messages.success(self.request, f"Xush kelibsiz, {profil.user.first_name or profil.user.username}!")
         return javob
 
+    def get_success_url(self):
+        url = self.get_redirect_url()
+        if url:
+            return url
+        if self.request.user.is_superuser:
+            return reverse('superadmin:bosh')
+        return super().get_success_url()
+
 
 class ChiqishView(auth_views.LogoutView):
     """Faqat POST orqali chiqish (CSRF himoyasi bilan)."""
@@ -46,6 +57,9 @@ class ChiqishView(auth_views.LogoutView):
 def royxatdan_otish(request):
     if request.user.is_authenticated:
         return redirect('accounts:kabinet')
+    if not SaytMalumoti.load().royxatdan_otish_ochiq:
+        messages.info(request, "Ro'yxatdan o'tish vaqtincha yopilgan. Hisob ochish uchun administratorga murojaat qiling.")
+        return redirect('accounts:kirish')
 
     initial = {}
     if request.GET.get('rol') in Profil.Rol.values:
@@ -55,8 +69,12 @@ def royxatdan_otish(request):
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+        user.profil.refresh_from_db()
         if user.profil.talabami:
             messages.success(request, "Ro'yxatdan muvaffaqiyatli o'tdingiz. Xush kelibsiz!")
+        elif user.profil.tasdiqlangan:
+            messages.success(request, "Ro'yxatdan o'tdingiz. O'qituvchi paneli sizga ochiq — dasturni to'ldirishni boshlashingiz mumkin.")
+            return redirect('panel:bosh')
         else:
             messages.warning(
                 request,

@@ -1,0 +1,50 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ cfg.sarlavha }}{% endblock %}
+{% block sarlavha %}{{ cfg.sarlavha }}{% endblock %}
+{% block crumbs %}<li aria-current="page">{{ cfg.sarlavha }}</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel mb-4">
+    <div class="panel-head">
+      <h2 class="panel-title">{% if obj %}Tahrirlash{% else %}Yangi {{ cfg.birlik }} qo'shish{% endif %}</h2>
+      {% if obj %}<a class="small" href="{% url 'panel:royxat' tur %}">+ yangi qo'shish</a>{% endif %}
+    </div>
+    <p class="form-hint"><i class="bi bi-lightbulb" aria-hidden="true"></i> {{ cfg.izoh }}</p>
+    <form method="post" class="auth-form" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        {% for field in form %}
+          <div class="{% if field.widget_type == 'textarea' %}col-12{% elif field.name == 'havola' %}col-sm-8{% else %}col-sm-4{% endif %}">{% include 'accounts/_field.html' with field=field %}</div>
+        {% endfor %}
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+        {% if obj %}
+          <a class="btn-rtr-outline" href="{% url 'panel:royxat' tur %}">Bekor qilish</a>
+          <button type="submit" name="ochirish" class="btn-danger-rtr ms-sm-auto" formnovalidate onclick="return window.confirm('O\'chirilsinmi?');"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</button>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <div class="rtr-card table-card">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th scope="col">Turi</th><th scope="col">№</th><th scope="col">Matn</th><th scope="col"><span class="visually-hidden">Amallar</span></th></tr></thead>
+        <tbody>
+          {% for y in yozuvlar %}
+            <tr{% if obj and obj.pk == y.pk %} class="is-current"{% endif %}>
+              <td><span class="type-badge">{{ y.get_turi_display }}</span></td>
+              <td class="fw-bold">{{ y.tartib }}</td>
+              <td class="cell-wide">{{ y.matni }}{% if y.havola %} <a href="{{ y.havola }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>{% endif %}</td>
+              <td><a class="icon-btn icon-btn--sm" href="{% url 'panel:royxat_tahrir' tur y.pk %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-center text-muted-rtr py-4">Hali yozuv yo'q.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

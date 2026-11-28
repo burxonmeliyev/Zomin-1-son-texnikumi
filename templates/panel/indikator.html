@@ -1,0 +1,89 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{% if obj %}{{ obj.kodi }} indikatori{% else %}Yangi indikator{% endif %}{% endblock %}
+{% block sarlavha %}{% if obj %}{{ obj.kodi }} indikatorini tahrirlash{% else %}Yangi baholash indikatori{% endif %}{% endblock %}
+{% block crumbs %}<li aria-current="page">{% if obj %}{{ obj.kodi }}{% else %}Yangi indikator{% endif %}</li>{% endblock %}
+
+{% block panel %}
+  <form method="post" class="auth-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">1. Indikator</h2></div>
+      <p class="form-hint"><i class="bi bi-lightbulb" aria-hidden="true"></i> Baholash indikatori (Assessment Criteria) — natijaga erishilganini ko'rsatuvchi aniq harakat. Kod natija raqami bilan boshlanadi: 2-natija uchun 2.1, 2.2 ...</p>
+      <div class="row g-3">
+        <div class="col-md-8">{% include 'accounts/_field.html' with field=form.natija %}</div>
+        <div class="col-md-4">{% include 'accounts/_field.html' with field=form.kodi %}</div>
+        <div class="col-12">{% include 'accounts/_field.html' with field=form.matni %}</div>
+      </div>
+    </div>
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">2. Baholash kriteriyalari</h2><span class="text-muted-rtr small">Har bir baho uchun talaba nimani bajarishi</span></div>
+      <div class="criteria-form">
+        {% for field in form %}
+          {% if field.name == 'k5' or field.name == 'k4' or field.name == 'k3' or field.name == 'k2' %}
+            <div class="criteria-form-row">
+              <span class="grade grade--{{ field.name|slice:'1:' }}">{{ field.label }}</span>
+              <div class="flex-grow-1">
+                {{ field }}
+                {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="form-text mb-0">Bo'sh qoldirilgan baho kriteriyasi saqlanmaydi (mavjudi o'chiriladi).</p>
+    </div>
+
+    <div class="form-actions form-actions--sticky">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      <button type="submit" name="va_mavzu" class="btn-rtr-outline"><i class="bi bi-arrow-right" aria-hidden="true"></i> Saqlash va mavzu qo'shish</button>
+      <a class="btn-rtr-outline" href="{% url 'panel:bosh' %}">Bekor qilish</a>
+      {% if obj %}<a class="btn-danger-rtr ms-sm-auto" href="{% url 'panel:indikator_ochirish' obj.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>{% endif %}
+    </div>
+  </form>
+
+  {% if obj %}
+    <div class="rtr-card panel mt-4">
+      <div class="panel-head">
+        <h2 class="panel-title">Bu indikatordagi mavzular</h2>
+        <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'panel:mavzu_yangi' %}?indikator={{ obj.pk }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Mavzu</a>
+      </div>
+      <ul class="topic-list">
+        {% for m in obj.mavzular.all %}
+          <li class="topic-group--{{ m.mashgulot_turi }}">
+            <a class="topic-row" href="{% url 'panel:mavzu' m.pk %}">
+              <span class="topic-num">{{ m.tartib }}</span>
+              <span class="topic-name">{{ m.nomi }}</span>
+              <span class="topic-meta"><span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span><span class="topic-hours">{{ m.soat }} s</span></span>
+            </a>
+          </li>
+        {% empty %}
+          <li class="text-muted-rtr">Mavzular hali yo'q.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block panel_js %}
+{{ kodlar|json_script:"kodlar-data" }}
+<script>
+  /* Natija tanlanganda yangi indikator uchun keyingi kodni taklif qilish */
+  (function () {
+    var kodlar = JSON.parse(document.getElementById('kodlar-data').textContent);
+    var natija = document.getElementById('id_natija');
+    var kod = document.getElementById('id_kodi');
+    if (!natija || !kod || {{ obj|yesno:"true,false" }}) return;
+    natija.addEventListener('change', function () {
+      if (kodlar[natija.value] && (!kod.value || kod.dataset.avto === '1')) {
+        kod.value = kodlar[natija.value];
+        kod.dataset.avto = '1';
+      }
+    });
+    kod.addEventListener('input', function () { kod.dataset.avto = '0'; });
+  })();
+</script>
+{% endblock %}

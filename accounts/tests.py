@@ -1,5 +1,5 @@
 from django.contrib.auth.models import Group, User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from .models import Profil
@@ -58,6 +58,18 @@ class RoyxatdanOtishTest(TestCase):
         r = self.client.post(reverse('accounts:royxat'), royxat_malumoti('talaba', username='boshqa'))
         self.assertContains(r, "elektron pochta bilan hisob allaqachon mavjud")
 
+    def test_oqituvchi_avtomatik_tasdiqlanadi(self):
+        r = self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
+        self.assertRedirects(r, reverse('panel:bosh'))
+        user = User.objects.get(username='oqituvchi_1')
+        self.assertTrue(user.profil.tasdiqlangan)
+        self.assertTrue(user.is_staff)
+        self.assertTrue(user.groups.filter(name=OQITUVCHI_GURUHI).exists())
+        self.assertEqual(self.client.get(reverse('panel:bosh')).status_code, 200)
+        self.assertEqual(self.client.get('/admin/courses/mavzu/').status_code, 200)
+        self.assertEqual(self.client.get('/admin/auth/user/').status_code, 403)
+
+    @override_settings(OQITUVCHI_AVTO_TASDIQ=False)
     def test_oqituvchi_tasdiq_kutadi(self):
         self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
         user = User.objects.get(username='oqituvchi_1')
@@ -122,6 +134,34 @@ class KirishTest(TestCase):
         self.assertEqual(self.client.get(reverse('accounts:kabinet')).status_code, 200)   # sessiya saqlangan
 
 
+class AdminPanelTest(TestCase):
+    def test_bosh_sahifa_statistika_va_tartib(self):
+        admin = User.objects.create_superuser('boss', 'b@b.uz', PAROL)
+        self.client.force_login(admin)
+        self.client.post(reverse('accounts:chiqish'))
+        self.client.post(reverse('accounts:royxat'), royxat_malumoti('talaba'))
+        self.client.post(reverse('accounts:chiqish'))
+        self.client.force_login(admin)
+        r = self.client.get('/admin/')
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'rtr-kpis')
+        self.assertContains(r, "Yangi foydalanuvchilar")
+        self.assertContains(r, "avtomatik tasdiqlanadi")
+        self.assertContains(r, 'css/admin.css')
+        self.assertEqual(r.context['dashboard']['talabalar'], 1)
+        tartib = [a['app_label'] for a in r.context['app_list']]
+        self.assertEqual(tartib[:4], ['core', 'courses', 'accounts', 'auth'])
+        modellar = [m['object_name'] for m in r.context['app_list'][1]['models']]
+        self.assertEqual(modellar[:3], ['Modul', 'OqitishNatijasi', 'BaholashIndikatori'])
+
+    def test_oqituvchi_admin_statistikani_kormaydi(self):
+        self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
+        r = self.client.get('/admin/')
+        self.assertEqual(r.status_code, 200)
+        self.assertIsNone(r.context['dashboard'])
+
+
+@override_settings(OQITUVCHI_AVTO_TASDIQ=False)
 class OqituvchiHuquqlariTest(TestCase):
     def test_tasdiqlangach_panel_ochiladi(self):
         self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))

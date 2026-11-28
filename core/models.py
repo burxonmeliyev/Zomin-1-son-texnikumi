@@ -98,6 +98,17 @@ class SaytMalumoti(models.Model):
     tanlov_nomi = models.CharField("Tanlov nomi", max_length=255, blank=True)
     tanlov_yili = models.PositiveSmallIntegerField("Tanlov yili", null=True, blank=True)
 
+    # --- Tizim sozlamalari ---------------------------------------------------
+    oqituvchi_avto_tasdiq = models.BooleanField(
+        "O'qituvchilarni avtomatik tasdiqlash", default=True,
+        help_text="Yoqilgan bo'lsa, ro'yxatdan o'tgan o'qituvchi darhol o'qituvchi paneliga kiradi. "
+                  "O'chirilgan bo'lsa, super admin tasdiqlaydi.",
+    )
+    royxatdan_otish_ochiq = models.BooleanField(
+        "Ro'yxatdan o'tish ochiq", default=True,
+        help_text="O'chirilsa, saytda yangi hisob ochib bo'lmaydi (faqat super admin qo'sha oladi).",
+    )
+
     class Meta:
         verbose_name = "Sayt ma'lumoti"
         verbose_name_plural = "Sayt ma'lumotlari"
