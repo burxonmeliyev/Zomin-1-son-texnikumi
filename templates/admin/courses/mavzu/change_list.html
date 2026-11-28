@@ -1,0 +1,31 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools %}
+  {{ block.super }}
+  {% if hisobot %}
+    <div style="clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px">
+      <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline-color);background:var(--darkened-bg)">
+        <div style="font-size:12px;color:var(--body-quiet-color);text-transform:uppercase;letter-spacing:.05em">Jami mavzular</div>
+        <div style="font-size:26px;font-weight:700;color:var(--body-fg)">{{ hisobot.jami }}</div>
+        <div style="font-size:12px;color:var(--body-quiet-color)">{{ hisobot.jami_soat }} soat</div>
+      </div>
+      <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline-color);background:var(--darkened-bg)">
+        <div style="font-size:12px;color:var(--body-quiet-color);text-transform:uppercase;letter-spacing:.05em">Tayyor mavzular</div>
+        <div style="font-size:26px;font-weight:700;color:#10B981">{{ hisobot.tayyor }}</div>
+        <div style="font-size:12px;color:var(--body-quiet-color)">qoralama: {{ hisobot.qoralama }} · {{ hisobot.tayyorlik_foizi }}%</div>
+      </div>
+      <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline-color);background:var(--darkened-bg)">
+        <div style="font-size:12px;color:var(--body-quiet-color);text-transform:uppercase;letter-spacing:.05em">Umumiy to'liqlik</div>
+        <div style="font-size:26px;font-weight:700;color:{% if hisobot.umumiy_toliqlik >= 100 %}#10B981{% elif hisobot.umumiy_toliqlik >= 50 %}#F59E0B{% else %}#EF4444{% endif %}">{{ hisobot.umumiy_toliqlik }}%</div>
+        <div style="height:6px;border-radius:99px;background:var(--hairline-color);overflow:hidden;margin-top:6px">
+          <div style="height:100%;width:{{ hisobot.umumiy_toliqlik }}%;background:linear-gradient(90deg,#1E5EFF,#10B981)"></div>
+        </div>
+      </div>
+      <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline-color);background:var(--darkened-bg)">
+        <div style="font-size:12px;color:var(--body-quiet-color);text-transform:uppercase;letter-spacing:.05em">Materiallar</div>
+        <div style="font-size:26px;font-weight:700;color:var(--body-fg)">{{ hisobot.materiallar }}</div>
+        <div style="font-size:12px;color:var(--body-quiet-color)">shundan video: {{ hisobot.videolar }}</div>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

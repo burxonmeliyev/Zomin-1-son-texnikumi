@@ -109,6 +109,61 @@
 </section>
 
 
+{# ==================== 2a. FAN DASTURI BO'YICHA TAYYORLIK ==================== #}
+<section class="section section--readiness" id="tayyorlik" aria-labelledby="tayyorlikTitle">
+  <div class="container">
+    <div class="rtr-card readiness-card" data-animate="fade-up">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-4">
+          <span class="section-kicker">Fan dasturi bo'yicha tayyorlik</span>
+          <h2 class="readiness-title" id="tayyorlikTitle">
+            <span data-count="{{ tayyorlik.tayyorlik_foizi }}">{{ tayyorlik.tayyorlik_foizi }}</span><span class="readiness-percent">%</span>
+          </h2>
+          <p class="readiness-sub mb-0">
+            {% if tayyorlik.jami %}
+              {{ tayyorlik.jami }} ta mavzudan {{ tayyorlik.tayyor }} tasi tayyor
+            {% else %}
+              Mavzular hali kiritilmagan
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="progress-rtr" role="progressbar" aria-label="Tayyor mavzular ulushi"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ tayyorlik.tayyorlik_foizi }}">
+            <div class="progress-rtr-fill" style="--value:{{ tayyorlik.tayyorlik_foizi }}%"></div>
+          </div>
+          <div class="progress-rtr-scale" aria-hidden="true">
+            <span>0%</span><span>50%</span><span>100%</span>
+          </div>
+
+          <ul class="readiness-stats">
+            <li>
+              <span class="readiness-dot" style="--ic:#10B981"></span>
+              Tayyor: <b>{{ tayyorlik.tayyor }}</b>
+            </li>
+            <li>
+              <span class="readiness-dot" style="--ic:#F59E0B"></span>
+              Qoralama: <b>{{ tayyorlik.qoralama }}</b>
+            </li>
+            <li>
+              <span class="readiness-dot" style="--ic:#1E5EFF"></span>
+              Materiallar to'liqligi: <b>{{ tayyorlik.umumiy_toliqlik }}%</b>
+            </li>
+            {% if tayyorlik.jami_soat %}
+              <li>
+                <span class="readiness-dot" style="--ic:#8B5CF6"></span>
+                Jami: <b>{{ tayyorlik.jami_soat }} soat</b>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 {# ==================== 3. RESURS HAQIDA ==================== #}
 <section class="section" id="haqida" aria-labelledby="haqidaTitle">
   <div class="container">

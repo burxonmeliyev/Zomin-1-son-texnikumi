@@ -1,0 +1,68 @@
+/* Admin panel: oddiy rich text muharrir */
+.bm-wrap {
+  width: 100%;
+  max-width: 900px;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 8px;
+  background: var(--body-bg, #fff);
+  overflow: hidden;
+}
+.bm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  background: var(--darkened-bg, #f8f8f8);
+  border-bottom: 1px solid var(--border-color, #ccc);
+}
+.bm-toolbar button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 6px;
+  background: var(--body-bg, #fff);
+  color: var(--body-fg, #333);
+  font-size: 13px;
+  cursor: pointer;
+}
+.bm-toolbar button:hover { border-color: #1E5EFF; color: #1E5EFF; }
+.bm-toolbar button.is-active { background: #1E5EFF; border-color: #1E5EFF; color: #fff; }
+.bm-toolbar .bm-sep { width: 1px; margin: 2px 4px; background: var(--border-color, #ccc); }
+.bm-editor {
+  min-height: 320px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 14px 16px;
+  color: var(--body-fg, #333);
+  font-size: 14px;
+  line-height: 1.6;
+  outline: none;
+}
+.bm-editor:focus { box-shadow: inset 0 0 0 2px rgba(30, 94, 255, .25); }
+.bm-editor:empty::before { content: attr(data-placeholder); color: var(--body-quiet-color, #999); }
+.bm-editor h2 { font-size: 20px; margin: 14px 0 8px; }
+.bm-editor h3 { font-size: 17px; margin: 12px 0 6px; }
+.bm-editor p { margin: 0 0 10px; }
+.bm-editor ul, .bm-editor ol { margin: 0 0 10px 24px; padding: 0; }
+.bm-editor li { list-style: inherit; }
+.bm-editor ul li { list-style-type: disc; }
+.bm-editor ol li { list-style-type: decimal; }
+.bm-editor blockquote { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid #1E5EFF; background: var(--darkened-bg, #f4f7ff); }
+.bm-editor table { border-collapse: collapse; margin: 0 0 10px; }
+.bm-editor td, .bm-editor th { border: 1px solid var(--border-color, #ccc); padding: 4px 8px; }
+.bm-editor a { color: #1E5EFF; text-decoration: underline; }
+.bm-wrap textarea.boy-matn {
+  display: block;
+  width: 100% !important;
+  box-sizing: border-box;
+  min-height: 320px;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 16px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+.bm-wrap.is-source .bm-editor { display: none; }
+.bm-wrap:not(.is-source) textarea.boy-matn { display: none; }
+.bm-hint { margin: 6px 0 0; font-size: 12px; color: var(--body-quiet-color, #888); }

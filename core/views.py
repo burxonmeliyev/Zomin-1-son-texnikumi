@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+from courses.statistika import tayyorlik_hisoboti
+
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
 # `url` hozircha '#' — keyingi bosqichlarda tegishli sahifalarga ulanadi.
 RESURS_TARKIBI = [
@@ -56,12 +58,14 @@ RESURS_TARKIBI = [
 
 
 def home(request):
+    hisobot = tayyorlik_hisoboti()
     context = {
-        # Statistika — hozircha 0; keyingi bosqichlarda bazadan hisoblanadi
-        'mavzular_soni': 0,
-        'video_soni': 0,
+        # Statistika — bazadan (testlar va atamalar keyingi bosqichlarda)
+        'mavzular_soni': hisobot['jami'],
+        'video_soni': hisobot['videolar'],
         'test_soni': 0,
         'atama_soni': 0,
+        'tayyorlik': hisobot,
         'tarkib': RESURS_TARKIBI,
     }
     return render(request, 'core/home.html', context)
