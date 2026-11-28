@@ -19,7 +19,7 @@ BOSHLANGICH_MALUMOT = {
     'xarita_havolasi': "",
 
     # Muallif
-    'muallif_fish': "Xudoyberdiyev Berdiyor Ibrohim o'g'li",
+    'muallif_fish': "Ostonoqulov O'rol Alisher O'g'li",
     'muallif_lavozimi': "Informatika va axborot texnologiyalari fani o'qituvchisi",
     'muallif_tajribasi': None,  # admin panelda kiriting
     'muallif_haqida': (

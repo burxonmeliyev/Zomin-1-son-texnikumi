@@ -46,9 +46,17 @@ class SaytMalumotiAdmin(admin.ModelAdmin):
         }),
         ("Raqamli ta'lim resursi", {
             'fields': (
-                'fan_nomi', ('talim_darajasi', 'fan_turi'),
-                'nominatsiya', ('soat_hajmi', 'oquv_yili'),
+                ('modul_kodi', 'fan_nomi'), ('talim_darajasi', 'fan_turi'),
+                'nominatsiya', ('soat_hajmi', 'kredit'), 'oquv_yili',
                 'tavsif', 'hero_rasm', 'hero_rasm_korinishi',
+            ),
+        }),
+        ("Mutaxassislik va modul", {
+            'fields': (
+                'talim_yonalishi',
+                ('mutaxassislik_kodi', 'mutaxassislik_nomi'),
+                'kvalifikatsiya',
+                ('prerekvizit', 'korekvizit'),
             ),
         }),
         ("Ko'rik-tanlov", {

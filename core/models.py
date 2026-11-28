@@ -54,7 +54,7 @@ class SaytMalumoti(models.Model):
     muallif_haqida = models.TextField("Qisqacha ma'lumot", blank=True)
 
     # --- Raqamli resurs ------------------------------------------------------
-    fan_nomi = models.CharField("Fan nomi", max_length=255)
+    fan_nomi = models.CharField("Fan / modul nomi", max_length=255)
     talim_darajasi = models.CharField(
         "Ta'lim darajasi", max_length=20,
         choices=TalimDarajasi.choices, default=TalimDarajasi.ORTA_MAXSUS,
@@ -64,7 +64,12 @@ class SaytMalumoti(models.Model):
         choices=FanTuri.choices, default=FanTuri.UMUMTALIM,
     )
     nominatsiya = models.CharField("Nominatsiya", max_length=255, blank=True)
-    soat_hajmi = models.PositiveSmallIntegerField("Soat hajmi", null=True, blank=True)
+    soat_hajmi = models.PositiveSmallIntegerField(
+        "Modul hajmi (akademik soat)", null=True, blank=True,
+    )
+    kredit = models.DecimalField(
+        "Kredit", max_digits=4, decimal_places=1, null=True, blank=True,
+    )
     oquv_yili = models.CharField(
         "O'quv yili", max_length=20, blank=True, help_text="Masalan: 2026–2027",
     )
@@ -72,6 +77,21 @@ class SaytMalumoti(models.Model):
     hero_rasm = models.ImageField(
         "Bosh sahifa rasmi (ixtiyoriy)", upload_to='sayt/hero/', blank=True,
         help_text="Yuklanmasa, bosh sahifada SVG illyustratsiya ko'rsatiladi.",
+    )
+
+    # --- Mutaxassislik va modul ---------------------------------------------
+    talim_yonalishi = models.CharField(
+        "Ta'lim yo'nalishi (nomi va kodi)", max_length=255, blank=True,
+    )
+    mutaxassislik_kodi = models.CharField("Mutaxassislik kodi", max_length=30, blank=True)
+    mutaxassislik_nomi = models.CharField("Kasb / mutaxassislik nomi", max_length=255, blank=True)
+    kvalifikatsiya = models.CharField("Kvalifikatsiya", max_length=255, blank=True)
+    modul_kodi = models.CharField("Modul kodi", max_length=30, blank=True)
+    prerekvizit = models.CharField(
+        "Prerekvizit", max_length=255, blank=True, help_text="Agar mavjud bo'lsa",
+    )
+    korekvizit = models.CharField(
+        "Korekvizit", max_length=255, blank=True, help_text="Agar mavjud bo'lsa",
     )
 
     # --- Ko'rik-tanlov -------------------------------------------------------
@@ -134,6 +154,22 @@ class SaytMalumoti(models.Model):
         if not t:
             return ''
         return '@' + t.split('/')[-1].lstrip('@')
+
+    @property
+    def mutaxassislik(self):
+        """'30610403 — Kompyuter tarmoqlari va IT-servis'"""
+        return ' — '.join(q for q in (self.mutaxassislik_kodi, self.mutaxassislik_nomi) if q)
+
+    @property
+    def modul(self):
+        """'KT.01 — Kompyuter tizimlari' (kod bo'lmasa — faqat nom)"""
+        return ' — '.join(q for q in (self.modul_kodi, self.fan_nomi) if q)
+
+    @property
+    def kredit_matn(self):
+        if self.kredit is None:
+            return ''
+        return f"{self.kredit.normalize():f}"
 
     @property
     def joylashuv(self):

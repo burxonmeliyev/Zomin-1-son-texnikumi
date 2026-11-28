@@ -21,6 +21,9 @@
 
         <div class="hero-badges" style="--d:2">
           <span class="tag"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
+          {% if sayt.mutaxassislik %}
+            <span class="tag tag--amber"><i class="bi bi-pc-display" aria-hidden="true"></i> {{ sayt.mutaxassislik }}</span>
+          {% endif %}
           {% if sayt.nominatsiya %}
             <span class="tag tag--green"><i class="bi bi-award" aria-hidden="true"></i> {{ sayt.nominatsiya }}</span>
           {% endif %}
@@ -129,22 +132,45 @@
         <div class="rtr-card info-card">
           <h3 class="info-card-title"><i class="bi bi-info-circle-fill text-primary" aria-hidden="true"></i> Asosiy ma'lumotlar</h3>
           <ul class="info-list">
+            {% if sayt.talim_yonalishi %}
+              <li>
+                <span class="icon-box" style="--ic:#0EA5E9" aria-hidden="true"><i class="bi bi-signpost-split"></i></span>
+                <span><span class="info-label">Ta'lim yo'nalishi</span><span class="info-value">{{ sayt.talim_yonalishi }}</span></span>
+              </li>
+            {% endif %}
+            {% if sayt.mutaxassislik %}
+              <li>
+                <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-pc-display"></i></span>
+                <span><span class="info-label">Kasb / mutaxassislik</span><span class="info-value">{{ sayt.mutaxassislik }}</span></span>
+              </li>
+            {% endif %}
+            {% if sayt.kvalifikatsiya %}
+              <li>
+                <span class="icon-box" style="--ic:#EC4899" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
+                <span><span class="info-label">Kvalifikatsiya</span><span class="info-value">{{ sayt.kvalifikatsiya }}</span></span>
+              </li>
+            {% endif %}
             <li>
               <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></span>
-              <span><span class="info-label">Fan</span><span class="info-value">{{ sayt.fan_nomi }}</span></span>
-            </li>
-            <li>
-              <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
-              <span><span class="info-label">Ta'lim darajasi</span><span class="info-value">{{ sayt.get_talim_darajasi_display }}</span></span>
-            </li>
-            <li>
-              <span class="icon-box" style="--ic:#8B5CF6" aria-hidden="true"><i class="bi bi-tags"></i></span>
-              <span><span class="info-label">Fan turi</span><span class="info-value">{{ sayt.get_fan_turi_display }}</span></span>
+              <span><span class="info-label">Modul</span><span class="info-value">{{ sayt.modul }}</span></span>
             </li>
             <li>
               <span class="icon-box" style="--ic:#F59E0B" aria-hidden="true"><i class="bi bi-clock-history"></i></span>
-              <span><span class="info-label">Soat hajmi</span><span class="info-value">{% if sayt.soat_hajmi %}{{ sayt.soat_hajmi }} soat{% else %}—{% endif %}</span></span>
+              <span><span class="info-label">Modul hajmi</span><span class="info-value">{% if sayt.soat_hajmi %}{{ sayt.soat_hajmi }} akademik soat{% if sayt.kredit_matn %} / {{ sayt.kredit_matn }} kredit{% endif %}{% else %}—{% endif %}</span></span>
             </li>
+            <li>
+              <span class="icon-box" style="--ic:#8B5CF6" aria-hidden="true"><i class="bi bi-tags"></i></span>
+              <span><span class="info-label">Fan turi · ta'lim darajasi</span><span class="info-value">{{ sayt.get_fan_turi_display }} · {{ sayt.get_talim_darajasi_display }}</span></span>
+            </li>
+            {% if sayt.prerekvizit or sayt.korekvizit %}
+              <li>
+                <span class="icon-box" style="--ic:#EF4444" aria-hidden="true"><i class="bi bi-diagram-2"></i></span>
+                <span>
+                  {% if sayt.prerekvizit %}<span class="info-label">Prerekvizit</span><span class="info-value">{{ sayt.prerekvizit }}</span>{% endif %}
+                  {% if sayt.korekvizit %}<span class="info-label{% if sayt.prerekvizit %} mt-2{% endif %}">Korekvizit</span><span class="info-value">{{ sayt.korekvizit }}</span>{% endif %}
+                </span>
+              </li>
+            {% endif %}
             <li>
               <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
               <span><span class="info-label">O'quv yili</span><span class="info-value">{{ sayt.oquv_yili|default:"—" }}</span></span>

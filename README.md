@@ -1,0 +1,394 @@
+# Raqamli ta'lim resursi (LMS) — Zomin tumani 1-son texnikumi
+
+«Eng yaxshi raqamli ta'lim resurslari» respublika ko'rik-tanlovi uchun tayyorlangan
+LMS veb-sayt. Sayt **internetsiz** (fleshkadan) ishlashga mo'ljallangan: Bootstrap,
+ikonkalar va shriftlar loyiha ichida lokal saqlanadi, hech qanday CDN ishlatilmaydi.
+
+- **Muallif:** Ostonoqulov O'rol Alisher O'g'li — «Kompyuter tizimlari» moduli o'qituvchisi
+- **Modul:** Kompyuter tizimlari (70 akademik soat), prerekvizit: UKM.2
+- **Mutaxassislik:** 30610403 — Kompyuter tarmoqlari va IT-servis (kvalifikatsiya: Kompyuter tarmoqlari va IT-servis)
+- **Muassasa:** Zomin tumani 1-son texnikumi, Jizzax viloyati
+- **Texnologiyalar:** Python 3.12, Django 5.2, Pillow, Bootstrap 5.3.3, Bootstrap Icons 1.11.3
+- **Holat:** 1-bosqich (loyiha karkasi va bosh sahifa) tayyor
+
+---
+
+## Mundarija
+
+1. [Talablar](#1-talablar)
+2. [Birinchi marta o'rnatish](#2-birinchi-marta-ornatish)
+3. [Har kuni ishga tushirish](#3-har-kuni-ishga-tushirish)
+4. [PyCharm'da ishga tushirish](#4-pycharmda-ishga-tushirish)
+5. [Admin panel](#5-admin-panel)
+6. [Telefonda tekshirish](#6-telefonda-tekshirish)
+7. [Loyiha tuzilishi](#7-loyiha-tuzilishi)
+8. [Oflayn fayllar (vendor)](#8-oflayn-fayllar-vendor)
+9. [Dizayn tizimi](#9-dizayn-tizimi)
+10. [Tekshirish ro'yxati](#10-tekshirish-royxati)
+11. [Git'ga saqlash](#11-gitga-saqlash)
+12. [Ko'p uchraydigan muammolar](#12-kop-uchraydigan-muammolar)
+13. [Bosqichlar rejasi](#13-bosqichlar-rejasi)
+
+---
+
+## 1. Talablar
+
+| Dastur | Versiya | Izoh |
+|---|---|---|
+| Windows | 10 / 11 | |
+| Python | 3.12 | python.org dan o'rnatishda **"Add Python to PATH"** belgilansin |
+| Git | istalgan | [git-scm.com](https://git-scm.com) yoki GitHub Desktop |
+| PyCharm | ixtiyoriy | Community versiyasi yetarli |
+
+Kerakli Python paketlari `requirements.txt` faylida:
+
+```
+asgiref==3.13.0
+Django==5.2.19
+pillow==13.0.0
+sqlparse==0.6.1
+tzdata==2026.6
+```
+
+---
+
+## 2. Birinchi marta o'rnatish
+
+PowerShell'ni oching va quyidagilarni ketma-ket bajaring:
+
+```powershell
+# 1. Loyiha papkasiga o'tish
+cd "C:\Users\O'rol\Documents\GitHub\Zomin-1-son-texnikumi"
+
+# 2. Virtual muhit yaratish (agar .venv papkasi yo'q bo'lsa)
+python -m venv .venv
+
+# 3. Virtual muhitni faollashtirish
+.\.venv\Scripts\Activate.ps1
+
+# 4. Paketlarni o'rnatish
+pip install -r requirements.txt
+
+# 5. Ma'lumotlar bazasini yaratish (boshlang'ich ma'lumotlar avtomatik kiritiladi)
+python manage.py migrate
+
+# 6. Admin foydalanuvchi yaratish (login va parolni o'zingiz o'ylab toping)
+python manage.py createsuperuser
+
+# 7. Serverni ishga tushirish
+python manage.py runserver
+```
+
+Brauzerda oching: **http://127.0.0.1:8000**
+
+> **Eslatma:** `migrate` buyrug'i `0002_boshlangich_malumot` data migratsiyasini ham
+> bajaradi — muassasa, muallif, fan va tanlov haqidagi boshlang'ich ma'lumotlar
+> bazaga o'zi yoziladi. Ularni keyin admin paneldan tahrirlaysiz.
+
+### PowerShell "skript ishga tushirish taqiqlangan" desa
+
+`Activate.ps1` xato bersa, bir marta quyidagini bajaring:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+yoki virtual muhitni faollashtirmasdan to'g'ridan-to'g'ri ishlating:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py runserver
+```
+
+---
+
+## 3. Har kuni ishga tushirish
+
+```powershell
+cd "C:\Users\O'rol\Documents\GitHub\Zomin-1-son-texnikumi"
+.\.venv\Scripts\Activate.ps1
+python manage.py runserver
+```
+
+Serverni to'xtatish: terminalda **Ctrl + C**.
+
+Model o'zgargandan keyin (keyingi bosqichlarda):
+
+```powershell
+python manage.py makemigrations
+python manage.py migrate
+```
+
+---
+
+## 4. PyCharm'da ishga tushirish
+
+1. **File → Open** → loyiha papkasini tanlang.
+2. **File → Settings → Project → Python Interpreter** → ⚙ → **Add Interpreter →
+   Existing** → `...\Zomin-1-son-texnikumi\.venv\Scripts\python.exe` ni tanlang.
+3. Yuqori o'ngdagi **Add Configuration → + → Python**:
+   - **Script path:** `manage.py`
+   - **Parameters:** `runserver`
+   - **Working directory:** loyiha papkasi
+4. Yashil ▶ tugmasini bosing.
+
+(PyCharm Professional bo'lsa, **Django Server** konfiguratsiyasini tanlash mumkin.)
+
+---
+
+## 5. Admin panel
+
+Manzil: **http://127.0.0.1:8000/admin/** — `createsuperuser` da kiritilgan login va parol bilan kiring.
+
+**Asosiy sozlamalar → Sayt ma'lumotlari** — bosganda to'g'ridan-to'g'ri tahrirlash
+sahifasi ochiladi (bu yozuv yagona: qo'shish va o'chirish taqiqlangan).
+
+| Bo'lim | Maydonlar |
+|---|---|
+| Ta'lim muassasasi | To'liq nomi, qisqa nomi, logotip, viloyat, tuman, manzil, telefon, email, veb-sayt, Telegram, Google Maps havolasi |
+| Muallif | F.I.Sh, lavozimi, rasmi, ish tajribasi (yil), qisqacha ma'lumot |
+| Raqamli ta'lim resursi | Fan nomi, ta'lim darajasi, fan turi, nominatsiya, soat hajmi, o'quv yili, qisqacha tavsif, bosh sahifa rasmi |
+| Ko'rik-tanlov | Tanlov nomi, yili |
+
+### Albatta to'ldirish kerak bo'lgan maydonlar
+
+Boshlang'ich ma'lumotda quyidagilar bo'sh qoldirilgan — admin paneldan kiriting:
+
+- [ ] Manzil
+- [ ] Telefon (masalan: `+998 90 123 45 67`)
+- [ ] Elektron pochta
+- [ ] Telegram (`@username` yoki `https://t.me/...`)
+- [ ] Google Maps havolasi (to'ldirilsa, "Xaritada ko'rish" tugmasi paydo bo'ladi)
+- [ ] Ish tajribasi (yil)
+- [ ] Nominatsiya
+- [ ] Ta'lim yo'nalishi (nomi va kodi)
+- [ ] Modul kodi
+- [ ] Kredit
+- [ ] Korekvizit (agar mavjud bo'lsa)
+- [ ] Muallif haqida qisqacha ma'lumot (hozir umumiy matn turibdi)
+- [ ] Fan turini tekshiring (hozir: *Maxsus fan*)
+- [ ] Logotip va muallif rasmi (kvadrat shaklda)
+
+Rasm yuklanmagan bo'lsa saytda chiroyli zaxira ko'rinadi: muassasa uchun ikonka,
+muallif uchun ism bosh harflari (**OO**) yozilgan doira.
+
+Yuklangan rasmlar `media/` papkasiga saqlanadi.
+
+---
+
+## 6. Telefonda tekshirish
+
+### Kompyuter brauzerida (eng oson)
+
+1. Saytni Chrome'da oching → **F12**.
+2. **Ctrl + Shift + M** (qurilma rejimi).
+3. Yuqoridan qurilmani tanlang: *iPhone SE* (375px), *iPad* (768px) va h.k.
+4. Tekshiring: burger tugmasi menyuni ochadi, kartochkalar 1 ustunda, gorizontal skroll yo'q.
+
+### Haqiqiy telefonda (bir Wi-Fi tarmog'ida)
+
+```powershell
+python manage.py runserver 0.0.0.0:8000
+```
+
+Kompyuter IP manzilini bilish: `ipconfig` → **IPv4 Address** (masalan `192.168.1.15`).
+Telefonda oching: `http://192.168.1.15:8000`
+
+> Windows Firewall so'rasa — **Private networks** uchun ruxsat bering.
+
+---
+
+## 7. Loyiha tuzilishi
+
+```
+Zomin-1-son-texnikumi/
+├── config/                     # Django loyiha sozlamalari
+│   ├── settings.py             # til (uz), vaqt (Asia/Tashkent), static, media
+│   └── urls.py                 # URL'lar, media (DEBUG), 404 handler
+├── core/                       # asosiy ilova
+│   ├── models.py               # SaytMalumoti (singleton)
+│   ├── admin.py                # admin panel sozlamalari
+│   ├── views.py                # bosh sahifa, 404, resurs tarkibi ro'yxati
+│   ├── urls.py
+│   ├── context_processors.py   # `sayt` obyektini barcha sahifalarga uzatadi
+│   └── migrations/
+│       ├── 0001_boshlangich.py           # jadval
+│       └── 0002_boshlangich_malumot.py   # boshlang'ich ma'lumotlar
+├── templates/
+│   ├── base.html               # umumiy shablon
+│   ├── 404.html                # "Sahifa topilmadi"
+│   ├── partials/
+│   │   ├── header.html
+│   │   ├── footer.html
+│   │   └── hero_illustration.html   # SVG illyustratsiya
+│   └── core/
+│       └── home.html           # bosh sahifa
+├── static/
+│   ├── css/style.css           # dizayn tizimi va animatsiyalar
+│   ├── js/main.js              # mavzu, skroll, counter, animatsiyalar
+│   ├── img/favicon.svg
+│   └── vendor/                 # oflayn kutubxonalar (8-bo'limga qarang)
+├── media/                      # yuklangan rasmlar (git'ga kirmaydi)
+├── db.sqlite3                  # ma'lumotlar bazasi (git'ga KIRADI)
+├── manage.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+### Muhim fayllar nima qiladi
+
+- **`core/models.py`** — `SaytMalumoti` modeli. `save()` doim `pk=1` ga yozadi,
+  `delete()` hech narsa o'chirmaydi, `load()` yagona yozuvni qaytaradi.
+- **`core/context_processors.py`** — har bir shablonda `{{ sayt.fan_nomi }}`,
+  `{{ sayt.muassasa_nomi }}` kabi o'zgaruvchilar ishlaydi. Shablonlarga hech qanday
+  ma'lumot qattiq yozilmagan.
+- **`core/views.py`** — statistika (`mavzular_soni`, `video_soni`, `test_soni`,
+  `atama_soni`, hozircha `0`) va 7 ta "Resurs tarkibi" bo'limi (`RESURS_TARKIBI`).
+  Keyingi bosqichlarda `url: '#'` qiymatlari haqiqiy sahifalarga almashtiriladi.
+- **`/404/`** — DEBUG rejimida 404 sahifasini ko'rish uchun maxsus manzil.
+
+---
+
+## 8. Oflayn fayllar (vendor)
+
+Barcha fayllar `static/vendor/` ichida allaqachon bor. Qayta yuklab olish kerak
+bo'lsa — manbalar:
+
+| Fayl | Manba (yuklab olish havolasi) | Qayerga qo'yiladi |
+|---|---|---|
+| bootstrap.min.css | https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css | `static/vendor/bootstrap/css/` |
+| bootstrap.bundle.min.js | https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js | `static/vendor/bootstrap/js/` |
+| bootstrap-icons.min.css | https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css | `static/vendor/bootstrap-icons/` |
+| bootstrap-icons.woff2 | https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2 | `static/vendor/bootstrap-icons/fonts/` |
+| bootstrap-icons.woff | https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff | `static/vendor/bootstrap-icons/fonts/` |
+| Inter (8 fayl) | `https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.0/files/inter-{latin\|latin-ext}-{400\|500\|600\|700}-normal.woff2` | `static/vendor/fonts/inter/inter-{latin\|latin-ext}-{vazn}.woff2` |
+| Montserrat (8 fayl) | `https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.1.0/files/montserrat-{latin\|latin-ext}-{400\|500\|600\|700}-normal.woff2` | `static/vendor/fonts/montserrat/montserrat-{latin\|latin-ext}-{vazn}.woff2` |
+
+Shriftlar `static/vendor/fonts/fonts.css` orqali ulanadi. **latin-ext** to'plami
+o'zbek harflari (o', g', ʻ, ’) to'g'ri chiqishi uchun kerak.
+
+### Hammasini bitta buyruq bilan qayta yuklash (PowerShell)
+
+```powershell
+$v='static\vendor'; $b='https://cdn.jsdelivr.net/npm'
+New-Item -ItemType Directory -Force "$v\bootstrap\css","$v\bootstrap\js","$v\bootstrap-icons\fonts","$v\fonts\inter","$v\fonts\montserrat" | Out-Null
+Invoke-WebRequest "$b/bootstrap@5.3.3/dist/css/bootstrap.min.css" -OutFile "$v\bootstrap\css\bootstrap.min.css"
+Invoke-WebRequest "$b/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" -OutFile "$v\bootstrap\js\bootstrap.bundle.min.js"
+Invoke-WebRequest "$b/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" -OutFile "$v\bootstrap-icons\bootstrap-icons.min.css"
+Invoke-WebRequest "$b/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2" -OutFile "$v\bootstrap-icons\fonts\bootstrap-icons.woff2"
+Invoke-WebRequest "$b/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff" -OutFile "$v\bootstrap-icons\fonts\bootstrap-icons.woff"
+foreach($f in 'inter','montserrat'){ foreach($s in 'latin','latin-ext'){ foreach($w in 400,500,600,700){
+  Invoke-WebRequest "$b/@fontsource/$f@5.1.0/files/$f-$s-$w-normal.woff2" -OutFile "$v\fonts\$f\$f-$s-$w.woff2" }}}
+```
+
+---
+
+## 9. Dizayn tizimi
+
+Ranglar `static/css/style.css` dagi `:root` ichida CSS o'zgaruvchilari sifatida:
+
+| Nomi | Yorug' rejim | Qorong'i rejim |
+|---|---|---|
+| Asosiy (ko'k) | `#1E5EFF`, to'q `#1440B8` | `#1E5EFF` |
+| Ikkinchi (yashil) | `#10B981` | `#10B981` |
+| Urg'u (sariq) | `#F59E0B` | `#F59E0B` |
+| Fon | `#F7F9FC` | `#0B1220` |
+| Kartochka | `#FFFFFF` | `#111A2E` |
+| Matn | `#0F172A` | `#E2E8F0` |
+| Ikkinchi matn | `#475569` | `#94A3B8` |
+
+- Burchaklar: kartochka 16px, tugma 12px. Soya: `0 10px 30px rgba(15,23,42,.08)`
+- Shriftlar: sarlavhalar **Montserrat 700**, matn **Inter 400/500**, 16–17px, satr oralig'i 1.6
+- Breakpoint'lar: 576 / 768 / 992 / 1200 px (mobile-first)
+- Yorug'/qorong'i rejim: header'dagi 🌙/☀ tugmasi, `[data-theme="dark"]`, tanlov
+  `localStorage` (`rtr-theme` kaliti) da saqlanadi; birinchi kirishda tizim sozlamasi olinadi
+
+### Animatsiyalar (`static/js/main.js`, tashqi kutubxonasiz)
+
+| Animatsiya | Qanday ishlatiladi |
+|---|---|
+| Hero ketma-ket paydo bo'lishi | `.hero-anim` ichidagi elementlarga `style="--d:0"`, `--d:1` ... |
+| Skroll animatsiyasi | `data-animate="fade-up"`, `"fade-left"` yoki `"zoom"` atributi; kechikish: `style="--delay:.2s"` |
+| Hisoblagich (counter) | `<span data-count="25">25</span>` |
+| Kartochka hover | `.rtr-card .rtr-card--hover` klasslari, ikonka uchun `.icon-box` |
+| Blob'lar | `.hero-blobs` ichida `.blob--1/2/3` |
+
+`prefers-reduced-motion: reduce` yoqilgan qurilmalarda barcha animatsiyalar o'chadi.
+
+---
+
+## 10. Tekshirish ro'yxati
+
+### http://127.0.0.1:8000
+
+- [ ] Brauzer yorlig'ida: *Kompyuter tizimlari — Zomin 1-son texnikumi*
+- [ ] Hero matni va tugmalari ketma-ket paydo bo'ladi, fonda rangli doiralar sekin suzadi
+- [ ] O'ng tomonda SVG illyustratsiya (monitor, kitob, suzuvchi ikonkalar)
+- [ ] "Resurs tarkibi" tugmasi sahifa ichida silliq pastga tushiradi
+- [ ] 4 ta statistika kartochkasi (hozircha 0)
+- [ ] "Resurs haqida", 7 ta tarkib kartochkasi, 3 qadam, muallif, muassasa bo'limlari
+- [ ] Kartochka ustiga sichqoncha kelganda ko'tariladi, ikonka aylanadi
+- [ ] Pastga tushganda header xiralashadi va kichrayadi, "Yuqoriga" tugmasi chiqadi
+- [ ] 🌙 tugmasi qorong'i rejimni yoqadi; F5 bosilganda ham saqlanib qoladi
+- [ ] Footer'da tanlov nomi va joriy yil (©)
+- [ ] http://127.0.0.1:8000/404/ — 404 sahifasi shu dizaynda
+
+### http://127.0.0.1:8000/admin/
+
+- [ ] Sarlavha: "RTR boshqaruv paneli", menyu o'zbek tilida
+- [ ] "Sayt ma'lumotlari" → to'g'ridan-to'g'ri tahrirlash sahifasi, 4 ta bo'lim
+- [ ] "Qo'shish" va "O'chirish" tugmalari yo'q
+- [ ] Logotip yuklansa — header, footer, favicon va muassasa bo'limida ko'rinadi
+
+### Oflayn tekshiruv
+
+- [ ] Internetni o'chiring → sahifani yangilang → dizayn, ikonkalar va shriftlar joyida
+
+---
+
+## 11. Git'ga saqlash
+
+```powershell
+git add .
+git commit -m "1-bosqich: loyiha karkasi va bosh sahifa"
+git push
+```
+
+`.gitignore` bo'yicha git'ga **kirmaydi**: `.venv/`, `__pycache__/`, `media/`,
+`staticfiles/`, `.idea/`. `db.sqlite3` esa ataylab **saqlanadi** (oflayn versiya uchun).
+
+> Agar `git` buyrug'i topilmasa — Git for Windows'ni o'rnating yoki GitHub Desktop
+> orqali commit qiling.
+
+---
+
+## 12. Ko'p uchraydigan muammolar
+
+| Muammo | Yechim |
+|---|---|
+| `python` topilmadi | Python'ni qayta o'rnating, "Add Python to PATH" ni belgilang |
+| `Activate.ps1` ishlamaydi | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| `No module named django` | Virtual muhit faol emas: `.\.venv\Scripts\Activate.ps1` |
+| `no such table: core_saytmalumoti` | `python manage.py migrate` |
+| Port 8000 band | `python manage.py runserver 8001` |
+| Rasmlar ko'rinmaydi | `DEBUG = True` ekanini va rasm `media/` da borligini tekshiring |
+| Dizayn buzuq / ikonkalar yo'q | `static/vendor/` fayllarini tekshiring (8-bo'lim), brauzerda Ctrl+F5 |
+| Telefondan ochilmaydi | `runserver 0.0.0.0:8000`, bir Wi-Fi, Firewall ruxsati |
+| Admin parolni unutdim | `python manage.py changepassword <login>` |
+
+---
+
+## 13. Bosqichlar rejasi
+
+| № | Bosqich | Holat |
+|---|---|---|
+| 1 | Loyiha karkasi va bosh sahifa | ✅ Tayyor |
+| 2 | Mavzular to'plami (mundarija) | ⏳ |
+| 3 | Taqdimot materiallari | ⏳ |
+| 4 | Ta'lim texnologiyalari | ⏳ |
+| 5 | Glossariy | ⏳ |
+| 6 | Media materiallar | ⏳ |
+| 7 | Baholash vositalari (testlar) | ⏳ |
+| 8 | Vizual-didaktik resurslar va oflayn yig'ish | ⏳ |
+
+Hozircha menyu va kartochkalardagi havolalar `#` — keyingi bosqichlarda ulanadi.
