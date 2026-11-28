@@ -3,7 +3,7 @@
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
 
-from .models import Material
+from .models import AmaliyMashq, Material
 
 
 @receiver(post_delete, sender=Material)
@@ -22,3 +22,18 @@ def eski_faylni_ochirish(sender, instance, **kwargs):
         return
     if eski and eski.name != (instance.fayl.name if instance.fayl else None):
         eski.delete(save=False)
+
+
+@receiver(post_delete, sender=AmaliyMashq)
+def mashq_faylini_ochirish(sender, instance, **kwargs):
+    if instance.fayl:
+        instance.fayl.delete(save=False)
+
+
+@receiver(pre_save, sender=AmaliyMashq)
+def mashq_eski_faylini_ochirish(sender, instance, **kwargs):
+    if not instance.pk:
+        return
+    eski = AmaliyMashq.objects.filter(pk=instance.pk).first()
+    if eski and eski.fayl and eski.fayl.name != (instance.fayl.name if instance.fayl else None):
+        eski.fayl.delete(save=False)
