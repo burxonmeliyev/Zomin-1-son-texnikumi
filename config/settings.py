@@ -32,6 +32,7 @@ INSTALLED_APPS = [
 
     # Loyiha ilovalari
     'core.apps.CoreConfig',
+    'courses.apps.CoursesConfig',
 ]
 
 MIDDLEWARE = [
