@@ -1,0 +1,76 @@
+{% with joriy=request.resolver_match.url_name %}
+<header class="site-header" id="siteHeader">
+  <nav class="navbar navbar-expand-lg" aria-label="Asosiy menyu">
+    <div class="container">
+
+      {# Logotip + muassasa nomi #}
+      <a class="brand me-lg-4" href="{% url 'core:home' %}" aria-label="{{ sayt.muassasa_qisqa_nomi }} — bosh sahifa">
+        {% if sayt.logotip %}
+          <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="44" height="44">
+        {% else %}
+          <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+        {% endif %}
+        <span class="brand-text">
+          <span class="brand-name">{{ sayt.muassasa_qisqa_nomi }}</span>
+          <span class="brand-sub">{{ sayt.fan_nomi }}</span>
+        </span>
+      </a>
+
+      {# Menyu: telefonda offcanvas, kompyuterda gorizontal #}
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="asosiyMenu" aria-labelledby="asosiyMenuLabel">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title" id="asosiyMenuLabel">Menyu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menyuni yopish"></button>
+        </div>
+        <div class="offcanvas-body align-items-lg-center">
+          <ul class="navbar-nav site-nav mx-lg-auto gap-1">
+            <li class="nav-item">
+              <a class="nav-link{% if joriy == 'home' %} active{% endif %}" href="{% url 'core:home' %}"{% if joriy == 'home' %} aria-current="page"{% endif %}>
+                <i class="bi bi-house-door" aria-hidden="true"></i> Bosh sahifa
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="bi bi-list-ol" aria-hidden="true"></i> Mundarija</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="bi bi-book-half" aria-hidden="true"></i> Glossariy</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="bi bi-play-btn" aria-hidden="true"></i> Media</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"><i class="bi bi-ui-checks" aria-hidden="true"></i> Testlar</a>
+            </li>
+          </ul>
+
+          {# Telefonda "Kirish" tugmasi menyu ichida #}
+          <div class="d-sm-none mt-4">
+            <a class="btn-rtr w-100" href="{% url 'admin:index' %}">
+              <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+              {% if user.is_authenticated %}Boshqaruv paneli{% else %}Kirish{% endif %}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {# O'ng tomon: mavzu, kirish, burger #}
+      <div class="d-flex align-items-center gap-2 ms-auto ms-lg-3">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Qorong'i rejimga o'tish" title="Qorong'i rejimga o'tish" aria-pressed="false">
+          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+          <i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+
+        <a class="btn-rtr d-none d-sm-inline-flex" href="{% url 'admin:index' %}">
+          <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+          {% if user.is_authenticated %}Panel{% else %}Kirish{% endif %}
+        </a>
+
+        <button class="icon-btn burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#asosiyMenu" aria-controls="asosiyMenu" aria-label="Menyuni ochish">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+</header>
+{% endwith %}

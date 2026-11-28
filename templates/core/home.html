@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{# ==================== 1. HERO ==================== #}
+<section class="hero" id="bosh" aria-labelledby="heroTitle">
+  <div class="hero-blobs" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+  </div>
+
+  <div class="container">
+    <div class="row align-items-center gy-5 gx-lg-5">
+      <div class="col-lg-6 hero-anim">
+        <span class="eyebrow" style="--d:0">
+          <i class="bi bi-stars" aria-hidden="true"></i> Raqamli ta'lim resursi
+        </span>
+
+        <h1 class="hero-title" id="heroTitle" style="--d:1">{{ sayt.fan_nomi }}</h1>
+
+        <div class="hero-badges" style="--d:2">
+          <span class="tag"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
+          {% if sayt.nominatsiya %}
+            <span class="tag tag--green"><i class="bi bi-award" aria-hidden="true"></i> {{ sayt.nominatsiya }}</span>
+          {% endif %}
+        </div>
+
+        {% if sayt.tavsif %}
+          <p class="hero-lead" style="--d:3">{{ sayt.tavsif|truncatewords:32 }}</p>
+        {% endif %}
+
+        <div class="hero-actions" style="--d:4">
+          <a class="btn-rtr btn-rtr-lg" href="#">
+            O'qishni boshlash <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="btn-rtr-outline btn-rtr-lg" href="#tarkib">
+            <i class="bi bi-grid" aria-hidden="true"></i> Resurs tarkibi
+          </a>
+        </div>
+
+        <ul class="hero-meta" style="--d:5">
+          <li><i class="bi bi-person-check-fill" aria-hidden="true"></i> {{ sayt.muallif_fish }}</li>
+          {% if sayt.oquv_yili %}
+            <li><i class="bi bi-calendar3" aria-hidden="true"></i> {{ sayt.oquv_yili }} o'quv yili</li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          {% if sayt.hero_rasm %}
+            <img class="hero-image" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.fan_nomi }} — raqamli ta'lim resursi">
+          {% else %}
+            {% include 'partials/hero_illustration.html' %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{# ==================== 2. STATISTIKA ==================== #}
+<section class="section section--stats" aria-label="Resurs statistikasi">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4">
+      <div class="col" data-animate="fade-up">
+        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#1E5EFF">
+          <span class="icon-box" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+          <div>
+            <div class="stat-number" data-count="{{ mavzular_soni }}">{{ mavzular_soni }}</div>
+            <div class="stat-label">Mavzular</div>
+          </div>
+        </div>
+      </div>
+      <div class="col" data-animate="fade-up" style="--delay:.1s">
+        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#10B981">
+          <span class="icon-box" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
+          <div>
+            <div class="stat-number" data-count="{{ video_soni }}">{{ video_soni }}</div>
+            <div class="stat-label">Video darslar</div>
+          </div>
+        </div>
+      </div>
+      <div class="col" data-animate="fade-up" style="--delay:.2s">
+        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#F59E0B">
+          <span class="icon-box" aria-hidden="true"><i class="bi bi-ui-checks"></i></span>
+          <div>
+            <div class="stat-number" data-count="{{ test_soni }}">{{ test_soni }}</div>
+            <div class="stat-label">Testlar</div>
+          </div>
+        </div>
+      </div>
+      <div class="col" data-animate="fade-up" style="--delay:.3s">
+        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#8B5CF6">
+          <span class="icon-box" aria-hidden="true"><i class="bi bi-book"></i></span>
+          <div>
+            <div class="stat-number" data-count="{{ atama_soni }}">{{ atama_soni }}</div>
+            <div class="stat-label">Atamalar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{# ==================== 3. RESURS HAQIDA ==================== #}
+<section class="section" id="haqida" aria-labelledby="haqidaTitle">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-7" data-animate="fade-up">
+        <div class="section-head section-head--left mb-4">
+          <span class="section-kicker">Resurs haqida</span>
+          <h2 class="section-title" id="haqidaTitle">Fanni o'rganish uchun barcha materiallar bir joyda</h2>
+        </div>
+        <div class="about-text">
+          {% if sayt.tavsif %}{{ sayt.tavsif|linebreaks }}{% endif %}
+        </div>
+        <ul class="about-highlights">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Internetsiz ham ishlaydi — kompyuter yoki fleshkadan ochiladi.</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Telefon, planshet va kompyuterda qulay ko'rinadi.</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Nazariya, amaliyot va baholash bir tizimda.</span></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-5" data-animate="fade-left" style="--delay:.1s">
+        <div class="rtr-card info-card">
+          <h3 class="info-card-title"><i class="bi bi-info-circle-fill text-primary" aria-hidden="true"></i> Asosiy ma'lumotlar</h3>
+          <ul class="info-list">
+            <li>
+              <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></span>
+              <span><span class="info-label">Fan</span><span class="info-value">{{ sayt.fan_nomi }}</span></span>
+            </li>
+            <li>
+              <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
+              <span><span class="info-label">Ta'lim darajasi</span><span class="info-value">{{ sayt.get_talim_darajasi_display }}</span></span>
+            </li>
+            <li>
+              <span class="icon-box" style="--ic:#8B5CF6" aria-hidden="true"><i class="bi bi-tags"></i></span>
+              <span><span class="info-label">Fan turi</span><span class="info-value">{{ sayt.get_fan_turi_display }}</span></span>
+            </li>
+            <li>
+              <span class="icon-box" style="--ic:#F59E0B" aria-hidden="true"><i class="bi bi-clock-history"></i></span>
+              <span><span class="info-label">Soat hajmi</span><span class="info-value">{% if sayt.soat_hajmi %}{{ sayt.soat_hajmi }} soat{% else %}—{% endif %}</span></span>
+            </li>
+            <li>
+              <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
+              <span><span class="info-label">O'quv yili</span><span class="info-value">{{ sayt.oquv_yili|default:"—" }}</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{# ==================== 4. RESURS TARKIBI ==================== #}
+<section class="section section--alt" id="tarkib" aria-labelledby="tarkibTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">Resurs tarkibi</span>
+      <h2 class="section-title" id="tarkibTitle">7 ta asosiy bo'lim</h2>
+      <p class="section-lead">Raqamli ta'lim resursi quyidagi bo'limlardan tashkil topgan.</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3 g-lg-4 justify-content-center">
+      {% for b in tarkib %}
+        <div class="col" data-animate="zoom" style="--delay:{% widthratio forloop.counter0 1 80 %}ms">
+          <a class="rtr-card rtr-card--hover feature-card" href="{{ b.url }}" style="--ic:{{ b.rang }}">
+            <span class="feature-num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="icon-box" aria-hidden="true"><i class="bi {{ b.ikonka }}"></i></span>
+            <h3 class="feature-title">{{ b.nomi }}</h3>
+            <p class="feature-text">{{ b.izoh }}</p>
+            <span class="feature-more">Ko'rish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{# ==================== 5. QANDAY FOYDALANISH ==================== #}
+<section class="section" id="foydalanish" aria-labelledby="foydalanishTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">Qanday foydalanish</span>
+      <h2 class="section-title" id="foydalanishTitle">Uch oddiy qadam</h2>
+      <p class="section-lead">Resursdan samarali foydalanish uchun quyidagi tartibga amal qiling.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-animate="fade-up">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div>
+          <h3 class="step-title"><i class="bi bi-list-ol" aria-hidden="true"></i> Mavzuni tanlang</h3>
+          <p class="step-text">Mundarijadan o'rganmoqchi bo'lgan mavzuni toping.</p>
+        </div>
+      </li>
+      <li class="step" data-animate="fade-up" style="--delay:.15s">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div>
+          <h3 class="step-title"><i class="bi bi-book" aria-hidden="true"></i> Materialni o'rganing</h3>
+          <p class="step-text">Matn, taqdimot, video va sxemalar bilan tanishing.</p>
+        </div>
+      </li>
+      <li class="step" data-animate="fade-up" style="--delay:.3s">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div>
+          <h3 class="step-title"><i class="bi bi-patch-check" aria-hidden="true"></i> Testni topshiring</h3>
+          <p class="step-text">Bilimingizni test va topshiriqlar orqali tekshiring.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+{# ==================== 6. MUALLIF HAQIDA ==================== #}
+<section class="section section--alt" id="muallif" aria-labelledby="muallifTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">Muallif haqida</span>
+      <h2 class="section-title" id="muallifTitle">Resurs muallifi</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-xl-10" data-animate="fade-up">
+        <article class="rtr-card author-card">
+          <div class="row g-4 g-md-5 align-items-center">
+            <div class="col-md-auto text-center">
+              <div class="avatar-wrap">
+                {% if sayt.muallif_rasmi %}
+                  <img class="avatar" src="{{ sayt.muallif_rasmi.url }}" alt="{{ sayt.muallif_fish }} rasmi" width="168" height="168">
+                {% else %}
+                  <div class="avatar avatar--fallback" role="img" aria-label="{{ sayt.muallif_fish }}">{{ sayt.muallif_bosh_harflari }}</div>
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md">
+              <h3 class="author-name">{{ sayt.muallif_fish }}</h3>
+              {% if sayt.muallif_lavozimi %}<p class="author-role">{{ sayt.muallif_lavozimi }}</p>{% endif %}
+              <div class="author-tags">
+                {% if sayt.muallif_tajribasi %}
+                  <span class="tag tag--amber"><i class="bi bi-briefcase" aria-hidden="true"></i> {{ sayt.muallif_tajribasi }} yillik tajriba</span>
+                {% endif %}
+                <span class="tag"><i class="bi bi-building" aria-hidden="true"></i> {{ sayt.muassasa_nomi }}</span>
+              </div>
+              {% if sayt.muallif_haqida %}
+                <div class="author-bio">{{ sayt.muallif_haqida|linebreaksbr }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{# ==================== 7. TA'LIM MUASSASASI ==================== #}
+<section class="section" id="muassasa" aria-labelledby="muassasaTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">Ta'lim muassasasi</span>
+      <h2 class="section-title" id="muassasaTitle">Biz bilan bog'laning</h2>
+    </div>
+
+    <div class="rtr-card inst-card" data-animate="fade-up">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-5 text-center text-lg-start">
+          {% if sayt.logotip %}
+            <img class="inst-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_nomi }} logotipi" width="96" height="96">
+          {% else %}
+            <span class="inst-logo inst-logo--fallback d-inline-grid" aria-hidden="true"><i class="bi bi-buildings-fill"></i></span>
+          {% endif %}
+          <h3 class="inst-name">{{ sayt.muassasa_nomi }}</h3>
+          {% if sayt.joylashuv %}
+            <p class="inst-location justify-content-center justify-content-lg-start">
+              <i class="bi bi-geo-alt-fill text-danger" aria-hidden="true"></i> {{ sayt.joylashuv }}
+            </p>
+          {% endif %}
+          {% if sayt.xarita_havolasi %}
+            <a class="btn-rtr" href="{{ sayt.xarita_havolasi }}" target="_blank" rel="noopener">
+              <i class="bi bi-map" aria-hidden="true"></i> Xaritada ko'rish
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="col-lg-7">
+          <div class="row row-cols-1 row-cols-sm-2 g-3">
+            <div class="col">
+              <div class="contact-item{% if not sayt.manzil %} contact-item--empty{% endif %}">
+                <span class="icon-box" style="--ic:#EF4444" aria-hidden="true"><i class="bi bi-pin-map"></i></span>
+                <span><span class="info-label">Manzil</span><span class="info-value">{{ sayt.manzil|default:"Kiritilmagan" }}</span></span>
+              </div>
+            </div>
+            <div class="col">
+              {% if sayt.telefon %}
+                <a class="contact-item" href="tel:{{ sayt.telefon_havola }}">
+                  <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                  <span><span class="info-label">Telefon</span><span class="info-value">{{ sayt.telefon }}</span></span>
+                </a>
+              {% else %}
+                <div class="contact-item contact-item--empty">
+                  <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                  <span><span class="info-label">Telefon</span><span class="info-value">Kiritilmagan</span></span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="col">
+              {% if sayt.email %}
+                <a class="contact-item" href="mailto:{{ sayt.email }}">
+                  <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                  <span><span class="info-label">Elektron pochta</span><span class="info-value">{{ sayt.email }}</span></span>
+                </a>
+              {% else %}
+                <div class="contact-item contact-item--empty">
+                  <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                  <span><span class="info-label">Elektron pochta</span><span class="info-value">Kiritilmagan</span></span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="col">
+              {% if sayt.telegram %}
+                <a class="contact-item" href="{{ sayt.telegram_havola }}" target="_blank" rel="noopener">
+                  <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-telegram"></i></span>
+                  <span><span class="info-label">Telegram</span><span class="info-value">{{ sayt.telegram_nomi }}</span></span>
+                </a>
+              {% else %}
+                <div class="contact-item contact-item--empty">
+                  <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-telegram"></i></span>
+                  <span><span class="info-label">Telegram</span><span class="info-value">Kiritilmagan</span></span>
+                </div>
+              {% endif %}
+            </div>
+            {% if sayt.veb_sayt %}
+              <div class="col-12 w-100">
+                <a class="contact-item" href="{{ sayt.veb_sayt }}" target="_blank" rel="noopener">
+                  <span class="icon-box" style="--ic:#8B5CF6" aria-hidden="true"><i class="bi bi-globe2"></i></span>
+                  <span><span class="info-label">Veb-sayt</span><span class="info-value">{{ sayt.veb_sayt }}</span></span>
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% load static %}<!doctype html>
+<html lang="uz" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ sayt.fan_nomi }} — {{ sayt.muassasa_nomi }}. {{ sayt.tavsif|striptags|truncatewords:25 }}">
+  <meta name="author" content="{{ sayt.muallif_fish }}">
+  <meta name="theme-color" content="#F7F9FC">
+
+  <title>{% block title %}{{ sayt.fan_nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}</title>
+
+  {# Favicon: logotip yuklangan bo'lsa — logotip, aks holda SVG #}
+  {% if sayt.logotip %}
+    <link rel="icon" href="{{ sayt.logotip.url }}">
+  {% else %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  {% endif %}
+
+  {# Mavzuni sahifa chizilishidan OLDIN qo'llash (miltillash bo'lmasligi uchun) #}
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add('js');
+      try { t = localStorage.getItem('rtr-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', t);
+      d.setAttribute('data-bs-theme', t);
+    })();
+  </script>
+
+  {# Lokal (oflayn) fayllar — CDN ishlatilmaydi #}
+  <link rel="preload" href="{% static 'vendor/fonts/inter/inter-latin-400.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'vendor/fonts/montserrat/montserrat-latin-700.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'vendor/fonts/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#asosiy">Asosiy mazmunga o'tish</a>
+
+  {% include 'partials/header.html' %}
+
+  <main id="asosiy" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/footer.html' %}
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Sahifa boshiga qaytish" title="Yuqoriga">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,141 @@
+import re
+
+from django.db import models
+
+
+class SaytMalumoti(models.Model):
+    """
+    Sayt haqidagi umumiy ma'lumot — SINGLETON (bazada faqat bitta yozuv, pk=1).
+    Barcha sahifalarga context processor orqali `sayt` nomi bilan uzatiladi.
+    """
+
+    class TalimDarajasi(models.TextChoices):
+        BOSHLANGICH = 'boshlangich', "Boshlang'ich ta'lim"
+        ORTA = 'orta', "O'rta ta'lim"
+        ORTA_MAXSUS = 'orta_maxsus', "O'rta maxsus, professional ta'lim"
+
+    class FanTuri(models.TextChoices):
+        UMUMTALIM = 'umumtalim', "Umumta'lim fani"
+        UMUMKASBIY = 'umumkasbiy', "Umumkasbiy fan"
+        MAXSUS = 'maxsus', "Maxsus fan"
+        OQUV_AMALIYOTI = 'oquv_amaliyoti', "O'quv amaliyoti"
+
+    # --- Ta'lim muassasasi ---------------------------------------------------
+    muassasa_nomi = models.CharField("Muassasaning to'liq nomi", max_length=255)
+    muassasa_qisqa_nomi = models.CharField("Muassasaning qisqa nomi", max_length=100)
+    logotip = models.ImageField(
+        "Logotip", upload_to='sayt/logotip/', blank=True,
+        help_text="Kvadrat shakldagi PNG/SVG/JPG rasm tavsiya etiladi.",
+    )
+    viloyat = models.CharField("Viloyat", max_length=100, blank=True)
+    tuman = models.CharField("Tuman", max_length=100, blank=True)
+    manzil = models.CharField("Manzil", max_length=255, blank=True)
+    telefon = models.CharField(
+        "Telefon", max_length=50, blank=True, help_text="Masalan: +998 90 123 45 67",
+    )
+    email = models.EmailField("Elektron pochta", blank=True)
+    veb_sayt = models.URLField("Veb-sayt", blank=True)
+    telegram = models.CharField(
+        "Telegram", max_length=150, blank=True,
+        help_text="@username yoki to'liq havola (https://t.me/...)",
+    )
+    xarita_havolasi = models.URLField("Google Maps havolasi", max_length=500, blank=True)
+
+    # --- Muallif -------------------------------------------------------------
+    muallif_fish = models.CharField("F.I.Sh", max_length=200)
+    muallif_lavozimi = models.CharField("Lavozimi", max_length=255, blank=True)
+    muallif_rasmi = models.ImageField(
+        "Rasmi", upload_to='sayt/muallif/', blank=True,
+        help_text="Kvadrat shakldagi portret rasm tavsiya etiladi.",
+    )
+    muallif_tajribasi = models.PositiveSmallIntegerField(
+        "Ish tajribasi (yil)", null=True, blank=True,
+    )
+    muallif_haqida = models.TextField("Qisqacha ma'lumot", blank=True)
+
+    # --- Raqamli resurs ------------------------------------------------------
+    fan_nomi = models.CharField("Fan nomi", max_length=255)
+    talim_darajasi = models.CharField(
+        "Ta'lim darajasi", max_length=20,
+        choices=TalimDarajasi.choices, default=TalimDarajasi.ORTA_MAXSUS,
+    )
+    fan_turi = models.CharField(
+        "Fan turi", max_length=20,
+        choices=FanTuri.choices, default=FanTuri.UMUMTALIM,
+    )
+    nominatsiya = models.CharField("Nominatsiya", max_length=255, blank=True)
+    soat_hajmi = models.PositiveSmallIntegerField("Soat hajmi", null=True, blank=True)
+    oquv_yili = models.CharField(
+        "O'quv yili", max_length=20, blank=True, help_text="Masalan: 2026–2027",
+    )
+    tavsif = models.TextField("Qisqacha tavsif", blank=True)
+    hero_rasm = models.ImageField(
+        "Bosh sahifa rasmi (ixtiyoriy)", upload_to='sayt/hero/', blank=True,
+        help_text="Yuklanmasa, bosh sahifada SVG illyustratsiya ko'rsatiladi.",
+    )
+
+    # --- Ko'rik-tanlov -------------------------------------------------------
+    tanlov_nomi = models.CharField("Tanlov nomi", max_length=255, blank=True)
+    tanlov_yili = models.PositiveSmallIntegerField("Tanlov yili", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Sayt ma'lumoti"
+        verbose_name_plural = "Sayt ma'lumotlari"
+
+    def __str__(self):
+        return f"{self.fan_nomi} — {self.muassasa_qisqa_nomi}"
+
+    # --- Singleton mantiqi ---------------------------------------------------
+    def save(self, *args, **kwargs):
+        self.pk = 1  # har doim bitta yozuv
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        # Yagona yozuv o'chirilmaydi
+        return 0, {}
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(
+            pk=1,
+            defaults={
+                'muassasa_nomi': "Ta'lim muassasasi",
+                'muassasa_qisqa_nomi': "Muassasa",
+                'muallif_fish': "Muallif",
+                'fan_nomi': "Fan nomi",
+            },
+        )
+        return obj
+
+    # --- Shablon uchun yordamchi xususiyatlar -------------------------------
+    @property
+    def muallif_bosh_harflari(self):
+        """'Xudoyberdiyev Berdiyor ...' -> 'XB' (rasm bo'lmaganda doira uchun)."""
+        qismlar = [q for q in self.muallif_fish.split() if q[:1].isalpha()]
+        return ''.join(q[0] for q in qismlar[:2]).upper() or '?'
+
+    @property
+    def telefon_havola(self):
+        """tel: havolasi uchun faqat + va raqamlar."""
+        return re.sub(r'[^\d+]', '', self.telefon)
+
+    @property
+    def telegram_havola(self):
+        t = self.telegram.strip()
+        if not t:
+            return ''
+        if t.startswith(('http://', 'https://')):
+            return t
+        return 'https://t.me/' + t.lstrip('@').replace('t.me/', '')
+
+    @property
+    def telegram_nomi(self):
+        t = self.telegram.strip().rstrip('/')
+        if not t:
+            return ''
+        return '@' + t.split('/')[-1].lstrip('@')
+
+    @property
+    def joylashuv(self):
+        """'Jizzax viloyati, Zomin tumani'"""
+        return ', '.join(q for q in (self.viloyat, self.tuman) if q)

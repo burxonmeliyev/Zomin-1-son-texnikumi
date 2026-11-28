@@ -1,0 +1,155 @@
+/* ==========================================================================
+   RTR LMS — asosiy skript (tashqi kutubxonasiz)
+   - Yorug'/qorong'i rejim (localStorage + tizim sozlamasi)
+   - Header skroll holati, "Yuqoriga" tugmasi
+   - Skroll animatsiyalari (IntersectionObserver, bir marta)
+   - Statistika hisoblagichi (counter)
+   - Sahifa ichida silliq skroll
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var THEME_KEY = 'rtr-theme';
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. Mavzu (theme) ---------- */
+  function readTheme() {
+    try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  }
+  function saveTheme(value) {
+    try { localStorage.setItem(THEME_KEY, value); } catch (e) { /* e'tiborsiz */ }
+  }
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark' : 'light';
+  }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-bs-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1220' : '#F7F9FC');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      var label = theme === 'dark' ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish";
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    });
+  }
+
+  var stored = readTheme();
+  applyTheme(stored === 'light' || stored === 'dark' ? stored : systemTheme());
+
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      saveTheme(next);
+    });
+  });
+
+  // Foydalanuvchi o'zi tanlamagan bo'lsa — tizim o'zgarishini kuzatamiz
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemChange = function (e) {
+      if (!readTheme()) applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
+  }
+
+  /* ---------- 2. Header va "Yuqoriga" tugmasi ---------- */
+  var header = document.getElementById('siteHeader');
+  var backTop = document.getElementById('backToTop');
+  var ticking = false;
+
+  function onScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('is-scrolled', y > 20);
+    if (backTop) backTop.classList.toggle('is-visible', y > 500);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- 3. Statistika hisoblagichi ---------- */
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    if (reduceMotion || target === 0) { el.textContent = String(target); return; }
+    var duration = 1600;
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  /* ---------- 4. Skroll animatsiyalari ---------- */
+  var animated = document.querySelectorAll('[data-animate]');
+  var counters = document.querySelectorAll('[data-count]');
+
+  if (!('IntersectionObserver' in window)) {
+    animated.forEach(function (el) { el.classList.add('is-visible'); });
+    counters.forEach(runCounter);
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target); // faqat bir marta
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    animated.forEach(function (el) { revealObserver.observe(el); });
+
+    var counterObserver = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) {
+      if (!reduceMotion) el.textContent = '0';
+      counterObserver.observe(el);
+    });
+  }
+
+  /* ---------- 5. Sahifa ichida silliq skroll ---------- */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var hash = link.getAttribute('href');
+    if (hash === '#') {           // hali tayyor bo'lmagan bo'limlar
+      e.preventDefault();
+      return;
+    }
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+
+    // Mobil menyu ochiq bo'lsa — yopamiz
+    var openCanvas = document.querySelector('.offcanvas.show');
+    if (openCanvas && window.bootstrap) {
+      var inst = window.bootstrap.Offcanvas.getInstance(openCanvas);
+      if (inst) inst.hide();
+    }
+
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (history.pushState) history.pushState(null, '', hash);
+  });
+})();

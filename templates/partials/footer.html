@@ -1,0 +1,63 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+
+      {# Muassasa va tanlov #}
+      <div class="col-12 col-lg-5">
+        <div class="footer-brand">
+          {% if sayt.logotip %}
+            <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="48" height="48">
+          {% else %}
+            <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+          {% endif %}
+          <div>
+            <h2 class="h6 mb-1">{{ sayt.muassasa_nomi }}</h2>
+            <div class="small">{{ sayt.fan_nomi }}</div>
+          </div>
+        </div>
+        {% if sayt.tanlov_nomi %}
+          <p class="footer-contest mb-0">
+            <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+            <span>{{ sayt.tanlov_nomi }}{% if sayt.tanlov_yili %} — {{ sayt.tanlov_yili }}{% endif %}</span>
+          </p>
+        {% endif %}
+      </div>
+
+      {# Tezkor havolalar #}
+      <div class="col-6 col-md-4 col-lg-3">
+        <h3 class="footer-title">Tezkor havolalar</h3>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:home' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> Bosh sahifa</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Mundarija</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Glossariy</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Media</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Testlar</a></li>
+        </ul>
+      </div>
+
+      {# Aloqa #}
+      <div class="col-6 col-md-8 col-lg-4">
+        <h3 class="footer-title">Aloqa</h3>
+        <ul class="footer-contact">
+          {% if sayt.joylashuv %}
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</li>
+          {% endif %}
+          {% if sayt.telefon %}
+            <li><a href="tel:{{ sayt.telefon_havola }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ sayt.telefon }}</a></li>
+          {% endif %}
+          {% if sayt.email %}
+            <li><a href="mailto:{{ sayt.email }}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ sayt.email }}</a></li>
+          {% endif %}
+          {% if sayt.telegram %}
+            <li><a href="{{ sayt.telegram_havola }}" target="_blank" rel="noopener"><i class="bi bi-telegram" aria-hidden="true"></i> {{ sayt.telegram_nomi }}</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} {{ sayt.muassasa_nomi }}. Barcha huquqlar himoyalangan.</span>
+      <span>Muallif: {{ sayt.muallif_fish }}</span>
+    </div>
+  </div>
+</footer>
