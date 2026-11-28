@@ -175,6 +175,50 @@ Yuklangan rasmlar `media/` papkasiga saqlanadi.
 
 ---
 
+## 5a. Mavzular va materiallar (2-bosqich)
+
+Admin panelda **"Fan dasturi: mavzular va materiallar"** bo'limi:
+
+| Model | Vazifasi |
+|---|---|
+| **Bo'limlar** | Mavzular guruhi (ixtiyoriy): "1-bo'lim. Kirish" |
+| **Mavzular** | Tartib raqami (unikal), nomi, slug (avtomatik), mashg'ulot turi, soat, maqsad, reja, bayon (rich text), nazorat savollari, holati |
+| **Materiallar** | Mavzuga biriktirilgan fayl yoki havola: taqdimot, texnologik xarita, video, audio, plakat va h.k. |
+
+- **Mavzular ro'yxati:** tepada umumiy hisobot (jami, tayyor, umumiy to'liqlik %, materiallar);
+  to'liqlik belgisi: 🔴 <50%, 🟡 50–99%, 🟢 100%; tartib va holatni ro'yxatning o'zida o'zgartirish mumkin.
+- **Mavzu sahifasi:** materiallar pastda jadval ko'rinishida qo'shiladi; "Tarkibiy qismlar"
+  ro'yxati 7 ta qismdan qaysilari borligini ko'rsatadi.
+- **To'liqlik 7 qismdan hisoblanadi:** bayon, taqdimot, texnologik xarita, video,
+  ko'rgazmali material (plakat / rasm / animatsiya), nazorat savollari, qo'shimcha material.
+- **Fayllar** `media/materiallar/<mavzu tartibi>/` ga saqlanadi. Ruxsat etilgan:
+  ppt, pptx, pdf, doc, docx, jpg, jpeg, png, gif, svg, mp4, avi, mkv, flv, mov, webm, mp3, wav.
+  Material o'chirilsa yoki fayli almashtirilsa, eski fayl diskdan ham o'chadi.
+- **Bayon muharriri** oflayn ishlaydi: qalin/kursiv, sarlavhalar, ro'yxatlar, havola, jadval,
+  HTML rejimi. Word'dan nusxalangan matn avtomatik tozalanadi.
+
+### Excel'dan import
+
+```powershell
+python manage.py namuna_excel                                   # mavzular_namuna.xlsx yaratadi
+python manage.py import_mavzular mavzular_namuna.xlsx --quruq   # tekshirish (bazaga yozmaydi)
+python manage.py import_mavzular mavzular_namuna.xlsx           # import
+```
+
+Ustunlar: **№ | Mavzu nomi | Mashg'ulot turi | Soat | Bo'lim (ixtiyoriy)**.
+Mavzu № bo'yicha topiladi: bor bo'lsa yangilanadi, yo'q bo'lsa qo'shiladi. Terminalda
+qo'shilgan / yangilangan / o'zgarishsiz soni va xatolar (qator raqami bilan) chiqadi.
+
+> Namuna fayldagi 12 ta mavzu — **namuna**. Ularni haqiqiy o'quv dasturingiz bilan almashtiring.
+
+### Testlar
+
+```powershell
+python manage.py test courses
+```
+
+---
+
 ## 6. Telefonda tekshirish
 
 ### Kompyuter brauzerida (eng oson)
@@ -213,7 +257,18 @@ Zomin-1-son-texnikumi/
 │   └── migrations/
 │       ├── 0001_boshlangich.py           # jadval
 │       └── 0002_boshlangich_malumot.py   # boshlang'ich ma'lumotlar
+├── courses/                    # 2-bosqich: fan dasturi
+│   ├── models.py               # Bolim, Mavzu, Material
+│   ├── admin.py                # ro'yxat, inline, hisobot, rangli to'liqlik
+│   ├── widgets.py              # rich text muharrir
+│   ├── statistika.py           # tayyorlik hisoboti (admin + bosh sahifa)
+│   ├── signals.py              # eski fayllarni o'chirish
+│   ├── utils.py                # o'zbekcha slug, fayl hajmi
+│   ├── tests.py
+│   ├── static/courses/admin/   # boy_matn.js, boy_matn.css
+│   └── management/commands/    # import_mavzular.py, namuna_excel.py
 ├── templates/
+│   ├── admin/courses/mavzu/change_list.html   # admin hisobot bloki
 │   ├── base.html               # umumiy shablon
 │   ├── 404.html                # "Sahifa topilmadi"
 │   ├── partials/
@@ -383,7 +438,7 @@ git push
 | № | Bosqich | Holat |
 |---|---|---|
 | 1 | Loyiha karkasi va bosh sahifa | ✅ Tayyor |
-| 2 | Mavzular to'plami (mundarija) | ⏳ |
+| 2 | Fan, mavzular va materiallar bazasi (admin, Excel import) | ✅ Tayyor |
 | 3 | Taqdimot materiallari | ⏳ |
 | 4 | Ta'lim texnologiyalari | ⏳ |
 | 5 | Glossariy | ⏳ |
