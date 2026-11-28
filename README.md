@@ -260,7 +260,27 @@ Mavzu bayoni saqlanganda server tomonida tozalanadi (`courses/sanitize.py`): skr
 
 ---
 
-## 5a-4. Admin panel (`/admin/`, faqat administrator)
+## 5a-5. Super admin panel (`/superadmin/`) — asosiy boshqaruv
+
+Django admin o'rniga ishlatiladigan qulay panel. Faqat super admin (`createsuperuser` bilan
+yaratilgan yoki panelda "Super admin" belgilangan) kiradi; kirgach avtomatik shu yerga o'tadi.
+
+| Bo'lim | Imkoniyatlar |
+|---|---|
+| **Boshqaruv paneli** | Foydalanuvchilar statistikasi, tizim holati, o'quv dasturi ko'rsatkichlari, yangi va oxirgi kirgan foydalanuvchilar |
+| **Foydalanuvchilar** | Rol tablari, qidiruv, holat va guruh filtri; har qatorda tezkor tugmalar (tasdiqlash, bloklash/faollashtirish, parol, tahrir, o'chirish); belgilab **ommaviy amal** |
+| **Foydalanuvchi qo'shish / tahrirlash** | Rol, F.I.Sh, guruh/kurs yoki lavozim, login, parol, faol/bloklangan, super admin huquqi |
+| **Parolni tiklash** | Tasodifiy kuchli parol (bir marta ko'rsatiladi, "Nusxa olish") yoki qo'lda |
+| **Sayt sozlamalari** | Muassasa, logotip, muallif rasmi, resurs, mutaxassislik, tanlov; **Tizim**: o'qituvchilarni avtomatik tasdiqlash, ro'yxatdan o'tishni ochish/yopish |
+| **Zaxira nusxa** | Bazani bitta fayl qilib yuklab olish va tiklash yo'riqnomasi |
+| **O'quv dasturi** | O'qituvchi paneliga havolalar (natija, indikator, mavzu, material, import) |
+
+Himoya: o'z hisobingizni bloklash/o'chirish va oxirgi super adminni olib tashlash mumkin emas.
+Ro'yxatdan o'tish yopilsa, saytdagi "Ro'yxatdan o'tish" havolalari yashiriladi.
+
+---
+
+## 5a-4. Admin panel (`/admin/`, texnik — faqat administrator)
 
 Sayt uslubidagi moslashtirilgan admin (`config/admin.py` → `RTRAdminSite`, `templates/admin/`,
 `static/css/admin.css`):
@@ -309,9 +329,9 @@ kriteriyalar o'chadi, mavzular esa saqlanib indikatorsiz qoladi).
 
 - **Talaba:** familiya, ism, guruh va kurs majburiy; ro'yxatdan o'tgach darhol kabinetga kiradi.
 - **O'qituvchi:** ro'yxatdan o'tishi bilan **avtomatik tasdiqlanadi** va darhol O'qituvchi paneliga
-  o'tadi (`config/settings.py` → `OQITUVCHI_AVTO_TASDIQ = True`). Qo'lda tasdiqlash kerak bo'lsa
-  `False` qiling — shunda `/admin/` → *Profillar* → amal **"Tanlangan o'qituvchilarni tasdiqlash"**.
-  Istalgan o'qituvchining huquqini **"Tasdiqni bekor qilish"** amali bilan yopish mumkin.
+  o'tadi. O'zgartirish: **Super admin → Sayt sozlamalari → Tizim**. Qo'lda tasdiqlash rejimida
+  o'qituvchilarni **Super admin → Foydalanuvchilar** da tasdiqlaysiz; huquqni istalgan payt
+  "Tasdiqni bekor qilish" bilan yopish mumkin.
 - Tasdiqlangan o'qituvchi avtomatik **"O'qituvchilar"** guruhiga qo'shiladi: mavzular, materiallar,
   natijalar, indikatorlar, kriteriyalar, imtihon talablari, adabiyotlar va modulni boshqara oladi;
   foydalanuvchilar va sayt sozlamalariga ruxsat yo'q.

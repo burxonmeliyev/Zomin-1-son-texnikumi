@@ -1,0 +1,141 @@
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from accounts.models import Profil
+from core.models import SaytMalumoti
+
+PAROL = 'Kuchli-Parol-2026'
+
+
+def yarat(login, rol='talaba', **kw):
+    u = User.objects.create_user(login, password=PAROL, first_name=login.title(), last_name='Testov', **kw)
+    Profil.objects.create(user=u, rol=rol, guruh='KT-21' if rol == 'talaba' else '', kurs=1 if rol == 'talaba' else None,
+                          tasdiqlangan=(rol == 'talaba'))
+    return u
+
+
+class HuquqTest(TestCase):
+    def test_faqat_superadmin(self):
+        self.assertRedirects(self.client.get('/superadmin/'), '/kirish/?next=/superadmin/')
+        yarat('t1')
+        self.client.login(username='t1', password=PAROL)
+        self.assertRedirects(self.client.get('/superadmin/'), reverse('accounts:kabinet'))
+        o = yarat('o1', 'oqituvchi')
+        o.profil.tasdiqlangan = True
+        o.profil.save()
+        self.client.login(username='o1', password=PAROL)
+        self.assertRedirects(self.client.get('/superadmin/foydalanuvchilar/'), reverse('accounts:kabinet'))
+
+
+class SuperadminTest(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_superuser('boss', 'boss@e.uz', PAROL)
+        self.client.force_login(self.admin)
+
+    def test_sahifalar_ochiladi(self):
+        t = yarat('ali')
+        for url in ('/superadmin/', '/superadmin/foydalanuvchilar/', '/superadmin/foydalanuvchilar/yangi/',
+                    f'/superadmin/foydalanuvchilar/{t.pk}/', f'/superadmin/foydalanuvchilar/{t.pk}/parol/',
+                    f'/superadmin/foydalanuvchilar/{t.pk}/ochirish/', '/superadmin/sozlamalar/', '/superadmin/zaxira/',
+                    '/superadmin/foydalanuvchilar/?rol=talaba&holat=faol&q=ali&guruh=KT-21',
+                    '/superadmin/foydalanuvchilar/?rol=admin', '/superadmin/foydalanuvchilar/?holat=kutilmoqda'):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        r = self.client.get('/superadmin/foydalanuvchilar/?rol=talaba&q=ali')
+        self.assertEqual(r.context['sahifa'].paginator.count, 1)
+
+    def test_foydalanuvchi_qoshish_va_tahrirlash(self):
+        r = self.client.post('/superadmin/foydalanuvchilar/yangi/', {
+            'rol': 'oqituvchi', 'last_name': 'Karimov', 'first_name': 'Jasur', 'username': 'jasur',
+            'lavozim': "Informatika o'qituvchisi", 'tasdiqlangan': 'on', 'is_active': 'on',
+            'parol1': PAROL, 'parol2': PAROL,
+        })
+        self.assertRedirects(r, '/superadmin/foydalanuvchilar/')
+        u = User.objects.get(username='jasur')
+        self.assertTrue(u.check_password(PAROL))
+        self.assertTrue(u.profil.faol_oqituvchi)
+        self.assertTrue(u.is_staff)
+
+        # Talaba qilib o'zgartirish: guruh majburiy
+        r = self.client.post(f'/superadmin/foydalanuvchilar/{u.pk}/', {
+            'rol': 'talaba', 'last_name': 'Karimov', 'first_name': 'Jasur', 'username': 'jasur', 'is_active': 'on',
+        })
+        self.assertContains(r, "guruhni kiriting")
+        self.client.post(f'/superadmin/foydalanuvchilar/{u.pk}/', {
+            'rol': 'talaba', 'last_name': 'Karimov', 'first_name': 'Jasur', 'username': 'jasur',
+            'guruh': 'KT-22', 'kurs': '2', 'is_active': 'on',
+        })
+        u.refresh_from_db()
+        self.assertEqual((u.profil.rol, u.profil.guruh), ('talaba', 'KT-22'))
+        self.assertFalse(u.is_staff)
+        self.assertTrue(u.check_password(PAROL))             # parol bo'sh — o'zgarmagan
+
+        # Band login
+        r = self.client.post('/superadmin/foydalanuvchilar/yangi/', {
+            'rol': 'talaba', 'last_name': 'A', 'first_name': 'B', 'username': 'JASUR', 'guruh': 'X', 'kurs': '1',
+            'is_active': 'on', 'parol1': PAROL, 'parol2': PAROL,
+        })
+        self.assertContains(r, "Bu login band")
+
+    def test_oziga_zarar_bera_olmaydi(self):
+        r = self.client.post(f'/superadmin/foydalanuvchilar/{self.admin.pk}/', {
+            'rol': 'oqituvchi', 'last_name': 'Boss', 'first_name': 'Boss', 'username': 'boss',
+        })
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.is_active and self.admin.is_superuser)   # disabled maydonlar
+        self.assertRedirects(self.client.get(f'/superadmin/foydalanuvchilar/{self.admin.pk}/ochirish/'),
+                             '/superadmin/foydalanuvchilar/')
+        self.client.post(f'/superadmin/foydalanuvchilar/{self.admin.pk}/bloklash/')
+        self.admin.refresh_from_db()
+        self.assertTrue(self.admin.is_active)
+
+    def test_ommaviy_va_tezkor_amallar(self):
+        a, b = yarat('a1'), yarat('b1')
+        o = yarat('o1', 'oqituvchi')
+        self.client.post('/superadmin/foydalanuvchilar/', {'amal': 'bloklash', 'tanlangan': [a.pk, b.pk, self.admin.pk]})
+        self.assertEqual(User.objects.filter(is_active=False).count(), 2)
+        self.assertTrue(User.objects.get(pk=self.admin.pk).is_active)
+        self.client.post(f'/superadmin/foydalanuvchilar/{a.pk}/faollashtirish/')
+        self.assertTrue(User.objects.get(pk=a.pk).is_active)
+        self.client.post(f'/superadmin/foydalanuvchilar/{o.pk}/tasdiqlash/')
+        o.refresh_from_db()
+        self.assertTrue(o.profil.tasdiqlangan and o.is_staff)
+        self.client.post('/superadmin/foydalanuvchilar/', {'amal': 'ochirish', 'tanlangan': [b.pk]})
+        self.assertFalse(User.objects.filter(pk=b.pk).exists())
+
+    def test_parol_tiklash(self):
+        t = yarat('ali')
+        r = self.client.post(f'/superadmin/foydalanuvchilar/{t.pk}/parol/', {'tasodifiy': 'on'})
+        yangi = r.context['yangi']
+        self.assertEqual(len(yangi), 10)
+        t.refresh_from_db()
+        self.assertTrue(t.check_password(yangi))
+        r = self.client.post(f'/superadmin/foydalanuvchilar/{t.pk}/parol/', {'parol1': 'Yangi-Parol-77', 'parol2': 'Yangi-Parol-77'})
+        self.assertRedirects(r, '/superadmin/foydalanuvchilar/')
+        t.refresh_from_db()
+        self.assertTrue(t.check_password('Yangi-Parol-77'))
+
+    def test_sozlamalar_va_royxat_yopish(self):
+        sayt = SaytMalumoti.load()
+        data = {f.name: getattr(sayt, f.name) for f in SaytMalumoti._meta.fields
+                if f.name not in ('id', 'logotip', 'muallif_rasmi', 'hero_rasm')}
+        data = {k: ('' if v is None else v) for k, v in data.items()}
+        data.pop('oqituvchi_avto_tasdiq')
+        data.pop('royxatdan_otish_ochiq')          # checkbox yuborilmasa — False
+        data['muassasa_qisqa_nomi'] = "Yangi nom"
+        r = self.client.post('/superadmin/sozlamalar/', data)
+        self.assertRedirects(r, '/superadmin/sozlamalar/')
+        sayt = SaytMalumoti.load()
+        self.assertEqual(sayt.muassasa_qisqa_nomi, "Yangi nom")
+        self.assertFalse(sayt.royxatdan_otish_ochiq)
+        self.assertFalse(sayt.oqituvchi_avto_tasdiq)
+        self.client.logout()
+        self.assertRedirects(self.client.get('/royxatdan-otish/'), '/kirish/')
+        self.assertNotContains(self.client.get('/kirish/'), 'href="/royxatdan-otish/')
+
+    def test_zaxira_yuklab_olish(self):
+        r = self.client.post('/superadmin/zaxira/')
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('attachment', r['Content-Disposition'])
+        self.assertTrue(b''.join(r.streaming_content).startswith(b'SQLite format 3'))

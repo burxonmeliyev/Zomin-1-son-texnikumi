@@ -28,7 +28,11 @@
   </form>
 
   <div class="auth-foot">
-    <p>Hisobingiz yo'qmi? <a href="{% url 'accounts:royxat' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Ro'yxatdan o'tish</a></p>
+    {% if sayt.royxatdan_otish_ochiq %}
+      <p>Hisobingiz yo'qmi? <a href="{% url 'accounts:royxat' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Ro'yxatdan o'tish</a></p>
+    {% else %}
+      <p>Yangi hisob ochish uchun administratorga murojaat qiling.</p>
+    {% endif %}
     <p class="small">Parolni unutgan bo'lsangiz, o'qituvchingiz yoki administratorga murojaat qiling.</p>
   </div>
 {% endblock %}
