@@ -1,0 +1,39 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}Zaxira nusxa{% endblock %}
+{% block sarlavha %}Zaxira nusxa{% endblock %}
+{% block crumbs %}<li aria-current="page">Zaxira nusxa</li>{% endblock %}
+
+{% block panel %}
+  <div class="row g-4">
+    <div class="col-xl-7">
+      <div class="rtr-card panel">
+        <div class="panel-head"><h2 class="panel-title"><i class="bi bi-database text-gold" aria-hidden="true"></i> Ma'lumotlar bazasi</h2><span class="small text-muted-rtr">{{ db_hajm|filesizeformat }}</span></div>
+        <p>Barcha foydalanuvchilar, o'quv dasturi, mavzular va sozlamalar shu faylda saqlanadi. Muhim o'zgarishlardan oldin nusxa olib qo'ying.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn-rtr"><i class="bi bi-download" aria-hidden="true"></i> Bazaning nusxasini yuklab olish</button>
+        </form>
+        <p class="form-text mt-3 mb-0">Faylda foydalanuvchi parollarining shifrlangan ko'rinishi bor — uni begonalarga bermang.</p>
+      </div>
+    </div>
+    <div class="col-xl-5">
+      <div class="rtr-card panel">
+        <div class="panel-head"><h2 class="panel-title"><i class="bi bi-folder2 text-gold" aria-hidden="true"></i> Yuklangan fayllar</h2><span class="small text-muted-rtr">{{ media_hajm|filesizeformat }}</span></div>
+        <p class="mb-2">{{ material_soni }} ta material, logotip va rasmlar shu papkada:</p>
+        <code class="sa-path">{{ media_yol }}</code>
+        <p class="form-text mt-2 mb-0">Bu papkani fleshkaga to'liq nusxalang (video fayllar katta bo'lishi mumkin).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rtr-card panel mt-4">
+    <div class="panel-head"><h2 class="panel-title">Nusxadan tiklash</h2></div>
+    <ol class="guide-steps mb-0">
+      <li>Serverni to'xtating (terminalda <code>Ctrl + C</code>).</li>
+      <li>Yuklab olingan faylni <code>db.sqlite3</code> deb qayta nomlang va loyiha papkasidagi eski fayl o'rniga qo'ying: <code class="sa-path">{{ db_yol }}</code></li>
+      <li>Kerak bo'lsa <code>media</code> papkasini ham nusxadan tiklang.</li>
+      <li>Serverni qayta ishga tushiring: <code>python manage.py runserver</code></li>
+    </ol>
+  </div>
+{% endblock %}

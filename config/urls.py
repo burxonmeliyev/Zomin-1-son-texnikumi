@@ -14,6 +14,7 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('', include('courses.urls')),
     path('oqituvchi/', include('panel.urls')),
+    path('superadmin/', include('superadmin.urls')),
 
     # Qulaylik: "/dastur/admin", "/kabinet/admin" kabi noto'g'ri yozilgan manzillar -> /admin/
     re_path(r'^.+/admin/?$', RedirectView.as_view(url='/admin/', permanent=False)),

@@ -1,0 +1,69 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}{% if obj %}{{ obj.username }}{% else %}Yangi foydalanuvchi{% endif %}{% endblock %}
+{% block sarlavha %}{% if obj %}{{ obj.profil.toliq_ism|default:obj.username }}{% else %}Yangi foydalanuvchi{% endif %}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'superadmin:foydalanuvchilar' %}">Foydalanuvchilar</a></li><li aria-current="page">{% if obj %}{{ obj.username }}{% else %}Yangi{% endif %}</li>{% endblock %}
+{% block tepa_tugmalar %}
+  {% if obj %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_parol' obj.pk %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni tiklash</a>{% endif %}
+{% endblock %}
+
+{% block panel %}
+  {% if obj %}
+    <div class="rtr-card panel mb-4 sa-userhead">
+      <span class="sa-avatar sa-avatar--lg" aria-hidden="true">{{ obj.profil.bosh_harflar }}</span>
+      <div class="min-w-0">
+        <div class="d-flex flex-wrap gap-2 mb-1">{% include 'superadmin/_rol_belgisi.html' with u=obj %}</div>
+        <small class="text-muted-rtr">Ro'yxatdan o'tgan: {{ obj.date_joined|date:"d.m.Y H:i" }} · Oxirgi kirish: {% if obj.last_login %}{{ obj.last_login|date:"d.m.Y H:i" }}{% else %}hech qachon{% endif %}</small>
+      </div>
+    </div>
+  {% endif %}
+
+  <form method="post" class="auth-form" novalidate data-role-form>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">1. Rol</h2></div>
+      {% include 'accounts/_rol_tanlash.html' with field=form.rol %}
+    </div>
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">2. Shaxsiy ma'lumotlar</h2></div>
+      <div class="row g-3">
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.last_name %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.first_name %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.otasining_ismi %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.telefon %}</div>
+      </div>
+      <div data-rol-blok="talaba">
+        <div class="row g-3">
+          <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.guruh %}</div>
+          <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.kurs %}</div>
+        </div>
+      </div>
+      <div data-rol-blok="oqituvchi">
+        {% include 'accounts/_field.html' with field=form.lavozim %}
+        {% include 'accounts/_field.html' with field=form.tasdiqlangan %}
+      </div>
+    </div>
+
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">3. Hisob</h2></div>
+      <div class="row g-3">
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.username %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.email %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.parol1 %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.parol2 %}</div>
+      </div>
+      {% include 'accounts/_field.html' with field=form.is_active %}
+      {% include 'accounts/_field.html' with field=form.is_superuser %}
+    </div>
+
+    <div class="form-actions form-actions--sticky">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      {% if not obj %}<button type="submit" name="va_yangi" class="btn-rtr-outline"><i class="bi bi-plus-lg" aria-hidden="true"></i> Saqlash va yana qo'shish</button>{% endif %}
+      <a class="btn-rtr-outline" href="{% url 'superadmin:foydalanuvchilar' %}">Bekor qilish</a>
+      {% if obj and obj.pk != request.user.pk %}<a class="btn-danger-rtr ms-sm-auto" href="{% url 'superadmin:foydalanuvchi_ochirish' obj.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>{% endif %}
+    </div>
+  </form>
+{% endblock %}

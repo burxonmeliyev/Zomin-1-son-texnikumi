@@ -89,7 +89,7 @@
               <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Profilni tahrirlash</a></li>
               <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
               {% if user.is_superuser or user.profil.faol_oqituvchi %}<li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>{% endif %}
-              {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Admin panel</a></li>{% endif %}
+              {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Super admin panel</a></li>{% endif %}
               <li><hr class="dropdown-divider"></li>
               <li>
                 <form method="post" action="{% url 'accounts:chiqish' %}">

@@ -1,0 +1,23 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}O'chirish{% endblock %}
+{% block sarlavha %}Hisobni o'chirish{% endblock %}
+{% block crumbs %}<li><a href="{% url 'superadmin:foydalanuvchilar' %}">Foydalanuvchilar</a></li><li aria-current="page">O'chirish</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel danger-panel">
+    <h2 class="panel-title mb-3"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> «{{ obj.profil.toliq_ism|default:obj.username }}» ({{ obj.username }}) o'chirilsinmi?</h2>
+    <ul class="mb-3">
+      <li>Hisob va profil butunlay o'chiriladi, foydalanuvchi tizimga kira olmaydi.</li>
+      <li>O'quv dasturi (mavzular, materiallar) <b>o'chirilmaydi</b>.</li>
+    </ul>
+    <p class="text-muted-rtr">Vaqtincha to'xtatish kerak bo'lsa, o'chirish o'rniga <b>bloklash</b>dan foydalaning — keyin qayta faollashtirsa bo'ladi.</p>
+    <div class="form-actions">
+      <form method="post">{% csrf_token %}<button type="submit" class="btn-danger-rtr"><i class="bi bi-trash" aria-hidden="true"></i> Ha, butunlay o'chirish</button></form>
+      {% if obj.is_active %}
+        <form method="post" action="{% url 'superadmin:foydalanuvchi_tezkor' obj.pk 'bloklash' %}">{% csrf_token %}<button type="submit" class="btn-rtr-outline"><i class="bi bi-slash-circle" aria-hidden="true"></i> Faqat bloklash</button></form>
+      {% endif %}
+      <a class="btn-rtr-outline" href="{% url 'superadmin:foydalanuvchilar' %}">Bekor qilish</a>
+    </div>
+  </div>
+{% endblock %}

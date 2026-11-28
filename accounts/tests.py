@@ -8,6 +8,13 @@ from .permissions import OQITUVCHI_GURUHI
 PAROL = 'Kuchli-Parol-2026'
 
 
+def qolda_tasdiq():
+    from core.models import SaytMalumoti
+    s = SaytMalumoti.load()
+    s.oqituvchi_avto_tasdiq = False
+    s.save()
+
+
 def royxat_malumoti(rol='talaba', **qoshimcha):
     data = {
         'rol': rol, 'last_name': "Aliyev", 'first_name': "Vali", 'otasining_ismi': "G'ani",
@@ -69,8 +76,8 @@ class RoyxatdanOtishTest(TestCase):
         self.assertEqual(self.client.get('/admin/courses/mavzu/').status_code, 200)
         self.assertEqual(self.client.get('/admin/auth/user/').status_code, 403)
 
-    @override_settings(OQITUVCHI_AVTO_TASDIQ=False)
     def test_oqituvchi_tasdiq_kutadi(self):
+        qolda_tasdiq()
         self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
         user = User.objects.get(username='oqituvchi_1')
         self.assertEqual(user.profil.rol, 'oqituvchi')
@@ -161,8 +168,10 @@ class AdminPanelTest(TestCase):
         self.assertIsNone(r.context['dashboard'])
 
 
-@override_settings(OQITUVCHI_AVTO_TASDIQ=False)
 class OqituvchiHuquqlariTest(TestCase):
+    def setUp(self):
+        qolda_tasdiq()
+
     def test_tasdiqlangach_panel_ochiladi(self):
         self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
         p = Profil.objects.get(user__username='oqituvchi_1')
@@ -190,7 +199,7 @@ class OqituvchiHuquqlariTest(TestCase):
     def test_superuser_profilsiz(self):
         admin = User.objects.create_superuser('boss', 'b@b.uz', PAROL)
         r = self.client.post(reverse('accounts:kirish'), {'rol': 'oqituvchi', 'username': 'boss', 'password': PAROL})
-        self.assertRedirects(r, reverse('accounts:kabinet'))
+        self.assertRedirects(r, reverse('superadmin:bosh'))
         admin.refresh_from_db()
         self.assertTrue(admin.profil.faol_oqituvchi)
         self.assertTrue(admin.is_superuser and admin.is_staff)

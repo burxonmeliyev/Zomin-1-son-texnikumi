@@ -1,0 +1,50 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}Sayt sozlamalari{% endblock %}
+{% block sarlavha %}Sayt sozlamalari{% endblock %}
+{% block crumbs %}<li aria-current="page">Sayt sozlamalari</li>{% endblock %}
+
+{% block panel %}
+  <nav class="sa-tabs sa-tabs--anchors" aria-label="Bo'limlar">
+    {% for nom, ikonka, maydonlar in form.guruhlar %}<a href="#g-{{ forloop.counter }}"><i class="bi {{ ikonka }}" aria-hidden="true"></i> {{ nom }}</a>{% endfor %}
+  </nav>
+
+  <form method="post" enctype="multipart/form-data" class="auth-form" novalidate>
+    {% csrf_token %}
+    {% for nom, ikonka, maydonlar in form.guruhlar %}
+      <div class="rtr-card panel mb-4" id="g-{{ forloop.counter }}"{% if nom == 'Tizim' %} data-anchor="tizim"{% endif %}>
+        <div class="panel-head"><h2 class="panel-title"><i class="bi {{ ikonka }} text-gold" aria-hidden="true"></i> {{ nom }}</h2></div>
+        {% if nom == 'Tizim' %}<span id="tizim"></span>{% endif %}
+        <div class="row g-3">
+          {% for field in maydonlar %}
+            <div class="{% if field.widget_type == 'textarea' or field.widget_type == 'checkbox' %}col-12{% else %}col-sm-6{% endif %}">
+              {% if field.widget_type == 'clearablefile' %}
+                <div class="auth-field">
+                  <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  <div class="sa-image-field">
+                    {% if field.value %}<img src="{{ field.value.url }}" alt="{{ field.label }}" class="sa-image-preview">{% else %}<span class="sa-image-preview sa-image-preview--empty"><i class="bi bi-image" aria-hidden="true"></i></span>{% endif %}
+                    <div class="flex-grow-1">{{ field }}</div>
+                  </div>
+                  {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+                  {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                </div>
+              {% elif field.widget_type == 'checkbox' %}
+                <div class="sa-switch">
+                  {% include 'accounts/_field.html' with field=field %}
+                  {% if field.help_text %}<div class="form-text ms-4">{{ field.help_text }}</div>{% endif %}
+                </div>
+              {% else %}
+                {% include 'accounts/_field.html' with field=field %}
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="form-actions form-actions--sticky">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      <a class="btn-rtr-outline" href="{% url 'core:home' %}" target="_blank" rel="noopener"><i class="bi bi-eye" aria-hidden="true"></i> Saytda ko'rish</a>
+    </div>
+  </form>
+{% endblock %}

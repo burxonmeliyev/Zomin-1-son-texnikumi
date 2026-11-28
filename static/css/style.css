@@ -1019,6 +1019,52 @@ a.contact-item:hover { border-color: var(--c-primary); color: var(--c-text); }
 .editor-field .bm-toolbar button { border-radius: 3px; }
 .editor-field .bm-editor { font-family: var(--font-body); font-size: 1rem; }
 
+/* ---------- 21j. Super admin ---------- */
+.sa-top { background: linear-gradient(90deg, #071C33, #0B2A4A); }
+.sa-badge { display: inline-block; vertical-align: middle; margin-right: .5rem; padding: .15rem .5rem; font-family: var(--font-body); font-size: .65rem; font-weight: 700; letter-spacing: .14em; background: #D4B062; color: #111827; }
+.sa-section-title { font-family: var(--font-body); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-accent-text); margin: 0 0 .75rem; }
+.sa-muted-link { opacity: .75; }
+.kpi--link { color: var(--c-text); }
+.kpi--link:hover { color: var(--c-text); border-color: var(--c-primary); }
+.kpi--warn { border-top-color: var(--c-accent); background: var(--c-accent-soft); }
+.progress-rtr-fill--gold { background: var(--c-accent); }
+.sa-status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+.sa-status { display: flex; gap: .75rem; align-items: center; padding: .75rem .9rem; border: 1px solid var(--c-border); border-left: 4px solid var(--c-danger); }
+.sa-status.is-on { border-left-color: var(--c-secondary); }
+.sa-status .bi { font-size: 1.3rem; color: var(--c-accent-text); }
+.sa-status b, .sa-status small { display: block; }
+.sa-status small { color: var(--c-muted); font-size: .8rem; }
+.sa-user-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.sa-user-list li { display: flex; align-items: center; gap: .75rem; padding: .45rem 0; border-bottom: 1px solid var(--c-border); }
+.sa-user-list li:last-child { border-bottom: 0; }
+.sa-user-list a, .sa-user-list span.min-w-0 { color: var(--c-text); }
+.sa-user-list b, .sa-user-list small, .sa-user b, .sa-user small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-user-list small, .sa-user small { color: var(--c-muted); font-size: .78rem; }
+.sa-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #0B2A4A; color: #D4B062; font-family: var(--font-head); font-weight: 700; font-size: .8rem; }
+.sa-avatar--lg { width: 56px; height: 56px; flex-basis: 56px; font-size: 1.2rem; }
+.sa-user { display: flex; align-items: center; gap: .65rem; color: var(--c-text); min-width: 0; }
+.sa-user:hover { color: var(--c-primary-text); }
+.sa-role { display: inline-block; padding: .15rem .5rem; font-size: .72rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--c-border); color: var(--c-primary-text); background: var(--c-primary-soft); }
+.sa-role--admin { color: #111827; background: #D4B062; border-color: #D4B062; }
+.sa-role--teacher { color: var(--c-secondary-text); background: var(--c-secondary-soft); }
+.sa-role--wait { color: var(--c-accent-text); background: var(--c-accent-soft); }
+.sa-role--blocked { color: #fff; background: var(--c-danger); border-color: var(--c-danger); }
+.sa-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: 1rem; border-bottom: 2px solid var(--c-border); }
+.sa-tabs a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .5rem .9rem; margin-bottom: -2px; border-bottom: 2px solid transparent; color: var(--c-muted); font-weight: 600; font-size: .9rem; }
+.sa-tabs a:hover { color: var(--c-text); }
+.sa-tabs a.active { color: var(--c-primary-text); border-bottom-color: var(--c-accent); }
+.sa-tabs a span { padding: 0 .4rem; font-size: .72rem; background: var(--c-bg-alt); border: 1px solid var(--c-border); }
+.sa-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .75rem; }
+.sa-bulk .form-select { width: auto; min-width: 230px; min-height: 36px; }
+.icon-btn--ok { color: var(--c-secondary); }
+.sa-userhead { display: flex; gap: 1rem; align-items: center; }
+.sa-newpass-box { padding: 1rem 1.25rem; border: 1px dashed var(--c-accent); background: var(--c-accent-soft); font-size: 1rem; }
+.sa-newpass-box code { font-size: 1.25rem; font-weight: 700; color: var(--c-text); letter-spacing: .05em; }
+.sa-image-field { display: flex; gap: .85rem; align-items: center; }
+.sa-image-preview { width: 64px; height: 64px; flex: 0 0 64px; object-fit: cover; border: 1px solid var(--c-border); background: var(--c-bg-alt); }
+.sa-image-preview--empty { display: grid; place-items: center; color: var(--c-muted); font-size: 1.4rem; }
+.sa-path { display: block; padding: .5rem .75rem; background: var(--c-bg-alt); border: 1px solid var(--c-border); font-size: .8rem; overflow-wrap: anywhere; }
+
 /* ---------- 22. Skroll animatsiyalari (yumshoq) ---------- */
 .js [data-animate] { opacity: 0; transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--delay, 0s); }
 .js [data-animate="fade-up"] { transform: translateY(16px); }
