@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     # Loyiha ilovalari
     'core.apps.CoreConfig',
     'courses.apps.CoursesConfig',
+    'accounts.apps.AccountsConfig',
 ]
 
 MIDDLEWARE = [
@@ -108,5 +109,26 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'      # collectstatic uchun
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+
+# --- Kirish / chiqish -------------------------------------------------------
+LOGIN_URL = 'accounts:kirish'
+LOGIN_REDIRECT_URL = 'accounts:kabinet'
+LOGOUT_REDIRECT_URL = 'core:home'
+
+# Sessiya: brauzer yopilganda ham 2 hafta saqlanadi
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False
+
+# Xabarlar (messages) uchun Bootstrap klasslari
+from django.contrib.messages import constants as message_constants  # noqa: E402
+
+MESSAGE_TAGS = {
+    message_constants.DEBUG: 'secondary',
+    message_constants.INFO: 'info',
+    message_constants.SUCCESS: 'success',
+    message_constants.WARNING: 'warning',
+    message_constants.ERROR: 'danger',
+}
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

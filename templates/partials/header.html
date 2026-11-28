@@ -1,70 +1,112 @@
 {% with joriy=request.resolver_match.url_name %}
+{# Yuqori rasmiy qator: muassasa va aloqa #}
+<div class="topbar" role="complementary" aria-label="Muassasa ma'lumotlari">
+  <div class="container">
+    <div class="topbar-info">
+      <span><i class="bi bi-bank" aria-hidden="true"></i> {{ sayt.muassasa_nomi }}</span>
+      {% if sayt.joylashuv %}<span class="d-none d-md-inline-flex"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</span>{% endif %}
+    </div>
+    <div class="d-none d-sm-flex gap-3 flex-shrink-0">
+      {% if sayt.telefon %}<a href="tel:{{ sayt.telefon_havola }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ sayt.telefon }}</a>{% endif %}
+      {% if sayt.email %}<a href="mailto:{{ sayt.email }}" class="d-none d-lg-inline-flex"><i class="bi bi-envelope" aria-hidden="true"></i> {{ sayt.email }}</a>{% endif %}
+      {% if sayt.oquv_yili %}<span class="d-inline-flex align-items-center gap-1"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ sayt.oquv_yili }} o'quv yili</span>{% endif %}
+    </div>
+  </div>
+</div>
+
 <header class="site-header" id="siteHeader">
   <nav class="navbar navbar-expand-lg" aria-label="Asosiy menyu">
     <div class="container">
 
-      {# Logotip + muassasa nomi #}
       <a class="brand me-lg-4" href="{% url 'core:home' %}" aria-label="{{ sayt.muassasa_qisqa_nomi }} — bosh sahifa">
         {% if sayt.logotip %}
-          <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="44" height="44">
+          <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="46" height="46">
         {% else %}
           <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
         {% endif %}
         <span class="brand-text">
           <span class="brand-name">{{ sayt.muassasa_qisqa_nomi }}</span>
-          <span class="brand-sub">{{ sayt.fan_nomi }}</span>
+          <span class="brand-sub">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} · Raqamli ta'lim resursi</span>
         </span>
       </a>
 
-      {# Menyu: telefonda offcanvas, kompyuterda gorizontal #}
       <div class="offcanvas offcanvas-end" tabindex="-1" id="asosiyMenu" aria-labelledby="asosiyMenuLabel">
         <div class="offcanvas-header">
           <h2 class="offcanvas-title" id="asosiyMenuLabel">Menyu</h2>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menyuni yopish"></button>
         </div>
         <div class="offcanvas-body align-items-lg-center">
-          <ul class="navbar-nav site-nav mx-lg-auto gap-1">
+          <ul class="navbar-nav site-nav mx-lg-auto">
             <li class="nav-item">
               <a class="nav-link{% if joriy == 'home' %} active{% endif %}" href="{% url 'core:home' %}"{% if joriy == 'home' %} aria-current="page"{% endif %}>
                 <i class="bi bi-house-door" aria-hidden="true"></i> Bosh sahifa
               </a>
             </li>
+            {% with ns=request.resolver_match.namespace %}
             <li class="nav-item">
-              <a class="nav-link" href="#"><i class="bi bi-list-ol" aria-hidden="true"></i> Mundarija</a>
+              <a class="nav-link{% if ns == 'courses' %} active{% endif %}" href="{% url 'courses:dastur' %}"{% if ns == 'courses' %} aria-current="page"{% endif %}>
+                <i class="bi bi-list-ol" aria-hidden="true"></i> Mundarija
+              </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#"><i class="bi bi-book-half" aria-hidden="true"></i> Glossariy</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#"><i class="bi bi-play-btn" aria-hidden="true"></i> Media</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#"><i class="bi bi-ui-checks" aria-hidden="true"></i> Testlar</a>
-            </li>
+            {% endwith %}
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-book" aria-hidden="true"></i> Glossariy</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-play-btn" aria-hidden="true"></i> Media</a></li>
+            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Testlar</a></li>
           </ul>
-
-          {# Telefonda "Kirish" tugmasi menyu ichida #}
-          <div class="d-sm-none mt-4">
-            <a class="btn-rtr w-100" href="{% url 'admin:index' %}">
-              <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
-              {% if user.is_authenticated %}Boshqaruv paneli{% else %}Kirish{% endif %}
-            </a>
+          {# Telefon menyusi: hisob tugmalari #}
+          <div class="d-lg-none mt-4 d-grid gap-2">
+            {% if user.is_authenticated %}
+              <a class="btn-rtr" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> Shaxsiy kabinet</a>
+              {% if user.is_staff %}<a class="btn-rtr-outline" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Boshqaruv paneli</a>{% endif %}
+              <form method="post" action="{% url 'accounts:chiqish' %}" class="d-grid">
+                {% csrf_token %}
+                <button type="submit" class="btn-rtr-outline"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button>
+              </form>
+            {% else %}
+              <a class="btn-rtr" href="{% url 'accounts:kirish' %}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Kirish</a>
+              <a class="btn-rtr-outline" href="{% url 'accounts:royxat' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> Ro'yxatdan o'tish</a>
+            {% endif %}
           </div>
         </div>
       </div>
 
-      {# O'ng tomon: mavzu, kirish, burger #}
       <div class="d-flex align-items-center gap-2 ms-auto ms-lg-3">
         <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Qorong'i rejimga o'tish" title="Qorong'i rejimga o'tish" aria-pressed="false">
           <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
           <i class="bi bi-sun-fill" aria-hidden="true"></i>
         </button>
-
-        <a class="btn-rtr d-none d-sm-inline-flex" href="{% url 'admin:index' %}">
-          <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
-          {% if user.is_authenticated %}Panel{% else %}Kirish{% endif %}
-        </a>
-
+        {% if user.is_authenticated %}
+          <div class="dropdown d-none d-lg-block">
+            <button class="user-chip dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="user-chip-avatar" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
+              <span class="user-chip-text">
+                <span class="user-chip-name">{{ user.first_name|default:user.username }}</span>
+                <span class="user-chip-role">{% if user.profil %}{{ user.profil.get_rol_display }}{% elif user.is_superuser %}Administrator{% endif %}</span>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end user-menu">
+              <li><a class="dropdown-item" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> Shaxsiy kabinet</a></li>
+              <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Profilni tahrirlash</a></li>
+              <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
+              {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Boshqaruv paneli</a></li>{% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'accounts:chiqish' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+          <a class="icon-btn d-lg-none" href="{% url 'accounts:kabinet' %}" aria-label="Shaxsiy kabinet" title="Shaxsiy kabinet">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+          </a>
+        {% else %}
+          <a class="btn-rtr-outline d-none d-xl-inline-flex" href="{% url 'accounts:royxat' %}">Ro'yxatdan o'tish</a>
+          <a class="btn-rtr d-none d-sm-inline-flex" href="{% url 'accounts:kirish' %}">
+            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Kirish
+          </a>
+        {% endif %}
         <button class="icon-btn burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#asosiyMenu" aria-controls="asosiyMenu" aria-label="Menyuni ochish">
           <i class="bi bi-list" aria-hidden="true"></i>
         </button>

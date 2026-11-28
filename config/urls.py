@@ -10,6 +10,8 @@ from core import views as core_views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
+    path('', include('accounts.urls')),
+    path('', include('courses.urls')),
 ]
 
 if settings.DEBUG:

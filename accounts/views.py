@@ -1,0 +1,105 @@
+from django.contrib import messages
+from django.contrib.auth import login, update_session_auth_hash
+from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_required
+from django.db.models import Count
+from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_http_methods
+
+from courses.models import ImtihonTalabi, OqitishNatijasi
+from courses.statistika import tayyorlik_hisoboti
+
+from .forms import ParolForm, ProfilForm, RolliKirishForm, RoyxatForm
+from .models import Profil
+from .permissions import profil_olish
+
+
+class KirishView(auth_views.LoginView):
+    template_name = 'accounts/kirish.html'
+    authentication_form = RolliKirishForm
+    redirect_authenticated_user = True
+
+    def get_initial(self):
+        initial = super().get_initial()
+        if self.request.GET.get('rol') in Profil.Rol.values:
+            initial['rol'] = self.request.GET['rol']
+        return initial
+
+    def form_valid(self, form):
+        javob = super().form_valid(form)
+        profil = profil_olish(form.get_user())
+        messages.success(self.request, f"Xush kelibsiz, {profil.user.first_name or profil.user.username}!")
+        return javob
+
+
+class ChiqishView(auth_views.LogoutView):
+    """Faqat POST orqali chiqish (CSRF himoyasi bilan)."""
+
+    def post(self, request, *args, **kwargs):
+        javob = super().post(request, *args, **kwargs)
+        messages.info(request, "Tizimdan chiqdingiz.")
+        return javob
+
+
+@require_http_methods(['GET', 'POST'])
+def royxatdan_otish(request):
+    if request.user.is_authenticated:
+        return redirect('accounts:kabinet')
+
+    initial = {}
+    if request.GET.get('rol') in Profil.Rol.values:
+        initial['rol'] = request.GET['rol']
+
+    form = RoyxatForm(request.POST or None, initial=initial)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+        if user.profil.talabami:
+            messages.success(request, "Ro'yxatdan muvaffaqiyatli o'tdingiz. Xush kelibsiz!")
+        else:
+            messages.warning(
+                request,
+                "Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi.",
+            )
+        keyingi = request.GET.get('next', '')
+        if keyingi and url_has_allowed_host_and_scheme(keyingi, {request.get_host()}, request.is_secure()):
+            return redirect(keyingi)
+        return redirect('accounts:kabinet')
+    return render(request, 'accounts/royxat.html', {'form': form})
+
+
+@login_required
+def kabinet(request):
+    profil = profil_olish(request.user)
+    hisobot = tayyorlik_hisoboti()
+    natijalar = OqitishNatijasi.objects.annotate(ind_soni=Count('indikatorlar', distinct=True))
+    context = {'profil': profil, 'hisobot': hisobot, 'natijalar': natijalar}
+    if profil.oqituvchimi:
+        context['imtihon_soni'] = ImtihonTalabi.objects.count()
+        return render(request, 'accounts/kabinet_oqituvchi.html', context)
+    return render(request, 'accounts/kabinet_talaba.html', context)
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def profil_tahrirlash(request):
+    profil = profil_olish(request.user)
+    form = ProfilForm(request.POST or None, instance=profil)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, "Profil ma'lumotlari saqlandi.")
+        return redirect('accounts:kabinet')
+    return render(request, 'accounts/profil.html', {'form': form, 'profil': profil})
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def parol_almashtirish(request):
+    form = ParolForm(request.user, request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        update_session_auth_hash(request, user)      # tizimdan chiqarib yubormasligi uchun
+        messages.success(request, "Parol muvaffaqiyatli almashtirildi.")
+        return redirect('accounts:kabinet')
+    return render(request, 'accounts/parol.html', {'form': form, 'profil': profil_olish(request.user)})

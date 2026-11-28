@@ -1,10 +1,24 @@
+"""
+Natijaga yo'naltirilgan modulli ishchi o'quv dasturi tuzilmasi:
+
+    Modul (yagona)
+      └── O'qitish natijasi (1..5)
+            └── Baholash indikatori ("1.1", "1.2" ...)
+                  ├── Baholash kriteriyasi (2 / 3 / 4 / 5 baho)
+                  └── Mavzu (o'quv mazmuni)
+                        └── Material (taqdimot, video ...)
+    Imtihon talablari, Adabiyotlar — modulga umumiy ro'yxatlar.
+"""
+
+import re
 from pathlib import Path
 
 from django.core.exceptions import ValidationError
-from django.core.validators import FileExtensionValidator
+from django.core.validators import FileExtensionValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.utils.html import strip_tags
 
+from .sanitize import html_tozalash
 from .utils import odam_oqiydigan_hajm, uz_slugify
 
 RUXSAT_ETILGAN_KENGAYTMALAR = [
@@ -15,26 +29,180 @@ RUXSAT_ETILGAN_KENGAYTMALAR = [
 ]
 
 
-# ==========================================================================
-# Bo'lim
-# ==========================================================================
-class Bolim(models.Model):
-    """Mavzular guruhi (ixtiyoriy). Masalan: "1-bo'lim. Kirish"."""
+def _qatorlar(matn):
+    return [q.strip(' •-–\t') for q in (matn or '').splitlines() if q.strip(' •-–\t')]
 
-    nomi = models.CharField("Bo'lim nomi", max_length=255, unique=True)
-    tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)
+
+# ==========================================================================
+# 1. Modul (singleton)
+# ==========================================================================
+class Modul(models.Model):
+    # --- Pasport -------------------------------------------------------------
+    mutaxassislik_kodi = models.CharField("Kasb / mutaxassislik kodi", max_length=30, blank=True)
+    mutaxassislik_nomi = models.CharField("Kasb / mutaxassislik nomi", max_length=255, blank=True)
+    kvalifikatsiya = models.CharField("Kvalifikatsiya", max_length=255, blank=True)
+    modul_turi = models.CharField(
+        "Modul turi", max_length=150, blank=True,
+        help_text="Masalan: Umumkasbiy modul / Maxsus modul",
+    )
+    modul_kodi = models.CharField("Modul kodi", max_length=30, blank=True)
+    modul_nomi = models.CharField("Modul nomi", max_length=255)
+    hajmi = models.PositiveSmallIntegerField("Modul hajmi (akademik soat)", null=True, blank=True)
+    kredit = models.DecimalField("Kredit", max_digits=4, decimal_places=1, null=True, blank=True)
+    davomiyligi = models.PositiveSmallIntegerField(
+        "Davomiyligi (pasport bo'yicha, soat)", null=True, blank=True,
+    )
+    prerekvizit = models.CharField("Prerekvizit", max_length=255, blank=True)
+    korekvizit = models.CharField("Korekvizit", max_length=255, blank=True)
+
+    # --- Soatlar -------------------------------------------------------------
+    nazariy_soat = models.PositiveSmallIntegerField("Nazariy mashg'ulotlar (soat)", default=0)
+    amaliy_soat = models.PositiveSmallIntegerField("Amaliy mashg'ulotlar (soat)", default=0)
+    laboratoriya_soat = models.PositiveSmallIntegerField("Laboratoriya mashg'ulotlari (soat)", default=0)
+    ishlab_chiqarish_soat = models.PositiveSmallIntegerField("Ishlab chiqarish amaliyoti (soat)", default=0)
+    mustaqil_soat = models.PositiveSmallIntegerField("Mustaqil ta'lim (soat)", default=0)
+
+    # --- Mazmun va usullar ---------------------------------------------------
+    mazmuni = models.TextField("Modul mazmuni", blank=True)
+    oqitish_shakllari = models.TextField(
+        "O'qitish shakllari", blank=True, help_text="Har birini yangi qatordan yozing.",
+    )
+    oqitish_usullari = models.TextField(
+        "O'qitish usullari", blank=True, help_text="Har birini yangi qatordan yozing.",
+    )
+
+    # --- Tuzuvchilar ---------------------------------------------------------
+    tuzuvchi = models.TextField("Tuzuvchi", blank=True)
+    taqrizchi = models.TextField("Taqrizchi", blank=True)
+    namunaviy_dastur_asosi = models.TextField("Namunaviy dastur asosi", blank=True)
+    tasdiqlagan = models.TextField("Tasdiqlagan", blank=True)
 
     class Meta:
-        verbose_name = "Bo'lim"
-        verbose_name_plural = "Bo'limlar"
-        ordering = ['tartib', 'nomi']
+        verbose_name = "Modul (ishchi dastur pasporti)"
+        verbose_name_plural = "Modul (ishchi dastur pasporti)"
 
     def __str__(self):
-        return self.nomi
+        return f"{self.modul_kodi} {self.modul_nomi}".strip()
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        return 0, {}
+
+    @classmethod
+    def joriy(cls):
+        """Mavjud yozuv yoki None (yaratmaydi)."""
+        return cls.objects.filter(pk=1).first()
+
+    @property
+    def mutaxassislik(self):
+        return ' — '.join(q for q in (self.mutaxassislik_kodi, self.mutaxassislik_nomi) if q)
+
+    @property
+    def shakllar_royxati(self):
+        return _qatorlar(self.oqitish_shakllari)
+
+    @property
+    def usullar_royxati(self):
+        return _qatorlar(self.oqitish_usullari)
+
+    @property
+    def jami_soat(self):
+        return (self.nazariy_soat + self.amaliy_soat + self.laboratoriya_soat
+                + self.ishlab_chiqarish_soat + self.mustaqil_soat)
 
 
 # ==========================================================================
-# Mavzu
+# 2. O'qitish natijasi
+# ==========================================================================
+class OqitishNatijasi(models.Model):
+    modul = models.ForeignKey(
+        Modul, verbose_name="Modul", on_delete=models.CASCADE, related_name='natijalar',
+    )
+    raqami = models.PositiveSmallIntegerField("Raqami", validators=[MinValueValidator(1)])
+    matni = models.TextField("O'qitish natijasi (Learning Outcome)")
+
+    class Meta:
+        verbose_name = "O'qitish natijasi"
+        verbose_name_plural = "O'qitish natijalari"
+        ordering = ['raqami']
+        unique_together = [('modul', 'raqami')]
+
+    def __str__(self):
+        return f"{self.raqami}-natija. {self.matni[:80]}"
+
+
+# ==========================================================================
+# 3. Baholash indikatori
+# ==========================================================================
+KOD_VALIDATOR = RegexValidator(r'^\d+\.\d+$', "Kod \"1.1\", \"2.3\" ko'rinishida bo'lishi kerak.")
+
+
+class BaholashIndikatori(models.Model):
+    natija = models.ForeignKey(
+        OqitishNatijasi, verbose_name="O'qitish natijasi", on_delete=models.CASCADE,
+        related_name='indikatorlar',
+    )
+    kodi = models.CharField("Kodi", max_length=10, unique=True, validators=[KOD_VALIDATOR])
+    matni = models.TextField("Baholash indikatori (Assessment Criteria)")
+    # "1.10" ni "1.9" dan keyin to'g'ri saralash uchun (avtomatik)
+    kod_tartibi = models.PositiveSmallIntegerField(default=0, editable=False)
+
+    class Meta:
+        verbose_name = "Baholash indikatori"
+        verbose_name_plural = "Baholash indikatorlari"
+        ordering = ['natija__raqami', 'kod_tartibi', 'kodi']
+
+    def __str__(self):
+        return f"{self.kodi} — {self.matni[:70]}"
+
+    def clean(self):
+        super().clean()
+        if self.natija_id and self.kodi and '.' in self.kodi:
+            if self.kodi.split('.')[0] != str(self.natija.raqami):
+                raise ValidationError({
+                    'kodi': f"Kod {self.natija.raqami}-natijaga tegishli bo'lishi kerak "
+                            f"(masalan {self.natija.raqami}.1).",
+                })
+
+    def save(self, *args, **kwargs):
+        m = re.match(r'^\d+\.(\d+)$', self.kodi or '')
+        self.kod_tartibi = int(m.group(1)) if m else 0
+        super().save(*args, **kwargs)
+
+
+# ==========================================================================
+# 4. Baholash kriteriyasi
+# ==========================================================================
+class BaholashKriteriyasi(models.Model):
+
+    class Baho(models.IntegerChoices):
+        QONIQARSIZ = 2, "2 — qoniqarsiz"
+        QONIQARLI = 3, "3 — qoniqarli"
+        YAXSHI = 4, "4 — yaxshi"
+        ALO = 5, "5 — a'lo"
+
+    indikator = models.ForeignKey(
+        BaholashIndikatori, verbose_name="Indikator", on_delete=models.CASCADE,
+        related_name='kriteriyalar',
+    )
+    baho = models.PositiveSmallIntegerField("Baho", choices=Baho.choices)
+    tavsifi = models.TextField("Baholash kriteriyasi")
+
+    class Meta:
+        verbose_name = "Baholash kriteriyasi"
+        verbose_name_plural = "Baholash kriteriyalari"
+        ordering = ['indikator__natija__raqami', 'indikator__kod_tartibi', '-baho']
+        unique_together = [('indikator', 'baho')]
+
+    def __str__(self):
+        return f"{self.indikator.kodi} · {self.baho}"
+
+
+# ==========================================================================
+# 5. Mavzu
 # ==========================================================================
 class Mavzu(models.Model):
 
@@ -42,46 +210,41 @@ class Mavzu(models.Model):
         NAZARIY = 'nazariy', "Nazariy"
         AMALIY = 'amaliy', "Amaliy"
         LABORATORIYA = 'laboratoriya', "Laboratoriya"
-        OQUV_AMALIYOTI = 'oquv_amaliyoti', "O'quv amaliyoti"
+        ISHLAB_CHIQARISH = 'ishlab_chiqarish', "Ishlab chiqarish amaliyoti"
+        MUSTAQIL = 'mustaqil', "Mustaqil ta'lim"
 
     class Holat(models.TextChoices):
         QORALAMA = 'qoralama', "Qoralama"
         TAYYOR = 'tayyor', "Tayyor"
 
     # --- Asosiy --------------------------------------------------------------
-    bolim = models.ForeignKey(
-        Bolim, verbose_name="Bo'lim", on_delete=models.SET_NULL,
+    indikator = models.ForeignKey(
+        BaholashIndikatori, verbose_name="Baholash indikatori", on_delete=models.SET_NULL,
         null=True, blank=True, related_name='mavzular',
     )
     tartib = models.PositiveSmallIntegerField("Tartib raqami", unique=True)
+    mashgulot_turi = models.CharField(
+        "Mashg'ulot turi", max_length=20,
+        choices=MashgulotTuri.choices, default=MashgulotTuri.NAZARIY,
+    )
     nomi = models.CharField("Mavzu nomi", max_length=255)
     slug = models.SlugField(
         "Slug (URL)", max_length=220, unique=True, blank=True,
         help_text="Bo'sh qoldirilsa, mavzu nomidan avtomatik yaratiladi.",
     )
-    mashgulot_turi = models.CharField(
-        "Mashg'ulot turi", max_length=20,
-        choices=MashgulotTuri.choices, default=MashgulotTuri.NAZARIY,
-    )
-    soat_hajmi = models.PositiveSmallIntegerField("Soat hajmi", default=2)
+    soat = models.PositiveSmallIntegerField("Soat", default=2)
 
     # --- Mazmun --------------------------------------------------------------
     maqsad = models.TextField("Mashg'ulot maqsadi", blank=True)
-    reja = models.TextField(
-        "Reja", blank=True,
-        help_text="Har bir bandni yangi qatordan yozing.",
-    )
+    reja = models.TextField("Reja", blank=True, help_text="Har bir bandni yangi qatordan yozing.")
     bayon = models.TextField("Mavzu bayoni", blank=True)
 
     # --- Nazorat -------------------------------------------------------------
     nazorat_savollari = models.TextField(
-        "Nazorat savollari", blank=True,
-        help_text="Har bir savolni yangi qatordan yozing.",
+        "Nazorat savollari", blank=True, help_text="Har bir savolni yangi qatordan yozing.",
     )
 
-    holati = models.CharField(
-        "Holati", max_length=10, choices=Holat.choices, default=Holat.QORALAMA,
-    )
+    holati = models.CharField("Holati", max_length=10, choices=Holat.choices, default=Holat.QORALAMA)
     yaratilgan = models.DateTimeField("Yaratilgan sana", auto_now_add=True)
     yangilangan = models.DateTimeField("Yangilangan sana", auto_now=True)
 
@@ -93,7 +256,6 @@ class Mavzu(models.Model):
     def __str__(self):
         return f"{self.tartib}. {self.nomi}"
 
-    # --- Slug ----------------------------------------------------------------
     def _yagona_slug(self):
         asos = uz_slugify(self.nomi) or f"mavzu-{self.tartib}"
         slug, n = asos, 2
@@ -105,23 +267,23 @@ class Mavzu(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = self._yagona_slug()
+        self.bayon = html_tozalash(self.bayon)      # XSS himoyasi
         super().save(*args, **kwargs)
 
-    # --- Ro'yxatlar ----------------------------------------------------------
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse('courses:mavzu', args=[self.slug])
+
     @property
     def reja_bandlari(self):
-        return [q.strip() for q in self.reja.splitlines() if q.strip()]
+        return _qatorlar(self.reja)
 
     @property
     def savollar_royxati(self):
-        return [q.strip() for q in self.nazorat_savollari.splitlines() if q.strip()]
+        return _qatorlar(self.nazorat_savollari)
 
-    # --- To'liqlik -----------------------------------------------------------
     def tarkib_holati(self):
-        """
-        7 ta tarkibiy qism va ularning mavjudligi: [(nomi, bor/yo'q), ...]
-        `materiallar` oldindan prefetch qilingan bo'lsa, qo'shimcha so'rov yo'q.
-        """
+        """7 ta tarkibiy qism: [(nomi, bor/yo'q), ...]. materiallar prefetch qilinsa — so'rovsiz."""
         T = Material.Turi
         turlar = {m.turi for m in self.materiallar.all()}
         return [
@@ -136,13 +298,12 @@ class Mavzu(models.Model):
 
     @property
     def toliqlik_foizi(self):
-        """To'liqlik foizi: 7 ta qismdan nechtasi bor (0–100)."""
         holat = self.tarkib_holati()
         return round(sum(1 for _, bor in holat if bor) * 100 / len(holat))
 
 
 # ==========================================================================
-# Material
+# 6. Material
 # ==========================================================================
 def material_yuklash_yoli(instance, filename):
     """materiallar/<mavzu tartibi>/<fayl nomi>"""
@@ -164,8 +325,7 @@ class Material(models.Model):
         QOSHIMCHA = 'qoshimcha', "Qo'shimcha material"
 
     mavzu = models.ForeignKey(
-        Mavzu, verbose_name="Mavzu", on_delete=models.CASCADE,
-        related_name='materiallar',
+        Mavzu, verbose_name="Mavzu", on_delete=models.CASCADE, related_name='materiallar',
     )
     turi = models.CharField("Turi", max_length=20, choices=Turi.choices)
     sarlavha = models.CharField("Sarlavha", max_length=255)
@@ -176,8 +336,7 @@ class Material(models.Model):
         help_text="Ruxsat etilgan: " + ", ".join(RUXSAT_ETILGAN_KENGAYTMALAR),
     )
     havola = models.URLField(
-        "Tashqi havola", max_length=500, blank=True,
-        help_text="Ixtiyoriy, masalan YouTube havolasi.",
+        "Tashqi havola", max_length=500, blank=True, help_text="Ixtiyoriy, masalan YouTube havolasi.",
     )
     tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)
 
@@ -196,14 +355,12 @@ class Material(models.Model):
 
     @property
     def kengaytma(self):
-        """'pptx', 'mp4' ... Fayl bo'lmasa — bo'sh satr."""
         if not self.fayl:
             return ''
         return Path(self.fayl.name).suffix.lstrip('.').lower()
 
     @property
     def hajm(self):
-        """Fayl hajmi baytda (fayl topilmasa — None)."""
         if not self.fayl:
             return None
         try:
@@ -214,3 +371,49 @@ class Material(models.Model):
     @property
     def hajm_matn(self):
         return odam_oqiydigan_hajm(self.hajm)
+
+
+# ==========================================================================
+# 7. Imtihon talabi
+# ==========================================================================
+class ImtihonTalabi(models.Model):
+
+    class Turi(models.TextChoices):
+        NAZARIY = 'nazariy', "Nazariy"
+        AMALIY = 'amaliy', "Amaliy"
+        XAVFSIZLIK = 'xavfsizlik', "Xavfsizlik"
+
+    turi = models.CharField("Turi", max_length=15, choices=Turi.choices)
+    matni = models.TextField("Talab")
+    tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)
+
+    class Meta:
+        verbose_name = "Imtihon talabi"
+        verbose_name_plural = "Imtihon talablari"
+        ordering = ['turi', 'tartib']
+
+    def __str__(self):
+        return f"{self.get_turi_display()} {self.tartib}: {self.matni[:70]}"
+
+
+# ==========================================================================
+# 8. Adabiyot
+# ==========================================================================
+class Adabiyot(models.Model):
+
+    class Turi(models.TextChoices):
+        ASOSIY = 'asosiy', "Asosiy adabiyot"
+        INTERNET = 'internet', "Internet manba"
+
+    turi = models.CharField("Turi", max_length=10, choices=Turi.choices)
+    matni = models.TextField("Manba")
+    havola = models.URLField("Havola", max_length=500, blank=True)
+    tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)
+
+    class Meta:
+        verbose_name = "Adabiyot"
+        verbose_name_plural = "Adabiyotlar"
+        ordering = ['turi', 'tartib']
+
+    def __str__(self):
+        return f"{self.tartib}. {self.matni[:80]}"

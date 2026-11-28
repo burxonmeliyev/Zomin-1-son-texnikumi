@@ -4,10 +4,6 @@
 
 {% block content %}
 <section class="hero error-page" aria-labelledby="errorTitle">
-  <div class="hero-blobs" aria-hidden="true">
-    <span class="blob blob--1"></span>
-    <span class="blob blob--2"></span>
-  </div>
   <div class="container hero-anim">
     <div class="error-code" style="--d:0" aria-hidden="true">404</div>
     <h1 class="error-title" id="errorTitle" style="--d:1">Sahifa topilmadi</h1>
@@ -16,10 +12,10 @@
       Bosh sahifaga qaytib, kerakli bo'limni tanlang.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-2" style="--d:3">
-      <a class="btn-rtr btn-rtr-lg" href="{% url 'core:home' %}">
+      <a class="btn-rtr btn-rtr--gold btn-rtr-lg" href="{% url 'core:home' %}">
         <i class="bi bi-house-door" aria-hidden="true"></i> Bosh sahifaga qaytish
       </a>
-      <a class="btn-rtr-outline btn-rtr-lg" href="{% url 'core:home' %}#tarkib">
+      <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="{% url 'core:home' %}#tarkib">
         <i class="bi bi-grid" aria-hidden="true"></i> Resurs tarkibi
       </a>
     </div>

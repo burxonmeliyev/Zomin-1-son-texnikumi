@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ mavzu.nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+{% with ind=mavzu.indikator %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="Joylashuv" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
+        <li><a href="{% url 'courses:dastur' %}">O'qitish natijalari</a></li>
+        {% if ind %}<li><a href="{% url 'courses:natija' ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">{{ ind.natija.raqami }}-natija · {{ ind.kodi }}</a></li>{% endif %}
+        <li aria-current="page">{{ mavzu.tartib }}-mavzu</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">{{ mavzu.tartib }}-mavzu · {{ mavzu.get_mashgulot_turi_display }}</span>
+    <h1 class="page-title page-title--md">{{ mavzu.nomi }}</h1>
+    <ul class="page-facts">
+      <li><span class="fact-dot fact-dot--{{ mavzu.mashgulot_turi|slice:':1' }}"></span>{{ mavzu.get_mashgulot_turi_display }}</li>
+      <li><b>{{ mavzu.soat }}</b> soat</li>
+      {% if ind %}<li>Indikator: <b>{{ ind.kodi }}</b></li>{% endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        {% if mavzu.maqsad %}
+          <div class="rtr-card panel mb-4">
+            <h2 class="panel-title mb-2"><i class="bi bi-bullseye text-gold" aria-hidden="true"></i> Mashg'ulot maqsadi</h2>
+            <p class="mb-0">{{ mavzu.maqsad|linebreaksbr }}</p>
+          </div>
+        {% endif %}
+
+        {% if mavzu.reja_bandlari %}
+          <div class="rtr-card panel mb-4">
+            <h2 class="panel-title mb-3"><i class="bi bi-list-ol text-gold" aria-hidden="true"></i> Reja</h2>
+            <ol class="plan-list">{% for b in mavzu.reja_bandlari %}<li>{{ b }}</li>{% endfor %}</ol>
+          </div>
+        {% endif %}
+
+        <article class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-journal-text text-gold" aria-hidden="true"></i> Mavzu bayoni</h2>
+          {% if mavzu.bayon %}
+            <div class="prose">{{ mavzu.bayon|safe }}</div>
+          {% else %}
+            <p class="text-muted-rtr mb-0">Mavzu bayoni hali tayyorlanmoqda.</p>
+          {% endif %}
+        </article>
+
+        {% if mavzu.savollar_royxati %}
+          <div class="rtr-card panel mb-4">
+            <h2 class="panel-title mb-3"><i class="bi bi-question-circle text-gold" aria-hidden="true"></i> Nazorat savollari</h2>
+            <ol class="plan-list">{% for s in mavzu.savollar_royxati %}<li>{{ s }}</li>{% endfor %}</ol>
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-folder2-open text-gold" aria-hidden="true"></i> Materiallar</h2>
+          {% if materiallar %}
+            <ul class="material-list">
+              {% for m in materiallar %}
+                <li>
+                  <a href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}" target="_blank" rel="noopener" class="material-row">
+                    <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
+                    <span class="min-w-0">
+                      <b>{{ m.sarlavha }}</b>
+                      <small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small>
+                    </span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="text-muted-rtr mb-0">Materiallar hali yuklanmagan.</p>
+          {% endif %}
+        </div>
+
+        {% if ind %}
+          <div class="rtr-card panel">
+            <h2 class="panel-title mb-2">Baholash indikatori</h2>
+            <p class="mb-2"><span class="outcome-code">{{ ind.kodi }}</span> {{ ind.matni }}</p>
+            <a class="small fw-semibold" href="{% url 'courses:natija' ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">Kriteriyalarni ko'rish <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+
+    <nav class="pager" aria-label="Mavzular bo'yicha o'tish">
+      {% if oldingi %}
+        <a class="btn-rtr-outline" href="{{ oldingi.get_absolute_url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ oldingi.tartib }}-mavzu</a>
+      {% else %}<span></span>{% endif %}
+      {% if keyingi %}
+        <a class="btn-rtr" href="{{ keyingi.get_absolute_url }}">{{ keyingi.tartib }}-mavzu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      {% endif %}
+    </nav>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

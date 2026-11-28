@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ sayt.fan_nomi }} — {{ sayt.muassasa_nomi }}. {{ sayt.tavsif|striptags|truncatewords:25 }}">
   <meta name="author" content="{{ sayt.muallif_fish }}">
-  <meta name="theme-color" content="#F7F9FC">
+  <meta name="theme-color" content="#0B2A4A">
 
   <title>{% block title %}{{ sayt.fan_nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}</title>
 
@@ -32,7 +32,7 @@
 
   {# Lokal (oflayn) fayllar — CDN ishlatilmaydi #}
   <link rel="preload" href="{% static 'vendor/fonts/inter/inter-latin-400.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'vendor/fonts/montserrat/montserrat-latin-700.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'vendor/fonts/source-serif/source-serif-4-latin-700.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'vendor/fonts/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
@@ -45,6 +45,7 @@
   {% include 'partials/header.html' %}
 
   <main id="asosiy" tabindex="-1">
+    {% include 'partials/messages.html' %}
     {% block content %}{% endblock %}
   </main>
 

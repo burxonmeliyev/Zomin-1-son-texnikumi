@@ -5,8 +5,8 @@ from .models import SaytMalumoti
 
 def sayt_malumoti(request):
     """
-    Sayt ma'lumotlarini barcha shablonlarga `sayt` nomi bilan uzatadi.
-    Baza hali migratsiya qilinmagan bo'lsa ham sahifa yiqilmaydi.
+    Sayt ma'lumotlari (`sayt`) va ishchi dastur moduli (`modul`)
+    barcha shablonlarga uzatiladi. Baza tayyor bo'lmasa ham sahifa yiqilmaydi.
     """
     try:
         sayt = SaytMalumoti.load()
@@ -17,4 +17,9 @@ def sayt_malumoti(request):
             muallif_fish="Muallif",
             fan_nomi="Fan nomi",
         )
-    return {'sayt': sayt}
+    try:
+        from courses.models import Modul
+        modul = Modul.joriy()
+    except DatabaseError:
+        modul = None
+    return {'sayt': sayt, 'modul': modul}

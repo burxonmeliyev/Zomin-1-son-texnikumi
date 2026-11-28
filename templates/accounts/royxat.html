@@ -1,0 +1,66 @@
+{% extends 'accounts/_auth_layout.html' %}
+
+{% block title %}Ro'yxatdan o'tish — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block aside_kicker %}Yangi hisob{% endblock %}
+
+{% block auth_form %}
+  <div class="auth-head">
+    <h1 class="auth-title">Ro'yxatdan o'tish</h1>
+    <p class="auth-sub">Barcha <span class="req">*</span> belgili maydonlarni to'ldiring.</p>
+  </div>
+
+  <form method="post" class="auth-form" novalidate data-role-form>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="flash flash--danger mb-3" role="alert">
+        <i class="bi bi-x-octagon" aria-hidden="true"></i>
+        <span>{% for e in form.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</span>
+      </div>
+    {% endif %}
+
+    {% include 'accounts/_rol_tanlash.html' with field=form.rol %}
+
+    <h2 class="auth-section-title">Shaxsiy ma'lumotlar</h2>
+    <div class="row g-3">
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.last_name %}</div>
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.first_name %}</div>
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.otasining_ismi %}</div>
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.telefon %}</div>
+    </div>
+
+    <div data-rol-blok="talaba">
+      <h2 class="auth-section-title">O'qish joyi</h2>
+      <div class="row g-3">
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.guruh %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.kurs %}</div>
+      </div>
+    </div>
+
+    <div data-rol-blok="oqituvchi">
+      <h2 class="auth-section-title">Ish joyi</h2>
+      {% include 'accounts/_field.html' with field=form.lavozim %}
+      <div class="auth-note">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+        <span>O'qituvchi hisobi administrator tasdiqlagandan keyin boshqaruv paneliga kirish huquqini oladi.</span>
+      </div>
+    </div>
+
+    <h2 class="auth-section-title">Hisob ma'lumotlari</h2>
+    <div class="row g-3">
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.username %}</div>
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.email %}</div>
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.password1 %}</div>
+      <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.password2 %}</div>
+    </div>
+
+    {% include 'accounts/_field.html' with field=form.rozilik %}
+
+    <button type="submit" class="btn-rtr btn-rtr-lg w-100 mt-3">
+      <i class="bi bi-person-plus" aria-hidden="true"></i> Ro'yxatdan o'tish
+    </button>
+  </form>
+
+  <div class="auth-foot">
+    <p>Hisobingiz bormi? <a href="{% url 'accounts:kirish' %}">Tizimga kirish</a></p>
+  </div>
+{% endblock %}

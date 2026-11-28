@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% with joriy=request.resolver_match.url_name %}
+<section class="cabinet-hero">
+  <div class="container">
+    <div class="cabinet-hero-inner">
+      <span class="cabinet-avatar" aria-hidden="true">{{ profil.bosh_harflar }}</span>
+      <div class="min-w-0">
+        <span class="eyebrow">{% block kicker %}Shaxsiy kabinet{% endblock %}</span>
+        <h1 class="cabinet-title">{{ profil.toliq_ism }}</h1>
+        <div class="cabinet-meta">
+          <span class="tag tag--gold">{{ profil.get_rol_display }}</span>
+          {% if profil.talabami %}
+            {% if profil.guruh %}<span class="tag">{{ profil.guruh }}-guruh</span>{% endif %}
+            {% if profil.kurs %}<span class="tag">{{ profil.get_kurs_display }}</span>{% endif %}
+          {% else %}
+            {% if profil.lavozim %}<span class="tag">{{ profil.lavozim }}</span>{% endif %}
+            {% if profil.tasdiqlangan %}<span class="tag tag--ok"><i class="bi bi-patch-check" aria-hidden="true"></i> Tasdiqlangan</span>
+            {% else %}<span class="tag tag--wait"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Tasdiq kutilmoqda</span>{% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cabinet-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3">
+        <nav class="cabinet-nav rtr-card" aria-label="Kabinet menyusi">
+          <a href="{% url 'accounts:kabinet' %}" class="{% if joriy == 'kabinet' %}active{% endif %}"{% if joriy == 'kabinet' %} aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i> Umumiy ko'rinish</a>
+          <a href="{% url 'accounts:profil' %}" class="{% if joriy == 'profil' %}active{% endif %}"{% if joriy == 'profil' %} aria-current="page"{% endif %}><i class="bi bi-person-lines-fill" aria-hidden="true"></i> Profil</a>
+          <a href="{% url 'accounts:parol' %}" class="{% if joriy == 'parol' %}active{% endif %}"{% if joriy == 'parol' %} aria-current="page"{% endif %}><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Boshqaruv paneli</a>{% endif %}
+          <form method="post" action="{% url 'accounts:chiqish' %}">
+            {% csrf_token %}
+            <button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button>
+          </form>
+        </nav>
+      </div>
+      <div class="col-lg-9">
+        {% block cabinet %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

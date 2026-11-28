@@ -1,0 +1,60 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+
+{% block title %}Talaba kabineti — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}Talaba kabineti{% endblock %}
+
+{% block cabinet %}
+  {# Qisqa ko'rsatkichlar #}
+  <div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
+    <div class="col">
+      <div class="rtr-card kpi">
+        <span class="kpi-label">Mavzular</span>
+        <span class="kpi-value">{{ hisobot.jami }}</span>
+        <span class="kpi-note">{{ hisobot.jami_soat }} soat</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="rtr-card kpi">
+        <span class="kpi-label">O'qitish natijalari</span>
+        <span class="kpi-value">{{ hisobot.natijalar }}</span>
+        <span class="kpi-note">modul yakunida</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="rtr-card kpi">
+        <span class="kpi-label">Topshirilgan testlar</span>
+        <span class="kpi-value">0</span>
+        <span class="kpi-note">keyingi bosqichda</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rtr-card panel mb-4">
+    <div class="panel-head">
+      <h2 class="panel-title">O'qishni davom ettirish</h2>
+    </div>
+    <p class="text-muted-rtr mb-3">O'qitish natijasini tanlang va indikatorlar bo'yicha nazariy, amaliy hamda mustaqil ta'lim mavzularini o'rganing.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn-rtr" href="{% url 'courses:dastur' %}"><i class="bi bi-play-fill" aria-hidden="true"></i> O'qishni boshlash</a>
+      <a class="btn-rtr-outline" href="{% url 'core:home' %}#tarkib"><i class="bi bi-grid" aria-hidden="true"></i> Resurs tarkibi</a>
+    </div>
+  </div>
+
+  <div class="rtr-card panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Modul bo'yicha o'qitish natijalari</h2>
+    </div>
+    {% if natijalar %}
+      <ol class="outcome-list">
+        {% for n in natijalar %}
+          <li>
+            <span class="outcome-list-num">{{ n.raqami }}</span>
+            <span><a href="{% url 'courses:natija' n.raqami %}">{{ n.matni }}</a><small class="d-block text-muted-rtr mt-1">{{ n.ind_soni }} ta baholash indikatori</small></span>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="text-muted-rtr mb-0">O'qitish natijalari hali kiritilmagan.</p>
+    {% endif %}
+  </div>
+{% endblock %}

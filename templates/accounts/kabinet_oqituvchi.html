@@ -1,0 +1,55 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+
+{% block title %}O'qituvchi kabineti — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}O'qituvchi kabineti{% endblock %}
+
+{% block cabinet %}
+  {% if not profil.tasdiqlangan %}
+    <div class="flash flash--warning mb-4" role="status">
+      <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+      <span>Hisobingiz administrator tomonidan tasdiqlanishi kutilmoqda. Tasdiqlangach, boshqaruv paneli orqali mavzu va materiallarni kirita olasiz.</span>
+    </div>
+  {% endif %}
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Mavzular</span><span class="kpi-value">{{ hisobot.jami }}</span><span class="kpi-note">tayyor: {{ hisobot.tayyor }}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Tayyorlik</span><span class="kpi-value">{{ hisobot.tayyorlik_foizi }}%</span><span class="kpi-note">tayyor / jami</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Materiallar</span><span class="kpi-value">{{ hisobot.materiallar }}</span><span class="kpi-note">video: {{ hisobot.videolar }}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">To'liqlik</span><span class="kpi-value">{{ hisobot.umumiy_toliqlik }}%</span><span class="kpi-note">7 tarkibiy qism</span></div></div>
+  </div>
+
+  <div class="rtr-card panel mb-4">
+    <div class="panel-head"><h2 class="panel-title">Soatlar mosligi</h2></div>
+    {% if hisobot.soatlar %}
+      <table class="load-table">
+        <thead><tr><th scope="col">Mashg'ulot turi</th><th scope="col" class="num">Mavzularda</th><th scope="col" class="num">Pasportda</th><th scope="col" class="num">Holat</th></tr></thead>
+        <tbody>
+          {% for q in hisobot.soatlar %}
+            <tr>
+              <td><span class="load-swatch" style="--sw:{{ q.rang }}"></span>{{ q.nomi }}</td>
+              <td class="num">{{ q.amalda }}</td>
+              <td class="num">{{ q.rejada }}</td>
+              <td class="num">{% if q.mos %}<span class="status status--ok">mos</span>{% else %}<span class="status status--bad">mos emas</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted-rtr mb-0">Ishchi dastur hali import qilinmagan: <code>python manage.py import_dastur data/...xlsx</code></p>
+    {% endif %}
+  </div>
+
+  <div class="rtr-card panel">
+    <div class="panel-head"><h2 class="panel-title">Kontentni boshqarish</h2></div>
+    {% if profil.tasdiqlangan and user.is_staff %}
+      <div class="row row-cols-1 row-cols-md-2 g-3">
+        <div class="col"><a class="quick-link" href="{% url 'admin:courses_mavzu_changelist' %}"><i class="bi bi-journal-text" aria-hidden="true"></i><span><b>Mavzular</b><small>Bayon, reja, nazorat savollari, materiallar</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'admin:courses_oqitishnatijasi_changelist' %}"><i class="bi bi-bullseye" aria-hidden="true"></i><span><b>O'qitish natijalari</b><small>Natijalar va indikatorlar</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'admin:courses_baholashindikatori_changelist' %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span><b>Baholash indikatorlari</b><small>Kriteriyalar (5 / 4 / 3 / 2)</small></span></a></div>
+        <div class="col"><a class="quick-link" href="{% url 'admin:courses_material_changelist' %}"><i class="bi bi-folder2-open" aria-hidden="true"></i><span><b>Materiallar</b><small>Taqdimot, video, plakat va boshqalar</small></span></a></div>
+      </div>
+    {% else %}
+      <p class="text-muted-rtr mb-0">Kontentni boshqarish bo'limlari hisobingiz tasdiqlangandan keyin ochiladi.</p>
+    {% endif %}
+  </div>
+{% endblock %}

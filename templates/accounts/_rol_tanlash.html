@@ -1,0 +1,19 @@
+{# Rol tanlash: Talaba / O'qituvchi (radio tugmalar kartochka ko'rinishida) #}
+<fieldset class="role-switch">
+  <legend class="form-label">{{ field.label }}</legend>
+  <div class="role-grid">
+    {% for r in field %}
+      <label class="role-option" for="{{ r.id_for_label }}">
+        {{ r.tag }}
+        <span class="role-card">
+          <i class="bi {% if r.data.value == 'oqituvchi' %}bi-person-workspace{% else %}bi-mortarboard{% endif %}" aria-hidden="true"></i>
+          <span>
+            <b>{{ r.choice_label }}</b>
+            <small>{% if r.data.value == 'oqituvchi' %}Kontent va baholash{% else %}O'qish va testlar{% endif %}</small>
+          </span>
+        </span>
+      </label>
+    {% endfor %}
+  </div>
+  {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+</fieldset>

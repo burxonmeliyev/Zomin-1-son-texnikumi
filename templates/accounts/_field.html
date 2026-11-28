@@ -1,0 +1,26 @@
+{# Bitta forma maydoni: yorliq, kiritish, xato va izoh #}
+{% if field.widget_type == 'checkbox' %}
+  <div class="form-check auth-check">
+    {{ field }}
+    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+  </div>
+{% else %}
+  <div class="auth-field">
+    <label class="form-label" for="{{ field.id_for_label }}">
+      {{ field.label }}{% if field.field.required %}<span class="req" aria-hidden="true">*</span>{% endif %}
+    </label>
+    {% if field.widget_type == 'password' %}
+      <div class="password-wrap">
+        {{ field }}
+        <button type="button" class="password-toggle" data-password-toggle aria-label="Parolni ko'rsatish" title="Parolni ko'rsatish">
+          <i class="bi bi-eye" aria-hidden="true"></i>
+        </button>
+      </div>
+    {% else %}
+      {{ field }}
+    {% endif %}
+    {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+    {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+  </div>
+{% endif %}

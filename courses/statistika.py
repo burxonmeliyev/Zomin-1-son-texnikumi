@@ -1,19 +1,87 @@
-"""Bosh sahifa va admin panel uchun umumiy hisobot."""
+"""Bosh sahifa va admin panel uchun umumiy hisobotlar."""
 
-from .models import Material, Mavzu
+from django.db.models import Sum
+
+from .models import Material, Mavzu, Modul, OqitishNatijasi
+
+T = Mavzu.MashgulotTuri
+
+# (mashg'ulot turi, Modul'dagi maydon, nomi, rangi)
+YUKLAMA_TURLARI = [
+    (T.NAZARIY, 'nazariy_soat', "Nazariy", '#1E5EFF'),
+    (T.AMALIY, 'amaliy_soat', "Amaliy", '#10B981'),
+    (T.LABORATORIYA, 'laboratoriya_soat', "Laboratoriya", '#8B5CF6'),
+    (T.ISHLAB_CHIQARISH, 'ishlab_chiqarish_soat', "Ishlab chiqarish amaliyoti", '#EC4899'),
+    (T.MUSTAQIL, 'mustaqil_soat', "Mustaqil ta'lim", '#F59E0B'),
+]
+
+
+def mavzu_soatlari():
+    """Mavzular bo'yicha turlarga ko'ra jami soat: {'nazariy': 26, ...}"""
+    natija = {t: 0 for t, *_ in YUKLAMA_TURLARI}
+    for qator in Mavzu.objects.values('mashgulot_turi').annotate(s=Sum('soat')):
+        natija[qator['mashgulot_turi']] = qator['s'] or 0
+    return natija
+
+
+def soatlar_solishtirmasi(modul=None):
+    """
+    Mavzulardagi soatlar Modul pasportidagi soatlarga mosligi.
+    Faqat kamida bittasi 0 dan katta bo'lgan turlar qaytariladi.
+    """
+    modul = modul if modul is not None else Modul.joriy()
+    mavzu = mavzu_soatlari()
+    qatorlar = []
+    for turi, maydon, nomi, rang in YUKLAMA_TURLARI:
+        rejada = getattr(modul, maydon) if modul else 0
+        amalda = mavzu.get(turi, 0)
+        if rejada or amalda:
+            qatorlar.append({
+                'turi': turi, 'nomi': nomi, 'rang': rang,
+                'rejada': rejada, 'amalda': amalda, 'mos': rejada == amalda,
+            })
+    return qatorlar
 
 
 def tayyorlik_hisoboti():
     mavzular = list(Mavzu.objects.prefetch_related('materiallar'))
     jami = len(mavzular)
     tayyor = sum(1 for m in mavzular if m.holati == Mavzu.Holat.TAYYOR)
+    solishtirma = soatlar_solishtirmasi()
     return {
         'jami': jami,
         'tayyor': tayyor,
         'qoralama': jami - tayyor,
         'tayyorlik_foizi': round(tayyor * 100 / jami) if jami else 0,
         'umumiy_toliqlik': round(sum(m.toliqlik_foizi for m in mavzular) / jami) if jami else 0,
-        'jami_soat': sum(m.soat_hajmi for m in mavzular),
+        'jami_soat': sum(m.soat for m in mavzular),
         'materiallar': Material.objects.count(),
         'videolar': Material.objects.filter(turi=Material.Turi.VIDEO).count(),
+        'natijalar': OqitishNatijasi.objects.count(),
+        'soatlar': solishtirma,
+        'soatlar_mos': all(q['mos'] for q in solishtirma),
     }
+
+
+def oquv_yuklamasi(modul):
+    """
+    Donut diagramma uchun segmentlar (Modul pasportidagi soatlar).
+    SVG doira uzunligi 100 deb olinadi (pathLength="100").
+    """
+    if modul is None:
+        return {'jami': 0, 'qismlar': []}
+    qismlar = [
+        {'nomi': nomi, 'rang': rang, 'soat': getattr(modul, maydon)}
+        for _, maydon, nomi, rang in YUKLAMA_TURLARI if getattr(modul, maydon)
+    ]
+    jami = sum(q['soat'] for q in qismlar)
+    oraliq = 0.8 if len(qismlar) > 1 else 0   # segmentlar orasidagi bo'shliq
+    siljish = 0.0
+    for q in qismlar:
+        ulush = q['soat'] * 100 / jami
+        q['foiz'] = round(ulush)
+        uzunlik = max(ulush - oraliq, 0.5)
+        q['dash'] = f"{uzunlik:.2f} {100 - uzunlik:.2f}"
+        q['offset'] = f"{-siljish:.2f}"
+        siljish += ulush
+    return {'jami': jami, 'qismlar': qismlar}

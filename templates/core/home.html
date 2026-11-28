@@ -4,58 +4,62 @@
 
 {# ==================== 1. HERO ==================== #}
 <section class="hero" id="bosh" aria-labelledby="heroTitle">
-  <div class="hero-blobs" aria-hidden="true">
-    <span class="blob blob--1"></span>
-    <span class="blob blob--2"></span>
-    <span class="blob blob--3"></span>
-  </div>
-
   <div class="container">
     <div class="row align-items-center gy-5 gx-lg-5">
-      <div class="col-lg-6 hero-anim">
-        <span class="eyebrow" style="--d:0">
-          <i class="bi bi-stars" aria-hidden="true"></i> Raqamli ta'lim resursi
-        </span>
+      <div class="col-lg-7 hero-anim">
+        <span class="eyebrow" style="--d:0">Raqamli ta'lim resursi</span>
 
-        <h1 class="hero-title" id="heroTitle" style="--d:1">{{ sayt.fan_nomi }}</h1>
+        <h1 class="hero-title" id="heroTitle" style="--d:1">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</h1>
 
         <div class="hero-badges" style="--d:2">
+          {% if modul and modul.modul_kodi %}<span class="tag tag--gold">{{ modul.modul_kodi }}</span>{% endif %}
           <span class="tag"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
-          {% if sayt.mutaxassislik %}
-            <span class="tag tag--amber"><i class="bi bi-pc-display" aria-hidden="true"></i> {{ sayt.mutaxassislik }}</span>
+          {% if modul and modul.mutaxassislik %}
+            <span class="tag">{{ modul.mutaxassislik }}</span>
+          {% elif sayt.mutaxassislik %}
+            <span class="tag">{{ sayt.mutaxassislik }}</span>
           {% endif %}
-          {% if sayt.nominatsiya %}
-            <span class="tag tag--green"><i class="bi bi-award" aria-hidden="true"></i> {{ sayt.nominatsiya }}</span>
-          {% endif %}
+          {% if sayt.nominatsiya %}<span class="tag tag--gold"><i class="bi bi-award" aria-hidden="true"></i> {{ sayt.nominatsiya }}</span>{% endif %}
         </div>
 
         {% if sayt.tavsif %}
-          <p class="hero-lead" style="--d:3">{{ sayt.tavsif|truncatewords:32 }}</p>
+          <p class="hero-lead" style="--d:3">{{ sayt.tavsif|truncatewords:34 }}</p>
         {% endif %}
 
         <div class="hero-actions" style="--d:4">
-          <a class="btn-rtr btn-rtr-lg" href="#">
+          <a class="btn-rtr btn-rtr--gold btn-rtr-lg" href="{% url 'courses:dastur' %}">
             O'qishni boshlash <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </a>
-          <a class="btn-rtr-outline btn-rtr-lg" href="#tarkib">
-            <i class="bi bi-grid" aria-hidden="true"></i> Resurs tarkibi
-          </a>
+          <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#tarkib">Resurs tarkibi</a>
         </div>
 
         <ul class="hero-meta" style="--d:5">
-          <li><i class="bi bi-person-check-fill" aria-hidden="true"></i> {{ sayt.muallif_fish }}</li>
-          {% if sayt.oquv_yili %}
-            <li><i class="bi bi-calendar3" aria-hidden="true"></i> {{ sayt.oquv_yili }} o'quv yili</li>
-          {% endif %}
+          <li><i class="bi bi-person-badge" aria-hidden="true"></i> {{ sayt.muallif_fish }}</li>
+          {% if sayt.oquv_yili %}<li><i class="bi bi-calendar3" aria-hidden="true"></i> {{ sayt.oquv_yili }} o'quv yili</li>{% endif %}
         </ul>
       </div>
 
-      <div class="col-lg-6">
+      <div class="col-lg-5">
         <div class="hero-visual">
           {% if sayt.hero_rasm %}
             <img class="hero-image" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.fan_nomi }} — raqamli ta'lim resursi">
           {% else %}
-            {% include 'partials/hero_illustration.html' %}
+            <div class="hero-doc">
+              <div class="hero-doc-head">
+                <span class="hero-doc-seal" aria-hidden="true"><i class="bi bi-bank"></i></span>
+                <div>
+                  <div class="hero-doc-sub">Ishchi o'quv dasturi</div>
+                  <h2 class="hero-doc-title">Modul pasporti</h2>
+                </div>
+              </div>
+              <table class="passport">
+                <tbody>
+                  {% for q in pasport|slice:":5" %}
+                    <tr><th scope="row">{{ q.nomi }}</th><td>{{ q.qiymat }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
           {% endif %}
         </div>
       </div>
@@ -65,97 +69,64 @@
 
 
 {# ==================== 2. STATISTIKA ==================== #}
-<section class="section section--stats" aria-label="Resurs statistikasi">
+<section class="stats-band" aria-label="Resurs statistikasi">
   <div class="container">
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4">
-      <div class="col" data-animate="fade-up">
-        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#1E5EFF">
-          <span class="icon-box" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
-          <div>
-            <div class="stat-number" data-count="{{ mavzular_soni }}">{{ mavzular_soni }}</div>
-            <div class="stat-label">Mavzular</div>
-          </div>
-        </div>
+    <div class="stats-grid">
+      <div class="stat-item" data-animate="fade-up">
+        <i class="bi bi-journal-text" aria-hidden="true"></i>
+        <div class="stat-number" data-count="{{ mavzular_soni }}">{{ mavzular_soni }}</div>
+        <div class="stat-label">Mavzular</div>
       </div>
-      <div class="col" data-animate="fade-up" style="--delay:.1s">
-        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#10B981">
-          <span class="icon-box" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
-          <div>
-            <div class="stat-number" data-count="{{ video_soni }}">{{ video_soni }}</div>
-            <div class="stat-label">Video darslar</div>
-          </div>
-        </div>
+      <div class="stat-item" data-animate="fade-up" style="--delay:.05s">
+        <i class="bi bi-bullseye" aria-hidden="true"></i>
+        <div class="stat-number" data-count="{{ natija_soni }}">{{ natija_soni }}</div>
+        <div class="stat-label">O'qitish natijalari</div>
       </div>
-      <div class="col" data-animate="fade-up" style="--delay:.2s">
-        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#F59E0B">
-          <span class="icon-box" aria-hidden="true"><i class="bi bi-ui-checks"></i></span>
-          <div>
-            <div class="stat-number" data-count="{{ test_soni }}">{{ test_soni }}</div>
-            <div class="stat-label">Testlar</div>
-          </div>
-        </div>
+      <div class="stat-item" data-animate="fade-up" style="--delay:.1s">
+        <i class="bi bi-camera-video" aria-hidden="true"></i>
+        <div class="stat-number" data-count="{{ video_soni }}">{{ video_soni }}</div>
+        <div class="stat-label">Video materiallar</div>
       </div>
-      <div class="col" data-animate="fade-up" style="--delay:.3s">
-        <div class="rtr-card rtr-card--hover stat-card" style="--ic:#8B5CF6">
-          <span class="icon-box" aria-hidden="true"><i class="bi bi-book"></i></span>
-          <div>
-            <div class="stat-number" data-count="{{ atama_soni }}">{{ atama_soni }}</div>
-            <div class="stat-label">Atamalar</div>
-          </div>
-        </div>
+      <div class="stat-item" data-animate="fade-up" style="--delay:.15s">
+        <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+        <div class="stat-number" data-count="{{ test_soni }}">{{ test_soni }}</div>
+        <div class="stat-label">Testlar</div>
+      </div>
+      <div class="stat-item" data-animate="fade-up" style="--delay:.2s">
+        <i class="bi bi-book" aria-hidden="true"></i>
+        <div class="stat-number" data-count="{{ atama_soni }}">{{ atama_soni }}</div>
+        <div class="stat-label">Atamalar</div>
       </div>
     </div>
   </div>
 </section>
 
 
-{# ==================== 2a. FAN DASTURI BO'YICHA TAYYORLIK ==================== #}
+{# ==================== 3. DASTUR BO'YICHA TAYYORLIK ==================== #}
 <section class="section section--readiness" id="tayyorlik" aria-labelledby="tayyorlikTitle">
   <div class="container">
     <div class="rtr-card readiness-card" data-animate="fade-up">
       <div class="row g-4 align-items-center">
         <div class="col-lg-4">
-          <span class="section-kicker">Fan dasturi bo'yicha tayyorlik</span>
+          <span class="section-kicker">Dastur bo'yicha tayyorlik</span>
           <h2 class="readiness-title" id="tayyorlikTitle">
             <span data-count="{{ tayyorlik.tayyorlik_foizi }}">{{ tayyorlik.tayyorlik_foizi }}</span><span class="readiness-percent">%</span>
           </h2>
           <p class="readiness-sub mb-0">
-            {% if tayyorlik.jami %}
-              {{ tayyorlik.jami }} ta mavzudan {{ tayyorlik.tayyor }} tasi tayyor
-            {% else %}
-              Mavzular hali kiritilmagan
-            {% endif %}
+            {% if tayyorlik.jami %}{{ tayyorlik.jami }} ta mavzudan {{ tayyorlik.tayyor }} tasi tayyor{% else %}Mavzular hali kiritilmagan{% endif %}
           </p>
         </div>
-
         <div class="col-lg-8">
           <div class="progress-rtr" role="progressbar" aria-label="Tayyor mavzular ulushi"
                aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ tayyorlik.tayyorlik_foizi }}">
             <div class="progress-rtr-fill" style="--value:{{ tayyorlik.tayyorlik_foizi }}%"></div>
           </div>
-          <div class="progress-rtr-scale" aria-hidden="true">
-            <span>0%</span><span>50%</span><span>100%</span>
-          </div>
-
+          <div class="progress-rtr-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
           <ul class="readiness-stats">
-            <li>
-              <span class="readiness-dot" style="--ic:#10B981"></span>
-              Tayyor: <b>{{ tayyorlik.tayyor }}</b>
-            </li>
-            <li>
-              <span class="readiness-dot" style="--ic:#F59E0B"></span>
-              Qoralama: <b>{{ tayyorlik.qoralama }}</b>
-            </li>
-            <li>
-              <span class="readiness-dot" style="--ic:#1E5EFF"></span>
-              Materiallar to'liqligi: <b>{{ tayyorlik.umumiy_toliqlik }}%</b>
-            </li>
-            {% if tayyorlik.jami_soat %}
-              <li>
-                <span class="readiness-dot" style="--ic:#8B5CF6"></span>
-                Jami: <b>{{ tayyorlik.jami_soat }} soat</b>
-              </li>
-            {% endif %}
+            <li><span class="readiness-dot" style="--ic:var(--c-secondary)"></span> Tayyor: <b>{{ tayyorlik.tayyor }}</b></li>
+            <li><span class="readiness-dot" style="--ic:var(--c-accent)"></span> Qoralama: <b>{{ tayyorlik.qoralama }}</b></li>
+            <li><span class="readiness-dot" style="--ic:var(--c-primary)"></span> Materiallar to'liqligi: <b>{{ tayyorlik.umumiy_toliqlik }}%</b></li>
+            {% if tayyorlik.jami_soat %}<li><span class="readiness-dot" style="--ic:var(--c-muted)"></span> Mavzular hajmi: <b>{{ tayyorlik.jami_soat }} soat</b></li>{% endif %}
           </ul>
         </div>
       </div>
@@ -164,73 +135,41 @@
 </section>
 
 
-{# ==================== 3. RESURS HAQIDA ==================== #}
+{# ==================== 4. RESURS HAQIDA + MODUL PASPORTI ==================== #}
 <section class="section" id="haqida" aria-labelledby="haqidaTitle">
   <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-7" data-animate="fade-up">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6" data-animate="fade-up">
         <div class="section-head section-head--left mb-4">
           <span class="section-kicker">Resurs haqida</span>
-          <h2 class="section-title" id="haqidaTitle">Fanni o'rganish uchun barcha materiallar bir joyda</h2>
+          <h2 class="section-title" id="haqidaTitle">Natijaga yo'naltirilgan modulli ta'lim dasturi</h2>
         </div>
         <div class="about-text">
-          {% if sayt.tavsif %}{{ sayt.tavsif|linebreaks }}{% endif %}
+          {% if modul and modul.mazmuni %}{{ modul.mazmuni|linebreaks }}{% elif sayt.tavsif %}{{ sayt.tavsif|linebreaks }}{% endif %}
         </div>
         <ul class="about-highlights">
-          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Internetsiz ham ishlaydi — kompyuter yoki fleshkadan ochiladi.</span></li>
-          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Telefon, planshet va kompyuterda qulay ko'rinadi.</span></li>
-          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Nazariya, amaliyot va baholash bir tizimda.</span></li>
+          <li><i class="bi bi-check2-square" aria-hidden="true"></i><span>Har bir mavzu o'qitish natijasi va baholash indikatoriga bog'langan.</span></li>
+          <li><i class="bi bi-check2-square" aria-hidden="true"></i><span>Baholash kriteriyalari 2–5 ballik tizimda aniq belgilangan.</span></li>
+          <li><i class="bi bi-check2-square" aria-hidden="true"></i><span>Internetsiz ishlaydi — kompyuter yoki fleshkadan ochiladi.</span></li>
         </ul>
+        {% if modul and modul.usullar_royxati %}
+          <h3 class="h6 mt-4 mb-2 text-uppercase" style="letter-spacing:.1em;font-family:var(--font-body)">O'qitish usullari</h3>
+          <div class="d-flex flex-wrap gap-2">
+            {% for u in modul.usullar_royxati %}<span class="tag">{{ u }}</span>{% endfor %}
+          </div>
+        {% endif %}
       </div>
 
-      <div class="col-lg-5" data-animate="fade-left" style="--delay:.1s">
+      <div class="col-lg-6" data-animate="fade-left" style="--delay:.1s">
         <div class="rtr-card info-card">
-          <h3 class="info-card-title"><i class="bi bi-info-circle-fill text-primary" aria-hidden="true"></i> Asosiy ma'lumotlar</h3>
-          <ul class="info-list">
-            {% if sayt.talim_yonalishi %}
-              <li>
-                <span class="icon-box" style="--ic:#0EA5E9" aria-hidden="true"><i class="bi bi-signpost-split"></i></span>
-                <span><span class="info-label">Ta'lim yo'nalishi</span><span class="info-value">{{ sayt.talim_yonalishi }}</span></span>
-              </li>
-            {% endif %}
-            {% if sayt.mutaxassislik %}
-              <li>
-                <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-pc-display"></i></span>
-                <span><span class="info-label">Kasb / mutaxassislik</span><span class="info-value">{{ sayt.mutaxassislik }}</span></span>
-              </li>
-            {% endif %}
-            {% if sayt.kvalifikatsiya %}
-              <li>
-                <span class="icon-box" style="--ic:#EC4899" aria-hidden="true"><i class="bi bi-person-badge"></i></span>
-                <span><span class="info-label">Kvalifikatsiya</span><span class="info-value">{{ sayt.kvalifikatsiya }}</span></span>
-              </li>
-            {% endif %}
-            <li>
-              <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-journal-bookmark"></i></span>
-              <span><span class="info-label">Modul</span><span class="info-value">{{ sayt.modul }}</span></span>
-            </li>
-            <li>
-              <span class="icon-box" style="--ic:#F59E0B" aria-hidden="true"><i class="bi bi-clock-history"></i></span>
-              <span><span class="info-label">Modul hajmi</span><span class="info-value">{% if sayt.soat_hajmi %}{{ sayt.soat_hajmi }} akademik soat{% if sayt.kredit_matn %} / {{ sayt.kredit_matn }} kredit{% endif %}{% else %}—{% endif %}</span></span>
-            </li>
-            <li>
-              <span class="icon-box" style="--ic:#8B5CF6" aria-hidden="true"><i class="bi bi-tags"></i></span>
-              <span><span class="info-label">Fan turi · ta'lim darajasi</span><span class="info-value">{{ sayt.get_fan_turi_display }} · {{ sayt.get_talim_darajasi_display }}</span></span>
-            </li>
-            {% if sayt.prerekvizit or sayt.korekvizit %}
-              <li>
-                <span class="icon-box" style="--ic:#EF4444" aria-hidden="true"><i class="bi bi-diagram-2"></i></span>
-                <span>
-                  {% if sayt.prerekvizit %}<span class="info-label">Prerekvizit</span><span class="info-value">{{ sayt.prerekvizit }}</span>{% endif %}
-                  {% if sayt.korekvizit %}<span class="info-label{% if sayt.prerekvizit %} mt-2{% endif %}">Korekvizit</span><span class="info-value">{{ sayt.korekvizit }}</span>{% endif %}
-                </span>
-              </li>
-            {% endif %}
-            <li>
-              <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
-              <span><span class="info-label">O'quv yili</span><span class="info-value">{{ sayt.oquv_yili|default:"—" }}</span></span>
-            </li>
-          </ul>
+          <h3 class="info-card-title"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Modul pasporti</h3>
+          <table class="passport">
+            <tbody>
+              {% for q in pasport %}
+                <tr><th scope="row">{{ q.nomi }}</th><td>{{ q.qiymat }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -238,24 +177,117 @@
 </section>
 
 
-{# ==================== 4. RESURS TARKIBI ==================== #}
+{# ==================== 5. O'QUV YUKLAMASI ==================== #}
+<section class="section section--alt" id="yuklama" aria-labelledby="yuklamaTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">O'quv yuklamasi</span>
+      <h2 class="section-title" id="yuklamaTitle">Mashg'ulot turlari bo'yicha soatlar</h2>
+      <p class="section-lead">Modul pasportida belgilangan akademik soatlar taqsimoti.</p>
+    </div>
+
+    {% if yuklama.qismlar %}
+      <div class="rtr-card load-card" data-animate="fade-up">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-md-5">
+            <div class="donut">
+              <svg viewBox="0 0 120 120" role="img" aria-label="O'quv yuklamasi: jami {{ yuklama.jami }} soat">
+                <circle class="donut-track" cx="60" cy="60" r="48" pathLength="100"></circle>
+                {% for q in yuklama.qismlar %}
+                  <circle class="donut-seg" cx="60" cy="60" r="48" pathLength="100"
+                          stroke="{{ q.rang }}" stroke-dashoffset="{{ q.offset }}" style="--dash:{{ q.dash }}"></circle>
+                {% endfor %}
+              </svg>
+              <div class="donut-center">
+                <div class="donut-total" data-count="{{ yuklama.jami }}">{{ yuklama.jami }}</div>
+                <div class="donut-unit">akademik soat</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-7">
+            <table class="load-table">
+              <thead>
+                <tr><th scope="col">Mashg'ulot turi</th><th scope="col" class="num">Soat</th><th scope="col" class="num">Ulush</th></tr>
+              </thead>
+              <tbody>
+                {% for q in yuklama.qismlar %}
+                  <tr>
+                    <td>
+                      <span class="load-swatch" style="--sw:{{ q.rang }}"></span>{{ q.nomi }}
+                      <div class="load-bar"><span style="--w:{{ q.foiz }}%;--sw:{{ q.rang }}"></span></div>
+                    </td>
+                    <td class="num">{{ q.soat }}</td>
+                    <td class="num">{{ q.foiz }}%</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr><td>Jami</td><td class="num">{{ yuklama.jami }}</td><td class="num">100%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p class="empty-note" data-animate="fade-up">O'quv yuklamasi hali kiritilmagan. Ishchi dasturni import qiling: <code>python manage.py import_dastur</code></p>
+    {% endif %}
+  </div>
+</section>
+
+
+{# ==================== 6. O'QITISH NATIJALARI ==================== #}
+<section class="section" id="natijalar" aria-labelledby="natijalarTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">O'qitish natijalari</span>
+      <h2 class="section-title" id="natijalarTitle">Modulni o'zlashtirgan talaba</h2>
+      <p class="section-lead">Learning Outcomes — modul yakunida erishiladigan natijalar.</p>
+    </div>
+
+    {% if natijalar %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-lg-4 justify-content-center">
+        {% for n in natijalar %}
+          <div class="col" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
+            <a class="rtr-card rtr-card--hover outcome-card" href="{% url 'courses:natija' n.raqami %}">
+              <div class="outcome-head">
+                <span class="outcome-num">{{ n.raqami|stringformat:"02d" }}</span>
+                <span class="outcome-label">O'qitish natijasi</span>
+              </div>
+              <p class="outcome-text">{{ n.matni }}</p>
+              <div class="outcome-foot">
+                {% for i in n.indikatorlar.all %}<span class="outcome-code">{{ i.kodi }}</span>{% empty %}<span>Indikatorlar kiritilmagan</span>{% endfor %}
+                {% if n.mavzular_soni %}<span class="ms-auto">{{ n.mavzular_soni }} mavzu</span>{% endif %}
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-note" data-animate="fade-up">O'qitish natijalari hali kiritilmagan.</p>
+    {% endif %}
+  </div>
+</section>
+
+
+{# ==================== 7. RESURS TARKIBI ==================== #}
 <section class="section section--alt" id="tarkib" aria-labelledby="tarkibTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
       <span class="section-kicker">Resurs tarkibi</span>
-      <h2 class="section-title" id="tarkibTitle">7 ta asosiy bo'lim</h2>
-      <p class="section-lead">Raqamli ta'lim resursi quyidagi bo'limlardan tashkil topgan.</p>
+      <h2 class="section-title" id="tarkibTitle">Yetti asosiy bo'lim</h2>
+      <p class="section-lead">Raqamli ta'lim resursi ko'rik-tanlov talablariga muvofiq tuzilgan.</p>
     </div>
-
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3 g-lg-4 justify-content-center">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4 justify-content-center">
       {% for b in tarkib %}
-        <div class="col" data-animate="zoom" style="--delay:{% widthratio forloop.counter0 1 80 %}ms">
-          <a class="rtr-card rtr-card--hover feature-card" href="{{ b.url }}" style="--ic:{{ b.rang }}">
-            <span class="feature-num" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div class="col" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">
+          <a class="rtr-card rtr-card--hover feature-card" href="{{ b.url }}">
             <span class="icon-box" aria-hidden="true"><i class="bi {{ b.ikonka }}"></i></span>
-            <h3 class="feature-title">{{ b.nomi }}</h3>
-            <p class="feature-text">{{ b.izoh }}</p>
-            <span class="feature-more">Ko'rish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span>
+              <span class="feature-num">{{ forloop.counter|stringformat:"02d" }}</span>
+              <h3 class="feature-title">{{ b.nomi }}</h3>
+              <p class="feature-text">{{ b.izoh }}</p>
+              <span class="feature-more">Ko'rish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </span>
           </a>
         </div>
       {% endfor %}
@@ -264,35 +296,33 @@
 </section>
 
 
-{# ==================== 5. QANDAY FOYDALANISH ==================== #}
+{# ==================== 8. QANDAY FOYDALANISH ==================== #}
 <section class="section" id="foydalanish" aria-labelledby="foydalanishTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
-      <span class="section-kicker">Qanday foydalanish</span>
-      <h2 class="section-title" id="foydalanishTitle">Uch oddiy qadam</h2>
-      <p class="section-lead">Resursdan samarali foydalanish uchun quyidagi tartibga amal qiling.</p>
+      <span class="section-kicker">Foydalanish tartibi</span>
+      <h2 class="section-title" id="foydalanishTitle">Uch bosqichda o'qish</h2>
     </div>
-
     <ol class="steps">
       <li class="step" data-animate="fade-up">
         <span class="step-num" aria-hidden="true">1</span>
         <div>
-          <h3 class="step-title"><i class="bi bi-list-ol" aria-hidden="true"></i> Mavzuni tanlang</h3>
-          <p class="step-text">Mundarijadan o'rganmoqchi bo'lgan mavzuni toping.</p>
+          <h3 class="step-title">Mavzuni tanlang</h3>
+          <p class="step-text">Mundarijadan o'qitish natijasi bo'yicha kerakli mavzuni toping.</p>
         </div>
       </li>
-      <li class="step" data-animate="fade-up" style="--delay:.15s">
+      <li class="step" data-animate="fade-up" style="--delay:.1s">
         <span class="step-num" aria-hidden="true">2</span>
         <div>
-          <h3 class="step-title"><i class="bi bi-book" aria-hidden="true"></i> Materialni o'rganing</h3>
-          <p class="step-text">Matn, taqdimot, video va sxemalar bilan tanishing.</p>
+          <h3 class="step-title">Materialni o'rganing</h3>
+          <p class="step-text">Bayon, taqdimot, video va ko'rgazmali materiallar bilan tanishing.</p>
         </div>
       </li>
-      <li class="step" data-animate="fade-up" style="--delay:.3s">
+      <li class="step" data-animate="fade-up" style="--delay:.2s">
         <span class="step-num" aria-hidden="true">3</span>
         <div>
-          <h3 class="step-title"><i class="bi bi-patch-check" aria-hidden="true"></i> Testni topshiring</h3>
-          <p class="step-text">Bilimingizni test va topshiriqlar orqali tekshiring.</p>
+          <h3 class="step-title">Bilimingizni tekshiring</h3>
+          <p class="step-text">Test va topshiriqlarni baholash kriteriyalari asosida bajaring.</p>
         </div>
       </li>
     </ol>
@@ -300,14 +330,13 @@
 </section>
 
 
-{# ==================== 6. MUALLIF HAQIDA ==================== #}
+{# ==================== 9. MUALLIF ==================== #}
 <section class="section section--alt" id="muallif" aria-labelledby="muallifTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
-      <span class="section-kicker">Muallif haqida</span>
+      <span class="section-kicker">Muallif</span>
       <h2 class="section-title" id="muallifTitle">Resurs muallifi</h2>
     </div>
-
     <div class="row justify-content-center">
       <div class="col-xl-10" data-animate="fade-up">
         <article class="rtr-card author-card">
@@ -315,7 +344,7 @@
             <div class="col-md-auto text-center">
               <div class="avatar-wrap">
                 {% if sayt.muallif_rasmi %}
-                  <img class="avatar" src="{{ sayt.muallif_rasmi.url }}" alt="{{ sayt.muallif_fish }} rasmi" width="168" height="168">
+                  <img class="avatar" src="{{ sayt.muallif_rasmi.url }}" alt="{{ sayt.muallif_fish }} rasmi" width="160" height="160">
                 {% else %}
                   <div class="avatar avatar--fallback" role="img" aria-label="{{ sayt.muallif_fish }}">{{ sayt.muallif_bosh_harflari }}</div>
                 {% endif %}
@@ -325,14 +354,10 @@
               <h3 class="author-name">{{ sayt.muallif_fish }}</h3>
               {% if sayt.muallif_lavozimi %}<p class="author-role">{{ sayt.muallif_lavozimi }}</p>{% endif %}
               <div class="author-tags">
-                {% if sayt.muallif_tajribasi %}
-                  <span class="tag tag--amber"><i class="bi bi-briefcase" aria-hidden="true"></i> {{ sayt.muallif_tajribasi }} yillik tajriba</span>
-                {% endif %}
-                <span class="tag"><i class="bi bi-building" aria-hidden="true"></i> {{ sayt.muassasa_nomi }}</span>
+                {% if sayt.muallif_tajribasi %}<span class="tag tag--gold"><i class="bi bi-briefcase" aria-hidden="true"></i> {{ sayt.muallif_tajribasi }} yillik tajriba</span>{% endif %}
+                <span class="tag"><i class="bi bi-bank" aria-hidden="true"></i> {{ sayt.muassasa_nomi }}</span>
               </div>
-              {% if sayt.muallif_haqida %}
-                <div class="author-bio">{{ sayt.muallif_haqida|linebreaksbr }}</div>
-              {% endif %}
+              {% if sayt.muallif_haqida %}<div class="author-bio">{{ sayt.muallif_haqida|linebreaksbr }}</div>{% endif %}
             </div>
           </div>
         </article>
@@ -342,52 +367,46 @@
 </section>
 
 
-{# ==================== 7. TA'LIM MUASSASASI ==================== #}
+{# ==================== 10. TA'LIM MUASSASASI ==================== #}
 <section class="section" id="muassasa" aria-labelledby="muassasaTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
       <span class="section-kicker">Ta'lim muassasasi</span>
-      <h2 class="section-title" id="muassasaTitle">Biz bilan bog'laning</h2>
+      <h2 class="section-title" id="muassasaTitle">Aloqa ma'lumotlari</h2>
     </div>
-
     <div class="rtr-card inst-card" data-animate="fade-up">
       <div class="row g-4 g-lg-5 align-items-center">
         <div class="col-lg-5 text-center text-lg-start">
           {% if sayt.logotip %}
             <img class="inst-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_nomi }} logotipi" width="96" height="96">
           {% else %}
-            <span class="inst-logo inst-logo--fallback d-inline-grid" aria-hidden="true"><i class="bi bi-buildings-fill"></i></span>
+            <span class="inst-logo inst-logo--fallback d-inline-grid" aria-hidden="true"><i class="bi bi-bank"></i></span>
           {% endif %}
           <h3 class="inst-name">{{ sayt.muassasa_nomi }}</h3>
           {% if sayt.joylashuv %}
-            <p class="inst-location justify-content-center justify-content-lg-start">
-              <i class="bi bi-geo-alt-fill text-danger" aria-hidden="true"></i> {{ sayt.joylashuv }}
-            </p>
+            <p class="inst-location justify-content-center justify-content-lg-start"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {{ sayt.joylashuv }}</p>
           {% endif %}
           {% if sayt.xarita_havolasi %}
-            <a class="btn-rtr" href="{{ sayt.xarita_havolasi }}" target="_blank" rel="noopener">
-              <i class="bi bi-map" aria-hidden="true"></i> Xaritada ko'rish
-            </a>
+            <a class="btn-rtr" href="{{ sayt.xarita_havolasi }}" target="_blank" rel="noopener"><i class="bi bi-map" aria-hidden="true"></i> Xaritada ko'rish</a>
           {% endif %}
         </div>
-
         <div class="col-lg-7">
           <div class="row row-cols-1 row-cols-sm-2 g-3">
             <div class="col">
               <div class="contact-item{% if not sayt.manzil %} contact-item--empty{% endif %}">
-                <span class="icon-box" style="--ic:#EF4444" aria-hidden="true"><i class="bi bi-pin-map"></i></span>
+                <span class="icon-box" aria-hidden="true"><i class="bi bi-pin-map"></i></span>
                 <span><span class="info-label">Manzil</span><span class="info-value">{{ sayt.manzil|default:"Kiritilmagan" }}</span></span>
               </div>
             </div>
             <div class="col">
               {% if sayt.telefon %}
                 <a class="contact-item" href="tel:{{ sayt.telefon_havola }}">
-                  <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telephone"></i></span>
                   <span><span class="info-label">Telefon</span><span class="info-value">{{ sayt.telefon }}</span></span>
                 </a>
               {% else %}
                 <div class="contact-item contact-item--empty">
-                  <span class="icon-box" style="--ic:#10B981" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telephone"></i></span>
                   <span><span class="info-label">Telefon</span><span class="info-value">Kiritilmagan</span></span>
                 </div>
               {% endif %}
@@ -395,12 +414,12 @@
             <div class="col">
               {% if sayt.email %}
                 <a class="contact-item" href="mailto:{{ sayt.email }}">
-                  <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-envelope"></i></span>
                   <span><span class="info-label">Elektron pochta</span><span class="info-value">{{ sayt.email }}</span></span>
                 </a>
               {% else %}
                 <div class="contact-item contact-item--empty">
-                  <span class="icon-box" style="--ic:#1E5EFF" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-envelope"></i></span>
                   <span><span class="info-label">Elektron pochta</span><span class="info-value">Kiritilmagan</span></span>
                 </div>
               {% endif %}
@@ -408,12 +427,12 @@
             <div class="col">
               {% if sayt.telegram %}
                 <a class="contact-item" href="{{ sayt.telegram_havola }}" target="_blank" rel="noopener">
-                  <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-telegram"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telegram"></i></span>
                   <span><span class="info-label">Telegram</span><span class="info-value">{{ sayt.telegram_nomi }}</span></span>
                 </a>
               {% else %}
                 <div class="contact-item contact-item--empty">
-                  <span class="icon-box" style="--ic:#06B6D4" aria-hidden="true"><i class="bi bi-telegram"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telegram"></i></span>
                   <span><span class="info-label">Telegram</span><span class="info-value">Kiritilmagan</span></span>
                 </div>
               {% endif %}
@@ -421,7 +440,7 @@
             {% if sayt.veb_sayt %}
               <div class="col-12 w-100">
                 <a class="contact-item" href="{{ sayt.veb_sayt }}" target="_blank" rel="noopener">
-                  <span class="icon-box" style="--ic:#8B5CF6" aria-hidden="true"><i class="bi bi-globe2"></i></span>
+                  <span class="icon-box" aria-hidden="true"><i class="bi bi-globe2"></i></span>
                   <span><span class="info-label">Veb-sayt</span><span class="info-value">{{ sayt.veb_sayt }}</span></span>
                 </a>
               </div>

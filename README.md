@@ -9,7 +9,7 @@ ikonkalar va shriftlar loyiha ichida lokal saqlanadi, hech qanday CDN ishlatilma
 - **Mutaxassislik:** 30610403 — Kompyuter tarmoqlari va IT-servis (kvalifikatsiya: Kompyuter tarmoqlari va IT-servis)
 - **Muassasa:** Zomin tumani 1-son texnikumi, Jizzax viloyati
 - **Texnologiyalar:** Python 3.12, Django 5.2, Pillow, Bootstrap 5.3.3, Bootstrap Icons 1.11.3
-- **Holat:** 1-bosqich (loyiha karkasi va bosh sahifa) tayyor
+- **Holat:** 1-bosqich (karkas va bosh sahifa) va 2-bosqich (modulli ishchi dastur bazasi) tayyor
 
 ---
 
@@ -175,18 +175,31 @@ Yuklangan rasmlar `media/` papkasiga saqlanadi.
 
 ---
 
-## 5a. Mavzular va materiallar (2-bosqich)
+## 5a. Modulli ishchi dastur bazasi (2-bosqich)
+
+Natijaga yo'naltirilgan modulli ta'lim dasturi tuzilmasi:
+
+```
+Modul (yagona) → O'qitish natijasi (1..5) → Baholash indikatori (1.1, 1.2 ...)
+                                              ├── Baholash kriteriyasi (5 / 4 / 3 / 2 baho)
+                                              └── Mavzu → Material
+Imtihon talablari · Adabiyotlar
+```
 
 Admin panelda **"Fan dasturi: mavzular va materiallar"** bo'limi:
 
 | Model | Vazifasi |
 |---|---|
-| **Bo'limlar** | Mavzular guruhi (ixtiyoriy): "1-bo'lim. Kirish" |
-| **Mavzular** | Tartib raqami (unikal), nomi, slug (avtomatik), mashg'ulot turi, soat, maqsad, reja, bayon (rich text), nazorat savollari, holati |
-| **Materiallar** | Mavzuga biriktirilgan fayl yoki havola: taqdimot, texnologik xarita, video, audio, plakat va h.k. |
+| **Modul** | Pasport, soatlar, mazmun va usullar, tuzuvchilar (yagona yozuv) |
+| **O'qitish natijalari** | Ichida indikatorlar (inline); indikatorga bosib kriteriyalarga o'tiladi |
+| **Baholash indikatorlari** | Ichida 4 ta kriteriya qatori (baho 5/4/3/2 avtomatik qo'yiladi) |
+| **Mavzular** | Indikator, tartib, mashg'ulot turi, soat, maqsad, reja, bayon (rich text), nazorat savollari, holati |
+| **Materiallar** | Mavzuga biriktirilgan fayl yoki havola: taqdimot, texnologik xarita, video ... |
+| **Imtihon talablari, Adabiyotlar** | Modul bo'yicha umumiy ro'yxatlar |
 
-- **Mavzular ro'yxati:** tepada umumiy hisobot (jami, tayyor, umumiy to'liqlik %, materiallar);
-  to'liqlik belgisi: 🔴 <50%, 🟡 50–99%, 🟢 100%; tartib va holatni ro'yxatning o'zida o'zgartirish mumkin.
+- **Mavzular ro'yxati:** tepada hisobot (jami, tayyor, to'liqlik, materiallar) va turlar bo'yicha
+  soatlar Modul pasportiga mosligi — mos kelmasa **qizil ogohlantirish**;
+  to'liqlik belgisi: 🔴 <50%, 🟡 50–99%, 🟢 100%; holatni ro'yxatning o'zida o'zgartirish mumkin.
 - **Mavzu sahifasi:** materiallar pastda jadval ko'rinishida qo'shiladi; "Tarkibiy qismlar"
   ro'yxati 7 ta qismdan qaysilari borligini ko'rsatadi.
 - **To'liqlik 7 qismdan hisoblanadi:** bayon, taqdimot, texnologik xarita, video,
@@ -200,22 +213,75 @@ Admin panelda **"Fan dasturi: mavzular va materiallar"** bo'limi:
 ### Excel'dan import
 
 ```powershell
-python manage.py namuna_excel                                   # mavzular_namuna.xlsx yaratadi
-python manage.py import_mavzular mavzular_namuna.xlsx --quruq   # tekshirish (bazaga yozmaydi)
-python manage.py import_mavzular mavzular_namuna.xlsx           # import
+python manage.py dastur_shablon                                                   # data/dastur_shablon.xlsx (bo'sh shablon)
+python manage.py import_dastur data/kompyuter_tizimlari_dastur.xlsx --quruq       # tekshirish (bazaga yozmaydi)
+python manage.py import_dastur data/kompyuter_tizimlari_dastur.xlsx               # import
 ```
 
-Ustunlar: **№ | Mavzu nomi | Mashg'ulot turi | Soat | Bo'lim (ixtiyoriy)**.
-Mavzu № bo'yicha topiladi: bor bo'lsa yangilanadi, yo'q bo'lsa qo'shiladi. Terminalda
-qo'shilgan / yangilangan / o'zgarishsiz soni va xatolar (qator raqami bilan) chiqadi.
+| Varaq | Ustunlar |
+|---|---|
+| Modul | Maydon \| Qiymat (ro'yxatlar `;` bilan) |
+| Natijalar | № \| O'qitish natijasi |
+| Indikatorlar | Kod \| Natija № \| Baholash indikatori |
+| Mavzular | Tartib № \| Indikator kodi \| Mashg'ulot turi \| Mavzu nomi \| Soat |
+| Kriteriylar | Indikator kodi \| Baho \| Baholash kriteriyasi |
+| Imtihon talablari | Turi \| Talab |
+| Adabiyotlar | Turi \| Manba |
 
-> Namuna fayldagi 12 ta mavzu — **namuna**. Ularni haqiqiy o'quv dasturingiz bilan almashtiring.
+- Qayta ishga tushirilsa dublikat yaratmaydi: natija — raqam, indikator — kod, mavzu — tartib,
+  kriteriya — indikator + baho bo'yicha yangilanadi.
+- Mavzularning **bayoni, maqsadi, rejasi, materiallari va holatiga tegmaydi**.
+- Imtihon talablari va adabiyotlar fayldagi tartib bo'yicha yangilanadi; faylda yo'qlari o'chiriladi.
+- Hammasi bitta tranzaksiyada; oxirida varaqlar bo'yicha jadval va soatlar mosligi chiqadi.
+- **Indikator kodi ustunini Excel'da "Matn" formatida saqlang**, aks holda `1.10` → `1.1` bo'lib qoladi.
 
 ### Testlar
 
 ```powershell
 python manage.py test courses
 ```
+
+---
+
+## 5a-2. Talaba uchun o'quv sahifalari
+
+| Manzil | Ko'rinishi |
+|---|---|
+| `/dastur/` | "O'qishni boshlash" tugmasi shu yerga olib keladi: 5 ta o'qitish natijasi kartochkada (indikator kodlari, mavzular soni, nazariy / amaliy / mustaqil soatlar) |
+| `/dastur/natija/<raqam>/` | Natija: har bir baholash indikatori alohida blokda — nazariy, amaliy va mustaqil ta'lim mavzulari guruhlangan; baholash kriteriyalari (5/4/3/2) ochiladigan jadvalda; chapda natijalar menyusi |
+| `/mavzu/<slug>/` | Mavzu: maqsad, reja, bayon, nazorat savollari, materiallar; oldingi / keyingi mavzu |
+
+Haqiqiy ishchi dastur: `data/kompyuter_tizimlari_dastur.xlsx` (5 natija, 13 indikator, 48 mavzu,
+52 kriteriya; nazariy 26, amaliy 44, mustaqil 25 soat). Qayta import:
+`python manage.py import_dastur data/kompyuter_tizimlari_dastur.xlsx`.
+
+Mavzu bayoni saqlanganda server tomonida tozalanadi (`courses/sanitize.py`): skriptlar,
+`onclick` kabi atributlar va `javascript:` havolalar olib tashlanadi.
+
+---
+
+## 5b. Kirish va ro'yxatdan o'tish (talaba / o'qituvchi)
+
+| Manzil | Vazifasi |
+|---|---|
+| `/kirish/` | Rolni tanlab (Talaba / O'qituvchi) login va parol bilan kirish |
+| `/royxatdan-otish/` | Ro'yxatdan o'tish (`?rol=oqituvchi` — o'qituvchi tanlangan holda ochiladi) |
+| `/kabinet/` | Shaxsiy kabinet — rolga qarab talaba yoki o'qituvchi sahifasi |
+| `/kabinet/profil/` | Profilni tahrirlash |
+| `/kabinet/parol/` | Parolni almashtirish |
+| `/chiqish/` | Chiqish (faqat POST, header menyusidagi tugma) |
+
+- **Talaba:** familiya, ism, guruh va kurs majburiy; ro'yxatdan o'tgach darhol kabinetga kiradi.
+- **O'qituvchi:** hisob yaratiladi, lekin **administrator tasdiqlamaguncha** boshqaruv paneliga
+  kira olmaydi. Tasdiqlash: `/admin/` → *Profillar* → o'qituvchini belgilab → amal
+  **"Tanlangan o'qituvchilarni tasdiqlash"** (yoki "Tasdiqlangan" ustunini belgilab "Saqlash").
+- Tasdiqlangan o'qituvchi avtomatik **"O'qituvchilar"** guruhiga qo'shiladi: mavzular, materiallar,
+  natijalar, indikatorlar, kriteriyalar, imtihon talablari, adabiyotlar va modulni boshqara oladi;
+  foydalanuvchilar va sayt sozlamalariga ruxsat yo'q.
+- Noto'g'ri rol tanlansa (masalan talaba "O'qituvchi" bilan kirmoqchi bo'lsa) kirish rad etiladi.
+- `createsuperuser` bilan yaratilgan admin "O'qituvchi" rolida kiradi.
+- Parolni unutgan foydalanuvchi uchun (internetsiz rejimda pochta yo'q): administrator
+  `/admin/auth/user/` da parolni yangilaydi yoki `python manage.py changepassword <login>`.
 
 ---
 
@@ -258,7 +324,9 @@ Zomin-1-son-texnikumi/
 │       ├── 0001_boshlangich.py           # jadval
 │       └── 0002_boshlangich_malumot.py   # boshlang'ich ma'lumotlar
 ├── courses/                    # 2-bosqich: fan dasturi
-│   ├── models.py               # Bolim, Mavzu, Material
+│   ├── models.py               # Modul, OqitishNatijasi, BaholashIndikatori, BaholashKriteriyasi,
+│   │                           # Mavzu, Material, ImtihonTalabi, Adabiyot
+│   ├── dastur_excel.py         # Excel varaqlari va maydon nomlari
 │   ├── admin.py                # ro'yxat, inline, hisobot, rangli to'liqlik
 │   ├── widgets.py              # rich text muharrir
 │   ├── statistika.py           # tayyorlik hisoboti (admin + bosh sahifa)
@@ -266,8 +334,17 @@ Zomin-1-son-texnikumi/
 │   ├── utils.py                # o'zbekcha slug, fayl hajmi
 │   ├── tests.py
 │   ├── static/courses/admin/   # boy_matn.js, boy_matn.css
-│   └── management/commands/    # import_mavzular.py, namuna_excel.py
+│   └── management/commands/    # import_dastur.py, dastur_shablon.py
+├── data/                       # ishchi dastur Excel fayllari
+├── accounts/                   # kirish, ro'yxatdan o'tish, rollar
+│   ├── models.py               # Profil (rol: talaba / o'qituvchi)
+│   ├── forms.py                # RolliKirishForm, RoyxatForm, ProfilForm, ParolForm
+│   ├── views.py, urls.py       # kirish, chiqish, royxat, kabinet, profil, parol
+│   ├── permissions.py          # "O'qituvchilar" guruhi huquqlari, rol_kerak dekoratori
+│   ├── signals.py              # tasdiqlanganda is_staff + guruh
+│   └── tests.py
 ├── templates/
+│   ├── accounts/               # kirish, royxat, kabinet (talaba/o'qituvchi), profil, parol
 │   ├── admin/courses/mavzu/change_list.html   # admin hisobot bloki
 │   ├── base.html               # umumiy shablon
 │   ├── 404.html                # "Sahifa topilmadi"
@@ -344,16 +421,19 @@ Ranglar `static/css/style.css` dagi `:root` ichida CSS o'zgaruvchilari sifatida:
 
 | Nomi | Yorug' rejim | Qorong'i rejim |
 |---|---|---|
-| Asosiy (ko'k) | `#1E5EFF`, to'q `#1440B8` | `#1E5EFF` |
-| Ikkinchi (yashil) | `#10B981` | `#10B981` |
-| Urg'u (sariq) | `#F59E0B` | `#F59E0B` |
-| Fon | `#F7F9FC` | `#0B1220` |
+| Asosiy (akademik to'q ko'k) | `#0B2A4A`, to'q `#071C33` | `#8FB3E0` |
+| Urg'u (oltin) | `#B08D3C` | `#D4B062` |
+| Tasdiq (yashil) | `#1F6F5C` | `#4FB39A` |
+| Fon | `#F5F6F8` | `#0B1220` |
 | Kartochka | `#FFFFFF` | `#111A2E` |
-| Matn | `#0F172A` | `#E2E8F0` |
-| Ikkinchi matn | `#475569` | `#94A3B8` |
+| Matn | `#111827` | `#E2E8F0` |
+| Ikkinchi matn | `#4B5563` | `#A0AEC0` |
 
-- Burchaklar: kartochka 16px, tugma 12px. Soya: `0 10px 30px rgba(15,23,42,.08)`
-- Shriftlar: sarlavhalar **Montserrat 700**, matn **Inter 400/500**, 16–17px, satr oralig'i 1.6
+- Uslub: rasmiy akademik (universitet) — yuqori rasmiy qator, to'q ko'k hero, oltin chiziqlar,
+  jadval ko'rinishidagi pasport, yumshoq animatsiyalar
+- Burchaklar: kartochka 6px, tugma 4px; soyalar yengil, chegaralar aniq
+- Shriftlar: sarlavhalar **Source Serif 4 (600/700)**, matn **Inter 400–700**, 16–17px, satr oralig'i 1.6
+  (`static/vendor/fonts/source-serif/`, @fontsource/source-serif-4@5.1.0, latin + latin-ext)
 - Breakpoint'lar: 576 / 768 / 992 / 1200 px (mobile-first)
 - Yorug'/qorong'i rejim: header'dagi 🌙/☀ tugmasi, `[data-theme="dark"]`, tanlov
   `localStorage` (`rtr-theme` kaliti) da saqlanadi; birinchi kirishda tizim sozlamasi olinadi
@@ -366,7 +446,7 @@ Ranglar `static/css/style.css` dagi `:root` ichida CSS o'zgaruvchilari sifatida:
 | Skroll animatsiyasi | `data-animate="fade-up"`, `"fade-left"` yoki `"zoom"` atributi; kechikish: `style="--delay:.2s"` |
 | Hisoblagich (counter) | `<span data-count="25">25</span>` |
 | Kartochka hover | `.rtr-card .rtr-card--hover` klasslari, ikonka uchun `.icon-box` |
-| Blob'lar | `.hero-blobs` ichida `.blob--1/2/3` |
+| Progress va donut | `data-animate` ichidagi `.progress-rtr-fill`, `.donut-seg`, `.load-bar` ko'ringanda to'ladi |
 
 `prefers-reduced-motion: reduce` yoqilgan qurilmalarda barcha animatsiyalar o'chadi.
 
@@ -438,7 +518,7 @@ git push
 | № | Bosqich | Holat |
 |---|---|---|
 | 1 | Loyiha karkasi va bosh sahifa | ✅ Tayyor |
-| 2 | Fan, mavzular va materiallar bazasi (admin, Excel import) | ✅ Tayyor |
+| 2 | Modulli ishchi dastur bazasi (natijalar, indikatorlar, mavzular, Excel import) | ✅ Tayyor |
 | 3 | Taqdimot materiallari | ⏳ |
 | 4 | Ta'lim texnologiyalari | ⏳ |
 | 5 | Glossariy | ⏳ |

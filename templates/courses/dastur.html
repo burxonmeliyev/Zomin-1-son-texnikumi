@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}O'qitish natijalari — {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="Joylashuv" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
+        <li aria-current="page">O'quv dasturi</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</span>
+    <h1 class="page-title">O'qitish natijalari</h1>
+    <p class="page-lead">Modul {{ natijalar|length }} ta o'qitish natijasidan iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar hamda mustaqil ta'lim mavzulari joylashgan.</p>
+  </div>
+</section>
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    {% if natijalar %}
+      <div class="outcome-grid">
+        {% for n in natijalar %}
+          <div data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
+            <a class="rtr-card rtr-card--hover outcome-tile" href="{% url 'courses:natija' n.raqami %}">
+              <div class="outcome-tile-head">
+                <span class="outcome-tile-num">{{ n.raqami|stringformat:"02d" }}</span>
+                <span class="outcome-label">{{ n.raqami }}-o'qitish natijasi</span>
+              </div>
+              <p class="outcome-tile-text">{{ n.matni }}</p>
+              <div class="outcome-codes">
+                {% for i in n.indikatorlar.all %}<span class="outcome-code">{{ i.kodi }}</span>{% endfor %}
+              </div>
+              <dl class="outcome-stats">
+                <div><dt>Indikator</dt><dd>{{ n.ind_soni }}</dd></div>
+                <div><dt>Mavzu</dt><dd>{{ n.mavzu_soni }}</dd></div>
+                <div><dt>Nazariy</dt><dd>{{ n.nazariy_soat }} s</dd></div>
+                <div><dt>Amaliy</dt><dd>{{ n.amaliy_soat }} s</dd></div>
+                <div><dt>Mustaqil</dt><dd>{{ n.mustaqil_soat }} s</dd></div>
+              </dl>
+              <span class="outcome-tile-go">Natijaga o'tish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-note">O'qitish natijalari hali kiritilmagan. Administrator ishchi dasturni import qilishi kerak.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

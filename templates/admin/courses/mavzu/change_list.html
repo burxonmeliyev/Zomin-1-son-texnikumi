@@ -3,7 +3,7 @@
 {% block object-tools %}
   {{ block.super }}
   {% if hisobot %}
-    <div style="clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px">
+    <div style="clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 14px">
       <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline-color);background:var(--darkened-bg)">
         <div style="font-size:12px;color:var(--body-quiet-color);text-transform:uppercase;letter-spacing:.05em">Jami mavzular</div>
         <div style="font-size:26px;font-weight:700;color:var(--body-fg)">{{ hisobot.jami }}</div>
@@ -26,6 +26,30 @@
         <div style="font-size:26px;font-weight:700;color:var(--body-fg)">{{ hisobot.materiallar }}</div>
         <div style="font-size:12px;color:var(--body-quiet-color)">shundan video: {{ hisobot.videolar }}</div>
       </div>
+    </div>
+
+    {# Turlar bo'yicha soatlar: mavzulardagi va Modul pasportidagi #}
+    <div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;border:1px solid {% if hisobot.soatlar_mos %}var(--hairline-color){% else %}#FCA5A5{% endif %};background:{% if hisobot.soatlar_mos %}var(--darkened-bg){% else %}rgba(239,68,68,.08){% endif %}">
+      <div style="font-weight:700;margin-bottom:8px;color:{% if hisobot.soatlar_mos %}#047857{% else %}#B91C1C{% endif %}">
+        {% if not hisobot.soatlar %}
+          Soatlar: mavzular ham, Modul pasporti ham hali kiritilmagan.
+        {% elif hisobot.soatlar_mos %}
+          ✔ Mavzulardagi soatlar Modul pasportiga mos keladi
+        {% else %}
+          ⚠ Mavzulardagi soatlar Modul pasportidagi soatlarga mos kelmaydi
+        {% endif %}
+      </div>
+      {% if hisobot.soatlar %}
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          {% for q in hisobot.soatlar %}
+            <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;border:1px solid {% if q.mos %}var(--hairline-color){% else %}#EF4444{% endif %};background:var(--body-bg);color:{% if q.mos %}var(--body-fg){% else %}#B91C1C{% endif %}">
+              <span style="width:9px;height:9px;border-radius:50%;background:{{ q.rang }}"></span>
+              <b>{{ q.nomi }}:</b> {{ q.amalda }} / {{ q.rejada }} soat {% if q.mos %}✔{% else %}✗{% endif %}
+            </span>
+          {% endfor %}
+        </div>
+        <div style="margin-top:6px;font-size:12px;color:var(--body-quiet-color)">Format: mavzulardagi soat / Modul pasportidagi soat</div>
+      {% endif %}
     </div>
   {% endif %}
 {% endblock %}
