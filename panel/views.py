@@ -32,7 +32,8 @@ IMPORT_PAPKA = Path(tempfile.gettempdir()) / 'rtr_import'
 def _keyingi(request, standart):
     """?keyingi=... (faqat sayt ichidagi yo'l) yoki standart manzil."""
     url = request.POST.get('keyingi') or request.GET.get('keyingi') or ''
-    return url if url.startswith('/') and not url.startswith('//') else standart
+    from core.xavfsizlik import xavfsiz_yol
+    return xavfsiz_yol(request, url, standart)      # /\evil.com kabi aylanma yo'llar ham to'siladi
 
 
 def _modul_kerak(request):
