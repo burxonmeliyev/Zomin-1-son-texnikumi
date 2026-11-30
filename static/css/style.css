@@ -1606,3 +1606,28 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
   .hero-title { color: #000; background: none; -webkit-text-fill-color: #000; }
   .stats-band { margin-top: 0; }
 }
+/* ==========================================================================
+   Blog: kartochkalar, ro'yxat va post sahifasi
+   ========================================================================== */
+.blog-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding: 0; }
+.blog-card-media { display: block; aspect-ratio: 16 / 9; background: var(--c-bg-alt); overflow: hidden; border-bottom: 1px solid var(--c-border); }
+.blog-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out, ease); }
+.blog-card:hover .blog-card-media img { transform: scale(1.04); }
+.blog-card-placeholder { display: grid; place-items: center; height: 100%; font-size: 2.5rem; color: var(--c-primary); background: linear-gradient(135deg, var(--c-primary-soft), var(--c-accent-soft)); }
+.blog-card-body { display: flex; flex-direction: column; gap: .5rem; padding: 1.15rem 1.3rem 1.3rem; flex: 1; }
+.blog-card-title { font-size: 1.1rem; line-height: 1.35; margin: 0; }
+.blog-card-title a { color: var(--c-text); }
+.blog-card-title a:hover { color: var(--c-primary-text); }
+.blog-card-text { color: var(--c-muted); font-size: .925rem; margin: 0; flex: 1; }
+.blog-meta { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .8rem; color: var(--c-muted); }
+.blog-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+.blog-meta--head { margin-top: .75rem; color: var(--hero-muted, var(--c-muted)); font-size: .875rem; }
+.blog-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+.blog-search { position: relative; flex: 1 1 260px; max-width: 420px; }
+.blog-search .bi { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--c-muted); }
+.blog-search .form-control { padding-left: 2.4rem; }
+.blog-pager { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; color: var(--c-muted); }
+.blog-article { max-width: 780px; margin: 0 auto; }
+.blog-cover { width: 100%; max-height: 440px; object-fit: cover; border-radius: var(--r-card); border: 1px solid var(--c-border); margin-bottom: 1.75rem; }
+.blog-lead { font-size: 1.15rem; line-height: 1.65; color: var(--c-muted); border-left: 4px solid var(--c-accent); padding-left: 1rem; margin-bottom: 1.5rem; }
+.blog-related { max-width: 1100px; margin: 4rem auto 0; padding-top: 2.5rem; border-top: 1px solid var(--c-border); }

@@ -301,8 +301,33 @@
 </section>
 
 
+{# ==================== BLOG: SO'NGGI POSTLAR ==================== #}
+<section class="section" id="blog" aria-labelledby="blogTitle">
+  <div class="container">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">Blog</span>
+      <h2 class="section-title" id="blogTitle">Yangiliklar va maqolalar</h2>
+      <p class="section-lead">Muassasa hayoti va o'quv jarayonidagi so'nggi voqealar.</p>
+    </div>
+    {% if blog_postlar %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+        {% for post in blog_postlar %}
+          <div class="col" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">{% include 'core/_blog_karta.html' %}</div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-note" data-animate="fade-up">Hozircha blog postlari yo'q.</p>
+    {% endif %}
+    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" data-animate="fade-up">
+      {% if blog_postlar %}<a class="btn-rtr-outline" href="{% url 'core:blog' %}">Barcha postlar <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}
+      {% if blog_boshqaruv %}<a class="btn-rtr" href="{% url 'superadmin:kontent_yangi' 'blog' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi post</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+
 {# ==================== 8. QANDAY FOYDALANISH ==================== #}
-<section class="section" id="foydalanish" aria-labelledby="foydalanishTitle">
+<section class="section section--alt" id="foydalanish" aria-labelledby="foydalanishTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
       <span class="section-kicker">Foydalanish tartibi</span>
@@ -336,7 +361,7 @@
 
 
 {# ==================== 9. MUALLIF ==================== #}
-<section class="section section--alt" id="muallif" aria-labelledby="muallifTitle">
+<section class="section" id="muallif" aria-labelledby="muallifTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
       <span class="section-kicker">Muallif</span>
@@ -373,7 +398,7 @@
 
 
 {# ==================== 10. TA'LIM MUASSASASI ==================== #}
-<section class="section" id="muassasa" aria-labelledby="muassasaTitle">
+<section class="section section--alt" id="muassasa" aria-labelledby="muassasaTitle">
   <div class="container">
     <div class="section-head" data-animate="fade-up">
       <span class="section-kicker">Ta'lim muassasasi</span>
