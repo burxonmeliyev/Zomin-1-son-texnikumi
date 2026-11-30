@@ -29,7 +29,7 @@
     root.setAttribute('data-theme', theme);
     root.setAttribute('data-bs-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#050D1A' : '#0B2A4A');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#0F1B3D');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       var label = theme === 'dark' ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish";
       btn.setAttribute('aria-label', label);

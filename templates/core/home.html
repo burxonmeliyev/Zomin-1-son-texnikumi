@@ -4,16 +4,11 @@
 
 {# ==================== 1. HERO ==================== #}
 <section class="hero" id="bosh" aria-labelledby="heroTitle">
-  {# Akademik muhr — dekorativ, sekin aylanadi #}
-  <svg class="hero-seal" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-    <defs><path id="sealPath" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"></path></defs>
-    <circle class="ring" cx="200" cy="200" r="190" stroke-width="2"></circle>
-    <circle class="ring" cx="200" cy="200" r="182" stroke-width="1"></circle>
-    <circle class="ring" cx="200" cy="200" r="128" stroke-width="1.5"></circle>
-    <circle class="ring" cx="200" cy="200" r="120" stroke-width="1" stroke-dasharray="2 7"></circle>
-    <text><textPath href="#sealPath" textLength="930" lengthAdjust="spacing">{{ sayt.muassasa_nomi|upper }} · RAQAMLI TA'LIM RESURSI ·</textPath></text>
-    <path class="ring" stroke-width="1.5" d="M200 150 l14 36 38 2 -30 24 10 37 -32 -21 -32 21 10 -37 -30 -24 38 -2z"></path>
-  </svg>
+  {# Dekorativ fon: to'r va sekin suzuvchi rangli nurlar #}
+  <div class="hero-bg" aria-hidden="true">
+    <span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span>
+    <div class="hero-grid"></div>
+  </div>
   <div class="container">
     <div class="row align-items-center gy-5 gx-lg-5">
       <div class="col-lg-7 hero-anim">
