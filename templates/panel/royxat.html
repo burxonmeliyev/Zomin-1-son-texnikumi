@@ -22,7 +22,7 @@
         <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
         {% if obj %}
           <a class="btn-rtr-outline" href="{% url 'panel:royxat' tur %}">Bekor qilish</a>
-          <button type="submit" name="ochirish" class="btn-danger-rtr ms-sm-auto" formnovalidate onclick="return window.confirm('O\'chirilsinmi?');"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</button>
+          <button type="submit" name="ochirish" class="btn-danger-rtr ms-sm-auto" formnovalidate data-tasdiq="O'chirilsinmi?"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</button>
         {% endif %}
       </div>
     </form>

@@ -63,7 +63,7 @@
                 <span class="min-w-0"><b>{{ m.sarlavha }}</b><small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small></span>
               </a>
               <a class="icon-btn icon-btn--sm" href="?tahrir=material-{{ m.pk }}#forma" title="Tahrirlash" aria-label="«{{ m.sarlavha }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-              <form method="post" onsubmit="return window.confirm('«{{ m.sarlavha|escapejs }}» o\'chirilsinmi?');">
+              <form method="post" data-tasdiq="«{{ m.sarlavha }}» o'chirilsinmi?">
                 {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="material-{{ m.pk }}">
                 <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ m.sarlavha }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
               </form>
@@ -158,7 +158,7 @@
                 <span class="min-w-0"><b>{{ a.atama }}{% if a.inglizcha %} <span class="text-muted-rtr fw-normal">({{ a.inglizcha }})</span>{% endif %}{% if a.havola %} <i class="bi bi-link-45deg text-gold" title="Havola bor" aria-label="Havola bor"></i>{% endif %}</b><small>{{ a.tarifi|truncatechars:160 }}</small></span>
               </div>
               <a class="icon-btn icon-btn--sm" href="?tahrir=atama-{{ a.pk }}#atama-forma" title="Tahrirlash" aria-label="«{{ a.atama }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-              <form method="post" onsubmit="return window.confirm('Atama o\'chirilsinmi?');">
+              <form method="post" data-tasdiq="Atama o'chirilsinmi?">
                 {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="atama-{{ a.pk }}">
                 <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ a.atama }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
               </form>
@@ -212,7 +212,7 @@
                 <span class="min-w-0"><b>{{ x.sarlavha }}{% if x.havola %} <i class="bi bi-link-45deg text-gold" title="Havola bor" aria-label="Havola bor"></i>{% endif %}</b><small>{{ x.get_turi_display }}{% if x.ball %} · {{ x.ball }} ball{% endif %} · {{ x.topshiriq|truncatechars:90 }}</small></span>
               </div>
               <a class="icon-btn icon-btn--sm" href="?tahrir=mashq-{{ x.pk }}#mashq-forma" title="Tahrirlash" aria-label="«{{ x.sarlavha }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-              <form method="post" onsubmit="return window.confirm('O\'chirilsinmi?');">
+              <form method="post" data-tasdiq="O'chirilsinmi?">
                 {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="mashq-{{ x.pk }}">
                 <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ x.sarlavha }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
               </form>
@@ -265,7 +265,7 @@
 {% endblock %}
 
 {% block panel_js %}
-<script>
+<script nonce="{{ request.csp_nonce }}">
 (function () {
   var sel = document.querySelector('[data-mavzu-tanlash]');
   if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });

@@ -25,7 +25,7 @@
     <div class="row g-2 align-items-end">
       <div class="col-sm-5">
         <label class="form-label" for="f-turi">{% translate "Turi" %}</label>
-        <select class="form-select" id="f-turi" name="turi" onchange="this.form.submit()">
+        <select class="form-select" id="f-turi" name="turi" data-avto-yubor>
           <option value="">{% translate "Barchasi" %}</option>
           {% for v, l in turlar %}<option value="{{ v }}" {% if f.turi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
         </select>

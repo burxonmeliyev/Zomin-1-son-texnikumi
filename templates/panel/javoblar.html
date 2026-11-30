@@ -18,7 +18,7 @@
     <div class="row g-2 align-items-end">
       <div class="col-sm-4">
         <label class="form-label" for="f-guruh">Guruh</label>
-        <select class="form-select" id="f-guruh" name="guruh" onchange="this.form.submit()">
+        <select class="form-select" id="f-guruh" name="guruh" data-avto-yubor>
           <option value="">Barcha guruhlar</option>
           {% for g in guruhlar %}<option value="{{ g }}" {% if f.guruh == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
         </select>

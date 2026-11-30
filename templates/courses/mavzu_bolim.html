@@ -210,7 +210,7 @@
 
 {% block extra_js %}
 {% if bolim.slug == 'baholash' and not talaba_rejimi %}
-<script>
+<script nonce="{{ request.csp_nonce }}">
 document.querySelectorAll('[data-test]').forEach(function (box) {
   var btn = box.querySelector('[data-test-tekshir]'), out = box.querySelector('[data-test-natija]');
   btn.addEventListener('click', function () {
@@ -226,7 +226,7 @@ document.querySelectorAll('[data-test]').forEach(function (box) {
 </script>
 {% endif %}
 {% if bolim.slug == 'glossariy' %}
-<script>
+<script nonce="{{ request.csp_nonce }}">
 (function () {
   var q = document.querySelector('[data-glos-qidiruv]');
   if (!q) return;

@@ -70,7 +70,7 @@
 
 {% block panel_js %}
 {{ kodlar|json_script:"kodlar-data" }}
-<script>
+<script nonce="{{ request.csp_nonce }}">
   /* Natija tanlanganda yangi indikator uchun keyingi kodni taklif qilish */
   (function () {
     var kodlar = JSON.parse(document.getElementById('kodlar-data').textContent);

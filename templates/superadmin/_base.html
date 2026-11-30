@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0F1B3D">
   <title>{% block title %}{% block sahifa_nomi %}Boshqaruv{% endblock %} — Super admin · {{ sayt.muassasa_qisqa_nomi }}{% endblock %}</title>
   {% if sayt.logotip %}<link rel="icon" href="{{ sayt.logotip.url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">{% endif %}
-  <script>
+  <script nonce="{{ request.csp_nonce }}">
     (function () {
       var d = document.documentElement, t = null;
       d.classList.add('js');

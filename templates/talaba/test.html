@@ -56,7 +56,7 @@
 
 {% block extra_js %}
   {{ block.super }}
-  <script>
+  <script nonce="{{ request.csp_nonce }}">
   (function () {
     var form = document.querySelector('[data-tl-test]');
     if (!form) return;

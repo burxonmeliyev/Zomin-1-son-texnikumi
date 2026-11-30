@@ -24,7 +24,7 @@
   {% endwith %}
   <meta property="og:locale" content="{% if LANGUAGE_CODE == 'ru' %}ru_RU{% elif LANGUAGE_CODE == 'en' %}en_US{% else %}uz_UZ{% endif %}">
   {% with sayt_url=request.scheme|add:"://"|add:request.get_host|add:"/" %}
-  <script type="application/ld+json">
+  <script type="application/ld+json" nonce="{{ request.csp_nonce }}">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -49,7 +49,7 @@
   {% endif %}
 
   {# Mavzuni sahifa chizilishidan OLDIN qo'llash (miltillash bo'lmasligi uchun) #}
-  <script>
+  <script nonce="{{ request.csp_nonce }}">
     (function () {
       var d = document.documentElement, t = null;
       d.classList.add('js');

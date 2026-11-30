@@ -4,7 +4,7 @@
       <div class="flash flash--{{ m.tags|default:'info' }}">
         <i class="bi {% if m.level_tag == 'success' %}bi-check-circle{% elif m.level_tag == 'warning' %}bi-exclamation-triangle{% elif m.level_tag == 'danger' %}bi-x-octagon{% else %}bi-info-circle{% endif %}" aria-hidden="true"></i>
         <span>{{ m }}</span>
-        <button type="button" class="flash-close" aria-label="{% translate "Yopish" %}" onclick="this.parentElement.remove()">
+        <button type="button" class="flash-close" aria-label="{% translate "Yopish" %}" data-flash-yopish>
           <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>
       </div>

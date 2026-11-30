@@ -18,14 +18,14 @@
     <div class="row g-2 align-items-end">
       <div class="col-sm-4 col-xl-3">
         <label class="form-label" for="f-natija">Natija</label>
-        <select class="form-select" id="f-natija" name="natija" onchange="this.form.submit()">
+        <select class="form-select" id="f-natija" name="natija" data-avto-yubor>
           <option value="">Barchasi</option>
           {% for n in natijalar %}<option value="{{ n.raqami }}" {% if f.natija == n.raqami|stringformat:"s" %}selected{% endif %}>{{ n.raqami }}-natija</option>{% endfor %}
         </select>
       </div>
       <div class="col-sm-4 col-xl-3">
         <label class="form-label" for="f-turi">Mashg'ulot turi</label>
-        <select class="form-select" id="f-turi" name="turi" onchange="this.form.submit()">
+        <select class="form-select" id="f-turi" name="turi" data-avto-yubor>
           <option value="">Barchasi</option>
           {% for v, l in turlar %}<option value="{{ v }}" {% if f.turi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
         </select>
