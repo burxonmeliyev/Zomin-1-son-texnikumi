@@ -280,7 +280,9 @@ LOGGING = {
 import sys  # noqa: E402
 
 if len(sys.argv) > 1 and sys.argv[1] == 'test':
-    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
+    # Dummy: barcha testlar bitta IP dan — cheklov boshqa testlarga ta'sir qilmasin.
+    # Cheklovning o'zi core/tests_xavfsizlik.py da LocMem kesh bilan tekshiriladi.
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.dummy.DummyCache'}}
     LOGGING['loggers']['xavfsizlik']['handlers'] = []
     LOGGING['loggers']['django.security']['handlers'] = []
     LOGGING['loggers']['django.request']['handlers'] = []
