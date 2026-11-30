@@ -53,8 +53,8 @@
           <h3 class="tl-task-title">{{ x.sarlavha }}</h3>
           <p class="tl-task-text">{{ x.topshiriq|truncatewords:22 }}</p>
           <div class="tl-task-foot">
-            <span><i class="bi bi-journal-text" aria-hidden="true"></i> {{ x.mavzu.tartib }}-mavzu</span>
-            {% if x.ball %}<span><i class="bi bi-star" aria-hidden="true"></i> {% if x.javob.ball is not None %}{{ x.javob.ball }}/{% endif %}{{ x.ball }} ball</span>{% endif %}
+            <span><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=x.mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</span>
+            {% if x.ball %}<span><i class="bi bi-star" aria-hidden="true"></i> {% if x.javob.ball is not None %}{{ x.javob.ball }}/{% endif %}{% blocktranslate with n=x.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
             <span class="ms-auto tl-task-go">{% if x.holat == 'bajarilmagan' %}Bajarish{% elif x.holat == 'qaytarilgan' %}Tuzatish{% else %}Ko'rish{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>

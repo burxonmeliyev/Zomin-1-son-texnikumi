@@ -1737,3 +1737,58 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
   .team-track, .team-card, .team-body > * { transition-duration: .01ms; }
 }
 .sa-thumb { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; }
+
+/* ==========================================================================
+   Til tanlagich (navbar va telefon menyusi)
+   ========================================================================== */
+.lang-btn {
+  display: inline-flex; align-items: center; gap: .4rem; height: 44px; padding: 0 .7rem 0 .75rem;
+  border: 1px solid var(--c-border); border-radius: var(--r-btn); background: var(--c-card); color: var(--c-text);
+  font-weight: 700; font-size: .8rem; letter-spacing: .06em; cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.lang-btn .bi-globe2 { font-size: 1.05rem; color: var(--c-primary-text); transition: transform .5s var(--ease-out, ease); }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--c-primary); color: var(--c-primary-text); }
+.lang-btn:hover .bi-globe2, .lang-btn[aria-expanded="true"] .bi-globe2 { transform: rotate(-20deg); }
+.lang-btn.dropdown-toggle::after { margin-left: .1rem; border-top-width: .28em; opacity: .55; transition: transform .2s var(--ease); }
+.lang-btn[aria-expanded="true"].dropdown-toggle::after { transform: rotate(180deg); }
+.lang-btn-code { min-width: 1.5em; text-align: center; }
+
+.lang-menu {
+  min-width: 220px; padding: .45rem; margin-top: .45rem !important;
+  border: 1px solid var(--c-border); border-top: 3px solid var(--c-accent); border-radius: var(--r-card);
+  background: var(--c-card); box-shadow: var(--shadow-lg);
+}
+.lang-menu.show { animation: lang-in .18s var(--ease-out, ease); }
+@keyframes lang-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.lang-menu-title { padding: .35rem .7rem .5rem; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); }
+.lang-item {
+  display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 44px; padding: .45rem .7rem;
+  border: 0; border-radius: var(--r-btn); background: transparent; color: var(--c-text); font-size: .925rem; text-align: left;
+}
+.lang-item:hover, .lang-item:focus-visible { background: var(--c-primary-soft); color: var(--c-text); }
+.lang-item.is-active { background: var(--c-primary-soft); font-weight: 600; }
+.lang-item-name { flex: 1; }
+.lang-check { color: var(--c-primary-text); opacity: 0; font-size: 1.1rem; }
+.lang-item.is-active .lang-check { opacity: 1; }
+.lang-badge {
+  display: grid; place-items: center; width: 32px; height: 24px; border-radius: 6px;
+  font-size: .68rem; font-weight: 800; letter-spacing: .05em; color: #fff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15);
+}
+/* Bayroq ranglaridan ilhomlangan belgilar */
+.lang-badge--uz { background: linear-gradient(180deg, #0099B5 0 33%, #fff 33% 36%, #CE1126 36% 40%, #fff 40% 60%, #CE1126 60% 64%, #fff 64% 67%, #1EB53A 67%); color: #0F172A; text-shadow: 0 0 3px #fff, 0 0 2px #fff; }
+.lang-badge--ru { background: linear-gradient(180deg, #fff 0 33%, #0039A6 33% 66%, #D52B1E 66%); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+.lang-badge--en { background: linear-gradient(135deg, #012169 0 40%, #C8102E 40% 60%, #012169 60%); }
+
+.lang-segment { display: flex; gap: .3rem; padding: .3rem; border: 1px solid var(--c-border); border-radius: calc(var(--r-btn) + 4px); background: var(--c-bg-alt); }
+.lang-segment-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: .05rem; padding: .5rem .25rem;
+  border: 0; border-radius: var(--r-btn); background: transparent; color: var(--c-muted); cursor: pointer;
+  transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.lang-segment-btn .lang-code { font-weight: 800; font-size: .85rem; letter-spacing: .06em; }
+.lang-segment-btn .lang-name { font-size: .72rem; }
+.lang-segment-btn:hover { color: var(--c-text); }
+.lang-segment-btn.is-active { background: var(--c-card); color: var(--c-primary-text); box-shadow: 0 2px 8px rgba(15, 23, 42, .1); }
+@media (prefers-reduced-motion: reduce) { .lang-menu.show { animation: none; } .lang-btn .bi-globe2 { transition: none; } }

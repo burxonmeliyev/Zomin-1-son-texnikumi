@@ -5,16 +5,16 @@
       <ol>
         <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
         <li><a href="{% url 'courses:dastur' %}">O'qitish natijalari</a></li>
-        {% if ind %}<li><a href="{% url 'courses:natija' ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">{{ ind.natija.raqami }}-natija · {{ ind.kodi }}</a></li>{% endif %}
+        {% if ind %}<li><a href="{% url 'courses:natija' ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">{% blocktranslate with n=ind.natija.raqami %}{{ n }}-natija{% endblocktranslate %} · {{ ind.kodi }}</a></li>{% endif %}
         {% if bolim %}
-          <li><a href="{{ mavzu.get_absolute_url }}">{{ mavzu.tartib }}-mavzu</a></li>
+          <li><a href="{{ mavzu.get_absolute_url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a></li>
           <li aria-current="page">{{ bolim.nomi }}</li>
         {% else %}
-          <li aria-current="page">{{ mavzu.tartib }}-mavzu</li>
+          <li aria-current="page">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</li>
         {% endif %}
       </ol>
     </nav>
-    <span class="eyebrow">{{ mavzu.tartib }}-mavzu · {{ mavzu.get_mashgulot_turi_display }}{% if bolim %} · {{ bolim.raqam }}-bo'lim{% endif %}</span>
+    <span class="eyebrow">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %} · {{ mavzu.get_mashgulot_turi_display }}{% if bolim %} · {% blocktranslate with n=bolim.raqam %}{{ n }}-bo'lim{% endblocktranslate %}{% endif %}</span>
     <h1 class="page-title page-title--md">{% if bolim %}{{ bolim.nomi }}{% else %}{{ mavzu.nomi }}{% endif %}</h1>
     {% if bolim %}<p class="page-lead mb-0">{{ mavzu.nomi }}</p>{% endif %}
     <ul class="page-facts">

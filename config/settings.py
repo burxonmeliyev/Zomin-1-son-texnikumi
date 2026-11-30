@@ -66,6 +66,7 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
                 'django.template.context_processors.media',
                 'django.template.context_processors.static',
                 'django.contrib.auth.context_processors.auth',
@@ -104,6 +105,17 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # --- Til va vaqt ------------------------------------------------------------
 LANGUAGE_CODE = 'uz'
+
+# Sayt tillari: navbardagi til tanlagich (tanlov cookie'da saqlanadi).
+# Tarjimalar: locale/<til>/LC_MESSAGES/django.po -> `python manage.py tarjima_kompilyatsiya`
+LANGUAGES = [
+    ('uz', "O'zbekcha"),
+    ('ru', 'Русский'),
+    ('en', 'English'),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+LANGUAGE_COOKIE_NAME = 'til'
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 
 TIME_ZONE = 'Asia/Tashkent'
 

@@ -7,7 +7,7 @@
   <nav aria-label="Joylashuv" class="crumbs mb-2">
     <ol>
       <li><a href="{% url 'talaba:topshiriqlar' %}">Topshiriqlar</a></li>
-      <li><a href="{{ mavzu.get_absolute_url }}">{{ mavzu.tartib }}-mavzu</a></li>
+      <li><a href="{{ mavzu.get_absolute_url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a></li>
       <li aria-current="page">{{ mashq.sarlavha|truncatewords:6 }}</li>
     </ol>
   </nav>
@@ -16,9 +16,9 @@
   <article class="rtr-card panel mashq mashq--{{ mashq.turi }} mb-4">
     <div class="panel-head">
       <h2 class="panel-title"><span class="mashq-tur">{{ mashq.get_turi_display }}</span> {{ mashq.sarlavha }}</h2>
-      {% if mashq.ball %}<span class="bolim-badge">{{ mashq.ball }} ball</span>{% endif %}
+      {% if mashq.ball %}<span class="bolim-badge">{% blocktranslate with n=mashq.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
     </div>
-    <p class="text-muted-rtr small mb-3"><i class="bi bi-journal-text" aria-hidden="true"></i> <a href="{{ mavzu.get_absolute_url }}">{{ mavzu.tartib }}-mavzu. {{ mavzu.nomi }}</a>{% if mavzu.indikator %} · <span class="outcome-code">{{ mavzu.indikator.kodi }}</span>{% endif %}</p>
+    <p class="text-muted-rtr small mb-3"><i class="bi bi-journal-text" aria-hidden="true"></i> <a href="{{ mavzu.get_absolute_url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}. {{ mavzu.nomi }}</a>{% if mavzu.indikator %} · <span class="outcome-code">{{ mavzu.indikator.kodi }}</span>{% endif %}</p>
     <p class="mb-3">{{ mashq.topshiriq|linebreaksbr }}</p>
     {% if mashq.qadamlar %}
       <h3 class="mashq-sub">Bajarish tartibi</h3>
@@ -36,7 +36,7 @@
     {% endif %}
     {% if kriteriyalar %}
       <details class="criteria mt-3">
-        <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> Baholash kriteriyalari ({{ mavzu.indikator.kodi }})</summary>
+        <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% blocktranslate with n=mavzu.indikator.kodi %}Baholash kriteriyalari ({{ n }}){% endblocktranslate %}</summary>
         <table class="criteria-table">
           <thead><tr><th scope="col">Baho</th><th scope="col">Kriteriya</th></tr></thead>
           <tbody>{% for k in kriteriyalar %}<tr><td><span class="grade grade--{{ k.baho }}">{{ k.get_baho_display }}</span></td><td>{{ k.tavsifi }}</td></tr>{% endfor %}</tbody>

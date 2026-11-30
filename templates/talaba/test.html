@@ -1,18 +1,18 @@
 {% extends 'accounts/_kabinet_layout.html' %}
 
-{% block title %}{{ mavzu.tartib }}-mavzu testi — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block title %}{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu testi{% endblocktranslate %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 {% block kicker %}Talaba kabineti · Test{% endblock %}
 
 {% block cabinet %}
   <nav aria-label="Joylashuv" class="crumbs mb-2">
     <ol>
       <li><a href="{% url 'talaba:testlar' %}">Testlar</a></li>
-      <li aria-current="page">{{ mavzu.tartib }}-mavzu</li>
+      <li aria-current="page">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</li>
     </ol>
   </nav>
   <div class="tl-page-head">
     <div class="min-w-0">
-      <h2 class="tl-page-title">{{ mavzu.tartib }}-mavzu testi</h2>
+      <h2 class="tl-page-title">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu testi{% endblocktranslate %}</h2>
       <p class="text-muted-rtr mb-0">{{ mavzu.nomi }}</p>
     </div>
     <ul class="tl-facts">
@@ -29,7 +29,7 @@
         <legend class="tl-q-head">
           <span class="tl-q-num">{{ forloop.counter }}</span>
           <span class="tl-q-title">{{ s.sarlavha }}</span>
-          {% if s.ball %}<span class="bolim-badge ms-auto">{{ s.ball }} ball</span>{% endif %}
+          {% if s.ball %}<span class="bolim-badge ms-auto">{% blocktranslate with n=s.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
         </legend>
         {% if s.topshiriq %}<p class="mb-3">{{ s.topshiriq|linebreaksbr }}</p>{% endif %}
         <div class="test-variantlar">

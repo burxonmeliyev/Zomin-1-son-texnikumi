@@ -41,14 +41,14 @@
 
         <ul class="hero-meta" style="--d:5">
           <li><i class="bi bi-person-badge" aria-hidden="true"></i> {{ sayt.muallif_fish }}</li>
-          {% if sayt.oquv_yili %}<li><i class="bi bi-calendar3" aria-hidden="true"></i> {{ sayt.oquv_yili }} o'quv yili</li>{% endif %}
+          {% if sayt.oquv_yili %}<li><i class="bi bi-calendar3" aria-hidden="true"></i> {% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</li>{% endif %}
         </ul>
       </div>
 
       <div class="col-lg-5">
         <div class="hero-visual">
           {% if sayt.hero_rasm %}
-            <img class="hero-image" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.fan_nomi }} — raqamli ta'lim resursi">
+            <img class="hero-image" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.fan_nomi }} — {% translate "raqamli ta'lim resursi" %}">
           {% else %}
             <div class="hero-doc">
               <div class="hero-doc-head">
@@ -179,7 +179,7 @@
             <span data-count="{{ tayyorlik.tayyorlik_foizi }}">{{ tayyorlik.tayyorlik_foizi }}</span><span class="readiness-percent">%</span>
           </h2>
           <p class="readiness-sub mb-0">
-            {% if tayyorlik.jami %}{{ tayyorlik.jami }} ta mavzudan {{ tayyorlik.tayyor }} tasi tayyor{% else %}Mavzular hali kiritilmagan{% endif %}
+            {% if tayyorlik.jami %}{% blocktranslate with jami=tayyorlik.jami tayyor=tayyorlik.tayyor %}{{ jami }} ta mavzudan {{ tayyor }} tasi tayyor{% endblocktranslate %}{% else %}Mavzular hali kiritilmagan{% endif %}
           </p>
         </div>
         <div class="col-lg-8">
@@ -192,7 +192,7 @@
             <li><span class="readiness-dot" style="--ic:var(--c-secondary)"></span> Tayyor: <b>{{ tayyorlik.tayyor }}</b></li>
             <li><span class="readiness-dot" style="--ic:var(--c-accent)"></span> Qoralama: <b>{{ tayyorlik.qoralama }}</b></li>
             <li><span class="readiness-dot" style="--ic:var(--c-primary)"></span> Materiallar to'liqligi: <b>{{ tayyorlik.umumiy_toliqlik }}%</b></li>
-            {% if tayyorlik.jami_soat %}<li><span class="readiness-dot" style="--ic:var(--c-muted)"></span> Mavzular hajmi: <b>{{ tayyorlik.jami_soat }} soat</b></li>{% endif %}
+            {% if tayyorlik.jami_soat %}<li><span class="readiness-dot" style="--ic:var(--c-muted)"></span> Mavzular hajmi: <b>{% blocktranslate with n=tayyorlik.jami_soat %}{{ n }} soat{% endblocktranslate %}</b></li>{% endif %}
           </ul>
         </div>
       </div>
@@ -257,7 +257,7 @@
         <div class="row g-4 g-lg-5 align-items-center">
           <div class="col-md-5">
             <div class="donut">
-              <svg viewBox="0 0 120 120" role="img" aria-label="O'quv yuklamasi: jami {{ yuklama.jami }} soat">
+              <svg viewBox="0 0 120 120" role="img" aria-label="{% blocktranslate with n=yuklama.jami %}O'quv yuklamasi: jami {{ n }} soat{% endblocktranslate %}">
                 <circle class="donut-track" cx="60" cy="60" r="48" pathLength="100"></circle>
                 {% for q in yuklama.qismlar %}
                   <circle class="donut-seg" cx="60" cy="60" r="48" pathLength="100"
@@ -322,7 +322,7 @@
               <p class="outcome-text">{{ n.matni }}</p>
               <div class="outcome-foot">
                 {% for i in n.indikatorlar.all %}<span class="outcome-code">{{ i.kodi }}</span>{% empty %}<span>Indikatorlar kiritilmagan</span>{% endfor %}
-                {% if n.mavzular_soni %}<span class="ms-auto">{{ n.mavzular_soni }} mavzu</span>{% endif %}
+                {% if n.mavzular_soni %}<span class="ms-auto">{% blocktranslate with n=n.mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}</span>{% endif %}
               </div>
             </a>
           </div>
@@ -435,7 +435,7 @@
             <div class="col-md-auto text-center">
               <div class="avatar-wrap">
                 {% if sayt.muallif_rasmi %}
-                  <img class="avatar" src="{{ sayt.muallif_rasmi.url }}" alt="{{ sayt.muallif_fish }} rasmi" width="160" height="160">
+                  <img class="avatar" src="{{ sayt.muallif_rasmi.url }}" alt="{{ sayt.muallif_fish }}" width="160" height="160">
                 {% else %}
                   <div class="avatar avatar--fallback" role="img" aria-label="{{ sayt.muallif_fish }}">{{ sayt.muallif_bosh_harflari }}</div>
                 {% endif %}
@@ -445,7 +445,7 @@
               <h3 class="author-name">{{ sayt.muallif_fish }}</h3>
               {% if sayt.muallif_lavozimi %}<p class="author-role">{{ sayt.muallif_lavozimi }}</p>{% endif %}
               <div class="author-tags">
-                {% if sayt.muallif_tajribasi %}<span class="tag tag--gold"><i class="bi bi-briefcase" aria-hidden="true"></i> {{ sayt.muallif_tajribasi }} yillik tajriba</span>{% endif %}
+                {% if sayt.muallif_tajribasi %}<span class="tag tag--gold"><i class="bi bi-briefcase" aria-hidden="true"></i> {% blocktranslate with n=sayt.muallif_tajribasi %}{{ n }} yillik tajriba{% endblocktranslate %}</span>{% endif %}
                 <span class="tag"><i class="bi bi-bank" aria-hidden="true"></i> {{ sayt.muassasa_nomi }}</span>
               </div>
               {% if sayt.muallif_haqida %}<div class="author-bio">{{ sayt.muallif_haqida|linebreaksbr }}</div>{% endif %}
@@ -469,7 +469,7 @@
       <div class="row g-4 g-lg-5 align-items-center">
         <div class="col-lg-5 text-center text-lg-start">
           {% if sayt.logotip %}
-            <img class="inst-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_nomi }} logotipi" width="96" height="96">
+            <img class="inst-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="96" height="96">
           {% else %}
             <span class="inst-logo inst-logo--fallback d-inline-grid" aria-hidden="true"><i class="bi bi-bank"></i></span>
           {% endif %}

@@ -16,7 +16,7 @@
     <div class="blog-meta blog-meta--head">
       <span><i class="bi bi-calendar3" aria-hidden="true"></i> <time datetime="{{ post.chop_sanasi|date:'c' }}">{{ post.chop_sanasi|date:"d.m.Y, H:i" }}</time></span>
       {% if post.muallif_nomi %}<span><i class="bi bi-person" aria-hidden="true"></i> {{ post.muallif_nomi }}</span>{% endif %}
-      <span><i class="bi bi-clock" aria-hidden="true"></i> {{ post.oqish_vaqti }} daqiqa o'qish</span>
+      <span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=post.oqish_vaqti %}{{ n }} daqiqa o'qish{% endblocktranslate %}</span>
     </div>
   </div>
 </section>
@@ -25,7 +25,7 @@
   <div class="container">
     <div class="blog-article">
       {% if not post.korinadimi %}
-        <div class="flash flash--warning mb-4"><i class="bi bi-eye-slash" aria-hidden="true"></i><span>Bu post hali saytda ko'rinmaydi ({% if post.holati == 'qoralama' %}qoralama{% else %}{{ post.chop_sanasi|date:"d.m.Y H:i" }} da chop etiladi{% endif %}). Uni faqat boshqaruvchilar ko'ra oladi.</span></div>
+        <div class="flash flash--warning mb-4"><i class="bi bi-eye-slash" aria-hidden="true"></i><span>{% if post.holati == 'qoralama' %}{% translate "Bu post qoralama — saytda ko'rinmaydi. Uni faqat boshqaruvchilar ko'ra oladi." %}{% else %}{% blocktranslate with sana=post.chop_sanasi|date:"d.m.Y H:i" %}Bu post {{ sana }} da chop etiladi. Hozircha uni faqat boshqaruvchilar ko'ra oladi.{% endblocktranslate %}{% endif %}</span></div>
       {% endif %}
       {% if blog_boshqaruv %}
         <div class="d-flex flex-wrap gap-2 mb-4">

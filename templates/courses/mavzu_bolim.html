@@ -13,7 +13,7 @@
       {# Chap: 7 bo'lim navigatsiyasi #}
       <div class="col-md-4 col-lg-3 order-md-1 order-2 side-col">
         <nav class="outcome-nav rtr-card" aria-label="Mavzu bo'limlari">
-          <div class="outcome-nav-title"><a href="{{ mavzu.get_absolute_url }}">{{ mavzu.tartib }}-mavzu bo'limlari</a></div>
+          <div class="outcome-nav-title"><a href="{{ mavzu.get_absolute_url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu bo'limlari{% endblocktranslate %}</a></div>
           {% for b in bolimlar %}
             <a href="{% url 'courses:mavzu_bolim' mavzu.slug b.slug %}" class="{% if b.slug == bolim.slug %}active{% endif %}"{% if b.slug == bolim.slug %} aria-current="page"{% endif %}>
               <span class="outcome-nav-num"><i class="bi {{ b.ikonka }}" aria-hidden="true"></i></span>
@@ -79,7 +79,7 @@
           {% if atamalar %}
             <div class="rtr-card panel mb-4">
               <div class="panel-head">
-                <h2 class="panel-title"><i class="bi bi-book-half text-gold" aria-hidden="true"></i> Atamalar ({{ atamalar|length }})</h2>
+                <h2 class="panel-title"><i class="bi bi-book-half text-gold" aria-hidden="true"></i> {% blocktranslate with n=atamalar|length %}Atamalar ({{ n }}){% endblocktranslate %}</h2>
                 <input type="search" class="form-control glos-qidiruv" placeholder="Atamani qidirish..." aria-label="Atamani qidirish" data-glos-qidiruv>
               </div>
               <dl class="glos-list" data-glos-list>
@@ -99,8 +99,8 @@
           {% if talaba_rejimi and test_savol_soni %}
             <div class="rtr-card panel mb-4 mashq mashq--test tl-test-cta">
               <div class="min-w-0">
-                <h2 class="panel-title"><span class="mashq-tur">Test</span> Mavzu bo'yicha test — {{ test_savol_soni }} ta savol</h2>
-                <p class="text-muted-rtr small mb-0">{% if test_eng_yaxshi is not None %}Eng yaxshi natijangiz: <b>{{ test_eng_yaxshi }}%</b>. Natijani yaxshilash uchun qayta topshirishingiz mumkin.{% else %}Natija saqlanadi va «Baholarim» bo'limida ko'rinadi.{% endif %}</p>
+                <h2 class="panel-title"><span class="mashq-tur">Test</span> Mavzu bo'yicha test — {% blocktranslate with n=test_savol_soni %}{{ n }} ta savol{% endblocktranslate %}</h2>
+                <p class="text-muted-rtr small mb-0">{% if test_eng_yaxshi is not None %}{% blocktranslate with n=test_eng_yaxshi %}Eng yaxshi natijangiz: <b>{{ n }}%</b>. Natijani yaxshilash uchun qayta topshirishingiz mumkin.{% endblocktranslate %}{% else %}Natija saqlanadi va «Baholarim» bo'limida ko'rinadi.{% endif %}</p>
               </div>
               <a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% if test_eng_yaxshi is not None %}Qayta topshirish{% else %}Testni boshlash{% endif %}</a>
             </div>
@@ -111,7 +111,7 @@
             <article class="rtr-card panel mb-4 mashq mashq--{{ x.turi }}"{% if x.turi == 'test' %} data-test data-togri="{{ x.togri_javob }}"{% endif %}>
               <div class="panel-head">
                 <h2 class="panel-title"><span class="mashq-tur">{{ x.get_turi_display }}</span> {{ x.sarlavha }}</h2>
-                {% if x.ball %}<span class="bolim-badge">{{ x.ball }} ball</span>{% endif %}
+                {% if x.ball %}<span class="bolim-badge">{% blocktranslate with n=x.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
               </div>
               <p class="mb-3">{{ x.topshiriq|linebreaksbr }}</p>
               {% if x.turi == 'test' %}
@@ -185,7 +185,7 @@
         {% if not bolim.soni %}
           <div class="rtr-card panel empty-bolim">
             <i class="bi {{ bolim.ikonka }}" aria-hidden="true"></i>
-            <p class="mb-0">«{{ bolim.nomi }}» bo'limi uchun resurslar hali tayyorlanmoqda.</p>
+            <p class="mb-0">{% blocktranslate with n=bolim.nomi %}«{{ n }}» bo'limi uchun resurslar hali tayyorlanmoqda.{% endblocktranslate %}</p>
           </div>
         {% endif %}
 
@@ -198,7 +198,7 @@
           {% if keyingi_bolim %}
             <a class="btn-rtr" href="{% url 'courses:mavzu_bolim' mavzu.slug keyingi_bolim.slug %}">{{ keyingi_bolim.nomi }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           {% elif keyingi %}
-            <a class="btn-rtr" href="{{ keyingi.get_absolute_url }}">{{ keyingi.tartib }}-mavzu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn-rtr" href="{{ keyingi.get_absolute_url }}">{% blocktranslate with n=keyingi.tartib %}{{ n }}-mavzu{% endblocktranslate %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
           {% endif %}
         </nav>
       </div>

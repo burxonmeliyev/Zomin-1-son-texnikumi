@@ -13,7 +13,7 @@
     </nav>
     <span class="eyebrow">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</span>
     <h1 class="page-title">O'qitish natijalari</h1>
-    <p class="page-lead">Modul {{ natijalar|length }} ta o'qitish natijasidan iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar (bitta guruhda) hamda alohida mustaqil ta'lim mavzulari joylashgan.</p>
+    <p class="page-lead">Modul {% blocktranslate with n=natijalar|length %}{{ n }} ta o'qitish natijasidan{% endblocktranslate %} iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar (bitta guruhda) hamda alohida mustaqil ta'lim mavzulari joylashgan.</p>
   </div>
 </section>
 
@@ -26,7 +26,7 @@
             <a class="rtr-card rtr-card--hover outcome-tile" href="{% url 'courses:natija' n.raqami %}">
               <div class="outcome-tile-head">
                 <span class="outcome-tile-num">{{ n.raqami|stringformat:"02d" }}</span>
-                <span class="outcome-label">{{ n.raqami }}-o'qitish natijasi</span>
+                <span class="outcome-label">{% blocktranslate with n=n.raqami %}{{ n }}-o'qitish natijasi{% endblocktranslate %}</span>
               </div>
               <p class="outcome-tile-text">{{ n.matni }}</p>
               <div class="outcome-codes">
@@ -35,8 +35,8 @@
               <dl class="outcome-stats">
                 <div><dt>Indikator</dt><dd>{{ n.ind_soni }}</dd></div>
                 <div><dt>Mavzu</dt><dd>{{ n.mavzu_soni }}</dd></div>
-                <div title="Nazariy {{ n.nazariy_soat }} s + amaliy {{ n.amaliy_soat }} s"><dt>Naz.+amaliy</dt><dd>{{ n.auditoriya_soat }} s</dd></div>
-                <div><dt>Mustaqil</dt><dd>{{ n.mustaqil_soat }} s</dd></div>
+                <div title="Nazariy {% blocktranslate with n=n.nazariy_soat %}{{ n }} s{% endblocktranslate %} + amaliy {% blocktranslate with n=n.amaliy_soat %}{{ n }} s{% endblocktranslate %}"><dt>Naz.+amaliy</dt><dd>{% blocktranslate with n=n.auditoriya_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
+                <div><dt>Mustaqil</dt><dd>{% blocktranslate with n=n.mustaqil_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
               </dl>
               <span class="outcome-tile-go">Natijaga o'tish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
             </a>

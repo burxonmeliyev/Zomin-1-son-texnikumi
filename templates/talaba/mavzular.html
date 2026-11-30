@@ -21,7 +21,7 @@
         <label class="form-label" for="f-natija">O'qitish natijasi</label>
         <select class="form-select" id="f-natija" name="natija">
           <option value="">Barchasi</option>
-          {% for n in natijalar %}<option value="{{ n.raqami }}" {% if f.natija == n.raqami|stringformat:"s" %}selected{% endif %}>{{ n.raqami }}-natija</option>{% endfor %}
+          {% for n in natijalar %}<option value="{{ n.raqami }}" {% if f.natija == n.raqami|stringformat:"s" %}selected{% endif %}>{% blocktranslate with n=n.raqami %}{{ n }}-natija{% endblocktranslate %}</option>{% endfor %}
         </select>
       </div>
       <div class="col-sm-6 col-xl-3">
@@ -58,7 +58,7 @@
         {% if g.natija %}
           <span class="outcome-list-num">{{ g.natija.raqami }}</span>
           <div class="min-w-0 flex-grow-1">
-            <span class="indicator-label">{{ g.natija.raqami }}-o'qitish natijasi</span>
+            <span class="indicator-label">{% blocktranslate with n=g.natija.raqami %}{{ n }}-o'qitish natijasi{% endblocktranslate %}</span>
             <h3 class="tl-group-title">{{ g.natija.matni }}</h3>
           </div>
         {% else %}
@@ -76,15 +76,15 @@
               <a class="tl-topic-name" href="{{ m.get_absolute_url }}">{{ m.tartib }}. {{ m.nomi }}</a>
               <div class="tl-topic-meta">
                 <span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span>
-                <span><i class="bi bi-clock" aria-hidden="true"></i> {{ m.soat }} soat</span>
+                <span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=m.soat %}{{ n }} soat{% endblocktranslate %}</span>
                 {% if m.indikator %}<span class="outcome-code">{{ m.indikator.kodi }}</span>{% endif %}
-                {% if m.mat_soni %}<span><i class="bi bi-paperclip" aria-hidden="true"></i> {{ m.mat_soni }} material</span>{% endif %}
-                {% if m.holat_obj and m.holat_obj.korilgan_bolimlar and m.holat != 'organilgan' %}<span><i class="bi bi-eye" aria-hidden="true"></i> {{ m.holat_obj.korilgan_bolimlar|length }}/7 bo'lim</span>{% endif %}
+                {% if m.mat_soni %}<span><i class="bi bi-paperclip" aria-hidden="true"></i> {% blocktranslate with n=m.mat_soni %}{{ n }} material{% endblocktranslate %}</span>{% endif %}
+                {% if m.holat_obj and m.holat_obj.korilgan_bolimlar and m.holat != 'organilgan' %}<span><i class="bi bi-eye" aria-hidden="true"></i> {% blocktranslate with n=m.holat_obj.korilgan_bolimlar|length %}{{ n }}/7 bo'lim{% endblocktranslate %}</span>{% endif %}
               </div>
             </div>
             <div class="tl-topic-actions">
               {% if m.savol_soni %}
-                <a class="tl-chip{% if m.test %} tl-chip--done{% endif %}" href="{% url 'talaba:test' m.slug %}" title="Test: {{ m.savol_soni }} ta savol">
+                <a class="tl-chip{% if m.test %} tl-chip--done{% endif %}" href="{% url 'talaba:test' m.slug %}" title="Test: {% blocktranslate with n=m.savol_soni %}{{ n }} ta savol{% endblocktranslate %}">
                   <i class="bi bi-ui-checks" aria-hidden="true"></i> {% if m.test %}{{ m.test.foiz }}%{% else %}Test{% endif %}
                 </a>
               {% endif %}

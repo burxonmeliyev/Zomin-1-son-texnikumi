@@ -9,7 +9,7 @@
     <div class="d-none d-sm-flex gap-3 flex-shrink-0">
       {% if sayt.telefon %}<a href="tel:{{ sayt.telefon_havola }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ sayt.telefon }}</a>{% endif %}
       {% if sayt.email %}<a href="mailto:{{ sayt.email }}" class="d-none d-lg-inline-flex"><i class="bi bi-envelope" aria-hidden="true"></i> {{ sayt.email }}</a>{% endif %}
-      {% if sayt.oquv_yili %}<span class="d-inline-flex align-items-center gap-1"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ sayt.oquv_yili }} o'quv yili</span>{% endif %}
+      {% if sayt.oquv_yili %}<span class="d-inline-flex align-items-center gap-1"><i class="bi bi-calendar3" aria-hidden="true"></i> {% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</span>{% endif %}
     </div>
   </div>
 </div>
@@ -18,9 +18,9 @@
   <nav class="navbar navbar-expand-lg" aria-label="Asosiy menyu">
     <div class="container">
 
-      <a class="brand me-lg-4" href="{% url 'core:home' %}" aria-label="{{ sayt.muassasa_qisqa_nomi }} — bosh sahifa">
+      <a class="brand me-lg-4" href="{% url 'core:home' %}" aria-label="{{ sayt.muassasa_qisqa_nomi }} — {% translate "bosh sahifa" %}">
         {% if sayt.logotip %}
-          <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="46" height="46">
+          <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="46" height="46">
         {% else %}
           <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
         {% endif %}
@@ -58,7 +58,8 @@
             <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-play-btn" aria-hidden="true"></i> Media</a></li>
             <li class="nav-item"><a class="nav-link{% if request.resolver_match.namespace == 'talaba' and joriy == 'testlar' %} active{% endif %}" href="{% if user.profil.talabami %}{% url 'talaba:testlar' %}{% else %}#{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Testlar</a></li>
           </ul>
-          {# Telefon menyusi: hisob tugmalari #}
+          {# Telefon menyusi: til va hisob tugmalari #}
+          <div class="d-lg-none mt-4">{% include 'partials/_til_tanlash.html' with variant='segment' %}</div>
           <div class="d-lg-none mt-4 d-grid gap-2">
             {% if user.is_authenticated %}
               <a class="btn-rtr" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> Shaxsiy kabinet</a>
@@ -76,6 +77,7 @@
       </div>
 
       <div class="d-flex align-items-center gap-2 ms-auto ms-lg-3">
+        <div class="d-none d-lg-block">{% include 'partials/_til_tanlash.html' with variant='menu' %}</div>
         <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Qorong'i rejimga o'tish" title="Qorong'i rejimga o'tish" aria-pressed="false">
           <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
           <i class="bi bi-sun-fill" aria-hidden="true"></i>
@@ -94,7 +96,7 @@
               <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Profilni tahrirlash</a></li>
               <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
               {% if user.is_superuser or user.profil.faol_oqituvchi %}<li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>{% endif %}
-              {% if sa_panel %}<li><a class="dropdown-item" href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> {% if user.is_superuser %}Super admin{% else %}Admin{% endif %} panel</a></li>{% endif %}
+              {% if sa_panel %}<li><a class="dropdown-item" href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> {% if user.is_superuser %}{% translate "Super admin panel" %}{% else %}{% translate "Admin panel" %}{% endif %}</a></li>{% endif %}
               <li><hr class="dropdown-divider"></li>
               <li>
                 <form method="post" action="{% url 'accounts:chiqish' %}">

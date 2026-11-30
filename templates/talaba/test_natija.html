@@ -7,26 +7,26 @@
   <nav aria-label="Joylashuv" class="crumbs mb-2">
     <ol>
       <li><a href="{% url 'talaba:testlar' %}">Testlar</a></li>
-      <li><a href="{% url 'talaba:test' mavzu.slug %}">{{ mavzu.tartib }}-mavzu</a></li>
+      <li><a href="{% url 'talaba:test' mavzu.slug %}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a></li>
       <li aria-current="page">Natija</li>
     </ol>
   </nav>
 
   <div class="rtr-card panel tl-overview mb-4">
-    <div class="tl-ring tl-ring--{{ urinish.baho }}" role="img" aria-label="Natija {{ urinish.foiz }}%">
+    <div class="tl-ring tl-ring--{{ urinish.baho }}" role="img" aria-label="{% blocktranslate with n=urinish.foiz %}Natija {{ n }}%{% endblocktranslate %}">
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <circle class="tl-ring-bg" cx="18" cy="18" r="15.9155"></circle>
         <circle class="tl-ring-fill" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="{{ urinish.foiz }} 100"></circle>
       </svg>
-      <span class="tl-ring-text"><b>{{ urinish.foiz }}%</b><small>{{ urinish.togri }}/{{ urinish.jami }} to'g'ri</small></span>
+      <span class="tl-ring-text"><b>{{ urinish.foiz }}%</b><small>{% blocktranslate with t=urinish.togri j=urinish.jami %}{{ t }}/{{ j }} to'g'ri{% endblocktranslate %}</small></span>
     </div>
     <div class="tl-overview-body min-w-0">
-      <span class="eyebrow">{{ mavzu.tartib }}-mavzu testi · {{ urinish.sana|date:"d.m.Y H:i" }}</span>
+      <span class="eyebrow">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu testi{% endblocktranslate %} · {{ urinish.sana|date:"d.m.Y H:i" }}</span>
       <h2 class="tl-overview-title">
         {% if urinish.baho == 5 %}A'lo natija!{% elif urinish.baho == 4 %}Yaxshi natija{% elif urinish.baho == 3 %}Qoniqarli natija{% else %}Mavzuni qayta o'rganing{% endif %}
         <span class="grade grade--{{ urinish.baho }} ms-1">{{ urinish.baho }}</span>
       </h2>
-      <p class="text-muted-rtr small mb-3">{{ mavzu.nomi }}{% if eng_yaxshi != urinish.foiz %} · eng yaxshi natijangiz: <b>{{ eng_yaxshi }}%</b>{% endif %}</p>
+      <p class="text-muted-rtr small mb-3">{{ mavzu.nomi }}{% if eng_yaxshi != urinish.foiz %} · {% blocktranslate with n=eng_yaxshi %}eng yaxshi natijangiz: <b>{{ n }}%</b>{% endblocktranslate %}{% endif %}</p>
       <div class="d-flex flex-wrap gap-2">
         <a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Qayta topshirish</a>
         <a class="btn-rtr-outline" href="{{ mavzu.get_absolute_url }}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzuga qaytish</a>

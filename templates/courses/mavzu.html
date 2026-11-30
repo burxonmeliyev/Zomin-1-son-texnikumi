@@ -27,7 +27,7 @@
               {% if b.korilgan %}
                 <span class="bolim-badge tl-badge-seen"><i class="bi bi-eye-fill" aria-hidden="true"></i> Ko'rildi{% if b.soni %} · {{ b.soni }}{% endif %}</span>
               {% elif b.soni %}
-                <span class="bolim-badge bolim-badge--ok"><i class="bi bi-check2-circle" aria-hidden="true"></i> {{ b.soni }} ta resurs</span>
+                <span class="bolim-badge bolim-badge--ok"><i class="bi bi-check2-circle" aria-hidden="true"></i> {% blocktranslate with n=b.soni %}{{ n }} ta resurs{% endblocktranslate %}</span>
               {% else %}
                 <span class="bolim-badge">Tayyorlanmoqda</span>
               {% endif %}
@@ -40,10 +40,10 @@
 
     <nav class="pager" aria-label="Mavzular bo'yicha o'tish">
       {% if oldingi %}
-        <a class="btn-rtr-outline" href="{{ oldingi.get_absolute_url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ oldingi.tartib }}-mavzu</a>
+        <a class="btn-rtr-outline" href="{{ oldingi.get_absolute_url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% blocktranslate with n=oldingi.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a>
       {% else %}<span></span>{% endif %}
       {% if keyingi %}
-        <a class="btn-rtr" href="{{ keyingi.get_absolute_url }}">{{ keyingi.tartib }}-mavzu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn-rtr" href="{{ keyingi.get_absolute_url }}">{% blocktranslate with n=keyingi.tartib %}{{ n }}-mavzu{% endblocktranslate %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       {% endif %}
     </nav>
   </div>

@@ -8,6 +8,7 @@ from django.views.generic import RedirectView
 from core import views as core_views
 
 urlpatterns = [
+    path('til/', include('django.conf.urls.i18n')),       # til almashtirish: POST /til/setlang/
     path('', include('core.urls')),
     path('', include('accounts.urls')),
     path('', include('courses.urls')),

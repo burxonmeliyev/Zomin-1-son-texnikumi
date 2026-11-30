@@ -1,0 +1,31 @@
+{% load i18n %}
+{# Til tanlagich. `variant`: 'menu' (navbar ochiluvchi ro'yxati) yoki 'segment' (telefon menyusi) #}
+{% get_current_language as joriy_til %}{% get_available_languages as tillar %}
+{% if variant == 'segment' %}
+  <form method="post" action="{% url 'set_language' %}" class="lang-segment" aria-label="{% translate "Tilni tanlash" %}">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% for kod, nomi in tillar %}
+      <button type="submit" name="language" value="{{ kod }}" class="lang-segment-btn{% if kod == joriy_til %} is-active{% endif %}" lang="{{ kod }}"{% if kod == joriy_til %} aria-current="true"{% endif %}>
+        <span class="lang-code">{{ kod|upper }}</span><span class="lang-name">{{ nomi }}</span>
+      </button>
+    {% endfor %}
+  </form>
+{% else %}
+  <div class="dropdown lang-switch">
+    <button class="lang-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% translate "Tilni tanlash" %}" title="{% translate "Tilni tanlash" %}">
+      <i class="bi bi-globe2" aria-hidden="true"></i>
+      <span class="lang-btn-code">{{ joriy_til|upper }}</span>
+    </button>
+    <form method="post" action="{% url 'set_language' %}" class="dropdown-menu dropdown-menu-end lang-menu">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <div class="lang-menu-title">{% translate "Sayt tili" %}</div>
+      {% for kod, nomi in tillar %}
+        <button type="submit" name="language" value="{{ kod }}" class="dropdown-item lang-item{% if kod == joriy_til %} is-active{% endif %}" lang="{{ kod }}"{% if kod == joriy_til %} aria-current="true"{% endif %}>
+          <span class="lang-badge lang-badge--{{ kod }}" aria-hidden="true">{{ kod|upper }}</span>
+          <span class="lang-item-name">{{ nomi }}</span>
+          <i class="bi bi-check2 lang-check" aria-hidden="true"></i>
+        </button>
+      {% endfor %}
+    </form>
+  </div>
+{% endif %}

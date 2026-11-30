@@ -13,9 +13,9 @@
   </div>
 
   <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
-    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">O'zlashtirish</span><span class="kpi-value">{{ h.foiz }}%</span><span class="kpi-note">{{ h.organilgan }}/{{ h.jami_mavzu }} mavzu</span></div></div>
-    <div class="col"><div class="rtr-card kpi tl-kpi--violet"><span class="kpi-label">Topshiriqlar bahosi</span><span class="kpi-value">{% if h.orta_baho is not None %}{{ h.orta_baho }}{% else %}—{% endif %}</span><span class="kpi-note">{{ h.baholangan }} ta baholangan</span></div></div>
-    <div class="col"><div class="rtr-card kpi tl-kpi--gold"><span class="kpi-label">Testlar o'rtachasi</span><span class="kpi-value">{% if h.test_orta is not None %}{{ h.test_orta }}%{% else %}—{% endif %}</span><span class="kpi-note">{% if h.test_orta_baho %}baho: {{ h.test_orta_baho }}{% else %}topshirilmagan{% endif %}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">O'zlashtirish</span><span class="kpi-value">{{ h.foiz }}%</span><span class="kpi-note">{{ h.organilgan }}/{% blocktranslate with n=h.jami_mavzu %}{{ n }} mavzu{% endblocktranslate %}</span></div></div>
+    <div class="col"><div class="rtr-card kpi tl-kpi--violet"><span class="kpi-label">Topshiriqlar bahosi</span><span class="kpi-value">{% if h.orta_baho is not None %}{{ h.orta_baho }}{% else %}—{% endif %}</span><span class="kpi-note">{% blocktranslate with n=h.baholangan %}{{ n }} ta baholangan{% endblocktranslate %}</span></div></div>
+    <div class="col"><div class="rtr-card kpi tl-kpi--gold"><span class="kpi-label">Testlar o'rtachasi</span><span class="kpi-value">{% if h.test_orta is not None %}{{ h.test_orta }}%{% else %}—{% endif %}</span><span class="kpi-note">{% if h.test_orta_baho %}{% blocktranslate with n=h.test_orta_baho %}baho: {{ n }}{% endblocktranslate %}{% else %}topshirilmagan{% endif %}</span></div></div>
     <div class="col"><div class="rtr-card kpi tl-kpi--green"><span class="kpi-label">Kutilmoqda</span><span class="kpi-value">{{ h.tekshirilmoqda }}</span><span class="kpi-note">tekshiruvdagi ish</span></div></div>
   </div>
 

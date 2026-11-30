@@ -10,7 +10,7 @@
   <div class="blog-card-body">
     <div class="blog-meta">
       <span><i class="bi bi-calendar3" aria-hidden="true"></i> <time datetime="{{ post.chop_sanasi|date:'c' }}">{{ post.chop_sanasi|date:"d.m.Y" }}</time></span>
-      <span><i class="bi bi-clock" aria-hidden="true"></i> {{ post.oqish_vaqti }} daq.</span>
+      <span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=post.oqish_vaqti %}{{ n }} daq.{% endblocktranslate %}</span>
     </div>
     <h3 class="blog-card-title"><a href="{{ post.get_absolute_url }}">{{ post.sarlavha }}</a></h3>
     <p class="blog-card-text">{{ post.annotatsiya|truncatechars:180 }}</p>
