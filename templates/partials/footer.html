@@ -5,7 +5,7 @@
       <div class="col-12 col-lg-5">
         <div class="footer-brand">
           {% if sayt.logotip %}
-            <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="52" height="52">
+            <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="52" height="52">
           {% else %}
             <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
           {% endif %}
@@ -45,7 +45,7 @@
     </div>
 
     <div class="footer-bottom">
-      <span>© {% now "Y" %} {{ sayt.muassasa_nomi }}. Barcha huquqlar himoyalangan.</span>
+      <span>© {% now "Y" %} {{ sayt.muassasa_nomi }}. {% translate "Barcha huquqlar himoyalangan." %}</span>
       <span class="footer-credits">
         <span>Muallif: {{ sayt.muallif_fish }}</span>
         <span>Dasturchi: <b>{{ dasturchi }}</b></span>

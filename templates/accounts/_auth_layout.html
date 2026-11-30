@@ -9,7 +9,7 @@
       <aside class="auth-aside" aria-hidden="false">
         <div class="auth-aside-inner">
           {% if sayt.logotip %}
-            <img class="auth-emblem auth-emblem--img" src="{{ sayt.logotip.url }}" alt="{{ sayt.muassasa_qisqa_nomi }} logotipi" width="72" height="72">
+            <img class="auth-emblem auth-emblem--img" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="72" height="72">
           {% else %}
             <span class="auth-emblem" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
           {% endif %}

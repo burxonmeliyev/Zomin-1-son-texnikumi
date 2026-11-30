@@ -44,7 +44,7 @@
         </nav>
       {% endif %}
     {% else %}
-      <p class="empty-note">{% if q %}«{{ q }}» bo'yicha hech narsa topilmadi. <a href="{% url 'core:blog' %}">Barcha postlar</a>{% else %}Hozircha blog postlari yo'q.{% endif %}</p>
+      <p class="empty-note">{% if q %}{% blocktranslate  %}«{{ q }}» bo'yicha hech narsa topilmadi.{% endblocktranslate %} <a href="{% url 'core:blog' %}">Barcha postlar</a>{% else %}Hozircha blog postlari yo'q.{% endif %}</p>
     {% endif %}
   </div>
 </section>

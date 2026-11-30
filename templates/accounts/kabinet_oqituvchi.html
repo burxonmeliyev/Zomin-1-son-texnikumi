@@ -12,9 +12,9 @@
   {% endif %}
 
   <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
-    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Mavzular</span><span class="kpi-value">{{ hisobot.jami }}</span><span class="kpi-note">tayyor: {{ hisobot.tayyor }}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Mavzular</span><span class="kpi-value">{{ hisobot.jami }}</span><span class="kpi-note">{% blocktranslate with n=hisobot.tayyor %}tayyor: {{ n }}{% endblocktranslate %}</span></div></div>
     <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Tayyorlik</span><span class="kpi-value">{{ hisobot.tayyorlik_foizi }}%</span><span class="kpi-note">tayyor / jami</span></div></div>
-    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Materiallar</span><span class="kpi-value">{{ hisobot.materiallar }}</span><span class="kpi-note">video: {{ hisobot.videolar }}</span></div></div>
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">Materiallar</span><span class="kpi-value">{{ hisobot.materiallar }}</span><span class="kpi-note">{% blocktranslate with n=hisobot.videolar %}video: {{ n }}{% endblocktranslate %}</span></div></div>
     <div class="col"><div class="rtr-card kpi"><span class="kpi-label">To'liqlik</span><span class="kpi-value">{{ hisobot.umumiy_toliqlik }}%</span><span class="kpi-note">7 tarkibiy qism</span></div></div>
   </div>
 

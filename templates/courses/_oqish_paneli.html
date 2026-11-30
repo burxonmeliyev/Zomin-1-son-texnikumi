@@ -7,7 +7,7 @@
       <span class="min-w-0">
         <b>{% if oqish.organilgan %}Mavzu o'rganilgan{% else %}Mavzu o'rganilmoqda{% endif %}</b>
         <small class="text-muted-rtr d-block">
-          {{ oqish_bolimlar }}/7 bo'lim ko'rildi
+          {% blocktranslate with n=oqish_bolimlar %}{{ n }}/7 bo'lim ko'rildi{% endblocktranslate %}
           {% if test_savol_soni %} · test: {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}topshirilmagan{% endif %}{% endif %}
           {% if mavzu_topshiriqlari %} · topshiriq: <b>{{ mashq_javoblari|length }}/{{ mavzu_topshiriqlari|length }}</b>{% endif %}
         </small>

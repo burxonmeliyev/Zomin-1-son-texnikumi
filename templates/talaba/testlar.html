@@ -50,7 +50,7 @@
                 <span class="tl-list-num">{{ u.mavzu.tartib }}</span>
                 <span class="min-w-0 flex-grow-1">
                   <b class="tl-list-title">{{ u.mavzu.nomi }}</b>
-                  <small class="text-muted-rtr">{{ u.togri }}/{{ u.jami }} to'g'ri · {{ u.sana|date:"d.m.Y H:i" }}</small>
+                  <small class="text-muted-rtr">{% blocktranslate with t=u.togri j=u.jami %}{{ t }}/{{ j }} to'g'ri{% endblocktranslate %} · {{ u.sana|date:"d.m.Y H:i" }}</small>
                 </span>
                 <span class="grade grade--{{ u.baho }}">{{ u.foiz }}%</span>
               </a>
