@@ -540,11 +540,11 @@ msgstr "This post is a draft — it is not visible on the site. Only managers ca
 
 #: core/views.py
 msgid "Bu sahifani ko'rish uchun sizda ruxsat yo'q. Kerakli hisob bilan tizimga kiring."
-msgstr ""
+msgstr "You do not have permission to view this page. Log in with the appropriate account."
 
 #: accounts/views.py
 msgid "Bu tarmoqdan juda ko'p hisob ochildi. Birozdan keyin qayta urinib ko'ring."
-msgstr ""
+msgstr "Too many accounts have been created from this network. Please try again later."
 
 #: talaba/views.py
 msgid "Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi."
@@ -877,7 +877,7 @@ msgstr "Breadcrumb"
 #: accounts/forms.py
 #, python-format
 msgid "Juda ko'p muvaffaqiyatsiz urinish. %(daq)s daqiqadan keyin qayta urinib ko'ring."
-msgstr ""
+msgstr "Too many failed attempts. Try again in %(daq)s min."
 
 #: templates/accounts/_kabinet_layout.html
 msgid "Kabinet menyusi"
@@ -1331,7 +1331,7 @@ msgstr "Incorrect"
 
 #: core/views.py
 msgid "Noto'g'ri so'rov"
-msgstr ""
+msgstr "Bad request"
 
 #: templates/courses/mavzu_bolim.html
 msgid "Noto'g'ri. Yana urinib ko'ring."
@@ -1795,7 +1795,7 @@ msgstr "Allowed: %(t)s. Maximum %(mb)s MB."
 
 #: core/views.py
 msgid "Ruxsat yo'q"
-msgstr ""
+msgstr "Access denied"
 
 #: templates/base.html
 msgid "Sahifa boshiga qaytish"
@@ -1803,7 +1803,7 @@ msgstr "Back to top"
 
 #: core/views.py
 msgid "Sahifa muddati tugadi"
-msgstr ""
+msgstr "Page expired"
 
 #: templates/404.html
 msgid "Sahifa topilmadi"
@@ -1864,7 +1864,7 @@ msgstr "Recent attempts"
 
 #: core/views.py
 msgid "So'rov noto'g'ri yoki buzilgan. Sahifani yangilab, qayta urinib ko'ring."
-msgstr ""
+msgstr "The request is invalid or corrupted. Refresh the page and try again."
 
 #: templates/core/home.html
 msgid "Soat"
@@ -2173,7 +2173,7 @@ msgstr "Safety"
 
 #: core/views.py
 msgid "Xavfsizlik maqsadida forma rad etildi. Sahifani yangilang va qayta yuboring."
-msgstr ""
+msgstr "For security reasons the form was rejected. Refresh the page and submit again."
 
 #: accounts/views.py
 #, python-format

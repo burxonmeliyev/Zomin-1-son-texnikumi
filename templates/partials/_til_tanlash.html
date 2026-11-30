@@ -1,6 +1,6 @@
 {% load i18n %}
 {# Til tanlagich. `variant`: 'menu' (navbar ochiluvchi ro'yxati) yoki 'segment' (telefon menyusi) #}
-{% get_current_language as joriy_til %}{% get_available_languages as tillar %}
+{% get_current_language as joriy_til %}{% with tillar=sayt_tillari %}
 {% if variant == 'segment' %}
   <form method="post" action="{% url 'set_language' %}" class="lang-segment" aria-label="{% translate "Tilni tanlash" %}">
     {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
@@ -29,3 +29,4 @@
     </form>
   </div>
 {% endif %}
+{% endwith %}

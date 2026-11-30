@@ -540,11 +540,11 @@ msgstr "Это черновик — он не виден на сайте. Его
 
 #: core/views.py
 msgid "Bu sahifani ko'rish uchun sizda ruxsat yo'q. Kerakli hisob bilan tizimga kiring."
-msgstr ""
+msgstr "У вас нет доступа к этой странице. Войдите под нужным аккаунтом."
 
 #: accounts/views.py
 msgid "Bu tarmoqdan juda ko'p hisob ochildi. Birozdan keyin qayta urinib ko'ring."
-msgstr ""
+msgstr "С этой сети создано слишком много аккаунтов. Повторите попытку позже."
 
 #: talaba/views.py
 msgid "Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi."
@@ -877,7 +877,7 @@ msgstr "Навигационная цепочка"
 #: accounts/forms.py
 #, python-format
 msgid "Juda ko'p muvaffaqiyatsiz urinish. %(daq)s daqiqadan keyin qayta urinib ko'ring."
-msgstr ""
+msgstr "Слишком много неудачных попыток. Повторите через %(daq)s мин."
 
 #: templates/accounts/_kabinet_layout.html
 msgid "Kabinet menyusi"
@@ -1331,7 +1331,7 @@ msgstr "Неверно"
 
 #: core/views.py
 msgid "Noto'g'ri so'rov"
-msgstr ""
+msgstr "Неверный запрос"
 
 #: templates/courses/mavzu_bolim.html
 msgid "Noto'g'ri. Yana urinib ko'ring."
@@ -1795,7 +1795,7 @@ msgstr "Разрешено: %(t)s. Не более %(mb)s МБ."
 
 #: core/views.py
 msgid "Ruxsat yo'q"
-msgstr ""
+msgstr "Доступ запрещён"
 
 #: templates/base.html
 msgid "Sahifa boshiga qaytish"
@@ -1803,7 +1803,7 @@ msgstr "Наверх страницы"
 
 #: core/views.py
 msgid "Sahifa muddati tugadi"
-msgstr ""
+msgstr "Срок действия страницы истёк"
 
 #: templates/404.html
 msgid "Sahifa topilmadi"
@@ -1864,7 +1864,7 @@ msgstr "Последние попытки"
 
 #: core/views.py
 msgid "So'rov noto'g'ri yoki buzilgan. Sahifani yangilab, qayta urinib ko'ring."
-msgstr ""
+msgstr "Запрос неверен или повреждён. Обновите страницу и попробуйте снова."
 
 #: templates/core/home.html
 msgid "Soat"
@@ -2173,7 +2173,7 @@ msgstr "Безопасность"
 
 #: core/views.py
 msgid "Xavfsizlik maqsadida forma rad etildi. Sahifani yangilang va qayta yuboring."
-msgstr ""
+msgstr "Форма отклонена в целях безопасности. Обновите страницу и отправьте снова."
 
 #: accounts/views.py
 #, python-format

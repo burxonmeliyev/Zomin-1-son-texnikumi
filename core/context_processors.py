@@ -28,5 +28,6 @@ def sayt_malumoti(request):
         'modul': modul,
         'oqituvchi_avto_tasdiq': sayt.oqituvchi_avto_tasdiq,
         'dasturchi': settings.DASTURCHI,
+        'sayt_tillari': settings.LANGUAGES,      # til tanlagich: har bir til o'z nomi bilan
         'dasturchi_seo': settings.DASTURCHI_SEO,
     }
