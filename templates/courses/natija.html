@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block title %}{% blocktranslate with n=natija.raqami %}{{ n }}-natija{% endblocktranslate %} — {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}{% endblock %}
 
 {% block content %}
 <section class="page-head">
   <div class="container">
-    <nav aria-label="Joylashuv" class="crumbs">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
       <ol>
-        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
-        <li><a href="{% url 'courses:dastur' %}">O'qitish natijalari</a></li>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li><a href="{% url 'courses:dastur' %}">{% translate "O'qitish natijalari" %}</a></li>
         <li aria-current="page">{% blocktranslate with n=natija.raqami %}{{ n }}-natija{% endblocktranslate %}</li>
       </ol>
     </nav>
@@ -20,11 +21,11 @@
       </div>
     </div>
     <ul class="page-facts">
-      <li><b>{{ bloklar|length }}</b> indikator</li>
-      <li><b>{{ jami.mavzu }}</b> mavzu</li>
+      <li><b>{{ bloklar|length }}</b> {% translate "indikator" %}</li>
+      <li><b>{{ jami.mavzu }}</b> {% translate "mavzu" %}</li>
       <li><span class="fact-dot fact-dot--n"></span>{% blocktranslate with a=jami.auditoriya n=jami.nazariy m=jami.amaliy %}Nazariy va amaliy: <b>{{ a }}</b> soat <span class="fact-sub">(nazariy {{ n }} · amaliy {{ m }})</span>{% endblocktranslate %}</li>
-      <li><span class="fact-dot fact-dot--m"></span>Mustaqil ta'lim: <b>{{ jami.mustaqil }}</b> soat</li>
-      <li>Jami: <b>{{ jami.soat }}</b> soat</li>
+      <li><span class="fact-dot fact-dot--m"></span>{% translate "Mustaqil ta'lim:" %} <b>{{ jami.mustaqil }}</b> {% translate "soat" %}</li>
+      <li>{% translate "Jami:" %} <b>{{ jami.soat }}</b> {% translate "soat" %}</li>
     </ul>
   </div>
 </section>
@@ -35,8 +36,8 @@
 
       {# Chap: natijalar bo'yicha navigatsiya #}
       <div class="col-md-4 col-lg-3 order-md-1 order-2 side-col">
-        <nav class="outcome-nav rtr-card" aria-label="O'qitish natijalari">
-          <div class="outcome-nav-title">O'qitish natijalari</div>
+        <nav class="outcome-nav rtr-card" aria-label="{% translate "O'qitish natijalari" %}">
+          <div class="outcome-nav-title">{% translate "O'qitish natijalari" %}</div>
           {% for n in barcha_natijalar %}
             <a href="{% url 'courses:natija' n.raqami %}" class="{% if n.raqami == natija.raqami %}active{% endif %}"{% if n.raqami == natija.raqami %} aria-current="page"{% endif %}>
               <span class="outcome-nav-num">{{ n.raqami }}</span>
@@ -53,7 +54,7 @@
             <header class="indicator-head">
               <span class="indicator-code">{{ b.indikator.kodi }}</span>
               <div class="min-w-0">
-                <span class="indicator-label">Baholash indikatori · Assessment Criteria</span>
+                <span class="indicator-label">{% translate "Baholash indikatori · Assessment Criteria" %}</span>
                 <h2 class="indicator-title">{{ b.indikator.matni }}</h2>
               </div>
               <span class="indicator-hours">{% blocktranslate with n=b.soat %}{{ n }} soat{% endblocktranslate %}</span>
@@ -73,7 +74,7 @@
                         <span class="topic-name">{{ m.nomi }}</span>
                         <span class="topic-meta">
                           {% if g.turi == 'auditoriya' %}<span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span>{% endif %}
-                          {% if m.materiallar.all %}<span class="topic-badge" title="Materiallar soni"><i class="bi bi-paperclip" aria-hidden="true"></i> {{ m.materiallar.all|length }}</span>{% endif %}
+                          {% if m.materiallar.all %}<span class="topic-badge" title="{% translate "Materiallar soni" %}"><i class="bi bi-paperclip" aria-hidden="true"></i> {{ m.materiallar.all|length }}</span>{% endif %}
                           <span class="topic-hours">{% blocktranslate with n=m.soat %}{{ n }} s{% endblocktranslate %}</span>
                           <i class="bi bi-chevron-right" aria-hidden="true"></i>
                         </span>
@@ -83,14 +84,14 @@
                 </ul>
               </div>
             {% empty %}
-              <p class="text-muted-rtr mb-0">Bu indikator uchun mavzular hali biriktirilmagan.</p>
+              <p class="text-muted-rtr mb-0">{% translate "Bu indikator uchun mavzular hali biriktirilmagan." %}</p>
             {% endfor %}
 
             {% if b.kriteriyalar %}
               <details class="criteria">
-                <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> Baholash kriteriyalari</summary>
+                <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</summary>
                 <table class="criteria-table">
-                  <thead><tr><th scope="col">Baho</th><th scope="col">Kriteriya</th></tr></thead>
+                  <thead><tr><th scope="col">{% translate "Baho" %}</th><th scope="col">{% translate "Kriteriya" %}</th></tr></thead>
                   <tbody>
                     {% for k in b.kriteriyalar %}
                       <tr>
@@ -104,14 +105,14 @@
             {% endif %}
           </article>
         {% empty %}
-          <p class="empty-note">Bu natija uchun baholash indikatorlari hali kiritilmagan.</p>
+          <p class="empty-note">{% translate "Bu natija uchun baholash indikatorlari hali kiritilmagan." %}</p>
         {% endfor %}
 
-        <nav class="pager" aria-label="Natijalar bo'yicha o'tish">
+        <nav class="pager" aria-label="{% translate "Natijalar bo'yicha o'tish" %}">
           {% if oldingi %}
             <a class="btn-rtr-outline" href="{% url 'courses:natija' oldingi %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% blocktranslate with n=oldingi %}{{ n }}-natija{% endblocktranslate %}</a>
           {% else %}
-            <a class="btn-rtr-outline" href="{% url 'courses:dastur' %}"><i class="bi bi-grid" aria-hidden="true"></i> Barcha natijalar</a>
+            <a class="btn-rtr-outline" href="{% url 'courses:dastur' %}"><i class="bi bi-grid" aria-hidden="true"></i> {% translate "Barcha natijalar" %}</a>
           {% endif %}
           {% if keyingi %}
             <a class="btn-rtr" href="{% url 'courses:natija' keyingi %}">{% blocktranslate with n=keyingi %}{{ n }}-natija{% endblocktranslate %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>

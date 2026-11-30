@@ -30,7 +30,8 @@
     btn.addEventListener('click', function () {
       var ochiq = input.type === 'text';
       input.type = ochiq ? 'password' : 'text';
-      var matn = ochiq ? "Parolni ko'rsatish" : 'Parolni yashirish';
+      var matn = ochiq ? (btn.getAttribute('data-label-show') || "Parolni ko'rsatish")
+                       : (btn.getAttribute('data-label-hide') || 'Parolni yashirish');
       btn.setAttribute('aria-label', matn);
       btn.setAttribute('title', matn);
       btn.innerHTML = '<i class="bi ' + (ochiq ? 'bi-eye' : 'bi-eye-slash') + '" aria-hidden="true"></i>';

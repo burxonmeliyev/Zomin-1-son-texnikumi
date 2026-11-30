@@ -1,10 +1,10 @@
-{% with ind=mavzu.indikator %}
+{% load i18n %}{% with ind=mavzu.indikator %}
 <section class="page-head">
   <div class="container">
-    <nav aria-label="Joylashuv" class="crumbs">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
       <ol>
-        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
-        <li><a href="{% url 'courses:dastur' %}">O'qitish natijalari</a></li>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li><a href="{% url 'courses:dastur' %}">{% translate "O'qitish natijalari" %}</a></li>
         {% if ind %}<li><a href="{% url 'courses:natija' ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">{% blocktranslate with n=ind.natija.raqami %}{{ n }}-natija{% endblocktranslate %} · {{ ind.kodi }}</a></li>{% endif %}
         {% if bolim %}
           <li><a href="{{ mavzu.get_absolute_url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a></li>
@@ -19,8 +19,8 @@
     {% if bolim %}<p class="page-lead mb-0">{{ mavzu.nomi }}</p>{% endif %}
     <ul class="page-facts">
       <li><span class="fact-dot fact-dot--{{ mavzu.mashgulot_turi|slice:':1' }}"></span>{{ mavzu.get_mashgulot_turi_display }}</li>
-      <li><b>{{ mavzu.soat }}</b> soat</li>
-      {% if ind %}<li>Indikator: <b>{{ ind.kodi }}</b></li>{% endif %}
+      <li><b>{{ mavzu.soat }}</b> {% translate "soat" %}</li>
+      {% if ind %}<li>{% translate "Indikator:" %} <b>{{ ind.kodi }}</b></li>{% endif %}
     </ul>
   </div>
 </section>

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block title %}{{ mavzu.nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
@@ -9,8 +10,8 @@
 <section class="section pt-4 pt-lg-5">
   <div class="container">
     <div class="section-intro mb-4">
-      <h2 class="section-title-sm">Mavzu bo'yicha raqamli ta'lim resurslari</h2>
-      <p class="text-muted-rtr mb-0">Kerakli bo'limni tanlang — har biri alohida sahifada ochiladi.</p>
+      <h2 class="section-title-sm">{% translate "Mavzu bo'yicha raqamli ta'lim resurslari" %}</h2>
+      <p class="text-muted-rtr mb-0">{% translate "Kerakli bo'limni tanlang — har biri alohida sahifada ochiladi." %}</p>
     </div>
 
     <div class="bolim-grid">
@@ -25,20 +26,20 @@
             <p class="bolim-tile-text">{{ b.izoh }}</p>
             <div class="bolim-tile-foot">
               {% if b.korilgan %}
-                <span class="bolim-badge tl-badge-seen"><i class="bi bi-eye-fill" aria-hidden="true"></i> Ko'rildi{% if b.soni %} · {{ b.soni }}{% endif %}</span>
+                <span class="bolim-badge tl-badge-seen"><i class="bi bi-eye-fill" aria-hidden="true"></i> {% translate "Ko'rildi" %}{% if b.soni %} · {{ b.soni }}{% endif %}</span>
               {% elif b.soni %}
                 <span class="bolim-badge bolim-badge--ok"><i class="bi bi-check2-circle" aria-hidden="true"></i> {% blocktranslate with n=b.soni %}{{ n }} ta resurs{% endblocktranslate %}</span>
               {% else %}
-                <span class="bolim-badge">Tayyorlanmoqda</span>
+                <span class="bolim-badge">{% translate "Tayyorlanmoqda" %}</span>
               {% endif %}
-              <span class="bolim-tile-go">Ochish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              <span class="bolim-tile-go">{% translate "Ochish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
             </div>
           </a>
         </div>
       {% endfor %}
     </div>
 
-    <nav class="pager" aria-label="Mavzular bo'yicha o'tish">
+    <nav class="pager" aria-label="{% translate "Mavzular bo'yicha o'tish" %}">
       {% if oldingi %}
         <a class="btn-rtr-outline" href="{{ oldingi.get_absolute_url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% blocktranslate with n=oldingi.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a>
       {% else %}<span></span>{% endif %}

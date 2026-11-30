@@ -1,4 +1,4 @@
-<footer class="site-footer">
+{% load i18n %}<footer class="site-footer">
   <div class="container">
     <div class="row g-4 g-lg-5">
 
@@ -11,7 +11,7 @@
           {% endif %}
           <div>
             <h2 class="h6 mb-1">{{ sayt.muassasa_nomi }}</h2>
-            <div class="small">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} — raqamli ta'lim resursi</div>
+            <div class="small">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} {% translate "— raqamli ta'lim resursi" %}</div>
           </div>
         </div>
         {% if sayt.tanlov_nomi %}
@@ -23,18 +23,18 @@
       </div>
 
       <div class="col-6 col-md-4 col-lg-3">
-        <h3 class="footer-title">Tezkor havolalar</h3>
+        <h3 class="footer-title">{% translate "Tezkor havolalar" %}</h3>
         <ul class="footer-links">
-          <li><a href="{% url 'core:home' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> Bosh sahifa</a></li>
-          <li><a href="{% url 'courses:dastur' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> Mundarija</a></li>
-          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Glossariy</a></li>
-          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Media</a></li>
-          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> Testlar</a></li>
+          <li><a href="{% url 'core:home' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Bosh sahifa" %}</a></li>
+          <li><a href="{% url 'courses:dastur' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Mundarija" %}</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Glossariy" %}</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Media" %}</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Testlar" %}</a></li>
         </ul>
       </div>
 
       <div class="col-6 col-md-8 col-lg-4">
-        <h3 class="footer-title">Aloqa</h3>
+        <h3 class="footer-title">{% translate "Aloqa" %}</h3>
         <ul class="footer-contact">
           {% if sayt.joylashuv %}<li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</li>{% endif %}
           {% for k in sayt.footer_aloqalari %}
@@ -47,8 +47,8 @@
     <div class="footer-bottom">
       <span>© {% now "Y" %} {{ sayt.muassasa_nomi }}. {% translate "Barcha huquqlar himoyalangan." %}</span>
       <span class="footer-credits">
-        <span>Muallif: {{ sayt.muallif_fish }}</span>
-        <span>Dasturchi: <b>{{ dasturchi }}</b></span>
+        <span>{% translate "Muallif:" %} {{ sayt.muallif_fish }}</span>
+        <span>{% translate "Dasturchi:" %} <b>{{ dasturchi }}</b></span>
       </span>
     </div>
   </div>

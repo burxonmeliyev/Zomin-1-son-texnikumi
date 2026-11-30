@@ -1,4 +1,4 @@
-{# Blog post kartochkasi: bosh sahifa va blog ro'yxati uchun. `post` kerak. #}
+{% load i18n %}{# Blog post kartochkasi: bosh sahifa va blog ro'yxati uchun. `post` kerak. #}
 <article class="rtr-card rtr-card--hover blog-card">
   <a class="blog-card-media" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
     {% if post.rasm %}
@@ -14,6 +14,6 @@
     </div>
     <h3 class="blog-card-title"><a href="{{ post.get_absolute_url }}">{{ post.sarlavha }}</a></h3>
     <p class="blog-card-text">{{ post.annotatsiya|truncatechars:180 }}</p>
-    <span class="feature-more">O'qish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    <span class="feature-more">{% translate "O'qish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
   </div>
 </article>

@@ -1,4 +1,4 @@
-{# Bitta materialni turiga qarab ko'rsatish: rasm / video / audio / pdf / fayl / havola #}
+{% load i18n %}{# Bitta materialni turiga qarab ko'rsatish: rasm / video / audio / pdf / fayl / havola #}
 <figure class="rtr-card res-item res-item--{{ m.korinish }}">
   {% if not m.fayl and m.youtube_id %}
     <div class="res-media res-media--video"><iframe src="https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}" title="{{ m.sarlavha }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -19,7 +19,7 @@
       {% if m.izoh %}<span class="res-izoh">{{ m.izoh|linebreaksbr }}</span>{% endif %}
     </span>
     <a class="btn-rtr-outline btn-sm-rtr" href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}" target="_blank" rel="noopener"{% if m.fayl %} download{% endif %}>
-      {% if m.fayl %}<i class="bi bi-download" aria-hidden="true"></i> Yuklab olish{% else %}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Ochish{% endif %}
+      {% if m.fayl %}<i class="bi bi-download" aria-hidden="true"></i> {% translate "Yuklab olish" %}{% else %}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Ochish" %}{% endif %}
     </a>
   </figcaption>
 </figure>

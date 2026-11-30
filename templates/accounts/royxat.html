@@ -1,12 +1,13 @@
 {% extends 'accounts/_auth_layout.html' %}
+{% load i18n %}
 
 {% block title %}Ro'yxatdan o'tish — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 {% block aside_kicker %}Yangi hisob{% endblock %}
 
 {% block auth_form %}
   <div class="auth-head">
-    <h1 class="auth-title">Ro'yxatdan o'tish</h1>
-    <p class="auth-sub">Barcha <span class="req">*</span> belgili maydonlarni to'ldiring.</p>
+    <h1 class="auth-title">{% translate "Ro'yxatdan o'tish" %}</h1>
+    <p class="auth-sub">{% translate "Barcha" %} <span class="req">*</span> {% translate "belgili maydonlarni to'ldiring." %}</p>
   </div>
 
   <form method="post" class="auth-form" novalidate data-role-form>
@@ -20,7 +21,7 @@
 
     {% include 'accounts/_rol_tanlash.html' with field=form.rol %}
 
-    <h2 class="auth-section-title">Shaxsiy ma'lumotlar</h2>
+    <h2 class="auth-section-title">{% translate "Shaxsiy ma'lumotlar" %}</h2>
     <div class="row g-3">
       <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.last_name %}</div>
       <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.first_name %}</div>
@@ -29,7 +30,7 @@
     </div>
 
     <div data-rol-blok="talaba">
-      <h2 class="auth-section-title">O'qish joyi</h2>
+      <h2 class="auth-section-title">{% translate "O'qish joyi" %}</h2>
       <div class="row g-3">
         <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.guruh %}</div>
         <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.kurs %}</div>
@@ -37,20 +38,20 @@
     </div>
 
     <div data-rol-blok="oqituvchi">
-      <h2 class="auth-section-title">Ish joyi</h2>
+      <h2 class="auth-section-title">{% translate "Ish joyi" %}</h2>
       {% include 'accounts/_field.html' with field=form.lavozim %}
       <div class="auth-note">
         {% if oqituvchi_avto_tasdiq %}
           <i class="bi bi-patch-check" aria-hidden="true"></i>
-          <span>Ro'yxatdan o'tishingiz bilan <b>O'qituvchi paneli</b> ochiladi: natija, indikator, mavzu va materiallarni qo'shishingiz mumkin.</span>
+          <span>{% translate "Ro'yxatdan o'tishingiz bilan" %} <b>{% translate "O'qituvchi paneli" %}</b> {% translate "ochiladi: natija, indikator, mavzu va materiallarni qo'shishingiz mumkin." %}</span>
         {% else %}
           <i class="bi bi-shield-lock" aria-hidden="true"></i>
-          <span>O'qituvchi hisobi administrator tasdiqlagandan keyin o'qituvchi paneliga kirish huquqini oladi.</span>
+          <span>{% translate "O'qituvchi hisobi administrator tasdiqlagandan keyin o'qituvchi paneliga kirish huquqini oladi." %}</span>
         {% endif %}
       </div>
     </div>
 
-    <h2 class="auth-section-title">Hisob ma'lumotlari</h2>
+    <h2 class="auth-section-title">{% translate "Hisob ma'lumotlari" %}</h2>
     <div class="row g-3">
       <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.username %}</div>
       <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.email %}</div>
@@ -61,11 +62,11 @@
     {% include 'accounts/_field.html' with field=form.rozilik %}
 
     <button type="submit" class="btn-rtr btn-rtr-lg w-100 mt-3">
-      <i class="bi bi-person-plus" aria-hidden="true"></i> Ro'yxatdan o'tish
+      <i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "Ro'yxatdan o'tish" %}
     </button>
   </form>
 
   <div class="auth-foot">
-    <p>Hisobingiz bormi? <a href="{% url 'accounts:kirish' %}">Tizimga kirish</a></p>
+    <p>{% translate "Hisobingiz bormi?" %} <a href="{% url 'accounts:kirish' %}">{% translate "Tizimga kirish" %}</a></p>
   </div>
 {% endblock %}

@@ -1,32 +1,32 @@
-{# Kirgan talaba uchun: mavzu bo'yicha o'qish holati, «O'rgandim», test va topshiriqlar #}
+{% load i18n %}{# Kirgan talaba uchun: mavzu bo'yicha o'qish holati, «O'rgandim», test va topshiriqlar #}
 {% if talaba_rejimi %}
 <div class="container">
   <div class="rtr-card tl-learn{% if oqish.organilgan %} tl-learn--done{% endif %}">
     <div class="tl-learn-state min-w-0">
       <span class="tl-learn-icon" aria-hidden="true">{% if oqish.organilgan %}<i class="bi bi-check-lg"></i>{% else %}<i class="bi bi-book"></i>{% endif %}</span>
       <span class="min-w-0">
-        <b>{% if oqish.organilgan %}Mavzu o'rganilgan{% else %}Mavzu o'rganilmoqda{% endif %}</b>
+        <b>{% if oqish.organilgan %}{% translate "Mavzu o'rganilgan" %}{% else %}{% translate "Mavzu o'rganilmoqda" %}{% endif %}</b>
         <small class="text-muted-rtr d-block">
           {% blocktranslate with n=oqish_bolimlar %}{{ n }}/7 bo'lim ko'rildi{% endblocktranslate %}
-          {% if test_savol_soni %} · test: {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}topshirilmagan{% endif %}{% endif %}
-          {% if mavzu_topshiriqlari %} · topshiriq: <b>{{ mashq_javoblari|length }}/{{ mavzu_topshiriqlari|length }}</b>{% endif %}
+          {% if test_savol_soni %} · test: {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}{% translate "topshirilmagan" %}{% endif %}{% endif %}
+          {% if mavzu_topshiriqlari %} {% translate "· topshiriq:" %} <b>{{ mashq_javoblari|length }}/{{ mavzu_topshiriqlari|length }}</b>{% endif %}
         </small>
       </span>
     </div>
     <div class="tl-learn-actions">
       {% if test_savol_soni %}
-        <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% if test_eng_yaxshi is not None %}Testni qayta topshirish{% else %}Testni topshirish{% endif %}</a>
+        <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% if test_eng_yaxshi is not None %}{% translate "Testni qayta topshirish" %}{% else %}{% translate "Testni topshirish" %}{% endif %}</a>
       {% endif %}
       {% if mavzu_topshiriqlari %}
-        <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'courses:mavzu_bolim' mavzu.slug 'baholash' %}#topshiriqlar"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Topshiriqlar</a>
+        <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'courses:mavzu_bolim' mavzu.slug 'baholash' %}#topshiriqlar"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Topshiriqlar" %}</a>
       {% endif %}
       <form method="post" action="{% url 'talaba:mavzu_organildi' mavzu.pk %}">
         {% csrf_token %}
         <input type="hidden" name="keyingi" value="{{ request.get_full_path }}">
         {% if oqish.organilgan %}
-          <button type="submit" class="status-toggle is-on" title="Belgini olib tashlash"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> O'rganildi</button>
+          <button type="submit" class="status-toggle is-on" title="{% translate "Belgini olib tashlash" %}"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> {% translate "O'rganildi" %}</button>
         {% else %}
-          <button type="submit" class="btn-rtr btn-sm-rtr"><i class="bi bi-check2-circle" aria-hidden="true"></i> O'rgandim</button>
+          <button type="submit" class="btn-rtr btn-sm-rtr"><i class="bi bi-check2-circle" aria-hidden="true"></i> {% translate "O'rgandim" %}</button>
         {% endif %}
       </form>
     </div>

@@ -1,4 +1,5 @@
 {% extends 'accounts/_kabinet_layout.html' %}
+{% load i18n %}
 
 {% block title %}Testlar — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 {% block kicker %}Talaba kabineti · Testlar{% endblock %}
@@ -6,10 +7,10 @@
 {% block cabinet %}
   <div class="tl-page-head">
     <div>
-      <h2 class="tl-page-title">Testlar</h2>
-      <p class="text-muted-rtr mb-0">Har bir mavzu testini bir necha marta topshirish mumkin — eng yaxshi natija hisobga olinadi. Baho: 86%+ — 5, 71%+ — 4, 56%+ — 3.</p>
+      <h2 class="tl-page-title">{% translate "Testlar" %}</h2>
+      <p class="text-muted-rtr mb-0">{% translate "Har bir mavzu testini bir necha marta topshirish mumkin — eng yaxshi natija hisobga olinadi. Baho: 86%+ — 5, 71%+ — 4, 56%+ — 3." %}</p>
     </div>
-    <div class="tl-mini-progress"><b>{{ topshirilgan }}/{{ mavzular|length }}</b><small class="text-muted-rtr">topshirildi</small></div>
+    <div class="tl-mini-progress"><b>{{ topshirilgan }}/{{ mavzular|length }}</b><small class="text-muted-rtr">{% translate "topshirildi" %}</small></div>
   </div>
 
   {% if mavzular %}
@@ -17,7 +18,7 @@
       <div class="table-scroll">
         <table class="data-table tl-table">
           <thead>
-            <tr><th scope="col">№</th><th scope="col">Mavzu</th><th scope="col" class="num">Savollar</th><th scope="col">Eng yaxshi natija</th><th scope="col" class="num">Urinish</th><th scope="col"><span class="visually-hidden">Amal</span></th></tr>
+            <tr><th scope="col">№</th><th scope="col">{% translate "Mavzu" %}</th><th scope="col" class="num">{% translate "Savollar" %}</th><th scope="col">{% translate "Eng yaxshi natija" %}</th><th scope="col" class="num">{% translate "Urinish" %}</th><th scope="col"><span class="visually-hidden">{% translate "Amal" %}</span></th></tr>
           </thead>
           <tbody>
             {% for m in mavzular %}
@@ -29,10 +30,10 @@
                   {% if m.natija %}
                     <span class="mini-bar {% if m.natija.foiz >= 86 %}mini-bar--ok{% elif m.natija.foiz >= 56 %}mini-bar--mid{% else %}mini-bar--low{% endif %}"><span style="width:{{ m.natija.foiz }}%"></span></span>
                     <b>{{ m.natija.foiz }}%</b> <span class="grade grade--{{ m.baho }} ms-1">{{ m.baho }}</span>
-                  {% else %}<span class="tl-st tl-st--bajarilmagan">Topshirilmagan</span>{% endif %}
+                  {% else %}<span class="tl-st tl-st--bajarilmagan">{% translate "Topshirilmagan" %}</span>{% endif %}
                 </td>
                 <td class="num">{% if m.natija %}{{ m.natija.soni }}{% else %}0{% endif %}</td>
-                <td class="text-nowrap"><a class="btn-rtr{% if m.natija %}-outline{% endif %} btn-sm-rtr" href="{% url 'talaba:test' m.slug %}">{% if m.natija %}Qayta topshirish{% else %}Boshlash{% endif %}</a></td>
+                <td class="text-nowrap"><a class="btn-rtr{% if m.natija %}-outline{% endif %} btn-sm-rtr" href="{% url 'talaba:test' m.slug %}">{% if m.natija %}{% translate "Qayta topshirish" %}{% else %}{% translate "Boshlash" %}{% endif %}</a></td>
               </tr>
             {% endfor %}
           </tbody>
@@ -42,7 +43,7 @@
 
     {% if urinishlar %}
       <div class="rtr-card panel">
-        <div class="panel-head"><h2 class="panel-title"><i class="bi bi-clock-history text-gold" aria-hidden="true"></i> So'nggi urinishlar</h2></div>
+        <div class="panel-head"><h2 class="panel-title"><i class="bi bi-clock-history text-gold" aria-hidden="true"></i> {% translate "So'nggi urinishlar" %}</h2></div>
         <ul class="tl-list">
           {% for u in urinishlar %}
             <li>
@@ -60,6 +61,6 @@
       </div>
     {% endif %}
   {% else %}
-    <div class="empty-note"><i class="bi bi-ui-checks d-block fs-2 mb-2" aria-hidden="true"></i>O'qituvchi hali test savollarini joylamagan.</div>
+    <div class="empty-note"><i class="bi bi-ui-checks d-block fs-2 mb-2" aria-hidden="true"></i>{% translate "O'qituvchi hali test savollarini joylamagan." %}</div>
   {% endif %}
 {% endblock %}

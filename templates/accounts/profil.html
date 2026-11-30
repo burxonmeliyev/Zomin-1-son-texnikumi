@@ -1,12 +1,13 @@
 {% extends 'accounts/_kabinet_layout.html' %}
+{% load i18n %}
 
 {% block title %}Profil — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
 {% block cabinet %}
   <div class="rtr-card panel">
     <div class="panel-head">
-      <h2 class="panel-title">Profil ma'lumotlari</h2>
-      <span class="text-muted-rtr small">Login: <b>{{ user.username }}</b></span>
+      <h2 class="panel-title">{% translate "Profil ma'lumotlari" %}</h2>
+      <span class="text-muted-rtr small">{% translate "Login:" %} <b>{{ user.username }}</b></span>
     </div>
     <form method="post" class="auth-form" novalidate>
       {% csrf_token %}
@@ -15,10 +16,10 @@
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=field %}</div>
         {% endfor %}
       </div>
-      <p class="form-text mt-2">Rolni o'zgartirish uchun administratorga murojaat qiling.</p>
+      <p class="form-text mt-2">{% translate "Rolni o'zgartirish uchun administratorga murojaat qiling." %}</p>
       <div class="d-flex flex-wrap gap-2 mt-3">
-        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
-        <a class="btn-rtr-outline" href="{% url 'accounts:kabinet' %}">Bekor qilish</a>
+        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> {% translate "Saqlash" %}</button>
+        <a class="btn-rtr-outline" href="{% url 'accounts:kabinet' %}">{% translate "Bekor qilish" %}</a>
       </div>
     </form>
   </div>

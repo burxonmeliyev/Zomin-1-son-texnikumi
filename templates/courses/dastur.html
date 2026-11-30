@@ -1,19 +1,20 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block title %}O'qitish natijalari — {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}{% endblock %}
 
 {% block content %}
 <section class="page-head">
   <div class="container">
-    <nav aria-label="Joylashuv" class="crumbs">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
       <ol>
-        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
-        <li aria-current="page">O'quv dasturi</li>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li aria-current="page">{% translate "O'quv dasturi" %}</li>
       </ol>
     </nav>
     <span class="eyebrow">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</span>
-    <h1 class="page-title">O'qitish natijalari</h1>
-    <p class="page-lead">Modul {% blocktranslate with n=natijalar|length %}{{ n }} ta o'qitish natijasidan{% endblocktranslate %} iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar (bitta guruhda) hamda alohida mustaqil ta'lim mavzulari joylashgan.</p>
+    <h1 class="page-title">{% translate "O'qitish natijalari" %}</h1>
+    <p class="page-lead">{% blocktranslate with n=natijalar|length %}Modul {{ n }} ta o'qitish natijasidan iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar (bitta guruhda) hamda alohida mustaqil ta'lim mavzulari joylashgan.{% endblocktranslate %}</p>
   </div>
 </section>
 
@@ -33,18 +34,18 @@
                 {% for i in n.indikatorlar.all %}<span class="outcome-code">{{ i.kodi }}</span>{% endfor %}
               </div>
               <dl class="outcome-stats">
-                <div><dt>Indikator</dt><dd>{{ n.ind_soni }}</dd></div>
-                <div><dt>Mavzu</dt><dd>{{ n.mavzu_soni }}</dd></div>
-                <div title="Nazariy {% blocktranslate with n=n.nazariy_soat %}{{ n }} s{% endblocktranslate %} + amaliy {% blocktranslate with n=n.amaliy_soat %}{{ n }} s{% endblocktranslate %}"><dt>Naz.+amaliy</dt><dd>{% blocktranslate with n=n.auditoriya_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
-                <div><dt>Mustaqil</dt><dd>{% blocktranslate with n=n.mustaqil_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
+                <div><dt>{% translate "Indikator" %}</dt><dd>{{ n.ind_soni }}</dd></div>
+                <div><dt>{% translate "Mavzu" %}</dt><dd>{{ n.mavzu_soni }}</dd></div>
+                <div title="{% blocktranslate with a=n.nazariy_soat b=n.amaliy_soat %}Nazariy {{ a }} s + amaliy {{ b }} s{% endblocktranslate %}"><dt>{% translate "Naz.+amaliy" %}</dt><dd>{% blocktranslate with n=n.auditoriya_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
+                <div><dt>{% translate "Mustaqil" %}</dt><dd>{% blocktranslate with n=n.mustaqil_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
               </dl>
-              <span class="outcome-tile-go">Natijaga o'tish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              <span class="outcome-tile-go">{% translate "Natijaga o'tish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
             </a>
           </div>
         {% endfor %}
       </div>
     {% else %}
-      <p class="empty-note">O'qitish natijalari hali kiritilmagan. Administrator ishchi dasturni import qilishi kerak.</p>
+      <p class="empty-note">{% translate "O'qitish natijalari hali kiritilmagan. Administrator ishchi dasturni import qilishi kerak." %}</p>
     {% endif %}
   </div>
 </section>

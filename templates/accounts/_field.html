@@ -1,4 +1,4 @@
-{# Bitta forma maydoni: yorliq, kiritish, xato va izoh #}
+{% load i18n %}{# Bitta forma maydoni: yorliq, kiritish, xato va izoh #}
 {% if field.widget_type == 'checkbox' %}
   <div class="form-check auth-check">
     {{ field }}
@@ -13,7 +13,7 @@
     {% if field.widget_type == 'password' %}
       <div class="password-wrap">
         {{ field }}
-        <button type="button" class="password-toggle" data-password-toggle aria-label="Parolni ko'rsatish" title="Parolni ko'rsatish">
+        <button type="button" class="password-toggle" data-password-toggle data-label-show="{% translate "Parolni ko'rsatish" %}" data-label-hide="{% translate "Parolni yashirish" %}" aria-label="{% translate "Parolni ko'rsatish" %}" title="{% translate "Parolni ko'rsatish" %}">
           <i class="bi bi-eye" aria-hidden="true"></i>
         </button>
       </div>

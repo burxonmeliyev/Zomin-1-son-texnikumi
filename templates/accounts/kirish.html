@@ -1,11 +1,12 @@
 {% extends 'accounts/_auth_layout.html' %}
+{% load i18n %}
 
 {% block title %}Tizimga kirish — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
 {% block auth_form %}
   <div class="auth-head">
-    <h1 class="auth-title">Tizimga kirish</h1>
-    <p class="auth-sub">Rolingizni tanlang va login hamda parolingizni kiriting.</p>
+    <h1 class="auth-title">{% translate "Tizimga kirish" %}</h1>
+    <p class="auth-sub">{% translate "Rolingizni tanlang va login hamda parolingizni kiriting." %}</p>
   </div>
 
   <form method="post" class="auth-form" novalidate>
@@ -23,16 +24,16 @@
 
     <input type="hidden" name="next" value="{{ next }}">
     <button type="submit" class="btn-rtr btn-rtr-lg w-100 mt-2">
-      <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> Kirish
+      <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> {% translate "Kirish" %}
     </button>
   </form>
 
   <div class="auth-foot">
     {% if sayt.royxatdan_otish_ochiq %}
-      <p>Hisobingiz yo'qmi? <a href="{% url 'accounts:royxat' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Ro'yxatdan o'tish</a></p>
+      <p>{% translate "Hisobingiz yo'qmi?" %} <a href="{% url 'accounts:royxat' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Ro'yxatdan o'tish" %}</a></p>
     {% else %}
-      <p>Yangi hisob ochish uchun administratorga murojaat qiling.</p>
+      <p>{% translate "Yangi hisob ochish uchun administratorga murojaat qiling." %}</p>
     {% endif %}
-    <p class="small">Parolni unutgan bo'lsangiz, o'qituvchingiz yoki administratorga murojaat qiling.</p>
+    <p class="small">{% translate "Parolni unutgan bo'lsangiz, o'qituvchingiz yoki administratorga murojaat qiling." %}</p>
   </div>
 {% endblock %}

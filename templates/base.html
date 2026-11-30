@@ -1,4 +1,4 @@
-{% load static %}<!doctype html>
+{% load i18n %}{% load static %}<!doctype html>
 <html lang="uz" data-theme="light" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
@@ -66,7 +66,7 @@
   {% block extra_css %}{% endblock %}
 </head>
 <body>
-  <a class="skip-link" href="#asosiy">Asosiy mazmunga o'tish</a>
+  <a class="skip-link" href="#asosiy">{% translate "Asosiy mazmunga o'tish" %}</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
   {% include 'partials/header.html' %}
@@ -78,7 +78,7 @@
 
   {% include 'partials/footer.html' %}
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Sahifa boshiga qaytish" title="Yuqoriga">
+  <button type="button" class="back-to-top" id="backToTop" aria-label="{% translate "Sahifa boshiga qaytish" %}" title="{% translate "Yuqoriga" %}">
     <i class="bi bi-arrow-up" aria-hidden="true"></i>
   </button>
 

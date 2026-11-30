@@ -31,7 +31,9 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#0F1B3D');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
-      var label = theme === 'dark' ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish";
+      var label = theme === 'dark'
+        ? (btn.getAttribute('data-label-light') || "Yorug' rejimga o'tish")
+        : (btn.getAttribute('data-label-dark') || "Qorong'i rejimga o'tish");
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
       btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');

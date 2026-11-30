@@ -1,12 +1,13 @@
 {% extends 'accounts/_kabinet_layout.html' %}
+{% load i18n %}
 
 {% block title %}{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu testi{% endblocktranslate %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 {% block kicker %}Talaba kabineti · Test{% endblock %}
 
 {% block cabinet %}
-  <nav aria-label="Joylashuv" class="crumbs mb-2">
+  <nav aria-label="{% translate "Joylashuv" %}" class="crumbs mb-2">
     <ol>
-      <li><a href="{% url 'talaba:testlar' %}">Testlar</a></li>
+      <li><a href="{% url 'talaba:testlar' %}">{% translate "Testlar" %}</a></li>
       <li aria-current="page">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</li>
     </ol>
   </nav>
@@ -16,9 +17,9 @@
       <p class="text-muted-rtr mb-0">{{ mavzu.nomi }}</p>
     </div>
     <ul class="tl-facts">
-      <li><b>{{ savollar|length }}</b> savol</li>
-      <li><b>{{ urinishlar_soni }}</b> urinish</li>
-      {% if eng_yaxshi is not None %}<li>Eng yaxshi: <b>{{ eng_yaxshi }}%</b></li>{% endif %}
+      <li><b>{{ savollar|length }}</b> {% translate "savol" %}</li>
+      <li><b>{{ urinishlar_soni }}</b> {% translate "urinish" %}</li>
+      {% if eng_yaxshi is not None %}<li>{% translate "Eng yaxshi:" %} <b>{{ eng_yaxshi }}%</b></li>{% endif %}
     </ul>
   </div>
 
@@ -44,10 +45,10 @@
     {% endfor %}
 
     <div class="rtr-card panel tl-test-foot">
-      <span class="text-muted-rtr" data-tl-test-count aria-live="polite">Javob berildi: <b>0</b> / {{ savollar|length }}</span>
+      <span class="text-muted-rtr" data-tl-test-count aria-live="polite">{% translate "Javob berildi:" %} <b>0</b> / {{ savollar|length }}</span>
       <div class="d-flex flex-wrap gap-2">
-        {% if xatolar %}<button type="submit" name="baribir" value="1" class="btn-rtr-outline">Shunday topshirish</button>{% endif %}
-        <button type="submit" class="btn-rtr"><i class="bi bi-send" aria-hidden="true"></i> Testni topshirish</button>
+        {% if xatolar %}<button type="submit" name="baribir" value="1" class="btn-rtr-outline">{% translate "Shunday topshirish" %}</button>{% endif %}
+        <button type="submit" class="btn-rtr"><i class="bi bi-send" aria-hidden="true"></i> {% translate "Testni topshirish" %}</button>
       </div>
     </div>
   </form>

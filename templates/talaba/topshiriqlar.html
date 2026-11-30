@@ -1,4 +1,5 @@
 {% extends 'accounts/_kabinet_layout.html' %}
+{% load i18n %}
 
 {% block title %}Topshiriqlar — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 {% block kicker %}Talaba kabineti · Topshiriqlar{% endblock %}
@@ -6,14 +7,14 @@
 {% block cabinet %}
   <div class="tl-page-head">
     <div>
-      <h2 class="tl-page-title">Topshiriqlar</h2>
-      <p class="text-muted-rtr mb-0">Amaliy mashqlar va mustaqil ishlar. Topshiriqni oching, bajaring va javobni (matn yoki fayl) o'qituvchiga yuboring.</p>
+      <h2 class="tl-page-title">{% translate "Topshiriqlar" %}</h2>
+      <p class="text-muted-rtr mb-0">{% translate "Amaliy mashqlar va mustaqil ishlar. Topshiriqni oching, bajaring va javobni (matn yoki fayl) o'qituvchiga yuboring." %}</p>
     </div>
   </div>
 
   {# Holat bo'yicha tez filtr #}
-  <div class="tl-tabs mb-3" role="tablist" aria-label="Holat bo'yicha">
-    <a class="tl-tab{% if not f.holat %} is-active{% endif %}" href="?{% if f.turi %}turi={{ f.turi }}{% endif %}">Barchasi <span>{{ jami }}</span></a>
+  <div class="tl-tabs mb-3" role="tablist" aria-label="{% translate "Holat bo'yicha" %}">
+    <a class="tl-tab{% if not f.holat %} is-active{% endif %}" href="?{% if f.turi %}turi={{ f.turi }}{% endif %}">{% translate "Barchasi" %} <span>{{ jami }}</span></a>
     {% for k, nom, n in holatlar %}
       <a class="tl-tab tl-tab--{{ k }}{% if f.holat == k %} is-active{% endif %}" href="?holat={{ k }}{% if f.turi %}&amp;turi={{ f.turi }}{% endif %}">{{ nom }} <span>{{ n }}</span></a>
     {% endfor %}
@@ -23,17 +24,17 @@
     {% if f.holat %}<input type="hidden" name="holat" value="{{ f.holat }}">{% endif %}
     <div class="row g-2 align-items-end">
       <div class="col-sm-5">
-        <label class="form-label" for="f-turi">Turi</label>
+        <label class="form-label" for="f-turi">{% translate "Turi" %}</label>
         <select class="form-select" id="f-turi" name="turi" onchange="this.form.submit()">
-          <option value="">Barchasi</option>
+          <option value="">{% translate "Barchasi" %}</option>
           {% for v, l in turlar %}<option value="{{ v }}" {% if f.turi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
         </select>
       </div>
       <div class="col-sm-7">
-        <label class="form-label" for="f-q">Qidirish</label>
+        <label class="form-label" for="f-q">{% translate "Qidirish" %}</label>
         <div class="d-flex gap-2">
-          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="Topshiriq yoki mavzu nomi">
-          <button class="btn-rtr" type="submit" aria-label="Qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="{% translate "Topshiriq yoki mavzu nomi" %}">
+          <button class="btn-rtr" type="submit" aria-label="{% translate "Qidirish" %}"><i class="bi bi-search" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>
@@ -45,9 +46,9 @@
         <a class="rtr-card rtr-card--hover tl-task tl-task--{{ x.holat }}" href="{% url 'talaba:topshiriq' x.pk %}">
           <div class="tl-task-top">
             <span class="mashq-tur">{{ x.get_turi_display }}</span>
-            {% if x.holat == 'bajarilmagan' %}<span class="tl-st tl-st--bajarilmagan">Bajarilmagan</span>
-            {% elif x.holat == 'yuborilgan' %}<span class="tl-st tl-st--yuborilgan"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Tekshirilmoqda</span>
-            {% elif x.holat == 'qaytarilgan' %}<span class="tl-st tl-st--qaytarilgan"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Qaytarilgan</span>
+            {% if x.holat == 'bajarilmagan' %}<span class="tl-st tl-st--bajarilmagan">{% translate "Bajarilmagan" %}</span>
+            {% elif x.holat == 'yuborilgan' %}<span class="tl-st tl-st--yuborilgan"><i class="bi bi-hourglass-split" aria-hidden="true"></i> {% translate "Tekshirilmoqda" %}</span>
+            {% elif x.holat == 'qaytarilgan' %}<span class="tl-st tl-st--qaytarilgan"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {% translate "Qaytarilgan" %}</span>
             {% else %}<span class="grade grade--{{ x.javob.baho }}">{{ x.javob.get_baho_display }}</span>{% endif %}
           </div>
           <h3 class="tl-task-title">{{ x.sarlavha }}</h3>
@@ -55,14 +56,14 @@
           <div class="tl-task-foot">
             <span><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=x.mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</span>
             {% if x.ball %}<span><i class="bi bi-star" aria-hidden="true"></i> {% if x.javob.ball is not None %}{{ x.javob.ball }}/{% endif %}{% blocktranslate with n=x.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
-            <span class="ms-auto tl-task-go">{% if x.holat == 'bajarilmagan' %}Bajarish{% elif x.holat == 'qaytarilgan' %}Tuzatish{% else %}Ko'rish{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="ms-auto tl-task-go">{% if x.holat == 'bajarilmagan' %}{% translate "Bajarish" %}{% elif x.holat == 'qaytarilgan' %}{% translate "Tuzatish" %}{% else %}{% translate "Ko'rish" %}{% endif %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
       {% endfor %}
     </div>
   {% else %}
     <div class="empty-note">
-      {% if f.holat or f.turi or f.q %}Bu filtr bo'yicha topshiriq yo'q. <a href="{% url 'talaba:topshiriqlar' %}">Barchasini ko'rish</a>{% else %}<i class="bi bi-clipboard-check d-block fs-2 mb-2" aria-hidden="true"></i>O'qituvchi hali topshiriq joylamagan.{% endif %}
+      {% if f.holat or f.turi or f.q %}{% translate "Bu filtr bo'yicha topshiriq yo'q." %} <a href="{% url 'talaba:topshiriqlar' %}">{% translate "Barchasini ko'rish" %}</a>{% else %}<i class="bi bi-clipboard-check d-block fs-2 mb-2" aria-hidden="true"></i>{% translate "O'qituvchi hali topshiriq joylamagan." %}{% endif %}
     </div>
   {% endif %}
 {% endblock %}

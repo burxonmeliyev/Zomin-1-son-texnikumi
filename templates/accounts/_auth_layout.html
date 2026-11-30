@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load static %}
 
 {% block content %}
@@ -13,12 +14,12 @@
           {% else %}
             <span class="auth-emblem" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
           {% endif %}
-          <span class="eyebrow">{% block aside_kicker %}Raqamli ta'lim resursi{% endblock %}</span>
+          <span class="eyebrow">{% block aside_kicker %}{% translate "Raqamli ta'lim resursi" %}{% endblock %}</span>
           <h2 class="auth-aside-title">{{ sayt.muassasa_nomi }}</h2>
-          <p class="auth-aside-text">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} — o'quv materiallari, baholash vositalari va shaxsiy kabinet.</p>
+          <p class="auth-aside-text">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} {% translate "— o'quv materiallari, baholash vositalari va shaxsiy kabinet." %}</p>
           <ul class="auth-aside-list">
-            <li><i class="bi bi-mortarboard" aria-hidden="true"></i><span><b>Talaba</b> — mavzularni o'rganadi, test topshiradi, natijasini kuzatadi.</span></li>
-            <li><i class="bi bi-person-workspace" aria-hidden="true"></i><span><b>O'qituvchi</b> — o'qituvchi panelida dastur, mavzu va materiallarni kiritadi{% if not oqituvchi_avto_tasdiq %} (administrator tasdiqlagandan so'ng){% endif %}.</span></li>
+            <li><i class="bi bi-mortarboard" aria-hidden="true"></i><span><b>{% translate "Talaba" %}</b> {% translate "— mavzularni o'rganadi, test topshiradi, natijasini kuzatadi." %}</span></li>
+            <li><i class="bi bi-person-workspace" aria-hidden="true"></i><span><b>{% translate "O'qituvchi" %}</b> {% translate "— o'qituvchi panelida dastur, mavzu va materiallarni kiritadi" %}{% if not oqituvchi_avto_tasdiq %} {% translate "(administrator tasdiqlagandan so'ng)" %}{% endif %}.</span></li>
           </ul>
         </div>
       </aside>
