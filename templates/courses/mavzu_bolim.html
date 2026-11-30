@@ -208,7 +208,7 @@
 {% endblock %}
 
 {% block extra_js %}
-{% if bolim.slug == 'baholash' %}
+{% if bolim.slug == 'baholash' and not talaba_rejimi %}
 <script>
 document.querySelectorAll('[data-test]').forEach(function (box) {
   var btn = box.querySelector('[data-test-tekshir]'), out = box.querySelector('[data-test-natija]');

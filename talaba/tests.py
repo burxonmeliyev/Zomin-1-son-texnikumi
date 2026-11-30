@@ -119,7 +119,7 @@ class TalabaJarayoniTest(TestCase):
     def test_mehmon_uchun_baholash_bolimi_oldingidek(self):
         self.client.logout()
         r = self.client.get(reverse('courses:mavzu_bolim', args=[self.m1.slug, 'baholash']))
-        self.assertContains(r, 'data-togri')
+        self.assertContains(r, 'data-togri="')
         self.assertNotContains(r, 'tl-learn')
 
     def test_test_topshirish(self):
@@ -239,7 +239,8 @@ class TopshiriqJarayoniTest(TestCase):
 
         # O'zlashtirish jadvali
         r = self.client.get(reverse('panel:talabalar'))
-        self.assertEqual(r.context['talabalar'][0].orta_baho, 5)
+        bu = next(u for u in r.context['talabalar'] if u.pk == self.talaba.pk)
+        self.assertEqual((bu.orta_baho, bu.javob_soni), (5, 1))
         self.assertEqual(self.client.get(reverse('panel:talaba', args=[self.talaba.pk])).status_code, 200)
 
         # 5. Talaba bahoni ko'radi; baholangan javobni o'zgartira olmaydi
