@@ -165,3 +165,41 @@ class OqituvchilarSlaydShouTest(TestCase):
         self.client.post('/superadmin/kontent/oqituvchilar/yangi/', malumot)
         self.assertEqual(Oqituvchi.objects.get().bosh_harflar, 'AB')
         self.assertContains(self.client.get('/'), '/superadmin/kontent/oqituvchilar/yangi/')
+
+
+class TilTest(TestCase):
+    """Sayt tillari: o'zbekcha (standart), ruscha, inglizcha."""
+
+    def test_standart_ozbekcha_brauzer_tili_hisobga_olinmaydi(self):
+        r = self.client.get(reverse('core:home'), HTTP_ACCEPT_LANGUAGE='ru')
+        self.assertContains(r, '<html lang="uz"')
+        self.assertContains(r, 'Bosh sahifa')
+
+    def test_navbarda_til_tanlagich(self):
+        r = self.client.get(reverse('core:home'))
+        self.assertContains(r, 'action="/til/setlang/"')
+        for kod in ('uz', 'ru', 'en'):
+            self.assertContains(r, f'name="language" value="{kod}"')
+
+    def test_til_almashtirish(self):
+        for kod, matn in (('en', 'Home'), ('ru', 'Главная')):
+            r = self.client.post('/til/setlang/', {'language': kod, 'next': '/blog/'})
+            self.assertRedirects(r, '/blog/', fetch_redirect_response=False)
+            self.assertEqual(self.client.cookies['til'].value, kod)
+            sahifa = self.client.get('/blog/')
+            self.assertContains(sahifa, f'<html lang="{kod}"')
+            self.assertContains(sahifa, matn)
+
+    def test_til_parametri_va_hreflang(self):
+        r = self.client.get(reverse('core:home') + '?til=en')
+        self.assertContains(r, '<html lang="en"')
+        self.assertContains(r, 'hreflang="ru"')
+        self.assertContains(r, 'All rights reserved.')
+
+    def test_python_xabarlari_tarjima_qilinadi(self):
+        from django.utils import translation
+        from courses.models import Mavzu
+        with translation.override('ru'):
+            self.assertEqual(str(Mavzu.MashgulotTuri.NAZARIY.label), 'Теоретическое')
+        with translation.override('en'):
+            self.assertEqual(str(Mavzu.MashgulotTuri.NAZARIY.label), 'Theoretical')

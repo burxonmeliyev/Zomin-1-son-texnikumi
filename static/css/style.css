@@ -1657,14 +1657,18 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
 }
 @keyframes teamFloat { to { transform: translate(-40%, 45%) scale(1.15); } }
 
-.team-slider { --per: 1; position: relative; }
-@media (min-width: 576px) { .team-slider { --per: 2; } }
-@media (min-width: 992px) { .team-slider { --per: 3; } }
-@media (min-width: 1200px) { .team-slider { --per: 4; } }
+/* --per-max: ekranga qarab eng ko'p kartochka; --per (JS) — haqiqatda ko'rinadigan son */
+.team-slider { --per-max: 1; position: relative; }
+@media (min-width: 576px) { .team-slider { --per-max: 2; } }
+@media (min-width: 992px) { .team-slider { --per-max: 3; } }
+@media (min-width: 1200px) { .team-slider { --per-max: 4; } }
 .team-viewport { overflow: hidden; margin: 0 -.75rem; padding: 1.25rem 0 .5rem; touch-action: pan-y; }
 .team-track { display: flex; list-style: none; margin: 0; padding: 0; transition: transform .8s var(--ease-out); will-change: transform; }
 .team-slider.is-static .team-track { justify-content: center; }
-.team-slide { flex: 0 0 calc(100% / var(--per)); padding: 0 .75rem; }
+.team-slide { flex: 0 0 calc(100% / var(--per, var(--per-max))); padding: 0 .75rem; }
+/* Uzluksiz aylanish: nusxadan aslga sakrashda animatsiyalar o'chiriladi (ko'zga sezilmaydi) */
+.team-slider.is-snap .team-track, .team-slider.is-snap .team-card,
+.team-slider.is-snap .team-body > * { transition: none !important; }
 
 .team-card {
   position: relative; height: 100%; padding: 2rem 1.25rem 1.75rem; text-align: center; border-radius: 22px;
@@ -1729,7 +1733,6 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
 .team-dot.is-active { width: 46px; }
 .team-dot span { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--accent-on-dark); border-radius: inherit; }
 .team-dot.is-active span { animation: teamProgress var(--kechikish, 4500ms) linear forwards; }
-.team-slider.is-paused .team-dot.is-active span { animation: none; transform: scaleX(1); }
 @keyframes teamProgress { to { transform: scaleX(1); } }
 @media (max-width: 575.98px) {
   .team-controls { gap: .5rem; }

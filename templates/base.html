@@ -15,7 +15,14 @@
   <meta property="og:description" content="{{ sayt.tavsif|striptags|truncatewords:25 }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
-  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% with asos=request.scheme|add:"://"|add:request.get_host|add:request.path %}
+  <link rel="canonical" href="{{ asos }}{% if LANGUAGE_CODE != 'uz' %}?til={{ LANGUAGE_CODE }}{% endif %}">
+  <link rel="alternate" hreflang="uz" href="{{ asos }}">
+  <link rel="alternate" hreflang="ru" href="{{ asos }}?til=ru">
+  <link rel="alternate" hreflang="en" href="{{ asos }}?til=en">
+  <link rel="alternate" hreflang="x-default" href="{{ asos }}">
+  {% endwith %}
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'ru' %}ru_RU{% elif LANGUAGE_CODE == 'en' %}en_US{% else %}uz_UZ{% endif %}">
   {% with sayt_url=request.scheme|add:"://"|add:request.get_host|add:"/" %}
   <script type="application/ld+json">
   {
@@ -23,7 +30,7 @@
     "@type": "WebSite",
     "name": "{{ sayt.fan_nomi|escapejs }} — {{ sayt.muassasa_qisqa_nomi|escapejs }}",
     "url": "{{ sayt_url|escapejs }}",
-    "inLanguage": "uz",
+    "inLanguage": "{{ LANGUAGE_CODE|default:'uz' }}",
     "author": {"@type": "Person", "name": "{{ sayt.muallif_fish|escapejs }}"},
     "creator": {"@type": "Person", "name": "{{ dasturchi_seo|escapejs }}", "jobTitle": "Dasturchi"},
     "publisher": {"@type": "EducationalOrganization", "name": "{{ sayt.muassasa_nomi|escapejs }}"}

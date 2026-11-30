@@ -3,7 +3,7 @@
 {% get_current_language as joriy_til %}{% get_available_languages as tillar %}
 {% if variant == 'segment' %}
   <form method="post" action="{% url 'set_language' %}" class="lang-segment" aria-label="{% translate "Tilni tanlash" %}">
-    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
     {% for kod, nomi in tillar %}
       <button type="submit" name="language" value="{{ kod }}" class="lang-segment-btn{% if kod == joriy_til %} is-active{% endif %}" lang="{{ kod }}"{% if kod == joriy_til %} aria-current="true"{% endif %}>
         <span class="lang-code">{{ kod|upper }}</span><span class="lang-name">{{ nomi }}</span>
@@ -17,7 +17,7 @@
       <span class="lang-btn-code">{{ joriy_til|upper }}</span>
     </button>
     <form method="post" action="{% url 'set_language' %}" class="dropdown-menu dropdown-menu-end lang-menu">
-      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
       <div class="lang-menu-title">{% translate "Sayt tili" %}</div>
       {% for kod, nomi in tillar %}
         <button type="submit" name="language" value="{{ kod }}" class="dropdown-item lang-item{% if kod == joriy_til %} is-active{% endif %}" lang="{{ kod }}"{% if kod == joriy_til %} aria-current="true"{% endif %}>
