@@ -575,3 +575,41 @@ git push
 | 8 | Vizual-didaktik resurslar va oflayn yig'ish | ⏳ |
 
 Hozircha menyu va kartochkalardagi havolalar `#` — keyingi bosqichlarda ulanadi.
+
+---
+
+## 14. Xavfsizlik va serverga joylash
+
+### Loyihadagi himoya choralari
+
+| Xavf | Himoya | Qayerda |
+|------|--------|---------|
+| Maxfiy kalit oshkor bo'lishi | `SECRET_KEY` kodda emas: `DJANGO_SECRET_KEY` yoki avtomatik `.secret_key` (git'ga tushmaydi) | `config/settings.py` |
+| DEBUG serverda yoqilib qolishi | Standart — **o'chiq**; faqat `.env` da `DJANGO_DEBUG=1` | `.env` |
+| XSS (skript joylash) | Shablonlarda avtomatik ekranlash; HTML matnlar server tomonida tozalanadi; **Content-Security-Policy** — inline skript faqat har so'rovda yangi `nonce` bilan; `onclick=` kabi atributlar yo'q | `core/xavfsizlik.py`, `courses/sanitize.py`, `static/js/amallar.js` |
+| Zararli fayl yuklash | Kengaytmalar ro'yxati (SVG taqiqlangan), hajm cheklovi; `/media/` fayllariga `sandbox` CSP va `nosniff`; talabalar javoblari faqat ruxsat tekshiradigan view orqali | `courses/models.py`, `talaba/models.py` |
+| Parolni tanlash (brute-force) | 5 xato urinish (login + IP) yoki 20 xato (IP) → 15 daqiqa blok; ro'yxatdan o'tish — IP dan soatiga 5 ta | `core/xavfsizlik.py`, `accounts/forms.py` |
+| CSRF | Barcha POST formalar tokenli; chiqish va holat o'zgartirish faqat POST; `SameSite=Lax` cookie | Django + `CSRF_FAILURE_VIEW` |
+| Clickjacking | `X-Frame-Options: DENY`, `frame-ancestors 'none'` | `config/settings.py` |
+| Open redirect | `?next=` / `?keyingi=` faqat sayt ichidagi manzil (`/\evil.com` kabi aylanmalar ham) | `core.xavfsizlik.xavfsiz_yol` |
+| Trafik tinglash | HTTPS majburiy, HSTS (1 yil), `Secure` cookie'lar | `DJANGO_DEBUG=0` bo'lganda avtomatik |
+| Ruxsatsiz kirish | Har bir panel view'i rol/ruxsat dekoratori bilan; admin — faqat berilgan ruxsatlar | `panel/decorators.py`, `superadmin/decorators.py` |
+| Shaxsiy sahifalar keshlanishi | Kirgan foydalanuvchiga `Cache-Control: private, no-store` | `core/xavfsizlik.py` |
+| Qidiruv tizimlari | `robots.txt` — panellar va kabinet indekslanmaydi | `/robots.txt` |
+
+Muvaffaqiyatsiz kirishlar, bloklar va CSRF rad etishlari `logs/xavfsizlik.log` ga yoziladi.
+
+Testlar: `python manage.py test core.tests_xavfsizlik`
+
+### Serverga joylash (qisqacha)
+
+1. `.env.example` dan `.env` yarating: `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`,
+   `DJANGO_BEHIND_PROXY=1` (nginx ortida), kuchli `DJANGO_SECRET_KEY`.
+2. `python manage.py migrate`, `python manage.py collectstatic`, `python manage.py tarjima_kompilyatsiya`
+3. Tekshiruv: `python manage.py check --deploy` (faqat ixtiyoriy HSTS preload ogohlantirishi qolishi kerak).
+4. gunicorn + nginx: namunasi `deploy/nginx.conf.example` (HTTPS, media himoyasi, so'rovlar cheklovi).
+5. Fayl huquqlari: `.env`, `.secret_key`, `db.sqlite3` — faqat sayt foydalanuvchisi o'qiy olsin (`chmod 600`).
+6. Bazani muntazam zaxiralang (super admin → Zaxira nusxa) va zaxirani xavfsiz joyda saqlang.
+
+> **Diqqat:** `db.sqlite3` hozir git'da saqlanadi. Unda foydalanuvchilar ma'lumotlari va parol xeshlari bor —
+> repozitoriy **ommaviy (public) bo'lmasin**, serverdagi bazani esa git'ga qaytarib yubormang.
