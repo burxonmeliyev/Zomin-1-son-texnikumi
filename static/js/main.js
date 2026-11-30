@@ -62,12 +62,17 @@
   /* ---------- 2. Header va "Yuqoriga" tugmasi ---------- */
   var header = document.getElementById('siteHeader');
   var backTop = document.getElementById('backToTop');
+  var progress = document.getElementById('scrollProgress');
   var ticking = false;
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle('is-scrolled', y > 20);
     if (backTop) backTop.classList.toggle('is-visible', y > 500);
+    if (progress) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty('--p', max > 0 ? Math.min(y / max, 1).toFixed(4) : '0');
+    }
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -127,6 +132,20 @@
       if (!reduceMotion) el.textContent = '0';
       counterObserver.observe(el);
     });
+  }
+
+  /* ---------- 4a. Hero hujjat kartochkasi: sichqoncha bilan yengil og'ish ---------- */
+  var heroDoc = document.querySelector('.hero-doc');
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (heroDoc && finePointer && !reduceMotion) {
+    var heroSec = heroDoc.closest('.hero') || heroDoc;
+    heroSec.addEventListener('mousemove', function (e) {
+      var r = heroDoc.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      var yy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+      heroDoc.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-yy * 6).toFixed(2) + 'deg)';
+    });
+    heroSec.addEventListener('mouseleave', function () { heroDoc.style.transform = ''; });
   }
 
   /* ---------- 5. Sahifa ichida silliq skroll ---------- */

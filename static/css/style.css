@@ -1246,3 +1246,292 @@ a.contact-item:hover { border-color: var(--c-primary); color: var(--c-text); }
 .side-tree-dot--mustaqil { background: var(--c-secondary); }
 .cabinet-nav .side-tree-add { color: var(--c-secondary-text); }
 @media (max-width: 767.98px) { .side-tree { flex-basis: 100%; } }
+
+/* ==========================================================================
+   31. AKADEMIK DIZAYN QATLAMI — universitet uslubi va animatsiyalar
+   (yuqoridagi asosiy uslublar ustiga yoziladi; oflayn, kutubxonasiz)
+   ========================================================================== */
+:root {
+  --gold: #C9A452;
+  --gold-light: #E3C987;
+  --navy-900: #061528;
+  --navy-800: #0B2A4A;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* 31.1 Sahifa o'qilish chizig'i (header tepasida) */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 1040; pointer-events: none; }
+.scroll-progress span {
+  display: block; height: 100%; transform-origin: left center; transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #8A6A22, var(--gold), var(--gold-light));
+  box-shadow: 0 0 8px rgba(201, 164, 82, .5);
+}
+
+/* 31.2 Header: shishasimon fon va nozik oltin chiziq */
+.site-header { -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); }
+.site-header::after {
+  background: linear-gradient(90deg, transparent, var(--c-accent) 18%, var(--gold-light) 50%, var(--c-accent) 82%, transparent);
+  height: 1px; opacity: 1;
+}
+.brand-logo--fallback { box-shadow: 0 0 0 3px var(--c-card), 0 0 0 4px var(--c-accent); border-width: 1px; }
+.brand-name { letter-spacing: .01em; }
+.topbar { border-bottom: 1px solid rgba(212, 176, 98, .18); letter-spacing: .02em; }
+
+/* 31.3 Tugmalar: oltin tugmada yaltiroq o'tish */
+.btn-rtr, .btn-rtr-outline { position: relative; overflow: hidden; isolation: isolate;
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease-out); }
+.btn-rtr:hover, .btn-rtr-outline:hover { transform: translateY(-1px); }
+.btn-rtr:active, .btn-rtr-outline:active { transform: translateY(0); }
+.btn-rtr--gold { background: linear-gradient(180deg, #D6B360, #B08D3C); border-color: #A9873A; box-shadow: 0 6px 18px rgba(176, 141, 60, .28), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.btn-rtr--gold:hover, .btn-rtr--gold:focus-visible { background: linear-gradient(180deg, #E0C072, #BC9846); box-shadow: 0 10px 26px rgba(176, 141, 60, .38), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.btn-rtr--gold::after {
+  content: ""; position: absolute; inset: -2px auto -2px -60%; width: 45%; z-index: -1;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-20deg); transition: left .8s var(--ease-out);
+}
+.btn-rtr--gold:hover::after { left: 120%; }
+.btn-rtr--ghost { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* 31.4 HERO: chuqur ko'k, harakatlanuvchi yorug'lik, akademik muhr */
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(120% 90% at 85% 10%, rgba(31, 78, 128, .55), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(0, 0, 0, .25)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 80px),
+    var(--hero-bg);
+  border-bottom: 0;
+}
+.hero::before {                                   /* sekin suzuvchi yorug'lik */
+  content: ""; position: absolute; z-index: -1; width: 70vmax; height: 70vmax; left: -25vmax; top: -35vmax;
+  background: radial-gradient(closest-side, rgba(212, 176, 98, .16), transparent 70%);
+  animation: hero-glow 18s ease-in-out infinite alternate;
+}
+.hero::after {                                    /* pastki ornament chiziq */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, #8A6A22, var(--gold), var(--gold-light), var(--gold), #8A6A22);
+  background-size: 200% 100%; animation: gold-flow 8s linear infinite;
+}
+@keyframes hero-glow { to { transform: translate(35vmax, 25vmax) scale(1.15); } }
+@keyframes gold-flow { to { background-position: -200% 0; } }
+
+.hero .container { position: relative; z-index: 1; }
+.hero-seal {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: 620px; height: 620px; right: -170px; top: 50%; margin-top: -310px;
+  color: #D4B062; opacity: .09;
+  animation: seal-spin 140s linear infinite;
+}
+.hero-seal text { font-family: var(--font-head); font-weight: 700; font-size: 19px; letter-spacing: .32em; fill: currentColor; }
+.hero-seal .ring { fill: none; stroke: currentColor; }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+@media (max-width: 991.98px) { .hero-seal { width: 420px; height: 420px; right: -180px; top: 0; margin-top: -60px; opacity: .07; } }
+
+.hero-title { letter-spacing: -.005em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+.js .hero-anim > .hero-title { animation-name: title-in; animation-duration: 1s; animation-timing-function: var(--ease-out); }
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: none; clip-path: inset(0 0 -10% 0); }
+}
+.hero .eyebrow::before { transform-origin: left; }
+.js .hero-anim > .eyebrow::before { animation: line-grow .9s var(--ease-out) .2s both; }
+@keyframes line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Hero hujjat kartochkasi: muhr bosilishi, satrlar ketma-ket */
+.hero-visual { perspective: 1200px; }
+.hero-doc {
+  transform-style: preserve-3d; will-change: transform;
+  transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(212, 176, 98, .25);
+  background-image: linear-gradient(180deg, rgba(176, 141, 60, .05), transparent 30%);
+}
+.hero-doc::before {                               /* ichki ramka — rasmiy hujjat */
+  content: ""; position: absolute; inset: 8px; pointer-events: none;
+  border: 1px solid var(--c-accent-soft); border-radius: 3px;
+}
+.hero-doc-seal { position: relative; box-shadow: 0 0 0 4px var(--c-card), 0 0 0 5px var(--c-accent); }
+.js .hero-doc-seal { animation: seal-stamp .7s var(--ease-out) 1s both; }
+@keyframes seal-stamp {
+  0%   { opacity: 0; transform: scale(1.8) rotate(-25deg); }
+  60%  { opacity: 1; transform: scale(.92) rotate(4deg); }
+  100% { opacity: 1; transform: none; }
+}
+.js .hero-doc .passport tr { opacity: 0; animation: row-in .55s var(--ease-out) both; }
+.js .hero-doc .passport tr:nth-child(1) { animation-delay: 1.15s; }
+.js .hero-doc .passport tr:nth-child(2) { animation-delay: 1.25s; }
+.js .hero-doc .passport tr:nth-child(3) { animation-delay: 1.35s; }
+.js .hero-doc .passport tr:nth-child(4) { animation-delay: 1.45s; }
+.js .hero-doc .passport tr:nth-child(5) { animation-delay: 1.55s; }
+@keyframes row-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.js .hero-visual { animation-duration: 1s; animation-timing-function: var(--ease-out); }
+
+/* 31.5 Statistika: rasmiy to'q ko'k lenta */
+.stats-band {
+  position: relative; background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 80px),
+    linear-gradient(180deg, var(--navy-900), #0A2240);
+  border-bottom: 1px solid rgba(212, 176, 98, .35);
+}
+.stat-item { border-color: rgba(255, 255, 255, .08) !important; padding: 1.9rem .75rem; transition: background-color .35s var(--ease); }
+.stat-item:hover { background: rgba(255, 255, 255, .03); }
+.stat-item .bi {
+  display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: .5rem;
+  border: 1px solid rgba(212, 176, 98, .5); border-radius: 50%; color: #D4B062; font-size: 1.15rem;
+  transition: transform .5s var(--ease-out), background-color .3s var(--ease), color .3s var(--ease);
+}
+.stat-item:hover .bi { transform: rotateY(360deg); background: #D4B062; color: var(--navy-900); }
+.stat-number { color: #fff; }
+.stat-label { color: #AEB9C9; }
+
+/* 31.6 Bo'lim sarlavhalari: ornament chiziq chiziladi */
+.section-kicker { display: inline-flex; align-items: center; gap: .7rem; }
+.section-kicker::before, .section-kicker::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; }
+.section-head--left .section-kicker::before { display: none; }
+.section-title::after {
+  width: 84px; height: 1px; background: linear-gradient(90deg, transparent, var(--c-accent), transparent);
+  transition: transform 1s var(--ease-out) .25s;
+}
+.section-title::before {                          /* olmos ornament */
+  content: ""; position: absolute; bottom: -3px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px;
+  background: var(--c-accent); transform: rotate(45deg); transition: transform .6s var(--ease-out) .55s;
+}
+.section-head--left .section-title::after { background: linear-gradient(90deg, var(--c-accent), transparent); }
+.section-head--left .section-title::before { left: 0; margin-left: 0; }
+.js [data-animate] .section-title::after { transform: translateX(-50%) scaleX(0); }
+.js [data-animate].is-visible .section-title::after { transform: translateX(-50%) scaleX(1); }
+.js [data-animate] .section-head--left .section-title::after { transform: scaleX(0); transform-origin: left; }
+.js [data-animate].is-visible .section-head--left .section-title::after { transform: scaleX(1); }
+.js [data-animate] .section-title::before { transform: rotate(45deg) scale(0); }
+.js [data-animate].is-visible .section-title::before { transform: rotate(45deg) scale(1); }
+
+.section--alt {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(11, 42, 74, .05) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--c-bg-alt);
+}
+[data-theme="dark"] .section--alt {
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .035) 1px, transparent 0) 0 0 / 22px 22px, var(--c-bg-alt);
+}
+
+/* 31.7 Kartochkalar: oltin chiziq yuguradi, yumshoq ko'tarilish */
+.rtr-card { transition: border-color .35s var(--ease), box-shadow .45s var(--ease-out), transform .45s var(--ease-out); }
+.rtr-card--hover { overflow: hidden; }
+.rtr-card--hover::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 1;
+  background: linear-gradient(90deg, var(--c-accent), var(--gold-light));
+  transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-out);
+}
+.rtr-card--hover:hover::before, .rtr-card--hover:focus-visible::before { transform: scaleX(1); }
+.rtr-card--hover:hover, .rtr-card--hover:focus-within { transform: translateY(-5px); box-shadow: 0 4px 8px rgba(17, 24, 39, .05), 0 22px 44px rgba(11, 42, 74, .14); }
+[data-theme="dark"] .rtr-card--hover:hover { box-shadow: 0 22px 44px rgba(0, 0, 0, .5); }
+.icon-box { transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease-out); }
+.rtr-card--hover:hover .icon-box { transform: rotate(-6deg) scale(1.06); }
+
+.outcome-num { transition: transform .5s var(--ease-out), color .3s var(--ease); display: inline-block; }
+.outcome-card:hover .outcome-num { transform: translateY(-2px) scale(1.08); color: var(--c-accent-text); }
+.feature-num { letter-spacing: .08em; }
+
+.info-card, .author-card, .inst-card { border-top-width: 0; }
+.info-card::before, .author-card::before, .inst-card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: var(--r-card) var(--r-card) 0 0;
+  background: linear-gradient(90deg, var(--navy-800), var(--c-accent) 50%, var(--navy-800));
+}
+[data-theme="dark"] .info-card::before, [data-theme="dark"] .author-card::before, [data-theme="dark"] .inst-card::before {
+  background: linear-gradient(90deg, #33415F, var(--c-accent) 50%, #33415F);
+}
+.passport tbody tr { transition: background-color .2s var(--ease); }
+.info-card .passport tbody tr:hover { background: var(--c-primary-soft); }
+
+/* 31.8 Tayyorlik: progressda yaltiroq */
+.progress-rtr { border-radius: 2px; }
+.progress-rtr-fill { background: linear-gradient(90deg, var(--navy-800), #1F4E80); }
+[data-theme="dark"] .progress-rtr-fill { background: linear-gradient(90deg, #5B8BD0, #8FB3E0); }
+.progress-rtr-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  background-size: 40% 100%; background-repeat: no-repeat;
+  animation: shimmer 2.8s ease-in-out 1.8s infinite;
+}
+@keyframes shimmer { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+
+/* 31.9 Qadamlar: bog'lovchi chiziq chiziladi */
+.js [data-animate="line"] { opacity: 1; transform: none; }
+.steps::before { background: linear-gradient(90deg, var(--c-accent), var(--c-border-strong)); transform-origin: left top; transition: transform 1.4s var(--ease-out) .3s; }
+.js [data-animate="line"]::before { transform: scaleY(0); }
+.js [data-animate="line"].is-visible::before { transform: none; }
+@media (min-width: 768px) {
+  .js [data-animate="line"]::before { transform: scaleX(0); }
+  .js [data-animate="line"].is-visible::before { transform: none; }
+}
+.step-num { transition: background-color .3s var(--ease), color .3s var(--ease), transform .5s var(--ease-out); }
+.step:hover .step-num { background: var(--navy-800); color: #D4B062; border-color: #D4B062; transform: scale(1.06); }
+
+/* 31.10 Muallif va muassasa */
+.avatar-wrap { position: relative; }
+.avatar-wrap::before {                            /* aylanuvchi oltin halqa */
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1px dashed rgba(176, 141, 60, .55);
+  animation: seal-spin 40s linear infinite;
+}
+.inst-logo--fallback { box-shadow: 0 0 0 6px var(--c-card), 0 0 0 7px var(--c-accent-soft); }
+.contact-item { transition: border-color .25s var(--ease), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+a.contact-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+a.contact-item:hover .icon-box { background: var(--navy-800); color: #D4B062; border-color: var(--navy-800); }
+
+/* 31.11 Ichki sahifalar sarlavhasi */
+.page-head {
+  position: relative; overflow: hidden; isolation: isolate; border-bottom: 0;
+  background:
+    radial-gradient(90% 120% at 90% 0%, rgba(31, 78, 128, .5), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 80px),
+    #0B2A4A;
+}
+.page-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, #8A6A22, var(--gold), var(--gold-light), var(--gold), #8A6A22);
+  background-size: 200% 100%; animation: gold-flow 8s linear infinite;
+}
+.js .page-head .container > * { animation: hero-in .7s var(--ease-out) both; }
+.js .page-head .container > *:nth-child(2) { animation-delay: .08s; }
+.js .page-head .container > *:nth-child(3) { animation-delay: .16s; }
+.js .page-head .container > *:nth-child(4) { animation-delay: .24s; }
+.js .page-head .container > * { opacity: 0; transform: translateY(10px); }
+
+/* 31.12 Footer */
+.site-footer {
+  position: relative; border-top: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 80px),
+    var(--footer-bg);
+}
+.site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, #8A6A22, var(--gold), var(--gold-light), var(--gold), #8A6A22);
+}
+.footer-links a { transition: color .2s var(--ease), transform .3s var(--ease-out); }
+.footer-links a:hover { transform: translateX(4px); }
+
+.back-to-top { border-radius: 50%; transition: opacity .3s var(--ease), transform .4s var(--ease-out), visibility .3s, background-color .2s; }
+.back-to-top:hover { transform: translateY(-3px); }
+
+/* 31.13 Skroll animatsiyalari: aniqroq, ammo vazmin */
+.js [data-animate] { transition-duration: .9s; transition-timing-function: var(--ease-out); }
+.js [data-animate="fade-up"] { transform: translateY(28px); }
+.js [data-animate="fade-left"] { transform: translateX(32px); }
+.js [data-animate="zoom"] { transform: scale(.96); }
+
+/* 31.14 Harakatni kamaytirish — yangi qatlam uchun */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero-seal, .avatar-wrap::before, .progress-rtr-fill::after { animation: none !important; }
+  .js .hero-doc-seal, .js .hero-doc .passport tr, .js .page-head .container > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .js [data-animate] .section-title::after { transform: translateX(-50%) !important; }
+  .js [data-animate] .section-head--left .section-title::after, .js [data-animate="line"]::before { transform: none !important; }
+  .js [data-animate] .section-title::before { transform: rotate(45deg) !important; }
+  .hero-doc { transform: none !important; }
+}
+@media print {
+  .scroll-progress, .hero-seal { display: none !important; }
+  .stats-band { background: none; }
+  .stat-number { color: #000; }
+}
