@@ -21,6 +21,12 @@ DEBUG = True
 ALLOWED_HOSTS = ['*'] if DEBUG else ['127.0.0.1', 'localhost']
 
 
+# --- Sayt dasturchisi ------------------------------------------------------
+# Qidiruv tizimlari uchun (meta teglar va schema.org JSON-LD) va saytda ko'rinadigan ism.
+DASTURCHI_SEO = "Meliyev Burxon Ilxomovich"
+DASTURCHI = "Burxon Meliyev Ilxomovich"
+
+
 # --- Ilovalar ---------------------------------------------------------------
 INSTALLED_APPS = [
     # Django admin ishlatilmaydi — saytni to'liq boshqarish: /superadmin/ (superadmin ilovasi)

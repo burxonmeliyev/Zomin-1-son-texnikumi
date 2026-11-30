@@ -5,6 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ sayt.fan_nomi }} — {{ sayt.muassasa_nomi }}. {{ sayt.tavsif|striptags|truncatewords:25 }}">
   <meta name="author" content="{{ sayt.muallif_fish }}">
+  {# Sayt dasturchisi — qidiruv tizimlari uchun #}
+  <meta name="creator" content="{{ dasturchi_seo }}">
+  <meta name="designer" content="{{ dasturchi_seo }}">
+  <meta name="developer" content="{{ dasturchi_seo }}">
+  <meta name="DC.creator" content="{{ dasturchi_seo }}">
+  <meta property="og:site_name" content="{{ sayt.muassasa_nomi }}">
+  <meta property="og:title" content="{{ sayt.fan_nomi }} — {{ sayt.muassasa_qisqa_nomi }}">
+  <meta property="og:description" content="{{ sayt.tavsif|striptags|truncatewords:25 }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  {% with sayt_url=request.scheme|add:"://"|add:request.get_host|add:"/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "{{ sayt.fan_nomi|escapejs }} — {{ sayt.muassasa_qisqa_nomi|escapejs }}",
+    "url": "{{ sayt_url|escapejs }}",
+    "inLanguage": "uz",
+    "author": {"@type": "Person", "name": "{{ sayt.muallif_fish|escapejs }}"},
+    "creator": {"@type": "Person", "name": "{{ dasturchi_seo|escapejs }}", "jobTitle": "Dasturchi"},
+    "publisher": {"@type": "EducationalOrganization", "name": "{{ sayt.muassasa_nomi|escapejs }}"}
+  }
+  </script>
+  {% endwith %}
   <meta name="theme-color" content="#0F1B3D">
 
   <title>{% block title %}{{ sayt.fan_nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}</title>

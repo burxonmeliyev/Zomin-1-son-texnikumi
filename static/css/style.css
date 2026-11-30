@@ -1631,3 +1631,8 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
 .blog-cover { width: 100%; max-height: 440px; object-fit: cover; border-radius: var(--r-card); border: 1px solid var(--c-border); margin-bottom: 1.75rem; }
 .blog-lead { font-size: 1.15rem; line-height: 1.65; color: var(--c-muted); border-left: 4px solid var(--c-accent); padding-left: 1rem; margin-bottom: 1.5rem; }
 .blog-related { max-width: 1100px; margin: 4rem auto 0; padding-top: 2.5rem; border-top: 1px solid var(--c-border); }
+
+/* Footer: muallif va dasturchi */
+.footer-credits { display: flex; flex-direction: column; gap: .25rem; }
+@media (min-width: 768px) { .footer-credits { flex-direction: row; gap: 1.25rem; } }
+.footer-credits b { font-weight: 600; color: var(--accent-on-dark); }

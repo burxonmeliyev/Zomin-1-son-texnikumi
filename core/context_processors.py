@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import DatabaseError
 
 from .models import SaytMalumoti
@@ -26,4 +27,6 @@ def sayt_malumoti(request):
         'sayt': sayt,
         'modul': modul,
         'oqituvchi_avto_tasdiq': sayt.oqituvchi_avto_tasdiq,
+        'dasturchi': settings.DASTURCHI,
+        'dasturchi_seo': settings.DASTURCHI_SEO,
     }

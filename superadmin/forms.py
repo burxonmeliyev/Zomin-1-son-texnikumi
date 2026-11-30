@@ -11,7 +11,7 @@ from accounts.models import Profil
 from core.models import SaytMalumoti
 
 from .models import AdminRuxsati
-from .ruxsatlar import RUXSAT_GURUHLARI, RUXSATLAR, adminmi, toldirish
+from .ruxsatlar import RUXSAT_GURUHLARI, RUXSATLAR, adminmi, foydalanuvchi_ruxsatlari, toldirish
 
 User = get_user_model()
 
@@ -95,6 +95,19 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         else:
             self.fields['parol1'].label = "Yangi parol (ixtiyoriy)"
             self.fields['parol1'].help_text = "Bo'sh qoldirilsa, parol o'zgarmaydi."
+        # Admin faqat o'ziga berilgan ruxsatlar doirasidagi maydonlarni o'zgartira oladi
+        ruxsat = foydalanuvchi_ruxsatlari(joriy_admin) if joriy_admin is not None else frozenset(RUXSATLAR)
+        if user is not None and 'foyd_parol' not in ruxsat:
+            for nom in ('parol1', 'parol2'):
+                self.fields[nom].disabled = True
+                self.fields[nom].required = False
+            self.fields['parol1'].help_text = "Parolni o'zgartirish uchun «Parolni tiklash» ruxsati kerak."
+        if 'foyd_bloklash' not in ruxsat:
+            self.fields['is_active'].disabled = True
+            self.fields['is_active'].help_text = "Bloklash uchun «Bloklash / faollashtirish» ruxsati kerak."
+        if 'foyd_tasdiqlash' not in ruxsat:
+            self.fields['tasdiqlangan'].disabled = True
+            self.fields['tasdiqlangan'].help_text = "O'qituvchini tasdiqlash uchun alohida ruxsat kerak."
         if user is not None and joriy_admin is not None and user.pk == joriy_admin.pk:
             # O'zini bloklash / huquqini pasaytirishning oldini olish
             self.fields['is_active'].disabled = True
@@ -147,7 +160,7 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
             elif not d.get('ruxsat_tasdiq'):
                 self.add_error('ruxsat_tasdiq', "Ruxsatlarni tekshirib, tasdiqlash belgisini qo'ying.")
         p1, p2 = d.get('parol1'), d.get('parol2')
-        if p1 or p2:
+        if (p1 or p2) and not self.fields['parol1'].disabled:
             if p1 != p2:
                 self.add_error('parol2', "Parollar bir xil emas.")
             else:
@@ -171,24 +184,31 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         user.email = d.get('email', '')
         if not self.fields['is_active'].disabled:
             user.is_active = d.get('is_active', True)
+        elif self.user is None:
+            user.is_active = True
         if not self.fields['rol'].disabled:
             user.is_superuser = rol == SUPERADMIN
         if user.is_superuser:
             user.is_staff = True
-        if d.get('parol1'):
+        if d.get('parol1') and not self.fields['parol1'].disabled:
             user.set_password(d['parol1'])
         user.save()
 
         talaba = rol == Profil.Rol.TALABA
         profil_rol = Profil.Rol.TALABA if talaba else Profil.Rol.OQITUVCHI
-        profil, _ = Profil.objects.get_or_create(user=user, defaults={'rol': profil_rol})
+        profil, yangi_profil = Profil.objects.get_or_create(user=user, defaults={'rol': profil_rol})
         profil.rol = profil_rol
         profil.otasining_ismi = d.get('otasining_ismi', '').strip()
         profil.telefon = d.get('telefon', '').strip()
         profil.guruh = d.get('guruh', '').strip() if talaba else ''
         profil.kurs = d.get('kurs') if talaba else None
         profil.lavozim = '' if talaba else d.get('lavozim', '').strip()
-        profil.tasdiqlangan = True if (talaba or rol == SUPERADMIN) else bool(d.get('tasdiqlangan'))
+        if talaba or rol == SUPERADMIN:
+            profil.tasdiqlangan = True
+        elif not self.fields['tasdiqlangan'].disabled:
+            profil.tasdiqlangan = bool(d.get('tasdiqlangan'))
+        elif yangi_profil or self.user is None:
+            profil.tasdiqlangan = False         # ruxsatsiz admin o'qituvchini tasdiqlay olmaydi
         profil.save()      # signal: o'qituvchi huquqlari (is_staff + guruh)
 
         if not self.fields['rol'].disabled:

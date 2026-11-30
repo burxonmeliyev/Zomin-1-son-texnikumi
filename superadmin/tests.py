@@ -236,10 +236,10 @@ class AdminRuxsatlariTest(TestCase):
     def test_admin_tayinlash_va_cheklangan_kirish(self):
         from superadmin.models import AdminRuxsati
 
-        self.assertRedirects(self._admin_yarat(['foyd_bloklash', 'yoq_kod']), '/superadmin/foydalanuvchilar/')
+        self.assertRedirects(self._admin_yarat(['foyd_bloklash']), '/superadmin/foydalanuvchilar/')
         adm = User.objects.get(username='adm')
         yozuv = AdminRuxsati.objects.get(user=adm)
-        # Bog'liq ruxsat avtomatik qo'shiladi, noma'lum kod tashlanadi
+        # Bog'liq ruxsat (ro'yxatni ko'rish) avtomatik qo'shiladi
         self.assertEqual(yozuv.ruxsatlar, ['foyd_korish', 'foyd_bloklash'])
         self.assertEqual(yozuv.tasdiqlagan, self.boss)
         self.assertFalse(adm.is_superuser)
@@ -312,3 +312,23 @@ class AdminRuxsatlariTest(TestCase):
         self.client.logout()
         r = self.client.post('/kirish/', {'username': 'adm', 'password': PAROL, 'rol': 'talaba'})
         self.assertRedirects(r, '/superadmin/', fetch_redirect_response=False)
+
+    def test_faqat_qoshish_ruxsati_parol_blok_tasdiqni_ozgartirmaydi(self):
+        self._admin_yarat(['foyd_qoshish'])
+        t = yarat('ali')
+        self.client.force_login(User.objects.get(username='adm'))
+        r = self.client.post(f'/superadmin/foydalanuvchilar/{t.pk}/', {
+            'rol': 'talaba', 'last_name': 'Testov', 'first_name': 'Ali', 'username': 'ali',
+            'guruh': 'KT-21', 'kurs': '1', 'parol1': 'Yangi-Parol-777', 'parol2': 'Yangi-Parol-777',
+        })   # is_active yuborilmadi — bloklashga urinish
+        self.assertRedirects(r, '/superadmin/foydalanuvchilar/')
+        t.refresh_from_db()
+        self.assertTrue(t.is_active)
+        self.assertTrue(t.check_password(PAROL))
+        self.client.post('/superadmin/foydalanuvchilar/yangi/', {
+            'rol': 'oqituvchi', 'last_name': 'K', 'first_name': 'J', 'username': 'jasur',
+            'tasdiqlangan': 'on', 'is_active': 'on', 'parol1': PAROL, 'parol2': PAROL,
+        })
+        j = User.objects.get(username='jasur')
+        self.assertFalse(j.profil.tasdiqlangan or j.is_staff)
+        self.assertTrue(j.is_active)
