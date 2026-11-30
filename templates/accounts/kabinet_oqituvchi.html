@@ -1,8 +1,8 @@
 {% extends 'accounts/_kabinet_layout.html' %}
 {% load i18n %}
 
-{% block title %}O'qituvchi kabineti — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
-{% block kicker %}O'qituvchi kabineti{% endblock %}
+{% block title %}{% translate "O'qituvchi kabineti" %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}{% translate "O'qituvchi kabineti" %}{% endblock %}
 
 {% block cabinet %}
   {% if not profil.tasdiqlangan %}

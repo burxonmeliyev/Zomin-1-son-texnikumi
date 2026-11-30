@@ -6,6 +6,7 @@ from core.models import SaytMalumoti
 
 from .models import Profil
 from .permissions import profil_olish
+from django.utils.translation import gettext_lazy as _
 
 User = get_user_model()
 
@@ -39,21 +40,21 @@ class BootstrapMixin:
 class RolliKirishForm(BootstrapMixin, AuthenticationForm):
     """Login + parol + rol (talaba / o'qituvchi)."""
 
-    rol = forms.ChoiceField(label="Kim sifatida kirasiz?", choices=Profil.Rol.choices,
+    rol = forms.ChoiceField(label=_("Kim sifatida kirasiz?"), choices=Profil.Rol.choices,
                             initial=Profil.Rol.TALABA, widget=ROL_TANLOVI)
 
     error_messages = {
-        'invalid_login': "Login yoki parol noto'g'ri. Katta-kichik harflarga e'tibor bering.",
-        'inactive': "Bu hisob faol emas. Administratorga murojaat qiling.",
-        'notogri_rol': "Bu hisob «%(rol)s» sifatida ro'yxatdan o'tgan. Yuqorida to'g'ri rolni tanlang.",
+        'invalid_login': _("Login yoki parol noto'g'ri. Katta-kichik harflarga e'tibor bering."),
+        'inactive': _("Bu hisob faol emas. Administratorga murojaat qiling."),
+        'notogri_rol': _("Bu hisob «%(rol)s» sifatida ro'yxatdan o'tgan. Yuqorida to'g'ri rolni tanlang."),
     }
 
     def __init__(self, request=None, *args, **kwargs):
         super().__init__(request, *args, **kwargs)
-        self.fields['username'].label = "Login"
-        self.fields['username'].widget.attrs.update({'placeholder': "Login", 'autocomplete': 'username'})
-        self.fields['password'].label = "Parol"
-        self.fields['password'].widget.attrs.update({'placeholder': "Parol", 'autocomplete': 'current-password'})
+        self.fields['username'].label = _("Login")
+        self.fields['username'].widget.attrs.update({'placeholder': _("Login"), 'autocomplete': 'username'})
+        self.fields['password'].label = _("Parol")
+        self.fields['password'].widget.attrs.update({'placeholder': _("Parol"), 'autocomplete': 'current-password'})
         self._bootstrap()
 
     def confirm_login_allowed(self, user):
@@ -72,38 +73,38 @@ class RolliKirishForm(BootstrapMixin, AuthenticationForm):
 class RoyxatForm(BootstrapMixin, UserCreationForm):
     """Ro'yxatdan o'tish: umumiy maydonlar + rolga qarab qo'shimchalar."""
 
-    rol = forms.ChoiceField(label="Kim sifatida ro'yxatdan o'tasiz?", choices=Profil.Rol.choices,
+    rol = forms.ChoiceField(label=_("Kim sifatida ro'yxatdan o'tasiz?"), choices=Profil.Rol.choices,
                             initial=Profil.Rol.TALABA, widget=ROL_TANLOVI)
-    last_name = forms.CharField(label="Familiya", max_length=150)
-    first_name = forms.CharField(label="Ism", max_length=150)
-    otasining_ismi = forms.CharField(label="Otasining ismi", max_length=100, required=False)
-    email = forms.EmailField(label="Elektron pochta", required=False)
-    telefon = forms.CharField(label="Telefon", max_length=30, required=False)
+    last_name = forms.CharField(label=_("Familiya"), max_length=150)
+    first_name = forms.CharField(label=_("Ism"), max_length=150)
+    otasining_ismi = forms.CharField(label=_("Otasining ismi"), max_length=100, required=False)
+    email = forms.EmailField(label=_("Elektron pochta"), required=False)
+    telefon = forms.CharField(label=_("Telefon"), max_length=30, required=False)
 
-    guruh = forms.CharField(label="Guruh", max_length=50, required=False)
-    kurs = forms.TypedChoiceField(label="Kurs", choices=[('', "— tanlang —")] + list(Profil.Kurs.choices),
+    guruh = forms.CharField(label=_("Guruh"), max_length=50, required=False)
+    kurs = forms.TypedChoiceField(label=_("Kurs"), choices=[('', _("— tanlang —"))] + list(Profil.Kurs.choices),
                                   coerce=int, empty_value=None, required=False)
-    lavozim = forms.CharField(label="Lavozim / fan", max_length=150, required=False)
+    lavozim = forms.CharField(label=_("Lavozim / fan"), max_length=150, required=False)
 
-    rozilik = forms.BooleanField(label="Kiritilgan ma'lumotlar to'g'riligini tasdiqlayman")
+    rozilik = forms.BooleanField(label=_("Kiritilgan ma'lumotlar to'g'riligini tasdiqlayman"))
 
     class Meta(UserCreationForm.Meta):
         model = User
         fields = ('username',)
-        labels = {'username': "Login"}
-        help_texts = {'username': "Lotin harflari, raqamlar va @ . + - _ belgilari, 150 tagacha."}
+        labels = {'username': _("Login")}
+        help_texts = {'username': _("Lotin harflari, raqamlar va @ . + - _ belgilari, 150 tagacha.")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         placeholders = {
-            'last_name': "Familiyangiz", 'first_name': "Ismingiz", 'otasining_ismi': "Otangizning ismi",
-            'email': "pochta@example.uz", 'telefon': "+998 90 123 45 67", 'username': "masalan: aliyev_a",
-            'guruh': "masalan: KT-21", 'lavozim': "masalan: Informatika fani o'qituvchisi",
+            'last_name': _("Familiyangiz"), 'first_name': _("Ismingiz"), 'otasining_ismi': _("Otangizning ismi"),
+            'email': "pochta@example.uz", 'telefon': "+998 90 123 45 67", 'username': _("masalan: aliyev_a"),
+            'guruh': _("masalan: KT-21"), 'lavozim': _("masalan: Informatika fani o'qituvchisi"),
         }
         for nom, matn in placeholders.items():
             self.fields[nom].widget.attrs['placeholder'] = matn
-        self.fields['password1'].label = "Parol"
-        self.fields['password2'].label = "Parolni takrorlang"
+        self.fields['password1'].label = _("Parol")
+        self.fields['password2'].label = _("Parolni takrorlang")
         self.fields['password2'].help_text = ''
         self.fields['username'].widget.attrs['autocomplete'] = 'username'
         self.fields['telefon'].widget.attrs['inputmode'] = 'tel'
@@ -114,16 +115,16 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
     def clean_email(self):
         email = self.cleaned_data.get('email', '').strip().lower()
         if email and User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("Bu elektron pochta bilan hisob allaqachon mavjud.")
+            raise forms.ValidationError(_("Bu elektron pochta bilan hisob allaqachon mavjud."))
         return email
 
     def clean(self):
         data = super().clean()
         if data.get('rol') == Profil.Rol.TALABA:
             if not data.get('guruh'):
-                self.add_error('guruh', "Talaba uchun guruhni kiriting.")
+                self.add_error('guruh', _("Talaba uchun guruhni kiriting."))
             if not data.get('kurs'):
-                self.add_error('kurs', "Talaba uchun kursni tanlang.")
+                self.add_error('kurs', _("Talaba uchun kursni tanlang."))
         return data
 
     def save(self, commit=True):
@@ -151,9 +152,9 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
 class ProfilForm(BootstrapMixin, forms.ModelForm):
     """Kabinetda profilni tahrirlash (rol o'zgartirilmaydi)."""
 
-    last_name = forms.CharField(label="Familiya", max_length=150)
-    first_name = forms.CharField(label="Ism", max_length=150)
-    email = forms.EmailField(label="Elektron pochta", required=False)
+    last_name = forms.CharField(label=_("Familiya"), max_length=150)
+    first_name = forms.CharField(label=_("Ism"), max_length=150)
+    email = forms.EmailField(label=_("Elektron pochta"), required=False)
 
     class Meta:
         model = Profil
@@ -179,7 +180,7 @@ class ProfilForm(BootstrapMixin, forms.ModelForm):
     def clean_email(self):
         email = self.cleaned_data.get('email', '').strip().lower()
         if email and User.objects.filter(email__iexact=email).exclude(pk=self.instance.user_id).exists():
-            raise forms.ValidationError("Bu elektron pochta boshqa hisobda ishlatilgan.")
+            raise forms.ValidationError(_("Bu elektron pochta boshqa hisobda ishlatilgan."))
         return email
 
     def save(self, commit=True):
@@ -197,7 +198,7 @@ class ProfilForm(BootstrapMixin, forms.ModelForm):
 class ParolForm(BootstrapMixin, PasswordChangeForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['old_password'].label = "Joriy parol"
-        self.fields['new_password1'].label = "Yangi parol"
-        self.fields['new_password2'].label = "Yangi parolni takrorlang"
+        self.fields['old_password'].label = _("Joriy parol")
+        self.fields['new_password1'].label = _("Yangi parol")
+        self.fields['new_password2'].label = _("Yangi parolni takrorlang")
         self._bootstrap()

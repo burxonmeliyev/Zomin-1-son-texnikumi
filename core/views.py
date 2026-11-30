@@ -36,11 +36,12 @@ def _pasport(modul, sayt):
         return {'nomi': nomi, 'qiymat': qiymat or '—'}
 
     if modul:
-        hajm = f"{modul.hajmi} akademik soat" if modul.hajmi else ''
+        hajm = _("%(n)s akademik soat") % {'n': modul.hajmi} if modul.hajmi else ''
         if modul.kredit is not None:
-            hajm = f"{hajm} / {modul.kredit.normalize():f} kredit".strip(' /')
+            kredit = _("%(n)s kredit") % {'n': f"{modul.kredit.normalize():f}"}
+            hajm = f"{hajm} / {kredit}".strip(' /')
         return [
-            q("Kasb / mutaxassislik", modul.mutaxassislik),
+            q(_("Kasb / mutaxassislik"), modul.mutaxassislik),
             q(_("Kvalifikatsiya"), modul.kvalifikatsiya),
             q(_("Modul"), ' — '.join(x for x in (modul.modul_kodi, modul.modul_nomi) if x)),
             q(_("Modul turi"), modul.modul_turi),
@@ -48,9 +49,9 @@ def _pasport(modul, sayt):
             q(_("Prerekvizit"), modul.prerekvizit),
             q(_("O'quv yili"), sayt.oquv_yili),
         ]
-    hajm = f"{sayt.soat_hajmi} akademik soat" if sayt.soat_hajmi else ''
+    hajm = _("%(n)s akademik soat") % {'n': sayt.soat_hajmi} if sayt.soat_hajmi else ''
     return [
-        q("Kasb / mutaxassislik", sayt.mutaxassislik),
+        q(_("Kasb / mutaxassislik"), sayt.mutaxassislik),
         q(_("Kvalifikatsiya"), sayt.kvalifikatsiya),
         q(_("Modul"), sayt.modul),
         q(_("Modul turi"), sayt.get_fan_turi_display()),

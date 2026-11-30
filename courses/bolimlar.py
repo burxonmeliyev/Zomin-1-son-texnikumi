@@ -40,7 +40,7 @@ BOLIMLAR = [
     {
         'slug': 'taqdimot', 'raqam': 5, 'ikonka': 'bi-easel2',
         'nomi': _("Taqdimot materiallari"),
-        'izoh': "Mashg'ulot uchun elektron taqdimotlar (PPTX / PDF).",
+        'izoh': _("Mashg'ulot uchun elektron taqdimotlar (PPTX / PDF)."),
         'turlar': [T.TAQDIMOT],
     },
     {

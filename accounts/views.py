@@ -16,6 +16,7 @@ from courses.statistika import tayyorlik_hisoboti
 from .forms import ParolForm, ProfilForm, RolliKirishForm, RoyxatForm
 from .models import Profil
 from .permissions import profil_olish
+from django.utils.translation import gettext_lazy as _
 
 
 class KirishView(auth_views.LoginView):
@@ -32,7 +33,7 @@ class KirishView(auth_views.LoginView):
     def form_valid(self, form):
         javob = super().form_valid(form)
         profil = profil_olish(form.get_user())
-        messages.success(self.request, f"Xush kelibsiz, {profil.user.first_name or profil.user.username}!")
+        messages.success(self.request, _("Xush kelibsiz, %(ism)s!") % {'ism': profil.user.first_name or profil.user.username})
         return javob
 
     def get_success_url(self):
@@ -50,7 +51,7 @@ class ChiqishView(auth_views.LogoutView):
 
     def post(self, request, *args, **kwargs):
         javob = super().post(request, *args, **kwargs)
-        messages.info(request, "Tizimdan chiqdingiz.")
+        messages.info(request, _("Tizimdan chiqdingiz."))
         return javob
 
 
@@ -59,7 +60,7 @@ def royxatdan_otish(request):
     if request.user.is_authenticated:
         return redirect('accounts:kabinet')
     if not SaytMalumoti.load().royxatdan_otish_ochiq:
-        messages.info(request, "Ro'yxatdan o'tish vaqtincha yopilgan. Hisob ochish uchun administratorga murojaat qiling.")
+        messages.info(request, _("Ro'yxatdan o'tish vaqtincha yopilgan. Hisob ochish uchun administratorga murojaat qiling."))
         return redirect('accounts:kirish')
 
     initial = {}
@@ -72,14 +73,14 @@ def royxatdan_otish(request):
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
         user.profil.refresh_from_db()
         if user.profil.talabami:
-            messages.success(request, "Ro'yxatdan muvaffaqiyatli o'tdingiz. Xush kelibsiz!")
+            messages.success(request, _("Ro'yxatdan muvaffaqiyatli o'tdingiz. Xush kelibsiz!"))
         elif user.profil.tasdiqlangan:
-            messages.success(request, "Ro'yxatdan o'tdingiz. O'qituvchi paneli sizga ochiq — dasturni to'ldirishni boshlashingiz mumkin.")
+            messages.success(request, _("Ro'yxatdan o'tdingiz. O'qituvchi paneli sizga ochiq — dasturni to'ldirishni boshlashingiz mumkin."))
             return redirect('panel:bosh')
         else:
             messages.warning(
                 request,
-                "Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi.",
+                _("Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi."),
             )
         keyingi = request.GET.get('next', '')
         if keyingi and url_has_allowed_host_and_scheme(keyingi, {request.get_host()}, request.is_secure()):
@@ -109,7 +110,7 @@ def profil_tahrirlash(request):
     form = ProfilForm(request.POST or None, instance=profil)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, "Profil ma'lumotlari saqlandi.")
+        messages.success(request, _("Profil ma'lumotlari saqlandi."))
         return redirect('accounts:kabinet')
     return render(request, 'accounts/profil.html', {'form': form, 'profil': profil})
 
@@ -121,6 +122,6 @@ def parol_almashtirish(request):
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         update_session_auth_hash(request, user)      # tizimdan chiqarib yubormasligi uchun
-        messages.success(request, "Parol muvaffaqiyatli almashtirildi.")
+        messages.success(request, _("Parol muvaffaqiyatli almashtirildi."))
         return redirect('accounts:kabinet')
     return render(request, 'accounts/parol.html', {'form': form, 'profil': profil_olish(request.user)})

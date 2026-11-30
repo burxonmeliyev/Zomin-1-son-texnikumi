@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 
-{% block title %}Sahifa topilmadi — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block title %}{% translate "Sahifa topilmadi" %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
 {% block content %}
 <section class="hero error-page" aria-labelledby="errorTitle">
@@ -9,8 +9,7 @@
     <div class="error-code" style="--d:0" aria-hidden="true">404</div>
     <h1 class="error-title" id="errorTitle" style="--d:1">{% translate "Sahifa topilmadi" %}</h1>
     <p class="error-text" style="--d:2">
-      {% translate "Siz qidirgan sahifa mavjud emas, ko'chirilgan yoki hali tayyorlanmoqda.
-      Bosh sahifaga qaytib, kerakli bo'limni tanlang." %}
+      {% translate "Siz qidirgan sahifa mavjud emas, ko'chirilgan yoki hali tayyorlanmoqda. Bosh sahifaga qaytib, kerakli bo'limni tanlang." %}
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-2" style="--d:3">
       <a class="btn-rtr btn-rtr--gold btn-rtr-lg" href="{% url 'core:home' %}">

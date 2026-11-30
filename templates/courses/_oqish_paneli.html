@@ -8,7 +8,7 @@
         <b>{% if oqish.organilgan %}{% translate "Mavzu o'rganilgan" %}{% else %}{% translate "Mavzu o'rganilmoqda" %}{% endif %}</b>
         <small class="text-muted-rtr d-block">
           {% blocktranslate with n=oqish_bolimlar %}{{ n }}/7 bo'lim ko'rildi{% endblocktranslate %}
-          {% if test_savol_soni %} · test: {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}{% translate "topshirilmagan" %}{% endif %}{% endif %}
+          {% if test_savol_soni %} · {% translate "test:" %} {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}{% translate "topshirilmagan" %}{% endif %}{% endif %}
           {% if mavzu_topshiriqlari %} {% translate "· topshiriq:" %} <b>{{ mashq_javoblari|length }}/{{ mavzu_topshiriqlari|length }}</b>{% endif %}
         </small>
       </span>

@@ -1,0 +1,2404 @@
+# Russian tarjimasi — Zomin tumani 1-son texnikumi raqamli ta'lim resursi.
+# Tahrirlagach: python manage.py tarjima_kompilyatsiya
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: templates/core/home.html
+msgid "%(jami)s ta mavzudan %(tayyor)s tasi tayyor"
+msgstr "Готово %(tayyor)s из %(jami)s тем"
+
+#: core/views.py
+#, python-format
+msgid "%(n)s akademik soat"
+msgstr "%(n)s академических часов"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/test.html
+msgid "%(n)s ball"
+msgstr "%(n)s балл."
+
+#: templates/core/_blog_karta.html
+msgid "%(n)s daq."
+msgstr "%(n)s мин"
+
+#: templates/core/blog_post.html
+msgid "%(n)s daqiqa o'qish"
+msgstr "%(n)s мин чтения"
+
+#: core/views.py
+#, python-format
+msgid "%(n)s kredit"
+msgstr "%(n)s кредит."
+
+#: templates/accounts/_auth_layout.html
+#: templates/core/home.html
+#: templates/partials/footer.html
+msgid "%(n)s logotipi"
+msgstr "Логотип: %(n)s"
+
+#: templates/talaba/mavzular.html
+msgid "%(n)s material"
+msgstr "Материалов: %(n)s"
+
+#: templates/core/home.html
+#: templates/talaba/baholarim.html
+msgid "%(n)s mavzu"
+msgstr "Тем: %(n)s"
+
+#: templates/core/home.html
+#: templates/partials/header.html
+msgid "%(n)s o'quv yili"
+msgstr "%(n)s учебный год"
+
+#: templates/courses/dastur.html
+#: templates/courses/natija.html
+msgid "%(n)s s"
+msgstr "%(n)s ч"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/core/home.html
+#: templates/courses/natija.html
+msgid "%(n)s soat"
+msgstr "%(n)s ч"
+
+#: templates/talaba/baholarim.html
+msgid "%(n)s ta baholangan"
+msgstr "Оценено: %(n)s"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "%(n)s ta baholangan ish"
+msgstr "Оценённых работ: %(n)s"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "%(n)s ta jarayonda"
+msgstr "в процессе: %(n)s"
+
+#: templates/courses/mavzu.html
+msgid "%(n)s ta resurs"
+msgstr "Ресурсов: %(n)s"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/mavzular.html
+msgid "%(n)s ta savol"
+msgstr "Вопросов: %(n)s"
+
+#: talaba/views.py
+#, python-format
+msgid "%(n)s ta savolga javob berilmagan. Javob bering yoki «Shunday topshirish» tugmasini bosing."
+msgstr "Без ответа вопросов: %(n)s. Ответьте или нажмите «Отправить так»."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "%(n)s ta tekshirilmoqda"
+msgstr "На проверке: %(n)s"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "%(n)s ta topshirildi"
+msgstr "%(n)s сдано"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "%(n)s ta topshiriq"
+msgstr "Заданий: %(n)s"
+
+#: templates/core/home.html
+msgid "%(n)s yillik tajriba"
+msgstr "Стаж: %(n)s лет"
+
+#: templates/courses/_mavzu_head.html
+msgid "%(n)s-bo'lim"
+msgstr "Раздел %(n)s"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "%(n)s-guruh"
+msgstr "Группа %(n)s"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/courses/mavzu.html
+#: templates/courses/mavzu_bolim.html
+msgid "%(n)s-mavzu"
+msgstr "Тема %(n)s"
+
+#: templates/courses/mavzu_bolim.html
+msgid "%(n)s-mavzu bo'limlari"
+msgstr "Разделы темы %(n)s"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/talaba/test.html
+#: templates/talaba/test_natija.html
+msgid "%(n)s-mavzu testi"
+msgstr "Тест по теме %(n)s"
+
+#: talaba/views.py
+#, python-format
+msgid "%(n)s-mavzu «o'rganilmoqda» holatiga qaytarildi."
+msgstr "Тема %(n)s возвращена в статус «изучается»."
+
+#: templates/courses/natija.html
+#: templates/courses/_mavzu_head.html
+#: templates/talaba/mavzular.html
+msgid "%(n)s-natija"
+msgstr "Результат %(n)s"
+
+#: templates/courses/dastur.html
+#: templates/courses/natija.html
+#: templates/talaba/mavzular.html
+msgid "%(n)s-o'qitish natijasi"
+msgstr "Результат обучения %(n)s"
+
+#: templates/talaba/mavzular.html
+msgid "%(n)s/7 bo'lim"
+msgstr "%(n)s/7 разделов"
+
+#: templates/courses/_oqish_paneli.html
+msgid "%(n)s/7 bo'lim ko'rildi"
+msgstr "Просмотрено разделов: %(n)s/7"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "%(n)s/7 bo'lim ko'rilgan"
+msgstr "Просмотрено разделов: %(n)s/7"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/talaba/testlar.html
+#: templates/talaba/test_natija.html
+msgid "%(t)s/%(j)s to'g'ri"
+msgstr "%(t)s/%(j)s верно"
+
+#: templates/accounts/_auth_layout.html
+msgid "(administrator tasdiqlagandan so'ng)"
+msgstr "(после одобрения администратором)"
+
+#: templates/talaba/topshiriq.html
+msgid "-marta yuborildi"
+msgstr "-я отправка"
+
+#: talaba/forms.py
+#, python-format
+msgid "0 dan %(n)s gacha."
+msgstr "От 0 до %(n)s."
+
+#: courses/models.py
+#: talaba/models.py
+msgid "2 — qoniqarsiz"
+msgstr "2 — неудовлетворительно"
+
+#: courses/models.py
+#: talaba/models.py
+msgid "3 — qoniqarli"
+msgstr "3 — удовлетворительно"
+
+#: courses/models.py
+#: talaba/models.py
+msgid "4 — yaxshi"
+msgstr "4 — хорошо"
+
+#: courses/models.py
+#: talaba/models.py
+msgid "5 — a'lo"
+msgstr "5 — отлично"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "7 tarkibiy qism"
+msgstr "7 составных частей"
+
+#: templates/talaba/test_natija.html
+msgid "A'lo natija!"
+msgstr "Отличный результат!"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/partials/header.html
+msgid "Admin panel"
+msgstr "Панель администратора"
+
+#: templates/partials/header.html
+msgid "Administrator"
+msgstr "Администратор"
+
+#: templates/partials/footer.html
+msgid "Aloqa"
+msgstr "Контакты"
+
+#: templates/core/home.html
+msgid "Aloqa ma'lumotlari"
+msgstr "Контактная информация"
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/testlar.html
+msgid "Amal"
+msgstr "Действие"
+
+#: courses/models.py
+#: courses/statistika.py
+msgid "Amaliy"
+msgstr "Практическое"
+
+#: courses/models.py
+msgid "Amaliy mashq"
+msgstr "Практическое упражнение"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Amaliy mashqlar va mustaqil ishlar. Topshiriqni oching, bajaring va javobni (matn yoki fayl) o'qituvchiga yuboring."
+msgstr "Практические упражнения и самостоятельные работы. Откройте задание, выполните его и отправьте ответ (текст или файл) преподавателю."
+
+#: courses/models.py
+msgid "Animatsiya"
+msgstr "Анимация"
+
+#: courses/models.py
+msgid "Asosiy adabiyot"
+msgstr "Основная литература"
+
+#: templates/base.html
+msgid "Asosiy mazmunga o'tish"
+msgstr "Перейти к основному содержанию"
+
+#: templates/partials/header.html
+msgid "Asosiy menyu"
+msgstr "Главное меню"
+
+#: templates/core/home.html
+msgid "Atamalar"
+msgstr "Термины"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Atamalar (%(n)s)"
+msgstr "Термины (%(n)s)"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Atamani qidirish"
+msgstr "Поиск термина"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Atamani qidirish..."
+msgstr "Поиск термина..."
+
+#: courses/models.py
+msgid "Audio"
+msgstr "Аудио"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Avval variantni tanlang."
+msgstr "Сначала выберите вариант."
+
+#: talaba/forms.py
+msgid "Avvalgi faylni olib tashlash"
+msgstr "Удалить прежний файл"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/courses/natija.html
+#: templates/talaba/baholarim.html
+msgid "Baho"
+msgstr "Оценка"
+
+#: talaba/models.py
+msgid "Baholandi"
+msgstr "Оценено"
+
+#: talaba/views.py
+msgid "Baholangan"
+msgstr "Оценено"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/accounts/_kabinet_layout.html
+#: templates/talaba/baholarim.html
+msgid "Baholarim"
+msgstr "Мои оценки"
+
+#: templates/courses/natija.html
+msgid "Baholash indikatori · Assessment Criteria"
+msgstr "Индикатор оценивания · Assessment Criteria"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/courses/natija.html
+msgid "Baholash kriteriyalari"
+msgstr "Критерии оценивания"
+
+#: templates/talaba/topshiriq.html
+msgid "Baholash kriteriyalari (%(n)s)"
+msgstr "Критерии оценивания (%(n)s)"
+
+#: templates/core/home.html
+msgid "Baholash kriteriyalari 2–5 ballik tizimda aniq belgilangan."
+msgstr "Критерии оценивания чётко определены по 2–5-балльной шкале."
+
+#: talaba/forms.py
+msgid "Baholash uchun bahoni tanlang."
+msgstr "Выберите оценку для оценивания."
+
+#: core/views.py
+#: courses/bolimlar.py
+msgid "Baholash vositalari"
+msgstr "Средства оценивания"
+
+#: talaba/forms.py
+msgid "Bajarilgan ish tavsifi, javoblar, xulosa..."
+msgstr "Описание выполненной работы, ответы, вывод..."
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/topshiriqlar.html
+msgid "Bajarilmagan"
+msgstr "Не выполнено"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Bajarish"
+msgstr "Выполнить"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/topshiriq.html
+msgid "Bajarish tartibi"
+msgstr "Порядок выполнения"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Bajarish va yuborish"
+msgstr "Выполнить и отправить"
+
+#: talaba/forms.py
+msgid "Ball"
+msgstr "Баллы"
+
+#: talaba/forms.py
+#, python-format
+msgid "Ball %(n)s dan oshmasligi kerak."
+msgstr "Баллы не должны превышать %(n)s."
+
+#: talaba/views.py
+#, python-format
+msgid "Barakalla! %(n)s-mavzu o'rganilgan deb belgilandi."
+msgstr "Молодец! Тема %(n)s отмечена как изученная."
+
+#: templates/accounts/royxat.html
+msgid "Barcha"
+msgstr "Все"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Barcha bo'limlar"
+msgstr "Все разделы"
+
+#: templates/partials/footer.html
+msgid "Barcha huquqlar himoyalangan."
+msgstr "Все права защищены."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Barcha mavzular"
+msgstr "Все темы"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Barcha mavzular o'rganildi"
+msgstr "Все темы изучены"
+
+#: templates/courses/natija.html
+msgid "Barcha natijalar"
+msgstr "Все результаты"
+
+#: templates/core/blog_post.html
+#: templates/core/blog_royxat.html
+#: templates/core/home.html
+msgid "Barcha postlar"
+msgstr "Все публикации"
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/test_natija.html
+msgid "Barcha testlar"
+msgstr "Все тесты"
+
+#: templates/talaba/baholarim.html
+msgid "Barcha topshiriqlar"
+msgstr "Все задания"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Barcha topshiriqlar yuborilgan."
+msgstr "Все задания отправлены."
+
+#: templates/talaba/mavzular.html
+#: templates/talaba/topshiriqlar.html
+msgid "Barchasi"
+msgstr "Все"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Barchasini ko'rish"
+msgstr "Смотреть все"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Batafsil"
+msgstr "Подробнее"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Bayon, reja, nazorat savollari, materiallar"
+msgstr "Изложение, план, контрольные вопросы, материалы"
+
+#: templates/core/home.html
+msgid "Bayon, taqdimot, video va ko'rgazmali materiallar bilan tanishing."
+msgstr "Изучите изложение, презентации, видео и наглядные материалы."
+
+#: templates/accounts/parol.html
+#: templates/accounts/profil.html
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+#: templates/courses/_oqish_paneli.html
+msgid "Belgini olib tashlash"
+msgstr "Снять отметку"
+
+#: templates/core/home.html
+msgid "Bilimingizni tekshiring"
+msgstr "Проверьте свои знания"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Bilimingizni testlar va topshiriqlar orqali mustahkamlang."
+msgstr "Закрепите знания с помощью тестов и заданий."
+
+#: templates/core/home.html
+msgid "Bizning o'qituvchilar"
+msgstr "Наши преподаватели"
+
+#: templates/core/blog_post.html
+#: templates/core/blog_royxat.html
+#: templates/core/home.html
+msgid "Blog"
+msgstr "Блог"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Bo'limlar bo'yicha o'tish"
+msgstr "Навигация по разделам"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/core/blog_post.html
+#: templates/core/blog_royxat.html
+msgid "Bosh sahifa"
+msgstr "Главная"
+
+#: templates/404.html
+msgid "Bosh sahifaga qaytish"
+msgstr "На главную"
+
+#: core/models.py
+msgid "Boshlang'ich ta'lim"
+msgstr "Начальное образование"
+
+#: templates/talaba/mavzular.html
+msgid "Boshlanmagan"
+msgstr "Не начато"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/talaba/mavzular.html
+#: templates/talaba/testlar.html
+msgid "Boshlash"
+msgstr "Начать"
+
+#: templates/core/blog_post.html
+msgid "Boshqa postlar"
+msgstr "Другие публикации"
+
+#: templates/core/home.html
+msgid "Boshqarish"
+msgstr "Управление"
+
+#: accounts/forms.py
+msgid "Bu elektron pochta bilan hisob allaqachon mavjud."
+msgstr "Аккаунт с этой электронной почтой уже существует."
+
+#: accounts/forms.py
+msgid "Bu elektron pochta boshqa hisobda ishlatilgan."
+msgstr "Эта электронная почта используется другим аккаунтом."
+
+#: templates/talaba/topshiriqlar.html
+msgid "Bu filtr bo'yicha topshiriq yo'q."
+msgstr "Нет заданий по этому фильтру."
+
+#: accounts/forms.py
+msgid "Bu hisob faol emas. Administratorga murojaat qiling."
+msgstr "Этот аккаунт неактивен. Обратитесь к администратору."
+
+#: accounts/forms.py
+#, python-format
+msgid "Bu hisob «%(rol)s» sifatida ro'yxatdan o'tgan. Yuqorida to'g'ri rolni tanlang."
+msgstr "Этот аккаунт зарегистрирован как «%(rol)s». Выберите правильную роль выше."
+
+#: templates/courses/natija.html
+msgid "Bu indikator uchun mavzular hali biriktirilmagan."
+msgstr "К этому индикатору ещё не привязаны темы."
+
+#: talaba/views.py
+msgid "Bu mavzu uchun test savollari hali kiritilmagan."
+msgstr "Для этой темы ещё не добавлены тестовые вопросы."
+
+#: templates/courses/natija.html
+msgid "Bu natija uchun baholash indikatorlari hali kiritilmagan."
+msgstr "Для этого результата ещё не добавлены индикаторы оценивания."
+
+#: templates/core/blog_post.html
+msgid "Bu post %(sana)s da chop etiladi. Hozircha uni faqat boshqaruvchilar ko'ra oladi."
+msgstr "Эта публикация выйдет %(sana)s. Пока её видят только редакторы."
+
+#: templates/core/blog_post.html
+msgid "Bu post qoralama — saytda ko'rinmaydi. Uni faqat boshqaruvchilar ko'ra oladi."
+msgstr "Это черновик — он не виден на сайте. Его видят только редакторы."
+
+#: talaba/views.py
+msgid "Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi."
+msgstr "Задание оценено — ответ изменить нельзя."
+
+#: courses/views.py
+msgid "Bunday bo'lim yo'q"
+msgstr "Такого раздела нет"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Butun dasturni bitta faylda yuklash"
+msgstr "Загрузить всю программу одним файлом"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/partials/header.html
+msgid "Chiqish"
+msgstr "Выйти"
+
+#: core/models.py
+msgid "Chop etilgan"
+msgstr "Опубликовано"
+
+#: templates/core/home.html
+msgid "Dastur bo'yicha tayyorlik"
+msgstr "Готовность программы"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Dastur tuzilmasi"
+msgstr "Структура программы"
+
+#: templates/partials/footer.html
+msgid "Dasturchi:"
+msgstr "Разработчик:"
+
+#: templates/talaba/mavzular.html
+msgid "Davom etish"
+msgstr "Продолжить"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Davom ettirish"
+msgstr "Продолжить"
+
+#: accounts/forms.py
+#: core/models.py
+msgid "Elektron pochta"
+msgstr "Электронная почта"
+
+#: templates/talaba/testlar.html
+msgid "Eng yaxshi natija"
+msgstr "Лучший результат"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Eng yaxshi natijangiz: <b>%(n)s%%</b>. Natijani yaxshilash uchun qayta topshirishingiz mumkin."
+msgstr "Ваш лучший результат: <b>%(n)s%%</b>. Чтобы улучшить его, пройдите тест повторно."
+
+#: templates/talaba/test.html
+msgid "Eng yaxshi:"
+msgstr "Лучший:"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Excel'dan import"
+msgstr "Импорт из Excel"
+
+#: accounts/forms.py
+msgid "Familiya"
+msgstr "Фамилия"
+
+#: accounts/forms.py
+msgid "Familiyangiz"
+msgstr "Ваша фамилия"
+
+#: courses/bolimlar.py
+msgid "Fanning ta'lim texnologiyalari"
+msgstr "Образовательные технологии предмета"
+
+#: talaba/forms.py
+#, python-format
+msgid "Fayl %(mb)s MB dan katta bo'lmasligi kerak."
+msgstr "Файл не должен превышать %(mb)s МБ."
+
+#: talaba/forms.py
+msgid "Fayl (hisobot, rasm, arxiv ...)"
+msgstr "Файл (отчёт, изображение, архив ...)"
+
+#: talaba/views.py
+msgid "Fayl topilmadi"
+msgstr "Файл не найден"
+
+#: templates/talaba/mavzular.html
+msgid "Filtr bo'yicha mavzu topilmadi."
+msgstr "По фильтру темы не найдены."
+
+#: templates/talaba/mavzular.html
+msgid "Filtrni tozalash"
+msgstr "Сбросить фильтр"
+
+#: templates/core/home.html
+msgid "Foydalanish tartibi"
+msgstr "Как пользоваться"
+
+#: templates/partials/footer.html
+#: templates/partials/header.html
+#: core/views.py
+msgid "Glossariy"
+msgstr "Глоссарий"
+
+#: courses/bolimlar.py
+msgid "Glossariy (atamalar lug'ati)"
+msgstr "Глоссарий (словарь терминов)"
+
+#: accounts/forms.py
+msgid "Guruh"
+msgstr "Группа"
+
+#: templates/talaba/baholarim.html
+msgid "Hali birorta topshiriq yuborilmagan."
+msgstr "Пока не отправлено ни одного задания."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Hali natijalar yo'q. Mavzuni o'rganib, testni topshiring yoki topshiriqni bajaring."
+msgstr "Результатов пока нет. Изучите тему, пройдите тест или выполните задание."
+
+#: templates/talaba/baholarim.html
+msgid "Hali test topshirilmagan."
+msgstr "Тесты ещё не пройдены."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Hammasi"
+msgstr "Все"
+
+#: core/views.py
+msgid "Har bir mashg'ulot uchun slayd-taqdimotlar."
+msgstr "Слайд-презентации для каждого занятия."
+
+#: templates/core/home.html
+msgid "Har bir mavzu o'qitish natijasi va baholash indikatoriga bog'langan."
+msgstr "Каждая тема связана с результатом обучения и индикатором оценивания."
+
+#: templates/talaba/testlar.html
+msgid "Har bir mavzu testini bir necha marta topshirish mumkin — eng yaxshi natija hisobga olinadi. Baho: 86%+ — 5, 71%+ — 4, 56%+ — 3."
+msgstr "Тест по каждой теме можно проходить несколько раз — учитывается лучший результат. Оценка: 86%+ — 5, 71%+ — 4, 56%+ — 3."
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/topshiriq.html
+msgid "Havolani ochish"
+msgstr "Открыть ссылку"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Hech narsa topilmadi."
+msgstr "Ничего не найдено."
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Hisob"
+msgstr "Аккаунт"
+
+#: templates/accounts/royxat.html
+msgid "Hisob ma'lumotlari"
+msgstr "Данные аккаунта"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Hisobingiz administrator tomonidan tasdiqlanishi kutilmoqda. Tasdiqlangach, boshqaruv paneli orqali mavzu va materiallarni kirita olasiz."
+msgstr "Ваш аккаунт ожидает одобрения администратора. После одобрения вы сможете добавлять темы и материалы через панель управления."
+
+#: templates/accounts/royxat.html
+msgid "Hisobingiz bormi?"
+msgstr "Уже есть аккаунт?"
+
+#: accounts/views.py
+msgid "Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi."
+msgstr "Аккаунт создан. Права преподавателя будут активированы после одобрения администратором."
+
+#: templates/accounts/kirish.html
+msgid "Hisobingiz yo'qmi?"
+msgstr "Нет аккаунта?"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Holat"
+msgstr "Статус"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Holat bo'yicha"
+msgstr "По статусу"
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/mavzular.html
+msgid "Holati"
+msgstr "Статус"
+
+#: templates/core/blog_royxat.html
+#: templates/core/home.html
+msgid "Hozircha blog postlari yo'q."
+msgstr "Публикаций в блоге пока нет."
+
+#: templates/core/home.html
+msgid "Hozircha o'qituvchilar qo'shilmagan."
+msgstr "Преподаватели пока не добавлены."
+
+#: templates/talaba/topshiriq.html
+msgid "Hozirgi fayl:"
+msgstr "Текущий файл:"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/topshiriq.html
+msgid "Ilova faylni yuklab olish"
+msgstr "Скачать вложение"
+
+#: templates/courses/dastur.html
+msgid "Indikator"
+msgstr "Индикатор"
+
+#: templates/courses/_mavzu_head.html
+msgid "Indikator:"
+msgstr "Индикатор:"
+
+#: templates/core/home.html
+msgid "Indikatorlar kiritilmagan"
+msgstr "Индикаторы не добавлены"
+
+#: courses/models.py
+msgid "Internet manba"
+msgstr "Интернет-источник"
+
+#: templates/core/home.html
+msgid "Internetsiz ishlaydi — kompyuter yoki fleshkadan ochiladi."
+msgstr "Работает без интернета — открывается с компьютера или флешки."
+
+#: templates/accounts/royxat.html
+msgid "Ish joyi"
+msgstr "Место работы"
+
+#: core/models.py
+msgid "Ish vaqti"
+msgstr "Время работы"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Ishchi dastur hali import qilinmagan:"
+msgstr "Рабочая программа ещё не импортирована:"
+
+#: templates/core/home.html
+msgid "Ishchi o'quv dasturi"
+msgstr "Рабочая учебная программа"
+
+#: courses/models.py
+#: courses/statistika.py
+msgid "Ishlab chiqarish amaliyoti"
+msgstr "Производственная практика"
+
+#: accounts/forms.py
+msgid "Ism"
+msgstr "Имя"
+
+#: accounts/forms.py
+msgid "Ismingiz"
+msgstr "Ваше имя"
+
+#: talaba/forms.py
+msgid "Izoh (talaba ko'radi)"
+msgstr "Комментарий (виден студенту)"
+
+#: templates/core/home.html
+msgid "Jami"
+msgstr "Всего"
+
+#: templates/courses/natija.html
+msgid "Jami:"
+msgstr "Всего:"
+
+#: templates/talaba/test.html
+msgid "Javob berildi:"
+msgstr "Отвечено:"
+
+#: templates/talaba/test_natija.html
+msgid "Javob berilmagan"
+msgstr "Нет ответа"
+
+#: talaba/forms.py
+msgid "Javob matni"
+msgstr "Текст ответа"
+
+#: talaba/forms.py
+msgid "Javob matnini yozing yoki fayl biriktiring."
+msgstr "Напишите ответ или прикрепите файл."
+
+#: talaba/views.py
+msgid "Javob yangilandi va qayta tekshiruvga yuborildi."
+msgstr "Ответ обновлён и отправлен на повторную проверку."
+
+#: talaba/views.py
+msgid "Javob yuborilmadi — xatolarni tuzating."
+msgstr "Ответ не отправлен — исправьте ошибки."
+
+#: templates/talaba/topshiriq.html
+msgid "Javob yuborish"
+msgstr "Отправить ответ"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Javob yuborish uchun"
+msgstr "Чтобы отправить ответ,"
+
+#: talaba/views.py
+msgid "Javobingiz o'qituvchiga yuborildi. Baholangach natijani shu yerda va «Baholarim» bo'limida ko'rasiz."
+msgstr "Ваш ответ отправлен преподавателю. После оценки результат появится здесь и в разделе «Мои оценки»."
+
+#: templates/talaba/test_natija.html
+msgid "Javoblar tahlili"
+msgstr "Разбор ответов"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Javobni ko'rish"
+msgstr "Посмотреть ответ"
+
+#: templates/talaba/topshiriq.html
+msgid "Javobni tahrirlash va qayta yuborish"
+msgstr "Изменить и отправить ответ повторно"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Javobni tekshirish"
+msgstr "Проверить ответ"
+
+#: accounts/forms.py
+msgid "Joriy parol"
+msgstr "Текущий пароль"
+
+#: templates/core/blog_post.html
+#: templates/core/blog_royxat.html
+#: templates/courses/dastur.html
+msgid "Joylashuv"
+msgstr "Навигационная цепочка"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Kabinet menyusi"
+msgstr "Меню кабинета"
+
+#: core/views.py
+msgid "Kasb / mutaxassislik"
+msgstr "Профессия / специальность"
+
+#: templates/courses/mavzu.html
+msgid "Kerakli bo'limni tanlang — har biri alohida sahifada ochiladi."
+msgstr "Выберите раздел — каждый открывается на отдельной странице."
+
+#: templates/core/blog_royxat.html
+msgid "Keyingi"
+msgstr "Далее"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Keyingi mavzu"
+msgstr "Следующая тема"
+
+#: templates/core/home.html
+msgid "Keyingi o'qituvchi"
+msgstr "Следующий преподаватель"
+
+#: talaba/views.py
+#, python-format
+msgid "Keyingisi: %(n)s-mavzu «%(nomi)s»."
+msgstr "Далее: тема %(n)s «%(nomi)s»."
+
+#: accounts/forms.py
+msgid "Kim sifatida kirasiz?"
+msgstr "Войти как"
+
+#: accounts/forms.py
+msgid "Kim sifatida ro'yxatdan o'tasiz?"
+msgstr "Зарегистрироваться как"
+
+#: templates/accounts/kirish.html
+#: templates/partials/header.html
+msgid "Kirish"
+msgstr "Войти"
+
+#: accounts/forms.py
+msgid "Kiritilgan ma'lumotlar to'g'riligini tasdiqlayman"
+msgstr "Подтверждаю правильность введённых данных"
+
+#: templates/courses/mavzu.html
+msgid "Ko'rildi"
+msgstr "Просмотрено"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Ko'rilgan"
+msgstr "Просмотрено"
+
+#: templates/core/home.html
+#: templates/talaba/topshiriqlar.html
+msgid "Ko'rish"
+msgstr "Смотреть"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Ko'rish va tuzatish"
+msgstr "Посмотреть и исправить"
+
+#: templates/accounts/_rol_tanlash.html
+msgid "Kontent va baholash"
+msgstr "Контент и оценивание"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Kontentni boshqarish"
+msgstr "Управление контентом"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Kontentni boshqarish bo'limlari hisobingiz tasdiqlangandan keyin ochiladi."
+msgstr "Разделы управления контентом откроются после одобрения аккаунта."
+
+#: templates/courses/mavzu_bolim.html
+#: templates/courses/natija.html
+#: templates/talaba/topshiriq.html
+msgid "Kriteriya"
+msgstr "Критерий"
+
+#: accounts/forms.py
+msgid "Kurs"
+msgstr "Курс"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Kutilgan natija"
+msgstr "Ожидаемый результат"
+
+#: templates/talaba/topshiriq.html
+msgid "Kutilgan natija / baholash mezoni"
+msgstr "Ожидаемый результат / критерий оценивания"
+
+#: templates/talaba/baholarim.html
+msgid "Kutilmoqda"
+msgstr "Ожидается"
+
+#: core/views.py
+msgid "Kvalifikatsiya"
+msgstr "Квалификация"
+
+#: courses/models.py
+#: courses/statistika.py
+msgid "Laboratoriya"
+msgstr "Лабораторное"
+
+#: accounts/forms.py
+msgid "Lavozim / fan"
+msgstr "Должность / предмет"
+
+#: templates/core/home.html
+msgid "Learning Outcomes — modul yakunida erishiladigan natijalar."
+msgstr "Learning Outcomes — результаты, достигаемые по окончании модуля."
+
+#: accounts/forms.py
+msgid "Login"
+msgstr "Логин"
+
+#: accounts/forms.py
+msgid "Login yoki parol noto'g'ri. Katta-kichik harflarga e'tibor bering."
+msgstr "Неверный логин или пароль. Учитывайте регистр букв."
+
+#: templates/accounts/profil.html
+msgid "Login:"
+msgstr "Логин:"
+
+#: accounts/forms.py
+msgid "Lotin harflari, raqamlar va @ . + - _ belgilari, 150 tagacha."
+msgstr "Латинские буквы, цифры и символы @ . + - _, до 150."
+
+#: core/models.py
+msgid "Manzil"
+msgstr "Адрес"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Mashg'ulot maqsadi"
+msgstr "Цель занятия"
+
+#: courses/bolimlar.py
+msgid "Mashg'ulot maqsadi, reja, mavzu bayoni va qo'shimcha o'quv materiallari."
+msgstr "Цель занятия, план, изложение темы и дополнительные учебные материалы."
+
+#: templates/accounts/kabinet_oqituvchi.html
+#: templates/core/home.html
+#: templates/talaba/mavzular.html
+msgid "Mashg'ulot turi"
+msgstr "Тип занятия"
+
+#: templates/core/home.html
+msgid "Mashg'ulot turlari bo'yicha soatlar"
+msgstr "Часы по типам занятий"
+
+#: courses/bolimlar.py
+msgid "Mashg'ulot uchun elektron taqdimotlar (PPTX / PDF)."
+msgstr "Электронные презентации для занятий (PPTX / PDF)."
+
+#: courses/models.py
+msgid "Mashq va masalalar"
+msgstr "Упражнения и задачи"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Materiallar"
+msgstr "Материалы"
+
+#: templates/courses/natija.html
+msgid "Materiallar soni"
+msgstr "Количество материалов"
+
+#: templates/core/home.html
+msgid "Materiallar to'liqligi:"
+msgstr "Полнота материалов:"
+
+#: templates/core/home.html
+msgid "Materialni o'rganing"
+msgstr "Изучите материал"
+
+#: templates/courses/dastur.html
+#: templates/talaba/baholarim.html
+#: templates/talaba/testlar.html
+msgid "Mavzu"
+msgstr "Тема"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Mavzu bayoni"
+msgstr "Изложение темы"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Mavzu bayoni hali tayyorlanmoqda."
+msgstr "Изложение темы готовится."
+
+#: templates/courses/mavzu_bolim.html
+msgid "Mavzu bo'limlari"
+msgstr "Разделы темы"
+
+#: templates/courses/mavzu.html
+msgid "Mavzu bo'yicha raqamli ta'lim resurslari"
+msgstr "Цифровые образовательные ресурсы по теме"
+
+#: templates/talaba/mavzular.html
+msgid "Mavzu nomi"
+msgstr "Название темы"
+
+#: templates/courses/_oqish_paneli.html
+msgid "Mavzu o'rganilgan"
+msgstr "Тема изучена"
+
+#: templates/courses/_oqish_paneli.html
+msgid "Mavzu o'rganilmoqda"
+msgstr "Тема изучается"
+
+#: courses/bolimlar.py
+msgid "Mavzuga oid asosiy atamalar va ularning ta'riflari."
+msgstr "Основные термины темы и их определения."
+
+#: templates/talaba/test_natija.html
+msgid "Mavzuga qaytish"
+msgstr "Вернуться к теме"
+
+#: templates/accounts/kabinet_oqituvchi.html
+#: templates/accounts/kabinet_talaba.html
+#: templates/core/home.html
+msgid "Mavzular"
+msgstr "Темы"
+
+#: templates/courses/mavzu.html
+msgid "Mavzular bo'yicha o'tish"
+msgstr "Навигация по темам"
+
+#: templates/core/home.html
+msgid "Mavzular hajmi:"
+msgstr "Объём тем:"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Mavzular hali joylanmagan"
+msgstr "Темы ещё не размещены"
+
+#: core/views.py
+#: courses/bolimlar.py
+msgid "Mavzular to'plami"
+msgstr "Сборник тем"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Mavzularda"
+msgstr "В темах"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/talaba/mavzular.html
+msgid "Mavzularim"
+msgstr "Мои темы"
+
+#: templates/talaba/test_natija.html
+msgid "Mavzuni qayta o'rganing"
+msgstr "Изучите тему повторно"
+
+#: templates/core/home.html
+msgid "Mavzuni tanlang"
+msgstr "Выберите тему"
+
+#: core/models.py
+msgid "Maxsus fan"
+msgstr "Специальный предмет"
+
+#: templates/partials/footer.html
+#: templates/partials/header.html
+msgid "Media"
+msgstr "Медиа"
+
+#: core/views.py
+#: courses/bolimlar.py
+msgid "Media materiallar"
+msgstr "Медиаматериалы"
+
+#: templates/talaba/topshiriq.html
+msgid "Mening javobim"
+msgstr "Мой ответ"
+
+#: templates/partials/header.html
+msgid "Menyu"
+msgstr "Меню"
+
+#: templates/partials/header.html
+msgid "Menyuni ochish"
+msgstr "Открыть меню"
+
+#: templates/partials/header.html
+msgid "Menyuni yopish"
+msgstr "Закрыть меню"
+
+#: core/views.py
+msgid "Modul"
+msgstr "Модуль"
+
+#: templates/courses/dastur.html
+msgid "Modul %(n)s ta o'qitish natijasidan iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar (bitta guruhda) hamda alohida mustaqil ta'lim mavzulari joylashgan."
+msgstr "Модуль состоит из результатов обучения: %(n)s. Выберите результат, чтобы начать, — в каждом есть индикаторы оценивания, теоретические и практические занятия (в одной группе) и отдельные темы самостоятельной работы."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Modul %(n)s%% o'zlashtirildi"
+msgstr "Модуль освоен на %(n)s%%"
+
+#: core/views.py
+msgid "Modul atamalari va ularning izohlari."
+msgstr "Термины модуля и их пояснения."
+
+#: core/views.py
+msgid "Modul bo'yicha barcha mavzular o'qitish natijalari asosida."
+msgstr "Все темы модуля по результатам обучения."
+
+#: core/views.py
+msgid "Modul hajmi"
+msgstr "Объём модуля"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Modul mundarijasi"
+msgstr "Содержание модуля"
+
+#: templates/core/home.html
+msgid "Modul pasporti"
+msgstr "Паспорт модуля"
+
+#: templates/core/home.html
+msgid "Modul pasportida belgilangan akademik soatlar taqsimoti."
+msgstr "Распределение академических часов по паспорту модуля."
+
+#: core/views.py
+msgid "Modul turi"
+msgstr "Тип модуля"
+
+#: templates/core/home.html
+msgid "Modulni o'qitadigan va resursni tayyorlagan tajribali pedagoglar."
+msgstr "Опытные педагоги, которые ведут модуль и подготовили ресурс."
+
+#: templates/core/home.html
+msgid "Modulni o'zlashtirgan talaba"
+msgstr "Студент, освоивший модуль"
+
+#: templates/core/home.html
+msgid "Muallif"
+msgstr "Автор"
+
+#: templates/partials/footer.html
+msgid "Muallif:"
+msgstr "Автор:"
+
+#: templates/core/home.html
+msgid "Muassasa hayoti va o'quv jarayonidagi so'nggi voqealar."
+msgstr "Последние события из жизни учреждения и учебного процесса."
+
+#: templates/core/blog_royxat.html
+msgid "Muassasa hayoti, o'quv jarayoni va kasbiy yo'nalish bo'yicha so'nggi yangiliklar hamda foydali maqolalar."
+msgstr "Свежие новости и полезные статьи о жизни учреждения, учебном процессе и профориентации."
+
+#: templates/partials/header.html
+msgid "Muassasa ma'lumotlari"
+msgstr "Сведения об учреждении"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/partials/footer.html
+#: templates/partials/header.html
+msgid "Mundarija"
+msgstr "Содержание"
+
+#: templates/core/home.html
+msgid "Mundarijadan o'qitish natijasi bo'yicha kerakli mavzuni toping."
+msgstr "Найдите нужную тему в содержании по результату обучения."
+
+#: templates/courses/dastur.html
+msgid "Mustaqil"
+msgstr "Самостоятельно"
+
+#: courses/models.py
+#: courses/statistika.py
+#: courses/views.py
+msgid "Mustaqil ta'lim"
+msgstr "Самостоятельная работа"
+
+#: templates/courses/natija.html
+msgid "Mustaqil ta'lim:"
+msgstr "Самостоятельная работа:"
+
+#: courses/models.py
+msgid "Mustaqil topshiriq"
+msgstr "Самостоятельное задание"
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/test_natija.html
+msgid "Natija"
+msgstr "Результат"
+
+#: templates/talaba/test_natija.html
+msgid "Natija %(n)s%%"
+msgstr "Результат %(n)s%%"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Natija qo'shish"
+msgstr "Добавить результат"
+
+#: templates/courses/dastur.html
+msgid "Natijaga o'tish"
+msgstr "Перейти к результату"
+
+#: templates/core/home.html
+msgid "Natijaga yo'naltirilgan modulli ta'lim dasturi"
+msgstr "Модульная программа, ориентированная на результат"
+
+#: templates/courses/natija.html
+msgid "Natijalar bo'yicha o'tish"
+msgstr "Навигация по результатам"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Natijalar, indikatorlar va mavzular bir joyda"
+msgstr "Результаты, индикаторы и темы в одном месте"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Navbatdagi topshiriqlar"
+msgstr "Ближайшие задания"
+
+#: templates/courses/dastur.html
+msgid "Naz.+amaliy"
+msgstr "Теор.+практ."
+
+#: courses/models.py
+#: courses/statistika.py
+msgid "Nazariy"
+msgstr "Теоретическое"
+
+#: templates/courses/dastur.html
+msgid "Nazariy %(a)s s + amaliy %(b)s s"
+msgstr "Теория %(a)s ч + практика %(b)s ч"
+
+#: courses/views.py
+msgid "Nazariy va amaliy mashg'ulotlar"
+msgstr "Теоретические и практические занятия"
+
+#: templates/courses/natija.html
+msgid "Nazariy va amaliy: <b>%(a)s</b> soat <span class=\"fact-sub\">(nazariy %(n)s · amaliy %(m)s)</span>"
+msgstr "Теория и практика: <b>%(a)s</b> ч <span class=\"fact-sub\">(теория %(n)s · практика %(m)s)</span>"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Nazorat savollari"
+msgstr "Контрольные вопросы"
+
+#: courses/bolimlar.py
+msgid "Nazorat savollari, test va amaliy topshiriqlar, baholash kriteriyalari."
+msgstr "Контрольные вопросы, тесты и практические задания, критерии оценивания."
+
+#: templates/talaba/test_natija.html
+msgid "Noto'g'ri"
+msgstr "Неверно"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Noto'g'ri. Yana urinib ko'ring."
+msgstr "Неверно. Попробуйте ещё раз."
+
+#: templates/core/blog_post.html
+msgid "O'chirish"
+msgstr "Удалить"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/core/_blog_karta.html
+msgid "O'qish"
+msgstr "Обучение"
+
+#: templates/accounts/royxat.html
+msgid "O'qish joyi"
+msgstr "Место учёбы"
+
+#: templates/accounts/_rol_tanlash.html
+msgid "O'qish va testlar"
+msgstr "Обучение и тесты"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "O'qishni boshlang"
+msgstr "Начните обучение"
+
+#: templates/core/home.html
+msgid "O'qishni boshlash"
+msgstr "Начать обучение"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "O'qishni davom ettiring"
+msgstr "Продолжите обучение"
+
+#: templates/core/home.html
+#: templates/courses/dastur.html
+#: templates/courses/natija.html
+msgid "O'qitish natijalari"
+msgstr "Результаты обучения"
+
+#: templates/talaba/baholarim.html
+msgid "O'qitish natijalari bo'yicha"
+msgstr "По результатам обучения"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "O'qitish natijalari bo'yicha o'zlashtirish"
+msgstr "Освоение по результатам обучения"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/core/home.html
+#: templates/talaba/baholarim.html
+msgid "O'qitish natijalari hali kiritilmagan."
+msgstr "Результаты обучения ещё не добавлены."
+
+#: templates/courses/dastur.html
+msgid "O'qitish natijalari hali kiritilmagan. Administrator ishchi dasturni import qilishi kerak."
+msgstr "Результаты обучения ещё не добавлены. Администратору нужно импортировать рабочую программу."
+
+#: templates/core/home.html
+#: templates/talaba/mavzular.html
+msgid "O'qitish natijasi"
+msgstr "Результат обучения"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "O'qitish natijasi va indikatorlari"
+msgstr "Результат обучения и его индикаторы"
+
+#: templates/courses/mavzu_bolim.html
+msgid "O'qitish shakllari"
+msgstr "Формы обучения"
+
+#: courses/models.py
+msgid "O'qitish texnologiyasi modeli"
+msgstr "Модель технологии обучения"
+
+#: templates/core/home.html
+#: templates/courses/mavzu_bolim.html
+msgid "O'qitish usullari"
+msgstr "Методы обучения"
+
+#: templates/accounts/_auth_layout.html
+#: accounts/models.py
+msgid "O'qituvchi"
+msgstr "Преподаватель"
+
+#: templates/talaba/baholarim.html
+msgid "O'qituvchi baholagan topshiriqlar va test natijalaringiz jurnali."
+msgstr "Журнал заданий, оценённых преподавателем, и ваших результатов тестов."
+
+#: templates/talaba/mavzular.html
+msgid "O'qituvchi hali mavzu joylamagan."
+msgstr "Преподаватель ещё не разместил темы."
+
+#: templates/talaba/testlar.html
+msgid "O'qituvchi hali test savollarini joylamagan."
+msgstr "Преподаватель ещё не разместил тестовые вопросы."
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/talaba/topshiriqlar.html
+msgid "O'qituvchi hali topshiriq joylamagan."
+msgstr "Преподаватель ещё не разместил задания."
+
+#: templates/accounts/royxat.html
+msgid "O'qituvchi hisobi administrator tasdiqlagandan keyin o'qituvchi paneliga kirish huquqini oladi."
+msgstr "Аккаунт преподавателя получит доступ к панели преподавателя после одобрения администратором."
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/topshiriq.html
+msgid "O'qituvchi izohi"
+msgstr "Комментарий преподавателя"
+
+#: templates/talaba/topshiriq.html
+msgid "O'qituvchi izohiga ko'ra ishni tuzating va qayta yuboring."
+msgstr "Исправьте работу по комментарию преподавателя и отправьте снова."
+
+#: templates/talaba/mavzular.html
+msgid "O'qituvchi joylagan barcha mavzular tartib bilan. O'rganib bo'lgach, mavzu sahifasida"
+msgstr "Все темы, размещённые преподавателем, по порядку. Изучив тему, на её странице нажмите"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "O'qituvchi kabineti"
+msgstr "Кабинет преподавателя"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "O'qituvchi mavzularni joylagach, ular shu yerda paydo bo'ladi."
+msgstr "Темы появятся здесь, когда преподаватель их разместит."
+
+#: templates/accounts/royxat.html
+#: templates/accounts/_kabinet_layout.html
+#: templates/partials/header.html
+msgid "O'qituvchi paneli"
+msgstr "Панель преподавателя"
+
+#: templates/core/home.html
+msgid "O'qituvchi qo'shish"
+msgstr "Добавить преподавателя"
+
+#: templates/talaba/topshiriq.html
+msgid "O'qituvchi tekshirmoqda"
+msgstr "Преподаватель проверяет"
+
+#: templates/talaba/topshiriq.html
+msgid "O'qituvchiga yuborish"
+msgstr "Отправить преподавателю"
+
+#: templates/core/home.html
+msgid "O'qituvchilar slayd-shousi"
+msgstr "Слайд-шоу преподавателей"
+
+#: core/models.py
+msgid "O'quv amaliyoti"
+msgstr "Учебная практика"
+
+#: templates/courses/dastur.html
+msgid "O'quv dasturi"
+msgstr "Учебная программа"
+
+#: core/views.py
+msgid "O'quv yili"
+msgstr "Учебный год"
+
+#: templates/core/home.html
+msgid "O'quv yuklamasi"
+msgstr "Учебная нагрузка"
+
+#: templates/core/home.html
+msgid "O'quv yuklamasi hali kiritilmagan. Ishchi dasturni import qiling:"
+msgstr "Учебная нагрузка ещё не добавлена. Импортируйте рабочую программу:"
+
+#: templates/core/home.html
+msgid "O'quv yuklamasi: jami %(n)s soat"
+msgstr "Учебная нагрузка: всего %(n)s ч"
+
+#: templates/courses/_oqish_paneli.html
+msgid "O'rgandim"
+msgstr "Изучил"
+
+#: templates/courses/_oqish_paneli.html
+msgid "O'rganildi"
+msgstr "Изучено"
+
+#: templates/talaba/mavzular.html
+msgid "O'rganilgan"
+msgstr "Изучено"
+
+#: templates/talaba/mavzular.html
+msgid "O'rganilgan mavzular"
+msgstr "Изученные темы"
+
+#: templates/talaba/mavzular.html
+msgid "O'rganilmoqda"
+msgstr "Изучается"
+
+#: core/models.py
+msgid "O'rta maxsus, professional ta'lim"
+msgstr "Среднее специальное, профессиональное образование"
+
+#: core/models.py
+msgid "O'rta ta'lim"
+msgstr "Среднее образование"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "O'rtacha baho"
+msgstr "Средняя оценка"
+
+#: templates/talaba/baholarim.html
+msgid "O'zlashtirish"
+msgstr "Освоение"
+
+#: templates/courses/mavzu.html
+#: templates/courses/_material_korinish.html
+msgid "Ochish"
+msgstr "Открыть"
+
+#: templates/core/blog_royxat.html
+msgid "Oldingi"
+msgstr "Назад"
+
+#: templates/core/home.html
+msgid "Oldingi o'qituvchi"
+msgstr "Предыдущий преподаватель"
+
+#: templates/talaba/topshiriq.html
+msgid "Ortga"
+msgstr "Назад"
+
+#: accounts/forms.py
+msgid "Otangizning ismi"
+msgstr "Ваше отчество"
+
+#: accounts/forms.py
+msgid "Otasining ismi"
+msgstr "Отчество"
+
+#: accounts/forms.py
+msgid "Parol"
+msgstr "Пароль"
+
+#: accounts/views.py
+msgid "Parol muvaffaqiyatli almashtirildi."
+msgstr "Пароль успешно изменён."
+
+#: templates/accounts/parol.html
+#: templates/accounts/_kabinet_layout.html
+#: templates/partials/header.html
+msgid "Parolni almashtirish"
+msgstr "Сменить пароль"
+
+#: templates/accounts/_field.html
+msgid "Parolni ko'rsatish"
+msgstr "Показать пароль"
+
+#: templates/accounts/parol.html
+msgid "Parolni saqlash"
+msgstr "Сохранить пароль"
+
+#: accounts/forms.py
+msgid "Parolni takrorlang"
+msgstr "Повторите пароль"
+
+#: templates/accounts/kirish.html
+msgid "Parolni unutgan bo'lsangiz, o'qituvchingiz yoki administratorga murojaat qiling."
+msgstr "Если вы забыли пароль, обратитесь к преподавателю или администратору."
+
+#: templates/accounts/_field.html
+msgid "Parolni yashirish"
+msgstr "Скрыть пароль"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Pasportda"
+msgstr "В паспорте"
+
+#: templates/core/home.html
+msgid "Pedagogik tajriba"
+msgstr "Педагогический стаж"
+
+#: templates/core/home.html
+msgid "Pedagoglar jamoasi"
+msgstr "Педагогический коллектив"
+
+#: courses/models.py
+msgid "Plakat"
+msgstr "Плакат"
+
+#: core/views.py
+msgid "Plakatlar, sxemalar, infografika va jadvallar."
+msgstr "Плакаты, схемы, инфографика и таблицы."
+
+#: courses/bolimlar.py
+msgid "Plakatlar, sxemalar, rasmlar va ko'rgazmali qurollar."
+msgstr "Плакаты, схемы, изображения и наглядные пособия."
+
+#: templates/core/blog_royxat.html
+msgid "Postlardan qidirish"
+msgstr "Поиск по публикациям"
+
+#: templates/core/blog_royxat.html
+msgid "Postlardan qidirish..."
+msgstr "Поиск по публикациям..."
+
+#: core/views.py
+msgid "Prerekvizit"
+msgstr "Пререквизит"
+
+#: templates/accounts/profil.html
+#: templates/accounts/_kabinet_layout.html
+msgid "Profil"
+msgstr "Профиль"
+
+#: templates/accounts/profil.html
+msgid "Profil ma'lumotlari"
+msgstr "Данные профиля"
+
+#: accounts/views.py
+msgid "Profil ma'lumotlari saqlandi."
+msgstr "Данные профиля сохранены."
+
+#: templates/partials/header.html
+msgid "Profilni tahrirlash"
+msgstr "Редактировать профиль"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Qayta ishlash kerak"
+msgstr "Требует доработки"
+
+#: templates/talaba/topshiriq.html
+#: talaba/models.py
+msgid "Qayta ishlashga qaytarildi"
+msgstr "Возвращено на доработку"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/testlar.html
+#: templates/talaba/test_natija.html
+msgid "Qayta topshirish"
+msgstr "Пройти снова"
+
+#: templates/talaba/topshiriq.html
+msgid "Qayta yuborish"
+msgstr "Отправить снова"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/topshiriqlar.html
+msgid "Qaytarilgan"
+msgstr "Возвращено"
+
+#: talaba/forms.py
+msgid "Qaytarish sababini yozing — talaba nimani tuzatishini bilsin."
+msgstr "Укажите причину возврата — чтобы студент знал, что исправить."
+
+#: templates/talaba/mavzular.html
+#: templates/talaba/topshiriqlar.html
+msgid "Qidirish"
+msgstr "Поиск"
+
+#: core/models.py
+msgid "Qo'shimcha Telegram"
+msgstr "Дополнительный Telegram"
+
+#: core/models.py
+msgid "Qo'shimcha elektron pochta"
+msgstr "Дополнительная почта"
+
+#: courses/models.py
+msgid "Qo'shimcha material"
+msgstr "Дополнительный материал"
+
+#: templates/talaba/mavzular.html
+msgid "Qo'shimcha mavzular"
+msgstr "Дополнительные темы"
+
+#: core/models.py
+msgid "Qo'shimcha telefon"
+msgstr "Дополнительный телефон"
+
+#: templates/talaba/test_natija.html
+msgid "Qoniqarli natija"
+msgstr "Удовлетворительный результат"
+
+#: core/models.py
+#: courses/models.py
+msgid "Qoralama"
+msgstr "Черновик"
+
+#: templates/core/home.html
+msgid "Qoralama:"
+msgstr "Черновик:"
+
+#: templates/partials/header.html
+msgid "Qorong'i rejimga o'tish"
+msgstr "Включить тёмную тему"
+
+#: templates/accounts/_auth_layout.html
+#: templates/core/home.html
+msgid "Raqamli ta'lim resursi"
+msgstr "Цифровой образовательный ресурс"
+
+#: templates/core/home.html
+msgid "Raqamli ta'lim resursi ko'rik-tanlov talablariga muvofiq tuzilgan."
+msgstr "Цифровой образовательный ресурс составлен в соответствии с требованиями смотра-конкурса."
+
+#: courses/models.py
+msgid "Rasm"
+msgstr "Изображение"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Reja"
+msgstr "План"
+
+#: templates/core/home.html
+msgid "Resurs haqida"
+msgstr "О ресурсе"
+
+#: templates/core/home.html
+msgid "Resurs muallifi"
+msgstr "Автор ресурса"
+
+#: templates/core/home.html
+msgid "Resurs statistikasi"
+msgstr "Статистика ресурса"
+
+#: templates/404.html
+#: templates/core/home.html
+msgid "Resurs tarkibi"
+msgstr "Состав ресурса"
+
+#: accounts/views.py
+msgid "Ro'yxatdan muvaffaqiyatli o'tdingiz. Xush kelibsiz!"
+msgstr "Вы успешно зарегистрировались. Добро пожаловать!"
+
+#: accounts/views.py
+msgid "Ro'yxatdan o'tdingiz. O'qituvchi paneli sizga ochiq — dasturni to'ldirishni boshlashingiz mumkin."
+msgstr "Вы зарегистрированы. Панель преподавателя открыта — можете начать заполнять программу."
+
+#: templates/accounts/kirish.html
+#: templates/accounts/royxat.html
+#: templates/partials/header.html
+msgid "Ro'yxatdan o'tish"
+msgstr "Регистрация"
+
+#: accounts/views.py
+msgid "Ro'yxatdan o'tish vaqtincha yopilgan. Hisob ochish uchun administratorga murojaat qiling."
+msgstr "Регистрация временно закрыта. Для создания аккаунта обратитесь к администратору."
+
+#: templates/accounts/royxat.html
+msgid "Ro'yxatdan o'tishingiz bilan"
+msgstr "Сразу после регистрации откроется"
+
+#: templates/accounts/kirish.html
+msgid "Rolingizni tanlang va login hamda parolingizni kiriting."
+msgstr "Выберите роль и введите логин и пароль."
+
+#: templates/accounts/profil.html
+msgid "Rolni o'zgartirish uchun administratorga murojaat qiling."
+msgstr "Чтобы сменить роль, обратитесь к администратору."
+
+#: talaba/forms.py
+#, python-format
+msgid "Ruxsat etilgan: %(t)s. Eng ko'pi %(mb)s MB."
+msgstr "Разрешено: %(t)s. Не более %(mb)s МБ."
+
+#: templates/base.html
+msgid "Sahifa boshiga qaytish"
+msgstr "Наверх страницы"
+
+#: templates/404.html
+msgid "Sahifa topilmadi"
+msgstr "Страница не найдена"
+
+#: templates/core/blog_royxat.html
+msgid "Sahifalar"
+msgstr "Страницы"
+
+#: templates/talaba/baholarim.html
+msgid "Sana"
+msgstr "Дата"
+
+#: templates/accounts/profil.html
+msgid "Saqlash"
+msgstr "Сохранить"
+
+#: templates/talaba/testlar.html
+msgid "Savollar"
+msgstr "Вопросы"
+
+#: templates/partials/_til_tanlash.html
+msgid "Sayt tili"
+msgstr "Язык сайта"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/partials/header.html
+msgid "Shaxsiy kabinet"
+msgstr "Личный кабинет"
+
+#: templates/accounts/royxat.html
+msgid "Shaxsiy ma'lumotlar"
+msgstr "Личные данные"
+
+#: templates/talaba/topshiriq.html
+msgid "Shu mavzuning boshqa topshiriqlari"
+msgstr "Другие задания этой темы"
+
+#: templates/talaba/test.html
+msgid "Shunday topshirish"
+msgstr "Отправить так"
+
+#: templates/404.html
+msgid "Siz qidirgan sahifa mavjud emas, ko'chirilgan yoki hali tayyorlanmoqda. Bosh sahifaga qaytib, kerakli bo'limni tanlang."
+msgstr "Страница, которую вы ищете, не существует, перемещена или ещё готовится. Вернитесь на главную и выберите нужный раздел."
+
+#: templates/core/home.html
+msgid "Slaydlar"
+msgstr "Слайды"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "So'nggi natijalar"
+msgstr "Последние результаты"
+
+#: templates/talaba/testlar.html
+msgid "So'nggi urinishlar"
+msgstr "Последние попытки"
+
+#: templates/core/home.html
+msgid "Soat"
+msgstr "Часы"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Soatlar mosligi"
+msgstr "Соответствие часов"
+
+#: templates/accounts/_kabinet_layout.html
+#: templates/partials/header.html
+msgid "Super admin panel"
+msgstr "Панель суперадмина"
+
+#: templates/core/home.html
+msgid "Ta'lim muassasasi"
+msgstr "Учебное заведение"
+
+#: core/views.py
+msgid "Ta'lim texnologiyalari"
+msgstr "Образовательные технологии"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Tabriklaymiz!"
+msgstr "Поздравляем!"
+
+#: templates/talaba/baholarim.html
+msgid "Tahlil"
+msgstr "Разбор"
+
+#: templates/core/blog_post.html
+msgid "Tahrirlash"
+msgstr "Редактировать"
+
+#: templates/talaba/mavzular.html
+msgid "Takrorlash"
+msgstr "Повторить"
+
+#: templates/accounts/_auth_layout.html
+#: accounts/models.py
+msgid "Talaba"
+msgstr "Студент"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/talaba/baholarim.html
+#: templates/talaba/mavzular.html
+msgid "Talaba kabineti"
+msgstr "Кабинет студента"
+
+#: accounts/forms.py
+msgid "Talaba uchun guruhni kiriting."
+msgstr "Укажите группу для студента."
+
+#: accounts/forms.py
+msgid "Talaba uchun kursni tanlang."
+msgstr "Выберите курс для студента."
+
+#: courses/models.py
+msgid "Taqdimot"
+msgstr "Презентация"
+
+#: core/views.py
+#: courses/bolimlar.py
+msgid "Taqdimot materiallari"
+msgstr "Презентационные материалы"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Tasdiq kutilmoqda"
+msgstr "Ожидает одобрения"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Tasdiqlangan"
+msgstr "Одобрен"
+
+#: courses/models.py
+msgid "Tayyor"
+msgstr "Готово"
+
+#: templates/core/home.html
+msgid "Tayyor mavzular ulushi"
+msgstr "Доля готовых тем"
+
+#: templates/core/home.html
+msgid "Tayyor:"
+msgstr "Готово:"
+
+#: templates/courses/mavzu.html
+msgid "Tayyorlanmoqda"
+msgstr "Готовится"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "Tayyorlik"
+msgstr "Готовность"
+
+#: templates/talaba/topshiriq.html
+msgid "Tekshirilgan:"
+msgstr "Проверено:"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/topshiriqlar.html
+#: talaba/models.py
+msgid "Tekshirilmoqda"
+msgstr "На проверке"
+
+#: accounts/forms.py
+#: core/models.py
+msgid "Telefon"
+msgstr "Телефон"
+
+#: core/models.py
+msgid "Telegram"
+msgstr "Telegram"
+
+#: templates/courses/mavzu_bolim.html
+#: templates/talaba/mavzular.html
+msgid "Test"
+msgstr "Тест"
+
+#: templates/talaba/test_natija.html
+msgid "Test natijasi"
+msgstr "Результат теста"
+
+#: courses/models.py
+msgid "Test savoli"
+msgstr "Тестовый вопрос"
+
+#: templates/talaba/baholarim.html
+msgid "Test urinishlari"
+msgstr "Попытки тестов"
+
+#: templates/core/home.html
+msgid "Test va topshiriqlarni baholash kriteriyalari asosida bajaring."
+msgstr "Выполняйте тесты и задания по критериям оценивания."
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/accounts/_kabinet_layout.html
+#: templates/core/home.html
+msgid "Testlar"
+msgstr "Тесты"
+
+#: templates/talaba/baholarim.html
+msgid "Testlar o'rtachasi"
+msgstr "Средний балл тестов"
+
+#: core/views.py
+msgid "Testlar, topshiriqlar va baholash kriteriyalari."
+msgstr "Тесты, задания и критерии оценивания."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "Testlarga o'tish"
+msgstr "Перейти к тестам"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Testni boshlash"
+msgstr "Начать тест"
+
+#: templates/courses/_oqish_paneli.html
+msgid "Testni qayta topshirish"
+msgstr "Пройти тест снова"
+
+#: templates/courses/_oqish_paneli.html
+#: templates/talaba/test.html
+msgid "Testni topshirish"
+msgstr "Пройти тест"
+
+#: courses/models.py
+msgid "Texnologik xarita"
+msgstr "Технологическая карта"
+
+#: courses/bolimlar.py
+msgid "Texnologik xarita, o'qitish texnologiyasi modeli, o'qitish shakl va usullari."
+msgstr "Технологическая карта, модель технологии обучения, формы и методы обучения."
+
+#: core/views.py
+msgid "Texnologik xaritalar va o'qitish texnologiyasi modellari."
+msgstr "Технологические карты и модели технологии обучения."
+
+#: templates/partials/footer.html
+msgid "Tezkor havolalar"
+msgstr "Быстрые ссылки"
+
+#: templates/partials/_til_tanlash.html
+msgid "Tilni tanlash"
+msgstr "Выбор языка"
+
+#: accounts/views.py
+msgid "Tizimdan chiqdingiz."
+msgstr "Вы вышли из системы."
+
+#: templates/accounts/kirish.html
+#: templates/accounts/royxat.html
+msgid "Tizimga kirish"
+msgstr "Вход в систему"
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/test_natija.html
+msgid "To'g'ri"
+msgstr "Верно"
+
+#: templates/courses/mavzu_bolim.html
+msgid "To'g'ri javob!"
+msgstr "Правильный ответ!"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "To'liqlik"
+msgstr "Полнота"
+
+#: templates/core/home.html
+msgid "To'xtatish"
+msgstr "Пауза"
+
+#: templates/talaba/mavzular.html
+msgid "Topildi:"
+msgstr "Найдено:"
+
+#: templates/talaba/testlar.html
+msgid "Topshirilmagan"
+msgstr "Не сдано"
+
+#: templates/talaba/baholarim.html
+msgid "Topshiriq"
+msgstr "Задание"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Topshiriq yoki mavzu nomi"
+msgstr "Название задания или темы"
+
+#: templates/accounts/kabinet_talaba.html
+#: templates/accounts/_kabinet_layout.html
+#: templates/courses/_oqish_paneli.html
+msgid "Topshiriqlar"
+msgstr "Задания"
+
+#: templates/talaba/baholarim.html
+msgid "Topshiriqlar bahosi"
+msgstr "Оценки за задания"
+
+#: templates/talaba/mavzular.html
+msgid "Topshiriqlar: yuborilgan / jami"
+msgstr "Задания: отправлено / всего"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Turi"
+msgstr "Тип"
+
+#: templates/courses/mavzu_bolim.html
+msgid "Tuzatib yuborish"
+msgstr "Исправить и отправить"
+
+#: templates/talaba/topshiriqlar.html
+msgid "Tuzatish"
+msgstr "Исправить"
+
+#: templates/core/home.html
+msgid "Uch bosqichda o'qish"
+msgstr "Обучение в три шага"
+
+#: templates/core/home.html
+msgid "Ulush"
+msgstr "Доля"
+
+#: templates/accounts/_kabinet_layout.html
+msgid "Umumiy ko'rinish"
+msgstr "Обзор"
+
+#: core/models.py
+msgid "Umumkasbiy fan"
+msgstr "Общепрофессиональный предмет"
+
+#: core/models.py
+msgid "Umumta'lim fani"
+msgstr "Общеобразовательный предмет"
+
+#: templates/talaba/testlar.html
+msgid "Urinish"
+msgstr "Попытка"
+
+#: templates/core/home.html
+msgid "Veb-sayt"
+msgstr "Веб-сайт"
+
+#: courses/models.py
+msgid "Video"
+msgstr "Видео"
+
+#: core/views.py
+msgid "Video darslar, audio va animatsiyalar."
+msgstr "Видеоуроки, аудио и анимации."
+
+#: courses/bolimlar.py
+msgid "Video darslar, audio yozuvlar va animatsiyalar."
+msgstr "Видеоуроки, аудиозаписи и анимации."
+
+#: templates/core/home.html
+msgid "Video materiallar"
+msgstr "Видеоматериалы"
+
+#: core/views.py
+#: courses/bolimlar.py
+msgid "Vizual-didaktik resurslar"
+msgstr "Визуально-дидактические ресурсы"
+
+#: templates/core/home.html
+msgid "Xaritada ko'rish"
+msgstr "Показать на карте"
+
+#: courses/models.py
+msgid "Xavfsizlik"
+msgstr "Безопасность"
+
+#: accounts/views.py
+#, python-format
+msgid "Xush kelibsiz, %(ism)s!"
+msgstr "Добро пожаловать, %(ism)s!"
+
+#: templates/accounts/royxat.html
+msgid "Yangi hisob"
+msgstr "Новый аккаунт"
+
+#: templates/accounts/kirish.html
+msgid "Yangi hisob ochish uchun administratorga murojaat qiling."
+msgstr "Чтобы открыть новый аккаунт, обратитесь к администратору."
+
+#: accounts/forms.py
+msgid "Yangi parol"
+msgstr "Новый пароль"
+
+#: accounts/forms.py
+msgid "Yangi parolni takrorlang"
+msgstr "Повторите новый пароль"
+
+#: templates/core/blog_royxat.html
+#: templates/core/home.html
+msgid "Yangi post"
+msgstr "Новая публикация"
+
+#: templates/core/blog_royxat.html
+#: templates/core/home.html
+msgid "Yangiliklar va maqolalar"
+msgstr "Новости и статьи"
+
+#: templates/talaba/test_natija.html
+msgid "Yaxshi natija"
+msgstr "Хороший результат"
+
+#: talaba/forms.py
+msgid "Yaxshi tomonlari, kamchiliklar, tavsiyalar..."
+msgstr "Сильные стороны, недостатки, рекомендации..."
+
+#: templates/core/home.html
+msgid "Yetti asosiy bo'lim"
+msgstr "Семь основных разделов"
+
+#: templates/partials/messages.html
+msgid "Yopish"
+msgstr "Закрыть"
+
+#: templates/partials/header.html
+msgid "Yorug' rejimga o'tish"
+msgstr "Включить светлую тему"
+
+#: templates/talaba/topshiriq.html
+msgid "Yuborilgan:"
+msgstr "Отправлено:"
+
+#: templates/courses/_material_korinish.html
+msgid "Yuklab olish"
+msgstr "Скачать"
+
+#: templates/base.html
+msgid "Yuqoriga"
+msgstr "Наверх"
+
+#: templates/core/home.html
+msgid "akademik soat"
+msgstr "академических часов"
+
+#: templates/talaba/baholarim.html
+msgid "baho: %(n)s"
+msgstr "оценка: %(n)s"
+
+#: templates/talaba/baholarim.html
+#: templates/talaba/topshiriq.html
+msgid "ball"
+msgstr "балл."
+
+#: templates/accounts/royxat.html
+msgid "belgili maydonlarni to'ldiring."
+msgstr "отмеченные поля."
+
+#: templates/partials/header.html
+msgid "bosh sahifa"
+msgstr "главная страница"
+
+#: templates/talaba/test_natija.html
+msgid "eng yaxshi natijangiz: <b>%(n)s%%</b>"
+msgstr "ваш лучший результат: <b>%(n)s%%</b>"
+
+#: templates/talaba/mavzular.html
+msgid "filtrni tozalash"
+msgstr "сбросить фильтр"
+
+#: templates/courses/natija.html
+msgid "indikator"
+msgstr "индикатор."
+
+#: accounts/forms.py
+msgid "masalan: Informatika fani o'qituvchisi"
+msgstr "например: учитель информатики"
+
+#: accounts/forms.py
+msgid "masalan: KT-21"
+msgstr "например: KT-21"
+
+#: accounts/forms.py
+msgid "masalan: aliyev_a"
+msgstr "например: aliyev_a"
+
+#: templates/courses/natija.html
+msgid "mavzu"
+msgstr "тем."
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "mos"
+msgstr "совпадает"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "mos emas"
+msgstr "не совпадает"
+
+#: templates/courses/natija.html
+msgid "nazariy %(n)s · amaliy %(m)s"
+msgstr "теория %(n)s · практика %(m)s"
+
+#: templates/accounts/kabinet_talaba.html
+msgid "o'qituvchi tomonidan qayta ishlashga qaytarildi."
+msgstr "возвращено преподавателем на доработку."
+
+#: templates/accounts/kabinet_talaba.html
+msgid "o'zlashtirildi"
+msgstr "освоено"
+
+#: templates/accounts/royxat.html
+msgid "ochiladi: natija, indikator, mavzu va materiallarni qo'shishingiz mumkin."
+msgstr ": можно добавлять результаты, индикаторы, темы и материалы."
+
+#: templates/core/home.html
+msgid "python manage.py import_dastur"
+msgstr "python manage.py import_dastur"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "python manage.py import_dastur data/...xlsx"
+msgstr "python manage.py import_dastur data/...xlsx"
+
+#: templates/core/home.html
+msgid "raqamli ta'lim resursi"
+msgstr "цифровой образовательный ресурс"
+
+#: templates/talaba/test.html
+msgid "savol"
+msgstr "вопр."
+
+#: templates/courses/natija.html
+#: templates/courses/_mavzu_head.html
+msgid "soat"
+msgstr "ч"
+
+#: templates/talaba/mavzular.html
+msgid "ta mavzu"
+msgstr "тем"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "tayyor / jami"
+msgstr "готово / всего"
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "tayyor: %(n)s"
+msgstr "готово: %(n)s"
+
+#: templates/talaba/baholarim.html
+msgid "tekshiruvdagi ish"
+msgstr "работ на проверке"
+
+#: templates/courses/_oqish_paneli.html
+msgid "test:"
+msgstr "тест:"
+
+#: templates/courses/mavzu_bolim.html
+msgid "tizimga kiring"
+msgstr "войдите в систему"
+
+#: templates/talaba/testlar.html
+msgid "topshirildi"
+msgstr "сдано"
+
+#: templates/courses/_oqish_paneli.html
+msgid "topshirilmagan"
+msgstr "не сдано"
+
+#: templates/talaba/mavzular.html
+msgid "tugmasini bosing."
+msgstr "."
+
+#: templates/talaba/test.html
+msgid "urinish"
+msgstr "попыт."
+
+#: templates/accounts/kabinet_oqituvchi.html
+msgid "video: %(n)s"
+msgstr "видео: %(n)s"
+
+#: templates/core/home.html
+msgid "yil"
+msgstr "лет"
+
+#: templates/courses/mavzu_bolim.html
+msgid "«%(n)s» bo'limi uchun resurslar hali tayyorlanmoqda."
+msgstr "Ресурсы для раздела «%(n)s» ещё готовятся."
+
+#: templates/core/blog_royxat.html
+msgid "«%(q)s» bo'yicha hech narsa topilmadi."
+msgstr "По запросу «%(q)s» ничего не найдено."
+
+#: templates/talaba/mavzular.html
+msgid "«O'rgandim»"
+msgstr "«Изучил»"
+
+#: templates/partials/header.html
+msgid "· Admin"
+msgstr "· Админ"
+
+#: templates/partials/header.html
+msgid "· Raqamli ta'lim resursi"
+msgstr "· Цифровой образовательный ресурс"
+
+#: templates/courses/_oqish_paneli.html
+msgid "· topshiriq:"
+msgstr "· задания:"
+
+#: templates/accounts/_auth_layout.html
+msgid "— mavzularni o'rganadi, test topshiradi, natijasini kuzatadi."
+msgstr "— изучает темы, проходит тесты, следит за результатами."
+
+#: templates/accounts/_auth_layout.html
+msgid "— o'qituvchi panelida dastur, mavzu va materiallarni kiritadi"
+msgstr "— вносит программу, темы и материалы в панели преподавателя"
+
+#: templates/accounts/_auth_layout.html
+msgid "— o'quv materiallari, baholash vositalari va shaxsiy kabinet."
+msgstr "— учебные материалы, средства оценивания и личный кабинет."
+
+#: templates/partials/footer.html
+msgid "— raqamli ta'lim resursi"
+msgstr "— цифровой образовательный ресурс"
+
+#: templates/talaba/test_natija.html
+msgid "— sizning javobingiz"
+msgstr "— ваш ответ"
+
+#: accounts/forms.py
+#: talaba/forms.py
+msgid "— tanlang —"
+msgstr "— выберите —"
+
+#: templates/talaba/topshiriq.html
+msgid "— yangi fayl tanlasangiz, almashtiriladi."
+msgstr "— при выборе нового файла он будет заменён."

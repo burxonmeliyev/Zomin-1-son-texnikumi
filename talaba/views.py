@@ -29,6 +29,7 @@ from . import servis
 from .decorators import talaba_kerak
 from .forms import JavobForm
 from .models import MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
+from django.utils.translation import gettext_lazy as _
 
 M = AmaliyMashq.Turi
 H = TopshiriqJavobi.Holat
@@ -130,13 +131,13 @@ def mavzu_organildi(request, pk):
     h, _yangi = MavzuHolati.objects.get_or_create(user=request.user, mavzu=mavzu)
     if h.organilgan:
         h.organilgan = None
-        messages.info(request, f"{mavzu.tartib}-mavzu «o'rganilmoqda» holatiga qaytarildi.")
+        messages.info(request, _("%(n)s-mavzu «o'rganilmoqda» holatiga qaytarildi.") % {'n': mavzu.tartib})
     else:
         h.organilgan = timezone.now()
         keyingi = Mavzu.objects.filter(tartib__gt=mavzu.tartib).order_by('tartib').first()
-        matn = f"Barakalla! {mavzu.tartib}-mavzu o'rganilgan deb belgilandi."
+        matn = _("Barakalla! %(n)s-mavzu o'rganilgan deb belgilandi.") % {'n': mavzu.tartib}
         if keyingi:
-            matn += f" Keyingisi: {keyingi.tartib}-mavzu «{keyingi.nomi}»."
+            matn += ' ' + _("Keyingisi: %(n)s-mavzu «%(nomi)s».") % {'n': keyingi.tartib, 'nomi': keyingi.nomi}
         messages.success(request, matn)
     h.save(update_fields=['organilgan'])
     return redirect(_keyingi(request, mavzu.get_absolute_url()))
@@ -166,7 +167,7 @@ def test(request, slug):
     mavzu = get_object_or_404(Mavzu, slug=slug)
     savollar = list(mavzu.mashqlar.filter(turi=M.TEST).order_by('tartib', 'id'))
     if not savollar:
-        messages.info(request, "Bu mavzu uchun test savollari hali kiritilmagan.")
+        messages.info(request, _("Bu mavzu uchun test savollari hali kiritilmagan."))
         return redirect('talaba:testlar')
 
     xatolar = False
@@ -180,8 +181,8 @@ def test(request, slug):
             xatolar = True
             messages.warning(
                 request,
-                f"{len(savollar) - len(tanlangan)} ta savolga javob berilmagan. "
-                "Javob bering yoki «Shunday topshirish» tugmasini bosing.",
+                _("%(n)s ta savolga javob berilmagan. Javob bering yoki «Shunday topshirish» tugmasini bosing.")
+                % {'n': len(savollar) - len(tanlangan)},
             )
         else:
             togri = sum(1 for s in savollar if tanlangan.get(str(s.pk)) == s.togri_javob)
@@ -224,10 +225,10 @@ def test_natija(request, pk):
 # Topshiriqlar
 # ==========================================================================
 HOLAT_FILTRLARI = [
-    ('bajarilmagan', "Bajarilmagan"),
-    (H.YUBORILGAN, "Tekshirilmoqda"),
-    (H.QAYTARILGAN, "Qaytarilgan"),
-    (H.BAHOLANGAN, "Baholangan"),
+    ('bajarilmagan', _("Bajarilmagan")),
+    (H.YUBORILGAN, _("Tekshirilmoqda")),
+    (H.QAYTARILGAN, _("Qaytarilgan")),
+    (H.BAHOLANGAN, _("Baholangan")),
 ]
 
 
@@ -267,7 +268,7 @@ def topshiriq(request, pk):
     form = JavobForm(instance=javob) if mumkin else None
     if request.method == 'POST':
         if not mumkin:
-            messages.error(request, "Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi.")
+            messages.error(request, _("Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi."))
             return redirect('talaba:topshiriq', pk=mashq.pk)
         form = JavobForm(request.POST, request.FILES, instance=javob)
         if form.is_valid():
@@ -282,11 +283,11 @@ def topshiriq(request, pk):
             servis.bolimni_belgilash(request.user, mashq.mavzu, 'baholash')
             messages.success(
                 request,
-                "Javobingiz o'qituvchiga yuborildi. Baholangach natijani shu yerda va «Baholarim» bo'limida ko'rasiz."
-                if yangi else "Javob yangilandi va qayta tekshiruvga yuborildi.",
+                _("Javobingiz o'qituvchiga yuborildi. Baholangach natijani shu yerda va «Baholarim» bo'limida ko'rasiz.")
+                if yangi else _("Javob yangilandi va qayta tekshiruvga yuborildi."),
             )
             return redirect('talaba:topshiriq', pk=mashq.pk)
-        messages.error(request, "Javob yuborilmadi — xatolarni tuzating.")
+        messages.error(request, _("Javob yuborilmadi — xatolarni tuzating."))
 
     kriteriyalar = list(mashq.mavzu.indikator.kriteriyalar.order_by('-baho')) if mashq.mavzu.indikator else []
     qolganlar = list(servis.topshiriqlar_qs().filter(mavzu=mashq.mavzu).exclude(pk=mashq.pk))
@@ -307,7 +308,7 @@ def javob_fayli(request, pk):
     try:
         return FileResponse(javob.fayl.open('rb'), as_attachment=True, filename=javob.fayl_nomi)
     except (FileNotFoundError, OSError):
-        raise Http404("Fayl topilmadi")
+        raise Http404(_("Fayl topilmadi"))
 
 
 # ==========================================================================

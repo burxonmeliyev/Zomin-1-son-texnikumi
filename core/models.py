@@ -208,19 +208,19 @@ class SaytMalumoti(models.Model):
         """
         manzil_havola = self.xarita_havolasi if self.manzil else ''
         kartochkalar = [
-            ("Manzil", 'bi-pin-map', self.manzil, manzil_havola, True, True),
-            ("Telefon", 'bi-telephone', self.telefon,
+            (_("Manzil"), 'bi-pin-map', self.manzil, manzil_havola, True, True),
+            (_("Telefon"), 'bi-telephone', self.telefon,
              'tel:' + _tel_havola(self.telefon) if self.telefon else '', False, True),
-            ("Qo'shimcha telefon", 'bi-telephone-plus', self.telefon_2,
+            (_("Qo'shimcha telefon"), 'bi-telephone-plus', self.telefon_2,
              'tel:' + _tel_havola(self.telefon_2) if self.telefon_2 else '', False, False),
-            ("Elektron pochta", 'bi-envelope', self.email,
+            (_("Elektron pochta"), 'bi-envelope', self.email,
              'mailto:' + self.email if self.email else '', False, True),
-            ("Qo'shimcha elektron pochta", 'bi-envelope-plus', self.email_2,
+            (_("Qo'shimcha elektron pochta"), 'bi-envelope-plus', self.email_2,
              'mailto:' + self.email_2 if self.email_2 else '', False, False),
-            ("Telegram", 'bi-telegram', _tg_nomi(self.telegram), _tg_havola(self.telegram), True, True),
-            ("Qo'shimcha Telegram", 'bi-telegram', _tg_nomi(self.telegram_2),
+            (_("Telegram"), 'bi-telegram', _tg_nomi(self.telegram), _tg_havola(self.telegram), True, True),
+            (_("Qo'shimcha Telegram"), 'bi-telegram', _tg_nomi(self.telegram_2),
              _tg_havola(self.telegram_2), True, False),
-            ("Ish vaqti", 'bi-clock', self.ish_vaqti, '', False, False),
+            (_("Ish vaqti"), 'bi-clock', self.ish_vaqti, '', False, False),
         ]
         return [
             {'yorliq': y, 'ikonka': i, 'qiymat': q, 'havola': h, 'yangi_oyna': o}
@@ -230,7 +230,7 @@ class SaytMalumoti(models.Model):
     @property
     def footer_aloqalari(self):
         """Footer uchun: faqat to'ldirilgan aloqalar (bo'shlari ko'rsatilmaydi)."""
-        return [k for k in self.aloqa_kartochkalari if k['qiymat'] and k['yorliq'] != "Ish vaqti"]
+        return [k for k in self.aloqa_kartochkalari if k['qiymat'] and k['ikonka'] != 'bi-clock']
 
     @property
     def mutaxassislik(self):

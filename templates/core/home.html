@@ -492,7 +492,7 @@
                   <div class="contact-item{% if not k.qiymat %} contact-item--empty{% endif %}">
                 {% endif %}
                   <span class="icon-box" aria-hidden="true"><i class="bi {{ k.ikonka }}"></i></span>
-                  <span class="contact-text"><span class="info-label">{{ k.yorliq }}</span><span class="info-value">{{ k.qiymat|default:"Kiritilmagan" }}</span></span>
+                  <span class="contact-text"><span class="info-label">{{ k.yorliq }}</span><span class="info-value">{{ k.qiymat|default:_("Kiritilmagan") }}</span></span>
                 {% if k.havola %}</a>{% else %}</div>{% endif %}
               </div>
             {% endfor %}
