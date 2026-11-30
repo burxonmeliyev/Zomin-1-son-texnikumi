@@ -24,7 +24,7 @@ from django.utils.translation import gettext_lazy as _
 
 RUXSAT_ETILGAN_KENGAYTMALAR = [
     'ppt', 'pptx', 'pdf', 'doc', 'docx',
-    'jpg', 'jpeg', 'png', 'gif', 'svg',
+    'jpg', 'jpeg', 'png', 'gif', 'webp',     # SVG yo'q: ichida JavaScript bo'lishi mumkin (XSS)
     'mp4', 'avi', 'mkv', 'flv', 'mov', 'webm',
     'mp3', 'wav',
 ]

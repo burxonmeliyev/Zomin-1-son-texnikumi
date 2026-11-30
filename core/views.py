@@ -125,3 +125,46 @@ def request_sayt(request):
 
 def sahifa_topilmadi(request, exception=None):
     return render(request, '404.html', status=404)
+
+
+# --- Xavfsizlik bilan bog'liq xato sahifalari --------------------------------
+def _xato(request, kod, sarlavha, matn):
+    return render(request, 'xato.html', {'kod': kod, 'sarlavha': sarlavha, 'matn': matn}, status=kod)
+
+
+def notogri_sorov(request, exception=None):
+    return _xato(request, 400, _("Noto'g'ri so'rov"),
+                 _("So'rov noto'g'ri yoki buzilgan. Sahifani yangilab, qayta urinib ko'ring."))
+
+
+def ruxsat_yoq(request, exception=None):
+    return _xato(request, 403, _("Ruxsat yo'q"),
+                 _("Bu sahifani ko'rish uchun sizda ruxsat yo'q. Kerakli hisob bilan tizimga kiring."))
+
+
+def csrf_xato(request, reason=''):
+    import logging
+    from .xavfsizlik import mijoz_ip
+    logging.getLogger('xavfsizlik').warning("CSRF rad etildi: %s ip=%s sabab=%s", request.path, mijoz_ip(request), reason)
+    return _xato(request, 403, _("Sahifa muddati tugadi"),
+                 _("Xavfsizlik maqsadida forma rad etildi. Sahifani yangilang va qayta yuboring."))
+
+
+def server_xatosi(request):
+    return render(request, '500.html', status=500)
+
+
+ROBOTS = """User-agent: *
+Disallow: /superadmin/
+Disallow: /oqituvchi/
+Disallow: /talaba/
+Disallow: /kabinet/
+Disallow: /til/
+Disallow: /media/topshiriqlar/
+Allow: /
+"""
+
+
+def robots_txt(request):
+    from django.http import HttpResponse
+    return HttpResponse(ROBOTS, content_type='text/plain; charset=utf-8')

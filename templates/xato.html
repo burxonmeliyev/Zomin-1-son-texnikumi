@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{# Umumiy xato sahifasi: 400, 403, 429 va CSRF. Kontekst: kod, sarlavha, matn #}
+
+{% block title %}{{ sarlavha }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="hero error-page" aria-labelledby="errorTitle">
+  <div class="container hero-anim">
+    <div class="error-code" style="--d:0" aria-hidden="true">{{ kod }}</div>
+    <h1 class="error-title" id="errorTitle" style="--d:1">{{ sarlavha }}</h1>
+    <p class="error-text" style="--d:2">{{ matn }}</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2" style="--d:3">
+      <a class="btn-rtr btn-rtr--gold btn-rtr-lg" href="{% url 'core:home' %}">
+        <i class="bi bi-house-door" aria-hidden="true"></i> {% translate "Bosh sahifaga qaytish" %}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

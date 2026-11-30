@@ -8,6 +8,7 @@ from django.views.generic import RedirectView
 from core import views as core_views
 
 urlpatterns = [
+    path('robots.txt', core_views.robots_txt, name='robots'),
     path('til/', include('django.conf.urls.i18n')),       # til almashtirish: POST /til/setlang/
     path('', include('core.urls')),
     path('', include('accounts.urls')),
@@ -26,5 +27,8 @@ if settings.DEBUG:
     # 404 sahifasini DEBUG rejimida ko'rish uchun: /404/
     urlpatterns += [path('404/', core_views.sahifa_topilmadi, name='404_preview')]
 
-# DEBUG = False bo'lganda ishlaydigan 404 sahifa
+# DEBUG = False bo'lganda ishlaydigan xato sahifalari
+handler400 = 'core.views.notogri_sorov'
+handler403 = 'core.views.ruxsat_yoq'
 handler404 = 'core.views.sahifa_topilmadi'
+handler500 = 'core.views.server_xatosi'

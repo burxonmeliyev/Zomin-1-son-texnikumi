@@ -12,6 +12,12 @@ __pycache__/
 media/
 staticfiles/
 
+# Maxfiy va server fayllari (HECH QACHON git'ga qo'shmang)
+.env
+.secret_key
+.cache/
+logs/
+
 # IDE va tizim
 .idea/
 .vscode/

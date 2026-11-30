@@ -120,7 +120,7 @@ def _csp(nonce):
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
-        "frame-ancestors 'self'",
+        "frame-ancestors 'none'",
         "manifest-src 'self'",
         "worker-src 'self'",
     ]
@@ -129,7 +129,8 @@ def _csp(nonce):
     return '; '.join(qoidalar)
 
 
-MEDIA_CSP = "default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; sandbox"
+MEDIA_CSP = ("default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; "
+             "frame-ancestors 'self'; sandbox")
 PERMISSIONS = ('accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), '
                'payment=(), usb=(), browsing-topics=(), '
                f'fullscreen=(self "https://www.youtube-nocookie.com" "https://www.youtube.com")')
@@ -139,9 +140,14 @@ class XavfsizlikSarlavhalariMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
         self.media = '/' + settings.MEDIA_URL.lstrip('/')
+        self.yopiq = self.media + 'topshiriqlar/'
 
     def __call__(self, request):
         request.csp_nonce = secrets.token_urlsafe(18)
+        if request.path.startswith(self.yopiq):
+            # Talabalar javob fayllari faqat ruxsat tekshiradigan view orqali (talaba:javob_fayli)
+            from django.http import HttpResponseNotFound
+            return HttpResponseNotFound()
         javob = self.get_response(request)
         h = javob.headers
 
@@ -149,6 +155,9 @@ class XavfsizlikSarlavhalariMiddleware:
             # Yuklangan fayllar: PDF brauzerda ochilsin, qolganlari (SVG/HTML va h.k.) — sandbox
             if 'application/pdf' not in h.get('Content-Type', ''):
                 h['Content-Security-Policy'] = MEDIA_CSP
+            else:
+                h['Content-Security-Policy'] = "frame-ancestors 'self'"
+            h['X-Frame-Options'] = 'SAMEORIGIN'          # PDF material sahifa ichidagi iframe'da ochiladi
             h.setdefault('Cross-Origin-Resource-Policy', 'same-origin')
             return javob
 

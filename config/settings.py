@@ -214,7 +214,7 @@ LANGUAGE_COOKIE_SAMESITE = 'Lax'
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
-X_FRAME_OPTIONS = 'SAMEORIGIN'      # o'z PDF materiallarini iframe'da ko'rsatish uchun; tashqi saytlar — taqiqlangan
+X_FRAME_OPTIONS = 'DENY'           # sahifalar hech qayerda iframe'ga olinmaydi (clickjacking); /media/ — SAMEORIGIN
 
 if not DEBUG:
     # Server HTTPS bilan ishlaydi (nginx/proxy ortida bo'lsa DJANGO_BEHIND_PROXY=1)

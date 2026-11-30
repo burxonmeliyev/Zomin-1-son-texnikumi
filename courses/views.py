@@ -157,7 +157,7 @@ def mavzu(request, slug):
     return render(request, 'courses/mavzu.html', ctx)
 
 
-RASM_KENGAYTMALARI = {'jpg', 'jpeg', 'png', 'gif', 'svg'}
+RASM_KENGAYTMALARI = {'jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'}   # svg — avval yuklanganlar uchun
 VIDEO_KENGAYTMALARI = {'mp4', 'webm', 'mov'}
 AUDIO_KENGAYTMALARI = {'mp3', 'wav'}
 
