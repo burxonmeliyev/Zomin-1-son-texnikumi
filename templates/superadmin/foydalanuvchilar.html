@@ -4,9 +4,15 @@
 {% block sarlavha %}Foydalanuvchilar{% endblock %}
 {% block crumbs %}<li aria-current="page">Foydalanuvchilar</li>{% endblock %}
 {% block tepa_tugmalar %}
-  <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=talaba"><i class="bi bi-person-plus" aria-hidden="true"></i> Talaba</a>
-  <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=oqituvchi"><i class="bi bi-person-plus" aria-hidden="true"></i> O'qituvchi</a>
-  <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i> Excel (CSV)</a>
+  {% if 'foyd_qoshish' in sa_ruxsat %}
+    <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=talaba"><i class="bi bi-person-plus" aria-hidden="true"></i> Talaba</a>
+    <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=oqituvchi"><i class="bi bi-person-plus" aria-hidden="true"></i> O'qituvchi</a>
+  {% endif %}
+  {% if user.is_superuser %}
+    <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=admin"><i class="bi bi-shield-plus" aria-hidden="true"></i> Admin</a>
+    <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=superadmin"><i class="bi bi-shield-lock" aria-hidden="true"></i> Super admin</a>
+  {% endif %}
+  {% if 'foyd_eksport' in sa_ruxsat %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i> Excel (CSV)</a>{% endif %}
 {% endblock %}
 
 {% block panel %}
@@ -15,7 +21,8 @@
     <a href="?" class="{% if not f.rol %}active{% endif %}">Hammasi <span>{{ soni.hammasi }}</span></a>
     <a href="?rol=talaba" class="{% if f.rol == 'talaba' %}active{% endif %}">Talabalar <span>{{ soni.talaba }}</span></a>
     <a href="?rol=oqituvchi" class="{% if f.rol == 'oqituvchi' %}active{% endif %}">O'qituvchilar <span>{{ soni.oqituvchi }}</span></a>
-    <a href="?rol=admin" class="{% if f.rol == 'admin' %}active{% endif %}">Super adminlar <span>{{ soni.admin }}</span></a>
+    <a href="?rol=admin" class="{% if f.rol == 'admin' %}active{% endif %}">Adminlar <span>{{ soni.admin }}</span></a>
+    <a href="?rol=superadmin" class="{% if f.rol == 'superadmin' %}active{% endif %}">Super adminlar <span>{{ soni.superadmin }}</span></a>
   </div>
 
   <form method="get" class="rtr-card panel filter-bar mb-3 auth-form" role="search">
@@ -51,6 +58,10 @@
     {% csrf_token %}
     <input type="hidden" name="keyingi" value="{{ request.get_full_path }}">
 
+    {% if f.rol == 'admin' and user.is_superuser %}
+      <div class="sa-note mb-3"><i class="bi bi-info-circle" aria-hidden="true"></i>
+        <span>Adminlar faqat siz belgilagan ruxsatlar doirasida ishlaydi. Ruxsatlarni o'zgartirish uchun admin nomini bosing. Bloklangan admin tizimga kira olmaydi, o'chirilgan admin hisobi butunlay yo'qoladi.</span></div>
+    {% endif %}
     <div class="sa-bulk" data-bulk-bar>
       <span class="text-muted-rtr small">Belgilangan: <b data-bulk-count>0</b></span>
       <select name="amal" class="form-select form-select-sm" aria-label="Amal">
@@ -78,7 +89,7 @@
           <tbody>
             {% for u in sahifa %}
               <tr>
-                <td>{% if u.pk != request.user.pk %}<input type="checkbox" class="form-check-input" name="tanlangan" value="{{ u.pk }}" data-check aria-label="{{ u.username }} ni belgilash">{% endif %}</td>
+                <td>{% if u.boshqara and amallar %}<input type="checkbox" class="form-check-input" name="tanlangan" value="{{ u.pk }}" data-check aria-label="{{ u.username }} ni belgilash">{% endif %}</td>
                 <td class="cell-wide">
                   <a class="sa-user" href="{% url 'superadmin:foydalanuvchi' u.pk %}">
                     <span class="sa-avatar" aria-hidden="true">{{ u.profil.bosh_harflar|default:u.username|slice:":2"|upper }}</span>
@@ -86,27 +97,30 @@
                   </a>
                 </td>
                 <td>{% include 'superadmin/_rol_belgisi.html' with u=u %}</td>
-                <td>{% if u.profil.rol == 'talaba' %}{{ u.profil.guruh|default:"—" }}{% if u.profil.kurs %} · {{ u.profil.kurs }}-kurs{% endif %}{% else %}{{ u.profil.lavozim|default:"—" }}{% endif %}</td>
+                <td>{% if u.admin_ruxsati and not u.is_superuser %}<span class="small">{{ u.admin_ruxsati.ruxsat_nomlari|slice:":2"|join:", " }}{% if u.admin_ruxsati.ruxsatlar|length > 2 %} va yana {{ u.admin_ruxsati.ruxsatlar|length|add:"-2" }} ta{% endif %}</span>{% elif u.profil.rol == 'talaba' %}{{ u.profil.guruh|default:"—" }}{% if u.profil.kurs %} · {{ u.profil.kurs }}-kurs{% endif %}{% else %}{{ u.profil.lavozim|default:"—" }}{% endif %}</td>
                 <td class="text-nowrap">{{ u.profil.telefon|default:"—" }}</td>
                 <td class="text-nowrap small text-muted-rtr">{% if u.last_login %}{{ u.last_login|date:"d.m.Y H:i" }}{% else %}hech qachon{% endif %}</td>
                 <td class="text-end text-nowrap">
-                  {% if u.pk != request.user.pk %}
-                    {% if u.profil.rol == 'oqituvchi' and not u.is_superuser %}
+                  {% if u.boshqara %}
+                    {% if u.profil.rol == 'oqituvchi' and not u.is_superuser and not u.admin_ruxsati and 'foyd_tasdiqlash' in sa_ruxsat %}
                       {% if u.profil.tasdiqlangan %}
                         <button type="submit" form="tez-{{ u.pk }}-tasdiq_bekor" class="icon-btn icon-btn--sm" title="Tasdiqni bekor qilish" aria-label="Tasdiqni bekor qilish"><i class="bi bi-patch-minus" aria-hidden="true"></i></button>
                       {% else %}
                         <button type="submit" form="tez-{{ u.pk }}-tasdiqlash" class="icon-btn icon-btn--sm icon-btn--ok" title="Tasdiqlash" aria-label="Tasdiqlash"><i class="bi bi-patch-check" aria-hidden="true"></i></button>
                       {% endif %}
                     {% endif %}
-                    {% if u.is_active %}
+                    {% if 'foyd_bloklash' not in sa_ruxsat %}
+                    {% elif u.is_active %}
                       <button type="submit" form="tez-{{ u.pk }}-bloklash" class="icon-btn icon-btn--sm" title="Bloklash" aria-label="Bloklash"><i class="bi bi-slash-circle" aria-hidden="true"></i></button>
                     {% else %}
                       <button type="submit" form="tez-{{ u.pk }}-faollashtirish" class="icon-btn icon-btn--sm icon-btn--ok" title="Faollashtirish" aria-label="Faollashtirish"><i class="bi bi-check-circle" aria-hidden="true"></i></button>
                     {% endif %}
                   {% endif %}
-                  <a class="icon-btn icon-btn--sm" href="{% url 'superadmin:foydalanuvchi_parol' u.pk %}" title="Parolni tiklash" aria-label="Parolni tiklash"><i class="bi bi-key" aria-hidden="true"></i></a>
-                  <a class="icon-btn icon-btn--sm" href="{% url 'superadmin:foydalanuvchi' u.pk %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-                  {% if u.pk != request.user.pk %}<a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'superadmin:foydalanuvchi_ochirish' u.pk %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>{% endif %}
+                  {% if u.boshqara or u.pk == request.user.pk and user.is_superuser %}
+                    {% if 'foyd_parol' in sa_ruxsat %}<a class="icon-btn icon-btn--sm" href="{% url 'superadmin:foydalanuvchi_parol' u.pk %}" title="Parolni tiklash" aria-label="Parolni tiklash"><i class="bi bi-key" aria-hidden="true"></i></a>{% endif %}
+                    {% if 'foyd_qoshish' in sa_ruxsat %}<a class="icon-btn icon-btn--sm" href="{% url 'superadmin:foydalanuvchi' u.pk %}" title="{% if u.admin_ruxsati and not u.is_superuser %}Tahrirlash va ruxsatlar{% else %}Tahrirlash{% endif %}" aria-label="Tahrirlash"><i class="bi {% if u.admin_ruxsati and not u.is_superuser %}bi-shield-check{% else %}bi-pencil{% endif %}" aria-hidden="true"></i></a>{% endif %}
+                  {% endif %}
+                  {% if u.boshqara and 'foyd_ochirish' in sa_ruxsat %}<a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'superadmin:foydalanuvchi_ochirish' u.pk %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>{% endif %}
                 </td>
               </tr>
             {% empty %}
@@ -119,7 +133,7 @@
   </form>
 
   {# Tezkor amallar uchun alohida (ichma-ich bo'lmagan) formalar #}
-  {% for u in sahifa %}{% if u.pk != request.user.pk %}
+  {% for u in sahifa %}{% if u.boshqara %}
     <form id="tez-{{ u.pk }}-tasdiqlash" method="post" action="{% url 'superadmin:foydalanuvchi_tezkor' u.pk 'tasdiqlash' %}" hidden>{% csrf_token %}<input type="hidden" name="keyingi" value="{{ request.get_full_path }}"></form>
     <form id="tez-{{ u.pk }}-tasdiq_bekor" method="post" action="{% url 'superadmin:foydalanuvchi_tezkor' u.pk 'tasdiq_bekor' %}" hidden>{% csrf_token %}<input type="hidden" name="keyingi" value="{{ request.get_full_path }}"></form>
     <form id="tez-{{ u.pk }}-bloklash" method="post" action="{% url 'superadmin:foydalanuvchi_tezkor' u.pk 'bloklash' %}" hidden>{% csrf_token %}<input type="hidden" name="keyingi" value="{{ request.get_full_path }}"></form>
