@@ -276,6 +276,15 @@ LOGGING = {
     },
 }
 
+# Testlar: kesh xotirada (urinishlar sanagichi haqiqiy saytga ta'sir qilmaydi), jurnal jim
+import sys  # noqa: E402
+
+if len(sys.argv) > 1 and sys.argv[1] == 'test':
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
+    LOGGING['loggers']['xavfsizlik']['handlers'] = []
+    LOGGING['loggers']['django.security']['handlers'] = []
+    LOGGING['loggers']['django.request']['handlers'] = []
+
 # Xabarlar (messages) uchun Bootstrap klasslari
 from django.contrib.messages import constants as message_constants  # noqa: E402
 
