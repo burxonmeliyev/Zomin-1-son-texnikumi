@@ -315,33 +315,33 @@ class AdminVaBoshSahifaTest(TestCase):
     def tearDown(self):
         shutil.rmtree(self.papka, ignore_errors=True)
 
-    def test_admin_sahifalari(self):
+    def test_superadmin_kontent_sahifalari(self):
         self.client.force_login(self.admin)
-        r = self.client.get('/admin/courses/mavzu/')
+        r = self.client.get('/superadmin/')
         self.assertEqual(r.status_code, 200)
-        html = r.content.decode()
-        self.assertIn("Jami mavzular", html)
-        self.assertIn("mos keladi", html)
+        self.assertIn("Mos keladi", r.content.decode())
+        r = self.client.get('/superadmin/kontent/mavzular/')
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.context['jami'], 48)
         mavzu = Mavzu.objects.first()
         ind = BaholashIndikatori.objects.first()
         for url in (
-            f'/admin/courses/mavzu/{mavzu.pk}/change/', '/admin/courses/mavzu/add/',
-            '/admin/courses/oqitishnatijasi/', f'/admin/courses/oqitishnatijasi/{ind.natija_id}/change/',
-            '/admin/courses/baholashindikatori/', f'/admin/courses/baholashindikatori/{ind.pk}/change/',
-            '/admin/courses/baholashkriteriyasi/', '/admin/courses/material/',
-            '/admin/courses/imtihontalabi/', '/admin/courses/adabiyot/',
-            '/admin/courses/modul/1/change/',
+            f'/superadmin/kontent/mavzular/{mavzu.pk}/', '/superadmin/kontent/mavzular/yangi/',
+            '/superadmin/kontent/natijalar/', f'/superadmin/kontent/natijalar/{ind.natija_id}/',
+            '/superadmin/kontent/indikatorlar/', f'/superadmin/kontent/indikatorlar/{ind.pk}/',
+            f'/superadmin/kontent/indikatorlar/{ind.pk}/ochirish/',
+            '/superadmin/kontent/materiallar/', '/superadmin/kontent/imtihon/', '/superadmin/kontent/adabiyotlar/',
+            '/superadmin/kontent/glossariy/', '/superadmin/kontent/mashqlar/', '/superadmin/modul/',
+            '/superadmin/kontent/mavzular/?q=mavzu&turi=nazariy&holati=qoralama',
         ):
             self.assertEqual(self.client.get(url).status_code, 200, url)
-        r = self.client.get('/admin/courses/modul/')
-        self.assertRedirects(r, '/admin/courses/modul/1/change/')
-        self.assertEqual(self.client.get('/admin/courses/modul/add/').status_code, 403)
+        self.assertEqual(self.client.get('/superadmin/kontent/yoq-bolim/').status_code, 404)
 
     def test_soat_mos_kelmasa_ogohlantirish(self):
         Mavzu.objects.filter(tartib=1).update(soat=10)
         self.client.force_login(self.admin)
-        html = self.client.get('/admin/courses/mavzu/').content.decode()
-        self.assertIn("mos kelmaydi", html)
+        html = self.client.get('/superadmin/').content.decode()
+        self.assertIn("Mos emas", html)
 
     def test_bosh_sahifa(self):
         r = self.client.get('/')

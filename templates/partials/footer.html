@@ -37,9 +37,9 @@
         <h3 class="footer-title">Aloqa</h3>
         <ul class="footer-contact">
           {% if sayt.joylashuv %}<li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</li>{% endif %}
-          {% if sayt.telefon %}<li><a href="tel:{{ sayt.telefon_havola }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ sayt.telefon }}</a></li>{% endif %}
-          {% if sayt.email %}<li><a href="mailto:{{ sayt.email }}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ sayt.email }}</a></li>{% endif %}
-          {% if sayt.telegram %}<li><a href="{{ sayt.telegram_havola }}" target="_blank" rel="noopener"><i class="bi bi-telegram" aria-hidden="true"></i> {{ sayt.telegram_nomi }}</a></li>{% endif %}
+          {% for k in sayt.footer_aloqalari %}
+            <li>{% if k.havola %}<a href="{{ k.havola }}"{% if k.yangi_oyna %} target="_blank" rel="noopener"{% endif %}><i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span></a>{% else %}<i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span>{% endif %}</li>
+          {% endfor %}
         </ul>
       </div>
     </div>

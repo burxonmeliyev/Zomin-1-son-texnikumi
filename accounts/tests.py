@@ -73,8 +73,10 @@ class RoyxatdanOtishTest(TestCase):
         self.assertTrue(user.is_staff)
         self.assertTrue(user.groups.filter(name=OQITUVCHI_GURUHI).exists())
         self.assertEqual(self.client.get(reverse('panel:bosh')).status_code, 200)
-        self.assertEqual(self.client.get('/admin/courses/mavzu/').status_code, 200)
-        self.assertEqual(self.client.get('/admin/auth/user/').status_code, 403)
+        self.assertEqual(self.client.get(reverse('panel:mavzular')).status_code, 200)
+        # Super admin paneli o'qituvchiga yopiq
+        self.assertRedirects(self.client.get(reverse('superadmin:bosh')), reverse('accounts:kabinet'),
+                             fetch_redirect_response=False)
 
     def test_oqituvchi_tasdiq_kutadi(self):
         qolda_tasdiq()
@@ -142,30 +144,30 @@ class KirishTest(TestCase):
 
 
 class AdminPanelTest(TestCase):
-    def test_bosh_sahifa_statistika_va_tartib(self):
+    """Django admin o'chirilgan — boshqaruv faqat /superadmin/ orqali."""
+
+    def test_bosh_sahifa_statistika(self):
         admin = User.objects.create_superuser('boss', 'b@b.uz', PAROL)
-        self.client.force_login(admin)
-        self.client.post(reverse('accounts:chiqish'))
         self.client.post(reverse('accounts:royxat'), royxat_malumoti('talaba'))
         self.client.post(reverse('accounts:chiqish'))
         self.client.force_login(admin)
-        r = self.client.get('/admin/')
+        r = self.client.get(reverse('superadmin:bosh'))
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, 'rtr-kpis')
+        self.assertContains(r, 'sa-kpis')
         self.assertContains(r, "Yangi foydalanuvchilar")
-        self.assertContains(r, "avtomatik tasdiqlanadi")
-        self.assertContains(r, 'css/admin.css')
-        self.assertEqual(r.context['dashboard']['talabalar'], 1)
-        tartib = [a['app_label'] for a in r.context['app_list']]
-        self.assertEqual(tartib[:4], ['core', 'courses', 'accounts', 'auth'])
-        modellar = [m['object_name'] for m in r.context['app_list'][1]['models']]
-        self.assertEqual(modellar[:3], ['Modul', 'OqitishNatijasi', 'BaholashIndikatori'])
+        self.assertContains(r, 'css/superadmin.css')
+        self.assertEqual(r.context['talabalar'], 1)
 
-    def test_oqituvchi_admin_statistikani_kormaydi(self):
+    def test_django_admin_yoq(self):
+        admin = User.objects.create_superuser('boss', 'b@b.uz', PAROL)
+        self.client.force_login(admin)
+        for url in ('/admin/', '/admin/auth/user/', '/admin/courses/mavzu/1/change/', '/dastur/admin'):
+            self.assertRedirects(self.client.get(url), reverse('superadmin:bosh'), fetch_redirect_response=False)
+
+    def test_oqituvchi_superadmin_kormaydi(self):
         self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
-        r = self.client.get('/admin/')
-        self.assertEqual(r.status_code, 200)
-        self.assertIsNone(r.context['dashboard'])
+        self.assertRedirects(self.client.get(reverse('superadmin:bosh')), reverse('accounts:kabinet'),
+                             fetch_redirect_response=False)
 
 
 class OqituvchiHuquqlariTest(TestCase):
@@ -184,8 +186,9 @@ class OqituvchiHuquqlariTest(TestCase):
         self.assertFalse(p.user.has_perm('core.change_saytmalumoti'))
         self.assertFalse(p.user.has_perm('auth.change_user'))
 
-        self.assertEqual(self.client.get('/admin/courses/mavzu/').status_code, 200)
-        self.assertEqual(self.client.get('/admin/auth/user/').status_code, 403)
+        self.assertEqual(self.client.get(reverse('panel:mavzular')).status_code, 200)
+        self.assertRedirects(self.client.get(reverse('superadmin:foydalanuvchilar')), reverse('accounts:kabinet'),
+                             fetch_redirect_response=False)
 
         p.tasdiqlangan = False
         p.save()
@@ -203,4 +206,4 @@ class OqituvchiHuquqlariTest(TestCase):
         admin.refresh_from_db()
         self.assertTrue(admin.profil.faol_oqituvchi)
         self.assertTrue(admin.is_superuser and admin.is_staff)
-        self.assertEqual(self.client.get('/admin/accounts/profil/').status_code, 200)
+        self.assertEqual(self.client.get(reverse('superadmin:foydalanuvchilar')).status_code, 200)

@@ -1,0 +1,55 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ talaba_profil.toliq_ism }}{% endblock %}
+{% block sarlavha %}{{ talaba_profil.toliq_ism }}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:talabalar' %}">O'zlashtirish</a></li><li aria-current="page">{{ talaba_profil.toliq_ism }}</li>{% endblock %}
+
+{% block panel %}
+{% with h=hisobot %}
+  <p class="text-muted-rtr mb-3">{{ talaba_profil.guruh|default:"—" }}-guruh{% if talaba_profil.kurs %} · {{ talaba_profil.get_kurs_display }}{% endif %}{% if talaba_profil.telefon %} · {{ talaba_profil.telefon }}{% endif %} · login: {{ u.username }}{% if h.oxirgi_faollik %} · oxirgi faollik: {{ h.oxirgi_faollik|date:"d.m.Y H:i" }}{% endif %}</p>
+
+  <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
+    <div class="col"><div class="rtr-card kpi"><span class="kpi-label">O'zlashtirish</span><span class="kpi-value">{{ h.foiz }}%</span><span class="kpi-note">{{ h.organilgan }}/{{ h.jami_mavzu }} mavzu</span></div></div>
+    <div class="col"><div class="rtr-card kpi tl-kpi--gold"><span class="kpi-label">Testlar</span><span class="kpi-value">{% if h.test_orta is not None %}{{ h.test_orta }}%{% else %}—{% endif %}</span><span class="kpi-note">{{ h.topshirilgan_test }}/{{ h.test_mavzulari }} topshirilgan</span></div></div>
+    <div class="col"><div class="rtr-card kpi tl-kpi--green"><span class="kpi-label">Topshiriqlar</span><span class="kpi-value">{{ h.yuborilgan }}<small>/{{ h.jami_topshiriq }}</small></span><span class="kpi-note">{{ h.tekshirilmoqda }} ta tekshirilmagan</span></div></div>
+    <div class="col"><div class="rtr-card kpi tl-kpi--violet"><span class="kpi-label">O'rtacha baho</span><span class="kpi-value">{% if h.orta_baho is not None %}{{ h.orta_baho }}{% else %}—{% endif %}</span><span class="kpi-note">{{ h.baholangan }} ta baholangan</span></div></div>
+  </div>
+
+  <div class="rtr-card panel mb-4">
+    <div class="panel-head"><h2 class="panel-title">Topshiriq javoblari</h2></div>
+    {% if javoblar %}
+      <ul class="tl-list">
+        {% for j in javoblar %}
+          <li>
+            <a class="tl-list-row" href="{% url 'panel:javob' j.pk %}">
+              <span class="tl-list-num">{{ j.mashq.mavzu.tartib }}</span>
+              <span class="min-w-0 flex-grow-1"><b class="tl-list-title">{{ j.mashq.sarlavha }}</b><small class="text-muted-rtr">{{ j.yuborilgan|date:"d.m.Y H:i" }}</small></span>
+              {% if j.baho %}<span class="grade grade--{{ j.baho }}">{{ j.baho }}</span>{% else %}<span class="tl-st tl-st--{{ j.holati }}">{{ j.get_holati_display }}</span>{% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}<p class="text-muted-rtr mb-0">Javob yuborilmagan.</p>{% endif %}
+  </div>
+
+  <div class="rtr-card table-card mb-4">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th scope="col">№</th><th scope="col">Mavzu</th><th scope="col">Holati</th><th scope="col">Bo'limlar</th><th scope="col">Test</th><th scope="col">Oxirgi ochilgan</th></tr></thead>
+        <tbody>
+          {% for m in mavzular %}
+            <tr>
+              <td class="fw-bold">{{ m.tartib }}</td>
+              <td class="cell-wide">{{ m.nomi }}</td>
+              <td>{% if m.holat == 'organilgan' %}<span class="tl-st tl-st--baholangan">O'rganilgan</span>{% elif m.holat == 'jarayonda' %}<span class="tl-st tl-st--yuborilgan">O'rganilmoqda</span>{% else %}<span class="tl-st tl-st--bajarilmagan">Boshlanmagan</span>{% endif %}</td>
+              <td>{% if m.h %}{{ m.h.korilgan_bolimlar|length }}/7{% else %}—{% endif %}</td>
+              <td>{% if m.test %}<b>{{ m.test.foiz }}%</b> <small class="text-muted-rtr">×{{ m.test.soni }}</small>{% else %}—{% endif %}</td>
+              <td class="small text-nowrap">{% if m.h %}{{ m.h.oxirgi_ochilgan|date:"d.m.Y H:i" }}{% else %}—{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endwith %}
+{% endblock %}

@@ -139,3 +139,67 @@ class SuperadminTest(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertIn('attachment', r['Content-Disposition'])
         self.assertTrue(b''.join(r.streaming_content).startswith(b'SQLite format 3'))
+
+
+class KontentBoshqaruvTest(TestCase):
+    """Super admin paneli orqali o'quv kontentini to'liq boshqarish."""
+
+    def setUp(self):
+        from courses.models import Modul
+        self.admin = User.objects.create_superuser('boss', 'b@b.uz', PAROL)
+        self.client.force_login(self.admin)
+        self.Modul = Modul
+
+    def test_natija_pasportsiz_ochilmaydi(self):
+        r = self.client.get(reverse('superadmin:kontent_yangi', args=['natijalar']))
+        self.assertRedirects(r, reverse('superadmin:modul'))
+
+    def test_toliq_crud_va_jurnal(self):
+        from courses.models import ImtihonTalabi, OqitishNatijasi
+        from superadmin.models import AmalJurnali
+        # Modul pasporti
+        r = self.client.post(reverse('superadmin:modul'), {
+            'modul_nomi': "Kompyuter tizimlari", 'nazariy_soat': 10, 'amaliy_soat': 20, 'laboratoriya_soat': 0,
+            'ishlab_chiqarish_soat': 0, 'mustaqil_soat': 5,
+        })
+        self.assertRedirects(r, reverse('superadmin:modul'))
+        self.assertEqual(self.Modul.joriy().modul_nomi, "Kompyuter tizimlari")
+        # Natija qo'shish
+        r = self.client.post(reverse('superadmin:kontent_yangi', args=['natijalar']), {'raqami': 1, 'matni': "Birinchi natija"})
+        self.assertRedirects(r, reverse('superadmin:kontent', args=['natijalar']))
+        n = OqitishNatijasi.objects.get()
+        # Tahrirlash
+        r = self.client.post(reverse('superadmin:kontent_tahrir', args=['natijalar', n.pk]),
+                             {'raqami': 1, 'matni': "Yangilangan natija", 'davom': '1'})
+        self.assertRedirects(r, reverse('superadmin:kontent_tahrir', args=['natijalar', n.pk]))
+        n.refresh_from_db()
+        self.assertEqual(n.matni, "Yangilangan natija")
+        # Imtihon talablari: ikki yozuv + ommaviy o'chirish
+        for i in (1, 2):
+            self.client.post(reverse('superadmin:kontent_yangi', args=['imtihon']), {'turi': 'nazariy', 'tartib': i, 'matni': f"Talab {i}"})
+        self.assertEqual(ImtihonTalabi.objects.count(), 2)
+        r = self.client.get(reverse('superadmin:kontent', args=['imtihon']) + '?q=Talab 2')
+        self.assertEqual(r.context['sahifa'].paginator.count, 1)
+        self.client.post(reverse('superadmin:kontent', args=['imtihon']),
+                         {'amal': 'ochirish', 'tanlangan': list(ImtihonTalabi.objects.values_list('pk', flat=True))})
+        self.assertFalse(ImtihonTalabi.objects.exists())
+        # Bitta o'chirish (tasdiq sahifasi + POST)
+        url = reverse('superadmin:kontent_ochirish', args=['natijalar', n.pk])
+        self.assertContains(self.client.get(url), "butunlay o'chirilsinmi")
+        self.client.post(url)
+        self.assertFalse(OqitishNatijasi.objects.exists())
+        # Jurnal
+        amallar = set(AmalJurnali.objects.values_list('amal', flat=True))
+        self.assertEqual(amallar, {'qoshish', 'ozgartirish', 'ochirish'})
+        self.assertContains(self.client.get(reverse('superadmin:jurnal')), "Imtihon talablari")
+
+    def test_qidiruv_va_eksport(self):
+        yarat('qidirilgan')
+        r = self.client.get(reverse('superadmin:qidiruv') + '?q=qidiril')
+        self.assertContains(r, 'qidirilgan')
+        r = self.client.get(reverse('superadmin:foydalanuvchilar_eksport'))
+        self.assertEqual(r['Content-Type'], 'text/csv; charset=utf-8')
+        self.assertIn('qidirilgan', r.content.decode('utf-8'))
+
+    def test_notogri_bolim_404(self):
+        self.assertEqual(self.client.get('/superadmin/kontent/yoq/').status_code, 404)

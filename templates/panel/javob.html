@@ -1,0 +1,78 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Javobni tekshirish{% endblock %}
+{% block sarlavha %}{{ talaba_profil.toliq_ism }}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:javoblar' %}">Javoblar</a></li><li aria-current="page">Tekshirish</li>{% endblock %}
+{% block tepa_tugmalar %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'panel:talaba' obj.user_id %}"><i class="bi bi-person" aria-hidden="true"></i> Talaba natijalari</a>{% endblock %}
+
+{% block panel %}
+  <div class="row g-4">
+    <div class="col-xl-7">
+      {# Topshiriq #}
+      <article class="rtr-card panel mashq mashq--{{ mashq.turi }} mb-4">
+        <div class="panel-head">
+          <h2 class="panel-title"><span class="mashq-tur">{{ mashq.get_turi_display }}</span> {{ mashq.sarlavha }}</h2>
+          {% if mashq.ball %}<span class="bolim-badge">{{ mashq.ball }} ball</span>{% endif %}
+        </div>
+        <p class="text-muted-rtr small mb-2">{{ mavzu.tartib }}-mavzu. {{ mavzu.nomi }}</p>
+        <details>
+          <summary class="small fw-semibold">Topshiriq sharti</summary>
+          <p class="mt-2 mb-2">{{ mashq.topshiriq|linebreaksbr }}</p>
+          {% if mashq.kutilgan_natija %}<p class="small mb-0"><b>Kutilgan natija:</b> {{ mashq.kutilgan_natija|linebreaksbr }}</p>{% endif %}
+        </details>
+      </article>
+
+      {# Talaba javobi #}
+      <div class="rtr-card panel tl-answer tl-answer--{{ obj.holati }} mb-4">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="bi bi-person-workspace text-gold" aria-hidden="true"></i> Talaba javobi</h2>
+          <span class="tl-st tl-st--{{ obj.holati }}">{{ obj.get_holati_display }}</span>
+        </div>
+        <ul class="tl-facts mb-3">
+          <li>{{ talaba_profil.guruh|default:"—" }}-guruh{% if talaba_profil.kurs %}, {{ talaba_profil.get_kurs_display }}{% endif %}</li>
+          <li>Yuborilgan: <b>{{ obj.yuborilgan|date:"d.m.Y H:i" }}</b></li>
+          {% if obj.urinish > 1 %}<li><b>{{ obj.urinish }}</b>-marta yuborilgan</li>{% endif %}
+        </ul>
+        {% if obj.matn %}<div class="tl-answer-text">{{ obj.matn|linebreaksbr }}</div>{% else %}<p class="text-muted-rtr small">Matn yozilmagan.</p>{% endif %}
+        {% if obj.fayl %}
+          <a class="btn-rtr-outline btn-sm-rtr mt-3" href="{% url 'talaba:javob_fayli' obj.pk %}"><i class="bi bi-download" aria-hidden="true"></i> {{ obj.fayl_nomi }}{% if obj.fayl_hajmi %} · {{ obj.fayl_hajmi }}{% endif %}</a>
+        {% endif %}
+      </div>
+
+      {% if kriteriyalar %}
+        <div class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> Baholash kriteriyalari · {{ mavzu.indikator.kodi }}</h2>
+          <table class="criteria-table">
+            <tbody>{% for k in kriteriyalar %}<tr><td><span class="grade grade--{{ k.baho }}">{{ k.get_baho_display }}</span></td><td>{{ k.tavsifi }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+
+    {# Baholash formasi #}
+    <div class="col-xl-5">
+      <div class="rtr-card panel tl-grade-box">
+        <h2 class="panel-title mb-3"><i class="bi bi-award text-gold" aria-hidden="true"></i> {% if obj.holati == 'baholangan' %}Bahoni o'zgartirish{% else %}Baholash{% endif %}</h2>
+        {% if obj.baholagan %}<p class="small text-muted-rtr">Oxirgi marta: {{ obj.baholagan.get_full_name|default:obj.baholagan.username }}, {{ obj.baholangan|date:"d.m.Y H:i" }}</p>{% endif %}
+        <form method="post" class="auth-form" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
+          <div class="tl-grade-pick" role="radiogroup" aria-label="Baho">
+            {% for v, l in form.fields.baho.choices %}{% if v %}
+              <label class="tl-grade-opt grade--{{ v }}"><input type="radio" name="baho" value="{{ v }}"{% if form.baho.value|stringformat:"s" == v|stringformat:"s" %} checked{% endif %}><span>{{ v }}</span></label>
+            {% endif %}{% endfor %}
+          </div>
+          {% for e in form.baho.errors %}<div class="invalid-feedback d-block mb-2">{{ e }}</div>{% endfor %}
+          {% if form.ball %}{% include 'accounts/_field.html' with field=form.ball %}{% endif %}
+          {% include 'accounts/_field.html' with field=form.izoh %}
+          <div class="d-grid gap-2 mt-3">
+            <button type="submit" name="baholash" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Baholash</button>
+            {% if navbatda %}<button type="submit" name="va_keyingi" class="btn-rtr-outline"><i class="bi bi-skip-forward" aria-hidden="true"></i> Baholash va keyingisi ({{ navbatda }})</button>{% endif %}
+            <button type="submit" name="qaytarish" class="btn-danger-rtr"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Qayta ishlashga qaytarish</button>
+          </div>
+          <p class="small text-muted-rtr mt-2 mb-0">Qaytarishda izohda nimani tuzatish kerakligini yozing — talaba uni o'z kabinetida ko'radi.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

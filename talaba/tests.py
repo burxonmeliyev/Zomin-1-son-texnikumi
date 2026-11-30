@@ -1,0 +1,267 @@
+import shutil
+import tempfile
+
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from accounts.models import Profil
+from courses.models import AmaliyMashq, BaholashIndikatori, Modul, Mavzu, OqitishNatijasi
+
+from .models import MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
+
+PAROL = 'Kuchli-Parol-2026'
+MEDIA = tempfile.mkdtemp()
+H = TopshiriqJavobi.Holat
+
+
+def foydalanuvchi(login, rol, **qoshimcha):
+    u = User.objects.create_user(login, password=PAROL, first_name=login.title(), last_name='Testov')
+    Profil.objects.create(user=u, rol=rol, tasdiqlangan=True, guruh=qoshimcha.get('guruh', 'KT-21'), kurs=2)
+    return u
+
+
+def dastur():
+    modul = Modul.objects.create(modul_nomi="Kompyuter tizimlari")
+    n = OqitishNatijasi.objects.create(modul=modul, raqami=1, matni="Kompyuterni yig'adi")
+    ind = BaholashIndikatori.objects.create(natija=n, kodi='1.1', matni="Qismlarni ajratadi")
+    m1 = Mavzu.objects.create(indikator=ind, tartib=1, nomi="Protsessor", bayon="<p>Bayon</p>")
+    m2 = Mavzu.objects.create(indikator=ind, tartib=2, nomi="Xotira")
+    AmaliyMashq.objects.create(mavzu=m1, turi='test', sarlavha="1-savol", topshiriq="CPU nima?",
+                               variantlar="Protsessor\nMonitor\nSichqoncha", togri_javob=1, tartib=1)
+    AmaliyMashq.objects.create(mavzu=m1, turi='test', sarlavha="2-savol", topshiriq="RAM nima?",
+                               variantlar="Doimiy xotira\nTezkor xotira", togri_javob=2, tartib=2)
+    amaliy = AmaliyMashq.objects.create(mavzu=m1, turi='amaliy', sarlavha="Protsessorni o'rnating",
+                                        topshiriq="Protsessorni platada o'rnating", ball=10)
+    return m1, m2, amaliy
+
+
+class HuquqTest(TestCase):
+    def setUp(self):
+        self.m1, self.m2, self.amaliy = dastur()
+
+    def test_mehmon_kirishga_yonaltiriladi(self):
+        for url in (reverse('talaba:mavzular'), reverse('talaba:testlar'), reverse('talaba:topshiriqlar')):
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 302)
+            self.assertIn(reverse('accounts:kirish'), r['Location'])
+
+    def test_oqituvchi_talaba_sahifasiga_kirmaydi(self):
+        foydalanuvchi('oqit', 'oqituvchi')
+        self.client.login(username='oqit', password=PAROL)
+        self.assertRedirects(self.client.get(reverse('talaba:mavzular')), reverse('panel:talabalar'))
+
+    def test_talaba_oqituvchi_paneliga_kirmaydi(self):
+        foydalanuvchi('tal', 'talaba')
+        self.client.login(username='tal', password=PAROL)
+        for nom in ('panel:javoblar', 'panel:talabalar'):
+            self.assertRedirects(self.client.get(reverse(nom)), reverse('accounts:kabinet'))
+
+    def test_boshqa_talaba_test_natijasini_kora_olmaydi(self):
+        a = foydalanuvchi('ali', 'talaba')
+        foydalanuvchi('vali', 'talaba')
+        u = TestUrinish.objects.create(user=a, mavzu=self.m1, togri=1, jami=2, foiz=50)
+        self.client.login(username='vali', password=PAROL)
+        self.assertEqual(self.client.get(reverse('talaba:test_natija', args=[u.pk])).status_code, 404)
+
+
+class TalabaJarayoniTest(TestCase):
+    def setUp(self):
+        self.m1, self.m2, self.amaliy = dastur()
+        self.u = foydalanuvchi('talaba1', 'talaba')
+        self.client.login(username='talaba1', password=PAROL)
+
+    def test_bosh_sahifa(self):
+        r = self.client.get(reverse('accounts:kabinet'))
+        self.assertContains(r, "Talaba kabineti")
+        self.assertContains(r, "O'qishni boshlang")
+        self.assertContains(r, "1-mavzu. Protsessor")
+        self.assertContains(r, "Protsessorni o&#x27;rnating")      # navbatdagi topshiriq
+
+    def test_mavzu_ochilganda_holat_yoziladi(self):
+        self.client.get(self.m1.get_absolute_url())
+        self.client.get(reverse('courses:mavzu_bolim', args=[self.m1.slug, 'media']))
+        h = MavzuHolati.objects.get(user=self.u, mavzu=self.m1)
+        self.assertEqual(h.korilgan_bolimlar, ['media'])
+        self.assertIsNone(h.organilgan)
+        # Bosh sahifa endi "davom ettirish"ni ko'rsatadi
+        self.assertContains(self.client.get(reverse('accounts:kabinet')), "O'qishni davom ettiring")
+
+    def test_organdim_belgisi(self):
+        url = reverse('talaba:mavzu_organildi', args=[self.m1.pk])
+        r = self.client.post(url, {'keyingi': self.m1.get_absolute_url()})
+        self.assertRedirects(r, self.m1.get_absolute_url())
+        self.assertIsNotNone(MavzuHolati.objects.get(user=self.u, mavzu=self.m1).organilgan)
+        r = self.client.get(reverse('talaba:mavzular'))
+        self.assertContains(r, "Takrorlash")
+        self.assertEqual(r.context['hisobot']['organilgan'], 1)
+        self.assertEqual(r.context['hisobot']['foiz'], 50)
+        # Qayta bosilsa — belgi olib tashlanadi
+        self.client.post(url)
+        self.assertIsNone(MavzuHolati.objects.get(user=self.u, mavzu=self.m1).organilgan)
+        # GET bilan o'zgartirib bo'lmaydi
+        self.assertEqual(self.client.get(url).status_code, 405)
+
+    def test_mavzular_filtri(self):
+        self.client.post(reverse('talaba:mavzu_organildi', args=[self.m1.pk]))
+        r = self.client.get(reverse('talaba:mavzular') + '?holat=yangi')
+        self.assertEqual(r.context['topildi'], 1)
+        self.assertContains(r, "Xotira")
+        self.assertNotContains(r, "1. Protsessor")
+
+    def test_baholash_bolimida_test_javobi_oshkor_emas(self):
+        r = self.client.get(reverse('courses:mavzu_bolim', args=[self.m1.slug, 'baholash']))
+        self.assertNotContains(r, 'data-togri')
+        self.assertContains(r, reverse('talaba:test', args=[self.m1.slug]))
+        self.assertContains(r, reverse('talaba:topshiriq', args=[self.amaliy.pk]))
+
+    def test_mehmon_uchun_baholash_bolimi_oldingidek(self):
+        self.client.logout()
+        r = self.client.get(reverse('courses:mavzu_bolim', args=[self.m1.slug, 'baholash']))
+        self.assertContains(r, 'data-togri')
+        self.assertNotContains(r, 'tl-learn')
+
+    def test_test_topshirish(self):
+        url = reverse('talaba:test', args=[self.m1.slug])
+        savollar = list(self.m1.mashqlar.filter(turi='test').order_by('tartib'))
+        self.assertContains(self.client.get(url), "CPU nima?")
+
+        # Bitta savolga javob berilmasa — ogohlantirish, saqlanmaydi
+        r = self.client.post(url, {f'savol-{savollar[0].pk}': '1'})
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.context['xatolar'])
+        self.assertEqual(TestUrinish.objects.count(), 0)
+
+        # "Shunday topshirish" — 1/2 to'g'ri
+        r = self.client.post(url, {f'savol-{savollar[0].pk}': '1', 'baribir': '1'})
+        u = TestUrinish.objects.get()
+        self.assertRedirects(r, reverse('talaba:test_natija', args=[u.pk]))
+        self.assertEqual((u.togri, u.jami, u.foiz, u.baho), (1, 2, 50, 2))
+
+        # Hammasi to'g'ri
+        self.client.post(url, {f'savol-{savollar[0].pk}': '1', f'savol-{savollar[1].pk}': '2'})
+        self.assertEqual(TestUrinish.objects.order_by('-sana').first().foiz, 100)
+        r = self.client.get(reverse('talaba:testlar'))
+        self.assertEqual(r.context['mavzular'][0].natija, {'foiz': 100, 'soni': 2})
+        r = self.client.get(reverse('talaba:test_natija', args=[u.pk]))
+        self.assertContains(r, "sizning javobingiz")
+
+    def test_notogri_variant_raqami_hisoblanmaydi(self):
+        url = reverse('talaba:test', args=[self.m1.slug])
+        s = list(self.m1.mashqlar.filter(turi='test'))
+        self.client.post(url, {f'savol-{s[0].pk}': '99', f'savol-{s[1].pk}': 'abc', 'baribir': '1'})
+        u = TestUrinish.objects.get()
+        self.assertEqual((u.togri, u.javoblar), (0, {}))
+
+    def test_testsiz_mavzu(self):
+        r = self.client.get(reverse('talaba:test', args=[self.m2.slug]))
+        self.assertRedirects(r, reverse('talaba:testlar'))
+
+    def test_foizdan_baho(self):
+        self.assertEqual([foizdan_baho(x) for x in (100, 86, 85, 71, 70, 56, 55, 0)], [5, 5, 4, 4, 3, 3, 2, 2])
+
+
+@override_settings(MEDIA_ROOT=MEDIA)
+class TopshiriqJarayoniTest(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(MEDIA, ignore_errors=True)
+
+    def setUp(self):
+        self.m1, self.m2, self.amaliy = dastur()
+        self.talaba = foydalanuvchi('talaba1', 'talaba')
+        self.oqit = foydalanuvchi('oqit', 'oqituvchi')
+        self.url = reverse('talaba:topshiriq', args=[self.amaliy.pk])
+
+    def _yuborish(self, **data):
+        self.client.login(username='talaba1', password=PAROL)
+        return self.client.post(self.url, data)
+
+    def test_bosh_javob_qabul_qilinmaydi(self):
+        r = self._yuborish(matn='   ')
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(TopshiriqJavobi.objects.exists())
+
+    def test_test_savoli_topshiriq_sifatida_ochilmaydi(self):
+        self.client.login(username='talaba1', password=PAROL)
+        test = self.m1.mashqlar.filter(turi='test').first()
+        self.assertEqual(self.client.get(reverse('talaba:topshiriq', args=[test.pk])).status_code, 404)
+
+    def test_toliq_jarayon(self):
+        # 1. Talaba fayl bilan yuboradi
+        fayl = SimpleUploadedFile('hisobot.pdf', b'%PDF-1.4 test', content_type='application/pdf')
+        r = self._yuborish(matn="Protsessor o'rnatildi", fayl=fayl)
+        self.assertRedirects(r, self.url)
+        j = TopshiriqJavobi.objects.get()
+        self.assertEqual((j.holati, j.urinish), (H.YUBORILGAN, 1))
+        self.assertTrue(j.fayl.name.startswith(f'topshiriqlar/{self.talaba.pk}/'))
+
+        # Fayl egasiga ochiq, boshqa talabaga yopiq
+        fayl_url = reverse('talaba:javob_fayli', args=[j.pk])
+        self.assertEqual(self.client.get(fayl_url).status_code, 200)
+        foydalanuvchi('boshqa', 'talaba')
+        self.client.login(username='boshqa', password=PAROL)
+        self.assertEqual(self.client.get(fayl_url).status_code, 404)
+
+        # 2. O'qituvchi ro'yxatda ko'radi va qaytaradi (izohsiz qaytarib bo'lmaydi)
+        self.client.login(username='oqit', password=PAROL)
+        r = self.client.get(reverse('panel:javoblar'))
+        self.assertContains(r, "Protsessorni o&#x27;rnating")
+        self.assertEqual(r.context['tekshiruv_kutilmoqda'], 1)
+        self.assertEqual(self.client.get(fayl_url).status_code, 200)
+        javob_url = reverse('panel:javob', args=[j.pk])
+        r = self.client.post(javob_url, {'qaytarish': '1', 'izoh': ''})
+        self.assertEqual(r.status_code, 200)
+        r = self.client.post(javob_url, {'qaytarish': '1', 'izoh': "Sxema yetishmaydi"})
+        self.assertRedirects(r, reverse('panel:javoblar'))
+        j.refresh_from_db()
+        self.assertEqual(j.holati, H.QAYTARILGAN)
+
+        # 3. Talaba izohni ko'radi va qayta yuboradi
+        self.client.login(username='talaba1', password=PAROL)
+        self.assertContains(self.client.get(self.url), "Sxema yetishmaydi")
+        self.assertContains(self.client.get(reverse('accounts:kabinet')), "qayta ishlashga qaytarildi")
+        self._yuborish(matn="Sxema qo'shildi")
+        j.refresh_from_db()
+        self.assertEqual((j.holati, j.urinish, j.matn), (H.YUBORILGAN, 2, "Sxema qo'shildi"))
+        self.assertTrue(j.fayl)                   # eski fayl saqlanib qoldi
+
+        # 4. O'qituvchi baholaydi: baho majburiy, ball chegarasi
+        self.client.login(username='oqit', password=PAROL)
+        self.assertEqual(self.client.post(javob_url, {'baholash': '1', 'izoh': 'x'}).status_code, 200)
+        self.assertEqual(self.client.post(javob_url, {'baholash': '1', 'baho': '5', 'ball': '11'}).status_code, 200)
+        r = self.client.post(javob_url, {'baholash': '1', 'baho': '5', 'ball': '9', 'izoh': "Barakalla"})
+        self.assertRedirects(r, reverse('panel:javoblar'))
+        j.refresh_from_db()
+        self.assertEqual((j.holati, j.baho, j.ball, j.baholagan), (H.BAHOLANGAN, 5, 9, self.oqit))
+
+        # O'zlashtirish jadvali
+        r = self.client.get(reverse('panel:talabalar'))
+        self.assertEqual(r.context['talabalar'][0].orta_baho, 5)
+        self.assertEqual(self.client.get(reverse('panel:talaba', args=[self.talaba.pk])).status_code, 200)
+
+        # 5. Talaba bahoni ko'radi; baholangan javobni o'zgartira olmaydi
+        self.client.login(username='talaba1', password=PAROL)
+        r = self.client.get(reverse('talaba:baholarim'))
+        self.assertContains(r, "Barakalla")
+        self.assertEqual(r.context['hisobot']['orta_baho'], 5)
+        self._yuborish(matn="o'zgartirish")
+        j.refresh_from_db()
+        self.assertEqual(j.matn, "Sxema qo'shildi")
+
+    def test_ruxsat_etilmagan_fayl(self):
+        fayl = SimpleUploadedFile('virus.exe', b'MZ', content_type='application/octet-stream')
+        r = self._yuborish(matn='x', fayl=fayl)
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(TopshiriqJavobi.objects.exists())
+
+    def test_javob_ochirilsa_fayl_ham_ochadi(self):
+        fayl = SimpleUploadedFile('a.txt', b'salom', content_type='text/plain')
+        self._yuborish(fayl=fayl)
+        j = TopshiriqJavobi.objects.get()
+        storage, nom = j.fayl.storage, j.fayl.name
+        self.assertTrue(storage.exists(nom))
+        j.delete()
+        self.assertFalse(storage.exists(nom))

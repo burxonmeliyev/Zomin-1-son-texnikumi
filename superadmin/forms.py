@@ -191,7 +191,8 @@ class SaytForm(BootstrapMixin, forms.ModelForm):
 
     GURUHLAR = [
         ("Ta'lim muassasasi", 'bi-bank', ['muassasa_nomi', 'muassasa_qisqa_nomi', 'logotip', 'viloyat', 'tuman',
-                                          'manzil', 'telefon', 'email', 'veb_sayt', 'telegram', 'xarita_havolasi']),
+                                          'manzil', 'xarita_havolasi', 'telefon', 'telefon_2', 'email', 'email_2',
+                                          'telegram', 'telegram_2', 'veb_sayt', 'ish_vaqti']),
         ("Muallif", 'bi-person-badge', ['muallif_fish', 'muallif_lavozimi', 'muallif_rasmi',
                                          'muallif_tajribasi', 'muallif_haqida']),
         ("Raqamli resurs", 'bi-journal-bookmark', ['fan_nomi', 'talim_darajasi', 'fan_turi', 'nominatsiya',

@@ -397,56 +397,23 @@
         </div>
         <div class="col-lg-7">
           <div class="row row-cols-1 row-cols-sm-2 g-3">
-            <div class="col">
-              <div class="contact-item{% if not sayt.manzil %} contact-item--empty{% endif %}">
-                <span class="icon-box" aria-hidden="true"><i class="bi bi-pin-map"></i></span>
-                <span><span class="info-label">Manzil</span><span class="info-value">{{ sayt.manzil|default:"Kiritilmagan" }}</span></span>
+            {% for k in sayt.aloqa_kartochkalari %}
+              <div class="col">
+                {% if k.havola %}
+                  <a class="contact-item" href="{{ k.havola }}"{% if k.yangi_oyna %} target="_blank" rel="noopener"{% endif %}>
+                {% else %}
+                  <div class="contact-item{% if not k.qiymat %} contact-item--empty{% endif %}">
+                {% endif %}
+                  <span class="icon-box" aria-hidden="true"><i class="bi {{ k.ikonka }}"></i></span>
+                  <span class="contact-text"><span class="info-label">{{ k.yorliq }}</span><span class="info-value">{{ k.qiymat|default:"Kiritilmagan" }}</span></span>
+                {% if k.havola %}</a>{% else %}</div>{% endif %}
               </div>
-            </div>
-            <div class="col">
-              {% if sayt.telefon %}
-                <a class="contact-item" href="tel:{{ sayt.telefon_havola }}">
-                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-                  <span><span class="info-label">Telefon</span><span class="info-value">{{ sayt.telefon }}</span></span>
-                </a>
-              {% else %}
-                <div class="contact-item contact-item--empty">
-                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telephone"></i></span>
-                  <span><span class="info-label">Telefon</span><span class="info-value">Kiritilmagan</span></span>
-                </div>
-              {% endif %}
-            </div>
-            <div class="col">
-              {% if sayt.email %}
-                <a class="contact-item" href="mailto:{{ sayt.email }}">
-                  <span class="icon-box" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-                  <span><span class="info-label">Elektron pochta</span><span class="info-value">{{ sayt.email }}</span></span>
-                </a>
-              {% else %}
-                <div class="contact-item contact-item--empty">
-                  <span class="icon-box" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-                  <span><span class="info-label">Elektron pochta</span><span class="info-value">Kiritilmagan</span></span>
-                </div>
-              {% endif %}
-            </div>
-            <div class="col">
-              {% if sayt.telegram %}
-                <a class="contact-item" href="{{ sayt.telegram_havola }}" target="_blank" rel="noopener">
-                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telegram"></i></span>
-                  <span><span class="info-label">Telegram</span><span class="info-value">{{ sayt.telegram_nomi }}</span></span>
-                </a>
-              {% else %}
-                <div class="contact-item contact-item--empty">
-                  <span class="icon-box" aria-hidden="true"><i class="bi bi-telegram"></i></span>
-                  <span><span class="info-label">Telegram</span><span class="info-value">Kiritilmagan</span></span>
-                </div>
-              {% endif %}
-            </div>
+            {% endfor %}
             {% if sayt.veb_sayt %}
               <div class="col-12 w-100">
                 <a class="contact-item" href="{{ sayt.veb_sayt }}" target="_blank" rel="noopener">
                   <span class="icon-box" aria-hidden="true"><i class="bi bi-globe2"></i></span>
-                  <span><span class="info-label">Veb-sayt</span><span class="info-value">{{ sayt.veb_sayt }}</span></span>
+                  <span class="contact-text"><span class="info-label">Veb-sayt</span><span class="info-value">{{ sayt.veb_sayt }}</span></span>
                 </a>
               </div>
             {% endif %}

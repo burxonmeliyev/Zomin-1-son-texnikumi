@@ -1,0 +1,60 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Javoblarni tekshirish{% endblock %}
+{% block sarlavha %}Javoblarni tekshirish{% endblock %}
+{% block crumbs %}<li aria-current="page">Javoblar</li>{% endblock %}
+{% block tepa_tugmalar %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'panel:talabalar' %}"><i class="bi bi-people" aria-hidden="true"></i> O'zlashtirish</a>{% endblock %}
+
+{% block panel %}
+  <div class="tl-tabs mb-3" aria-label="Holat bo'yicha">
+    {% for v, l, n in holatlar %}
+      <a class="tl-tab tl-tab--{{ v }}{% if f.holat == v %} is-active{% endif %}" href="?holat={{ v }}{% if f.guruh %}&amp;guruh={{ f.guruh|urlencode }}{% endif %}">{{ l }} <span>{{ n }}</span></a>
+    {% endfor %}
+    <a class="tl-tab{% if not f.holat %} is-active{% endif %}" href="?holat={% if f.guruh %}&amp;guruh={{ f.guruh|urlencode }}{% endif %}">Barchasi <span>{{ jami }}</span></a>
+  </div>
+
+  <form method="get" class="rtr-card panel filter-bar mb-3 auth-form" role="search">
+    <input type="hidden" name="holat" value="{{ f.holat }}">
+    <div class="row g-2 align-items-end">
+      <div class="col-sm-4">
+        <label class="form-label" for="f-guruh">Guruh</label>
+        <select class="form-select" id="f-guruh" name="guruh" onchange="this.form.submit()">
+          <option value="">Barcha guruhlar</option>
+          {% for g in guruhlar %}<option value="{{ g }}" {% if f.guruh == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-8">
+        <label class="form-label" for="f-q">Qidirish</label>
+        <div class="d-flex gap-2">
+          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="Talaba, topshiriq yoki mavzu">
+          <button class="btn-rtr" type="submit" aria-label="Qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="rtr-card table-card">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">Talaba</th><th scope="col">Guruh</th><th scope="col">Topshiriq</th><th scope="col">Yuborilgan</th><th scope="col">Holati</th><th scope="col">Baho</th><th scope="col"><span class="visually-hidden">Amal</span></th></tr>
+        </thead>
+        <tbody>
+          {% for j in javoblar %}
+            <tr>
+              <td class="fw-semibold"><a href="{% url 'panel:talaba' j.user_id %}" class="fw-semibold">{{ j.user.profil.toliq_ism }}</a></td>
+              <td>{{ j.user.profil.guruh|default:"—" }}</td>
+              <td class="cell-wide">{{ j.mashq.sarlavha }}<small class="d-block text-muted-rtr">{{ j.mashq.mavzu.tartib }}-mavzu · {{ j.mashq.get_turi_display }}{% if j.fayl %} · <i class="bi bi-paperclip" aria-hidden="true"></i> fayl{% endif %}{% if j.urinish > 1 %} · {{ j.urinish }}-urinish{% endif %}</small></td>
+              <td class="text-nowrap">{{ j.yuborilgan|date:"d.m.Y H:i" }}</td>
+              <td><span class="tl-st tl-st--{{ j.holati }}">{{ j.get_holati_display }}</span></td>
+              <td>{% if j.baho %}<span class="grade grade--{{ j.baho }}">{{ j.baho }}</span>{% else %}—{% endif %}</td>
+              <td class="text-nowrap"><a class="btn-rtr{% if j.holati != 'yuborilgan' %}-outline{% endif %} btn-sm-rtr" href="{% url 'panel:javob' j.pk %}">{% if j.holati == 'yuborilgan' %}Tekshirish{% else %}Ochish{% endif %}</a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted-rtr py-4">{% if f.holat == 'yuborilgan' %}<i class="bi bi-check2-all" aria-hidden="true"></i> Tekshirilmagan javob yo'q.{% else %}Javoblar topilmadi.{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Talabalar o'zlashtirishi{% endblock %}
+{% block sarlavha %}Talabalar o'zlashtirishi{% endblock %}
+{% block crumbs %}<li aria-current="page">O'zlashtirish</li>{% endblock %}
+{% block tepa_tugmalar %}<a class="btn-rtr btn-rtr--gold" href="{% url 'panel:javoblar' %}"><i class="bi bi-inbox" aria-hidden="true"></i> Javoblar{% if tekshiruv_kutilmoqda %} ({{ tekshiruv_kutilmoqda }}){% endif %}</a>{% endblock %}
+
+{% block panel %}
+  <form method="get" class="rtr-card panel filter-bar mb-3 auth-form" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-sm-4">
+        <label class="form-label" for="f-guruh">Guruh</label>
+        <select class="form-select" id="f-guruh" name="guruh">
+          <option value="">Barcha guruhlar</option>
+          {% for g in guruhlar %}<option value="{{ g }}" {% if f.guruh == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-3">
+        <label class="form-label" for="f-kurs">Kurs</label>
+        <select class="form-select" id="f-kurs" name="kurs">
+          <option value="">Barchasi</option>
+          {% for v, l in kurslar %}<option value="{{ v }}" {% if f.kurs == v|stringformat:"s" %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-5">
+        <label class="form-label" for="f-q">Qidirish</label>
+        <div class="d-flex gap-2">
+          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="Familiya, ism yoki login">
+          <button class="btn-rtr" type="submit" aria-label="Qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-muted-rtr small mb-2">Talabalar: <b>{{ talabalar|length }}</b> · mavzular: {{ jami_mavzu }} · testli mavzular: {{ test_mavzulari }} · topshiriqlar: {{ jami_topshiriq }}</p>
+
+  <div class="rtr-card table-card">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Talaba</th><th scope="col">Guruh</th><th scope="col">Mavzular</th>
+            <th scope="col">Testlar</th><th scope="col" class="num">Topshiriqlar</th><th scope="col">O'rt. baho</th><th scope="col">Oxirgi faollik</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in talabalar %}
+            <tr>
+              <td class="cell-wide"><a class="fw-semibold" href="{% url 'panel:talaba' u.pk %}">{{ u.profil.toliq_ism }}</a><small class="d-block text-muted-rtr">{{ u.username }}</small></td>
+              <td class="text-nowrap">{{ u.profil.guruh|default:"—" }}{% if u.profil.kurs %} <small class="text-muted-rtr">· {{ u.profil.kurs }}-kurs</small>{% endif %}</td>
+              <td class="text-nowrap">
+                <span class="mini-bar {% if u.foiz >= 80 %}mini-bar--ok{% elif u.foiz >= 40 %}mini-bar--mid{% else %}mini-bar--low{% endif %}"><span style="width:{{ u.foiz }}%"></span></span>
+                <small>{{ u.organilgan }}/{{ jami_mavzu }}</small>
+              </td>
+              <td class="text-nowrap">{% if u.test_orta is not None %}<b>{{ u.test_orta }}%</b> <small class="text-muted-rtr">({{ u.test_soni }}/{{ test_mavzulari }})</small>{% else %}—{% endif %}</td>
+              <td class="num">{{ u.javob_soni }}/{{ jami_topshiriq }}{% if u.kutilmoqda %} <span class="nav-count" title="Tekshirilmagan">{{ u.kutilmoqda }}</span>{% endif %}</td>
+              <td>{% if u.orta_baho is not None %}<b>{{ u.orta_baho }}</b>{% else %}—{% endif %}</td>
+              <td class="text-nowrap small">{% if u.faollik %}{{ u.faollik|date:"d.m.Y H:i" }}{% else %}<span class="text-muted-rtr">kirmagan</span>{% endif %}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted-rtr py-4">Talabalar topilmadi.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
