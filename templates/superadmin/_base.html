@@ -55,7 +55,7 @@
     </nav>
     <div class="sa-sidebar-foot">
       <span class="sa-avatar sa-avatar--sm" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
-      <span class="sa-nav-text min-w-0"><b>{{ user.get_full_name|default:user.username }}</b><small>Super admin</small></span>
+      <span class="sa-nav-text min-w-0"><b>{{ user.get_full_name|default:user.username }}</b><small>{% if user.is_superuser %}Super admin{% else %}Admin{% endif %}</small></span>
     </div>
   </aside>
   <div class="sa-backdrop" data-sa-close hidden></div>
@@ -83,9 +83,9 @@
           </button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li><span class="dropdown-item-text small text-muted-rtr">{{ user.username }}</span></li>
-            <li><a class="dropdown-item" href="{% url 'superadmin:foydalanuvchi' user.pk %}"><i class="bi bi-person-gear" aria-hidden="true"></i> Mening hisobim</a></li>
+            <li><a class="dropdown-item" href="{% if user.is_superuser %}{% url 'superadmin:foydalanuvchi' user.pk %}{% else %}{% url 'accounts:profil' %}{% endif %}"><i class="bi bi-person-gear" aria-hidden="true"></i> Mening hisobim</a></li>
             <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
-            <li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>
+            {% if user.is_superuser or user.profil.faol_oqituvchi %}<li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>{% endif %}
             <li><a class="dropdown-item" href="{% url 'core:home' %}"><i class="bi bi-house" aria-hidden="true"></i> Saytga qaytish</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><form method="post" action="{% url 'accounts:chiqish' %}">{% csrf_token %}<button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button></form></li>

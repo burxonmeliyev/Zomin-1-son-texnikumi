@@ -203,3 +203,112 @@ class KontentBoshqaruvTest(TestCase):
 
     def test_notogri_bolim_404(self):
         self.assertEqual(self.client.get('/superadmin/kontent/yoq/').status_code, 404)
+
+class AdminRuxsatlariTest(TestCase):
+    """Super admin admin/super admin tayinlaydi; admin faqat belgilangan ruxsatlar bilan ishlaydi."""
+
+    def setUp(self):
+        self.boss = User.objects.create_superuser('boss', 'boss@e.uz', PAROL)
+        self.client.force_login(self.boss)
+
+    def _admin_yarat(self, ruxsatlar, login='adm', tasdiq=True):
+        maydonlar = {
+            'rol': 'admin', 'last_name': 'Admin', 'first_name': 'Ali', 'username': login,
+            'is_active': 'on', 'parol1': PAROL, 'parol2': PAROL, 'ruxsatlar': ruxsatlar,
+        }
+        if tasdiq:
+            maydonlar['ruxsat_tasdiq'] = 'on'
+        return self.client.post('/superadmin/foydalanuvchilar/yangi/', maydonlar)
+
+    def test_ruxsatlar_royxati_korinadi(self):
+        r = self.client.get('/superadmin/foydalanuvchilar/yangi/?rol=admin')
+        self.assertContains(r, 'name="ruxsatlar" value="foyd_bloklash"')
+        self.assertContains(r, "Belgilangan ruxsatlarni tekshirdim va tasdiqlayman")
+        self.assertEqual(r.context['form']['rol'].value(), 'admin')
+
+    def test_tasdiqsiz_va_bosh_ruxsat_saqlanmaydi(self):
+        r = self._admin_yarat([])
+        self.assertContains(r, "kamida bitta ruxsatni belgilang")
+        r = self._admin_yarat(['zaxira'], tasdiq=False)
+        self.assertContains(r, "tasdiqlash belgisini")
+        self.assertFalse(User.objects.filter(username='adm').exists())
+
+    def test_admin_tayinlash_va_cheklangan_kirish(self):
+        from superadmin.models import AdminRuxsati
+
+        self.assertRedirects(self._admin_yarat(['foyd_bloklash', 'yoq_kod']), '/superadmin/foydalanuvchilar/')
+        adm = User.objects.get(username='adm')
+        yozuv = AdminRuxsati.objects.get(user=adm)
+        # Bog'liq ruxsat avtomatik qo'shiladi, noma'lum kod tashlanadi
+        self.assertEqual(yozuv.ruxsatlar, ['foyd_korish', 'foyd_bloklash'])
+        self.assertEqual(yozuv.tasdiqlagan, self.boss)
+        self.assertFalse(adm.is_superuser)
+
+        talaba, boshqa_admin = yarat('ali'), User.objects.create_superuser('boss2', 'b2@e.uz', PAROL)
+        self.client.force_login(adm)
+        self.assertEqual(self.client.get('/superadmin/').status_code, 200)
+        self.assertEqual(self.client.get('/superadmin/foydalanuvchilar/').status_code, 200)
+        for url in ('/superadmin/zaxira/', '/superadmin/sozlamalar/', '/superadmin/jurnal/',
+                    '/superadmin/foydalanuvchilar/yangi/', f'/superadmin/foydalanuvchilar/{talaba.pk}/ochirish/',
+                    '/superadmin/kontent/mavzular/'):
+            self.assertRedirects(self.client.get(url), '/superadmin/', msg_prefix=url)
+        # Talabani bloklay oladi, super adminni — yo'q
+        self.client.post(f'/superadmin/foydalanuvchilar/{talaba.pk}/bloklash/')
+        self.client.post(f'/superadmin/foydalanuvchilar/{boshqa_admin.pk}/bloklash/')
+        self.client.post('/superadmin/foydalanuvchilar/', {'amal': 'bloklash', 'tanlangan': [boshqa_admin.pk]})
+        self.client.post('/superadmin/foydalanuvchilar/', {'amal': 'ochirish', 'tanlangan': [talaba.pk]})
+        self.assertFalse(User.objects.get(pk=talaba.pk).is_active)
+        self.assertTrue(User.objects.get(pk=boshqa_admin.pk).is_active)
+        self.assertTrue(User.objects.filter(pk=talaba.pk).exists())
+
+    def test_admin_admin_tayinlay_olmaydi(self):
+        self._admin_yarat(['foyd_qoshish'])
+        self.client.force_login(User.objects.get(username='adm'))
+        r = self.client.get('/superadmin/foydalanuvchilar/yangi/?rol=admin')
+        self.assertEqual([k for k, _ in r.context['form'].fields['rol'].choices], ['talaba', 'oqituvchi'])
+        r = self.client.post('/superadmin/foydalanuvchilar/yangi/', {
+            'rol': 'superadmin', 'last_name': 'X', 'first_name': 'Y', 'username': 'hack',
+            'is_active': 'on', 'parol1': PAROL, 'parol2': PAROL,
+        })
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(User.objects.filter(username='hack').exists())
+        self.assertRedirects(self.client.get(f'/superadmin/foydalanuvchilar/{self.boss.pk}/'),
+                             '/superadmin/foydalanuvchilar/')
+
+    def test_super_admin_qoshish_ruxsat_ozgartirish_bloklash_ochirish(self):
+        from superadmin.models import AdminRuxsati
+
+        r = self.client.post('/superadmin/foydalanuvchilar/yangi/', {
+            'rol': 'superadmin', 'last_name': 'Bosh', 'first_name': 'Ikkinchi', 'username': 'boss2',
+            'is_active': 'on', 'parol1': PAROL, 'parol2': PAROL,
+        })
+        self.assertRedirects(r, '/superadmin/foydalanuvchilar/')
+        self.assertTrue(User.objects.get(username='boss2').is_superuser)
+
+        self._admin_yarat(['zaxira'])
+        adm = User.objects.get(username='adm')
+        # Ruxsatlarni o'zgartirish
+        self.client.post(f'/superadmin/foydalanuvchilar/{adm.pk}/', {
+            'rol': 'admin', 'last_name': 'Admin', 'first_name': 'Ali', 'username': 'adm', 'is_active': 'on',
+            'ruxsatlar': ['jurnal', 'sozlamalar'], 'ruxsat_tasdiq': 'on',
+        })
+        self.assertEqual(AdminRuxsati.objects.get(user=adm).ruxsatlar, ['sozlamalar', 'jurnal'])
+        r = self.client.get('/superadmin/foydalanuvchilar/?rol=admin')
+        self.assertEqual([u.username for u in r.context['sahifa']], ['adm'])
+        self.assertContains(r, "Admin · 2 ruxsat")
+        # Bloklash -> kira olmaydi
+        self.client.post(f'/superadmin/foydalanuvchilar/{adm.pk}/bloklash/')
+        self.assertFalse(User.objects.get(pk=adm.pk).is_active)
+        self.client.logout()
+        self.assertFalse(self.client.login(username='adm', password=PAROL))
+        # O'chirish
+        self.client.force_login(self.boss)
+        self.client.post(f'/superadmin/foydalanuvchilar/{adm.pk}/ochirish/')
+        self.assertFalse(User.objects.filter(pk=adm.pk).exists())
+        self.assertFalse(AdminRuxsati.objects.exists())
+
+    def test_admin_kirish_formasi_va_yonaltirish(self):
+        self._admin_yarat(['jurnal'])
+        self.client.logout()
+        r = self.client.post('/kirish/', {'username': 'adm', 'password': PAROL, 'rol': 'talaba'})
+        self.assertRedirects(r, '/superadmin/', fetch_redirect_response=False)

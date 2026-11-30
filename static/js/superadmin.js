@@ -100,6 +100,38 @@
     });
   });
 
+  /* ---------- Admin ruxsatlari: hisoblagich, hammasi / tozalash, xulosa ---------- */
+  document.querySelectorAll('[data-ruxsatlar]').forEach(function (blok) {
+    var belgilar = blok.querySelectorAll('[data-ruxsat]');
+    var soni = blok.querySelector('[data-ruxsat-soni]');
+    var xulosa = blok.querySelector('[data-ruxsat-xulosa]');
+    var royxat = blok.querySelector('[data-ruxsat-royxat]');
+    function yangila() {
+      var tanlangan = Array.prototype.filter.call(belgilar, function (c) { return c.checked; });
+      if (soni) soni.textContent = tanlangan.length;
+      if (royxat) {
+        royxat.innerHTML = '';
+        tanlangan.forEach(function (c) {
+          var li = document.createElement('li');
+          li.textContent = c.closest('.sa-perm').querySelector('b').textContent;
+          royxat.appendChild(li);
+        });
+      }
+      if (xulosa) xulosa.hidden = tanlangan.length === 0;
+    }
+    function hammasi(holat) {
+      belgilar.forEach(function (c) { c.checked = holat; });
+      yangila();
+      blok.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    belgilar.forEach(function (c) { c.addEventListener('change', yangila); });
+    var h = blok.querySelector('[data-ruxsat-hammasi]');
+    var t = blok.querySelector('[data-ruxsat-tozala]');
+    if (h) h.addEventListener('click', function () { hammasi(true); });
+    if (t) t.addEventListener('click', function () { hammasi(false); });
+    yangila();
+  });
+
   /* ---------- Saqlanmagan o'zgarishlar haqida ogohlantirish ---------- */
   document.querySelectorAll('form.auth-form[method="post"]').forEach(function (f) {
     var ozgardi = false;

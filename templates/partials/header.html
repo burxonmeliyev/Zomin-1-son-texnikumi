@@ -86,7 +86,7 @@
               <span class="user-chip-avatar" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
               <span class="user-chip-text">
                 <span class="user-chip-name">{{ user.first_name|default:user.username }}</span>
-                <span class="user-chip-role">{% if user.profil %}{{ user.profil.get_rol_display }}{% elif user.is_superuser %}Administrator{% endif %}</span>
+                <span class="user-chip-role">{% if user.profil %}{{ user.profil.get_rol_display }}{% elif user.is_superuser %}Administrator{% endif %}{% if sa_admin %} · Admin{% endif %}</span>
               </span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end user-menu">
@@ -94,7 +94,7 @@
               <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> Profilni tahrirlash</a></li>
               <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
               {% if user.is_superuser or user.profil.faol_oqituvchi %}<li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>{% endif %}
-              {% if user.is_superuser %}<li><a class="dropdown-item" href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Super admin panel</a></li>{% endif %}
+              {% if sa_panel %}<li><a class="dropdown-item" href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> {% if user.is_superuser %}Super admin{% else %}Admin{% endif %} panel</a></li>{% endif %}
               <li><hr class="dropdown-divider"></li>
               <li>
                 <form method="post" action="{% url 'accounts:chiqish' %}">

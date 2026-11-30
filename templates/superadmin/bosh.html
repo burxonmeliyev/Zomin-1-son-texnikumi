@@ -4,8 +4,8 @@
 {% block sarlavha %}Xush kelibsiz, {{ user.first_name|default:user.username }}!{% endblock %}
 {% block izoh %}<p class="sa-lead">{% now "j-E, Y" %} · {{ sayt.muassasa_nomi }} — saytning barcha qismlari shu yerdan boshqariladi.</p>{% endblock %}
 {% block tepa_tugmalar %}
-  <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:kontent_yangi' 'mavzular' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi mavzu</a>
-  <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> Foydalanuvchi</a>
+  {% if 'kontent' in sa_ruxsat %}<a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:kontent_yangi' 'mavzular' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi mavzu</a>{% endif %}
+  {% if 'foyd_qoshish' in sa_ruxsat %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> Foydalanuvchi</a>{% endif %}
 {% endblock %}
 
 {% block panel %}
@@ -82,14 +82,14 @@
       <div class="rtr-card panel h-100">
         <div class="panel-head"><h2 class="panel-title">Tezkor amallar</h2></div>
         <div class="sa-quick">
-          <a href="{% url 'superadmin:kontent_yangi' 'materiallar' %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i><span>Material yuklash</span></a>
+          {% if 'kontent' in sa_ruxsat %}<a href="{% url 'superadmin:kontent_yangi' 'materiallar' %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i><span>Material yuklash</span></a>
           <a href="{% url 'superadmin:kontent_yangi' 'glossariy' %}"><i class="bi bi-book" aria-hidden="true"></i><span>Atama qo'shish</span></a>
-          <a href="{% url 'superadmin:kontent_yangi' 'mashqlar' %}"><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Test / mashq</span></a>
-          <a href="{% url 'superadmin:modul' %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Modul pasporti</span></a>
-          <a href="{% url 'superadmin:sozlamalar' %}"><i class="bi bi-sliders" aria-hidden="true"></i><span>Sayt sozlamalari</span></a>
-          <a href="{% url 'superadmin:zaxira' %}"><i class="bi bi-hdd-stack" aria-hidden="true"></i><span>Zaxira nusxa</span></a>
-          <a href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span>Excel import</span></a>
-          <a href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i><span>Foydalanuvchilar (CSV)</span></a>
+          <a href="{% url 'superadmin:kontent_yangi' 'mashqlar' %}"><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Test / mashq</span></a>{% endif %}
+          {% if 'modul' in sa_ruxsat %}<a href="{% url 'superadmin:modul' %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Modul pasporti</span></a>{% endif %}
+          {% if 'sozlamalar' in sa_ruxsat %}<a href="{% url 'superadmin:sozlamalar' %}"><i class="bi bi-sliders" aria-hidden="true"></i><span>Sayt sozlamalari</span></a>{% endif %}
+          {% if 'zaxira' in sa_ruxsat %}<a href="{% url 'superadmin:zaxira' %}"><i class="bi bi-hdd-stack" aria-hidden="true"></i><span>Zaxira nusxa</span></a>{% endif %}
+          {% if user.is_superuser %}<a href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span>Excel import</span></a>{% endif %}
+          {% if 'foyd_eksport' in sa_ruxsat %}<a href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i><span>Foydalanuvchilar (CSV)</span></a>{% endif %}
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@
           <li class="{% if sayt.royxatdan_otish_ochiq %}is-on{% endif %}"><i class="bi {% if sayt.royxatdan_otish_ochiq %}bi-unlock{% else %}bi-lock{% endif %}" aria-hidden="true"></i><span><b>Ro'yxatdan o'tish</b><small>{% if sayt.royxatdan_otish_ochiq %}Ochiq — har kim hisob ocha oladi{% else %}Yopiq — faqat siz qo'shasiz{% endif %}</small></span></li>
           <li class="{% if sayt.oqituvchi_avto_tasdiq %}is-on{% endif %}"><i class="bi {% if sayt.oqituvchi_avto_tasdiq %}bi-patch-check{% else %}bi-hourglass-split{% endif %}" aria-hidden="true"></i><span><b>O'qituvchilarni tasdiqlash</b><small>{% if sayt.oqituvchi_avto_tasdiq %}Avtomatik{% else %}Qo'lda (siz tasdiqlaysiz){% endif %}</small></span></li>
           <li class="{% if hisobot.soatlar_mos and hisobot.soatlar %}is-on{% endif %}"><i class="bi bi-clock-history" aria-hidden="true"></i><span><b>Soatlar va pasport</b><small>{% if not hisobot.soatlar %}Dastur kiritilmagan{% elif hisobot.soatlar_mos %}Mos keladi{% else %}Mos emas — tekshiring{% endif %}</small></span></li>
-          <li class="{% if not bloklanganlar %}is-on{% endif %}"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>Bloklangan hisoblar</b><small>{{ bloklanganlar }} ta · super adminlar: {{ adminlar }}</small></span></li>
+          <li class="{% if not bloklanganlar %}is-on{% endif %}"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>Bloklangan hisoblar</b><small>{{ bloklanganlar }} ta · super adminlar: {{ adminlar }} · adminlar: {{ cheklangan_adminlar }}</small></span></li>
         </ul>
       </div>
     </div>

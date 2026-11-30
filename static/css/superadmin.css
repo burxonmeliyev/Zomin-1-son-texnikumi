@@ -329,6 +329,23 @@
 .sa-body .panel { border-radius: 18px; }
 .sa-body .table-card { border-radius: 18px; }
 
+/* ---------- Admin ruxsatlari (belgilanadigan ro'yxat) ---------- */
+.sa-role--subadmin { color: #fff; background: #4F46E5; border-color: #4F46E5; }
+.sa-note { display: flex; gap: .6rem; align-items: flex-start; padding: .75rem 1rem; border: 1px solid var(--c-border); border-left: 3px solid var(--c-primary); background: var(--c-primary-soft); font-size: .875rem; border-radius: 12px; }
+.sa-perm-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sa-perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.sa-perm-group { margin: 0; padding: .9rem 1rem 1rem; border: 1px solid var(--c-border); border-radius: 14px; background: var(--c-bg-alt); min-width: 0; }
+.sa-perm-group legend { float: none; width: auto; margin: 0 0 .5rem; padding: 0; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-primary-text); }
+.sa-perm { display: flex; gap: .65rem; align-items: flex-start; padding: .55rem .6rem; margin: 0 0 .35rem; border: 1px solid transparent; border-radius: 10px; cursor: pointer; background: var(--c-card); transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.sa-perm:hover { border-color: var(--c-border-strong); }
+.sa-perm:has(input:checked) { border-color: var(--c-primary); background: var(--c-primary-soft); }
+.sa-perm .form-check-input { flex: 0 0 auto; margin-top: .2rem; }
+.sa-perm b { display: block; font-size: .9rem; font-weight: 600; }
+.sa-perm small { display: block; color: var(--c-muted); font-size: .78rem; line-height: 1.35; }
+.sa-perm-summary { margin-top: 1rem; padding: .75rem 1rem; border: 1px dashed var(--c-border-strong); border-radius: 12px; font-size: .875rem; }
+.sa-perm-summary ul { padding-left: 1.2rem; columns: 2 220px; }
+.sa-perm-confirm { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--c-border); }
+
 /* ---------- 13. Harakatni kamaytirish ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sa-pagehead, .sa-page, .sa-kpi, .sa-ring, .sa-bar-fill, .sa-danger-icon, .sa-nav-count.is-warn { animation: none !important; }
