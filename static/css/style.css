@@ -1731,6 +1731,12 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
 .team-dot.is-active span { animation: teamProgress var(--kechikish, 4500ms) linear forwards; }
 .team-slider.is-paused .team-dot.is-active span { animation: none; transform: scaleX(1); }
 @keyframes teamProgress { to { transform: scaleX(1); } }
+@media (max-width: 575.98px) {
+  .team-controls { gap: .5rem; }
+  .team-dots { flex-wrap: nowrap; gap: .3rem; }
+  .team-dot { width: 12px; }
+  .team-dot.is-active { width: 30px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .team-glow, .team-ring, .team-slide.is-active .team-photo img { animation: none; }

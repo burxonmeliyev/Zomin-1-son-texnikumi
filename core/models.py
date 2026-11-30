@@ -5,6 +5,7 @@ from django.conf import settings
 from django.db import models
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
+from django.utils.translation import gettext_lazy as _
 
 
 def _tel_havola(telefon):
@@ -36,15 +37,15 @@ class SaytMalumoti(models.Model):
     """
 
     class TalimDarajasi(models.TextChoices):
-        BOSHLANGICH = 'boshlangich', "Boshlang'ich ta'lim"
-        ORTA = 'orta', "O'rta ta'lim"
-        ORTA_MAXSUS = 'orta_maxsus', "O'rta maxsus, professional ta'lim"
+        BOSHLANGICH = 'boshlangich', _("Boshlang'ich ta'lim")
+        ORTA = 'orta', _("O'rta ta'lim")
+        ORTA_MAXSUS = 'orta_maxsus', _("O'rta maxsus, professional ta'lim")
 
     class FanTuri(models.TextChoices):
-        UMUMTALIM = 'umumtalim', "Umumta'lim fani"
-        UMUMKASBIY = 'umumkasbiy', "Umumkasbiy fan"
-        MAXSUS = 'maxsus', "Maxsus fan"
-        OQUV_AMALIYOTI = 'oquv_amaliyoti', "O'quv amaliyoti"
+        UMUMTALIM = 'umumtalim', _("Umumta'lim fani")
+        UMUMKASBIY = 'umumkasbiy', _("Umumkasbiy fan")
+        MAXSUS = 'maxsus', _("Maxsus fan")
+        OQUV_AMALIYOTI = 'oquv_amaliyoti', _("O'quv amaliyoti")
 
     # --- Ta'lim muassasasi ---------------------------------------------------
     muassasa_nomi = models.CharField("Muassasaning to'liq nomi", max_length=255)
@@ -265,8 +266,8 @@ class BlogPostQuerySet(models.QuerySet):
 
 class BlogPost(models.Model):
     class Holat(models.TextChoices):
-        QORALAMA = 'qoralama', "Qoralama"
-        CHOP = 'chop', "Chop etilgan"
+        QORALAMA = 'qoralama', _("Qoralama")
+        CHOP = 'chop', _("Chop etilgan")
 
     sarlavha = models.CharField("Sarlavha", max_length=200)
     slug = models.SlugField("Havola nomi", max_length=220, unique=True, blank=True,

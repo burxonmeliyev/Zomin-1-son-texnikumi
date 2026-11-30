@@ -3,16 +3,17 @@
 from django.db.models import Sum
 
 from .models import Material, Mavzu, Modul, OqitishNatijasi
+from django.utils.translation import gettext_lazy as _
 
 T = Mavzu.MashgulotTuri
 
 # (mashg'ulot turi, Modul'dagi maydon, nomi, rangi)
 YUKLAMA_TURLARI = [
-    (T.NAZARIY, 'nazariy_soat', "Nazariy", '#1E5EFF'),
-    (T.AMALIY, 'amaliy_soat', "Amaliy", '#10B981'),
-    (T.LABORATORIYA, 'laboratoriya_soat', "Laboratoriya", '#8B5CF6'),
-    (T.ISHLAB_CHIQARISH, 'ishlab_chiqarish_soat', "Ishlab chiqarish amaliyoti", '#EC4899'),
-    (T.MUSTAQIL, 'mustaqil_soat', "Mustaqil ta'lim", '#F59E0B'),
+    (T.NAZARIY, 'nazariy_soat', _("Nazariy"), '#1E5EFF'),
+    (T.AMALIY, 'amaliy_soat', _("Amaliy"), '#10B981'),
+    (T.LABORATORIYA, 'laboratoriya_soat', _("Laboratoriya"), '#8B5CF6'),
+    (T.ISHLAB_CHIQARISH, 'ishlab_chiqarish_soat', _("Ishlab chiqarish amaliyoti"), '#EC4899'),
+    (T.MUSTAQIL, 'mustaqil_soat', _("Mustaqil ta'lim"), '#F59E0B'),
 ]
 
 

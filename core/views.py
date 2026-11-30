@@ -8,23 +8,24 @@ from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
 from .models import BlogPost, Oqituvchi
+from django.utils.translation import gettext_lazy as _
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
 # `url` hozircha '#' — keyingi bosqichlarda tegishli sahifalarga ulanadi.
 RESURS_TARKIBI = [
-    {'nomi': "Mavzular to'plami", 'izoh': "Modul bo'yicha barcha mavzular o'qitish natijalari asosida.",
+    {'nomi': _("Mavzular to'plami"), 'izoh': _("Modul bo'yicha barcha mavzular o'qitish natijalari asosida."),
      'ikonka': 'bi-journal-bookmark', 'url': '/dastur/'},
-    {'nomi': "Taqdimot materiallari", 'izoh': "Har bir mashg'ulot uchun slayd-taqdimotlar.",
+    {'nomi': _("Taqdimot materiallari"), 'izoh': _("Har bir mashg'ulot uchun slayd-taqdimotlar."),
      'ikonka': 'bi-file-earmark-slides', 'url': '#'},
-    {'nomi': "Ta'lim texnologiyalari", 'izoh': "Texnologik xaritalar va o'qitish texnologiyasi modellari.",
+    {'nomi': _("Ta'lim texnologiyalari"), 'izoh': _("Texnologik xaritalar va o'qitish texnologiyasi modellari."),
      'ikonka': 'bi-diagram-2', 'url': '#'},
-    {'nomi': "Glossariy", 'izoh': "Modul atamalari va ularning izohlari.",
+    {'nomi': _("Glossariy"), 'izoh': _("Modul atamalari va ularning izohlari."),
      'ikonka': 'bi-book', 'url': '#'},
-    {'nomi': "Media materiallar", 'izoh': "Video darslar, audio va animatsiyalar.",
+    {'nomi': _("Media materiallar"), 'izoh': _("Video darslar, audio va animatsiyalar."),
      'ikonka': 'bi-play-btn', 'url': '#'},
-    {'nomi': "Baholash vositalari", 'izoh': "Testlar, topshiriqlar va baholash kriteriyalari.",
+    {'nomi': _("Baholash vositalari"), 'izoh': _("Testlar, topshiriqlar va baholash kriteriyalari."),
      'ikonka': 'bi-clipboard-check', 'url': '#'},
-    {'nomi': "Vizual-didaktik resurslar", 'izoh': "Plakatlar, sxemalar, infografika va jadvallar.",
+    {'nomi': _("Vizual-didaktik resurslar"), 'izoh': _("Plakatlar, sxemalar, infografika va jadvallar."),
      'ikonka': 'bi-easel', 'url': '#'},
 ]
 
@@ -40,22 +41,22 @@ def _pasport(modul, sayt):
             hajm = f"{hajm} / {modul.kredit.normalize():f} kredit".strip(' /')
         return [
             q("Kasb / mutaxassislik", modul.mutaxassislik),
-            q("Kvalifikatsiya", modul.kvalifikatsiya),
-            q("Modul", ' — '.join(x for x in (modul.modul_kodi, modul.modul_nomi) if x)),
-            q("Modul turi", modul.modul_turi),
-            q("Modul hajmi", hajm),
-            q("Prerekvizit", modul.prerekvizit),
-            q("O'quv yili", sayt.oquv_yili),
+            q(_("Kvalifikatsiya"), modul.kvalifikatsiya),
+            q(_("Modul"), ' — '.join(x for x in (modul.modul_kodi, modul.modul_nomi) if x)),
+            q(_("Modul turi"), modul.modul_turi),
+            q(_("Modul hajmi"), hajm),
+            q(_("Prerekvizit"), modul.prerekvizit),
+            q(_("O'quv yili"), sayt.oquv_yili),
         ]
     hajm = f"{sayt.soat_hajmi} akademik soat" if sayt.soat_hajmi else ''
     return [
         q("Kasb / mutaxassislik", sayt.mutaxassislik),
-        q("Kvalifikatsiya", sayt.kvalifikatsiya),
-        q("Modul", sayt.modul),
-        q("Modul turi", sayt.get_fan_turi_display()),
-        q("Modul hajmi", hajm),
-        q("Prerekvizit", sayt.prerekvizit),
-        q("O'quv yili", sayt.oquv_yili),
+        q(_("Kvalifikatsiya"), sayt.kvalifikatsiya),
+        q(_("Modul"), sayt.modul),
+        q(_("Modul turi"), sayt.get_fan_turi_display()),
+        q(_("Modul hajmi"), hajm),
+        q(_("Prerekvizit"), sayt.prerekvizit),
+        q(_("O'quv yili"), sayt.oquv_yili),
     ]
 
 

@@ -17,6 +17,7 @@ from django.utils import timezone
 
 from courses.models import AmaliyMashq, Mavzu
 from courses.utils import odam_oqiydigan_hajm
+from django.utils.translation import gettext_lazy as _
 
 JAVOB_KENGAYTMALARI = [
     'pdf', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'txt', 'rtf', 'odt',
@@ -104,15 +105,15 @@ def javob_yuklash_yoli(instance, filename):
 class TopshiriqJavobi(models.Model):
 
     class Holat(models.TextChoices):
-        YUBORILGAN = 'yuborilgan', "Tekshirilmoqda"
-        QAYTARILGAN = 'qaytarilgan', "Qayta ishlashga qaytarildi"
-        BAHOLANGAN = 'baholangan', "Baholandi"
+        YUBORILGAN = 'yuborilgan', _("Tekshirilmoqda")
+        QAYTARILGAN = 'qaytarilgan', _("Qayta ishlashga qaytarildi")
+        BAHOLANGAN = 'baholangan', _("Baholandi")
 
     class Baho(models.IntegerChoices):
-        QONIQARSIZ = 2, "2 — qoniqarsiz"
-        QONIQARLI = 3, "3 — qoniqarli"
-        YAXSHI = 4, "4 — yaxshi"
-        ALO = 5, "5 — a'lo"
+        QONIQARSIZ = 2, _("2 — qoniqarsiz")
+        QONIQARLI = 3, _("3 — qoniqarli")
+        YAXSHI = 4, _("4 — yaxshi")
+        ALO = 5, _("5 — a'lo")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, verbose_name="Talaba", on_delete=models.CASCADE,

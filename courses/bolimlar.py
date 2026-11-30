@@ -8,50 +8,51 @@ Talaba sahifasi ham, o'qituvchi paneli ham shu ro'yxatdan foydalanadi.
 from django.utils.html import strip_tags
 
 from .models import Material, Modul
+from django.utils.translation import gettext_lazy as _
 
 T = Material.Turi
 
 BOLIMLAR = [
     {
         'slug': 'talim-texnologiyalari', 'raqam': 1, 'ikonka': 'bi-diagram-3',
-        'nomi': "Fanning ta'lim texnologiyalari",
-        'izoh': "Texnologik xarita, o'qitish texnologiyasi modeli, o'qitish shakl va usullari.",
+        'nomi': _("Fanning ta'lim texnologiyalari"),
+        'izoh': _("Texnologik xarita, o'qitish texnologiyasi modeli, o'qitish shakl va usullari."),
         'turlar': [T.TEXNOLOGIK_XARITA, T.OQITISH_MODELI],
     },
     {
         'slug': 'mavzular-toplami', 'raqam': 2, 'ikonka': 'bi-journal-text',
-        'nomi': "Mavzular to'plami",
-        'izoh': "Mashg'ulot maqsadi, reja, mavzu bayoni va qo'shimcha o'quv materiallari.",
+        'nomi': _("Mavzular to'plami"),
+        'izoh': _("Mashg'ulot maqsadi, reja, mavzu bayoni va qo'shimcha o'quv materiallari."),
         'turlar': [T.QOSHIMCHA],
     },
     {
         'slug': 'media', 'raqam': 3, 'ikonka': 'bi-play-btn',
-        'nomi': "Media materiallar",
-        'izoh': "Video darslar, audio yozuvlar va animatsiyalar.",
+        'nomi': _("Media materiallar"),
+        'izoh': _("Video darslar, audio yozuvlar va animatsiyalar."),
         'turlar': [T.VIDEO, T.AUDIO, T.ANIMATSIYA],
     },
     {
         'slug': 'vizual-didaktik', 'raqam': 4, 'ikonka': 'bi-images',
-        'nomi': "Vizual-didaktik resurslar",
-        'izoh': "Plakatlar, sxemalar, rasmlar va ko'rgazmali qurollar.",
+        'nomi': _("Vizual-didaktik resurslar"),
+        'izoh': _("Plakatlar, sxemalar, rasmlar va ko'rgazmali qurollar."),
         'turlar': [T.PLAKAT, T.RASM],
     },
     {
         'slug': 'taqdimot', 'raqam': 5, 'ikonka': 'bi-easel2',
-        'nomi': "Taqdimot materiallari",
+        'nomi': _("Taqdimot materiallari"),
         'izoh': "Mashg'ulot uchun elektron taqdimotlar (PPTX / PDF).",
         'turlar': [T.TAQDIMOT],
     },
     {
         'slug': 'glossariy', 'raqam': 6, 'ikonka': 'bi-book-half',
-        'nomi': "Glossariy (atamalar lug'ati)",
-        'izoh': "Mavzuga oid asosiy atamalar va ularning ta'riflari.",
+        'nomi': _("Glossariy (atamalar lug'ati)"),
+        'izoh': _("Mavzuga oid asosiy atamalar va ularning ta'riflari."),
         'turlar': [],
     },
     {
         'slug': 'baholash', 'raqam': 7, 'ikonka': 'bi-clipboard-check',
-        'nomi': "Baholash vositalari",
-        'izoh': "Nazorat savollari, test va amaliy topshiriqlar, baholash kriteriyalari.",
+        'nomi': _("Baholash vositalari"),
+        'izoh': _("Nazorat savollari, test va amaliy topshiriqlar, baholash kriteriyalari."),
         'turlar': [T.MASHQ, T.TEST],
     },
 ]

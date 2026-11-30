@@ -1,13 +1,14 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class Profil(models.Model):
     """Foydalanuvchi profili: rol (talaba / o'qituvchi) va qo'shimcha ma'lumotlar."""
 
     class Rol(models.TextChoices):
-        TALABA = 'talaba', "Talaba"
-        OQITUVCHI = 'oqituvchi', "O'qituvchi"
+        TALABA = 'talaba', _("Talaba")
+        OQITUVCHI = 'oqituvchi', _("O'qituvchi")
 
     class Kurs(models.IntegerChoices):
         BIRINCHI = 1, "1-kurs"

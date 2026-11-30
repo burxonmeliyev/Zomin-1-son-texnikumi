@@ -20,6 +20,7 @@ from django.utils.html import strip_tags
 
 from .sanitize import html_tozalash
 from .utils import odam_oqiydigan_hajm, uz_slugify
+from django.utils.translation import gettext_lazy as _
 
 RUXSAT_ETILGAN_KENGAYTMALAR = [
     'ppt', 'pptx', 'pdf', 'doc', 'docx',
@@ -179,10 +180,10 @@ class BaholashIndikatori(models.Model):
 class BaholashKriteriyasi(models.Model):
 
     class Baho(models.IntegerChoices):
-        QONIQARSIZ = 2, "2 — qoniqarsiz"
-        QONIQARLI = 3, "3 — qoniqarli"
-        YAXSHI = 4, "4 — yaxshi"
-        ALO = 5, "5 — a'lo"
+        QONIQARSIZ = 2, _("2 — qoniqarsiz")
+        QONIQARLI = 3, _("3 — qoniqarli")
+        YAXSHI = 4, _("4 — yaxshi")
+        ALO = 5, _("5 — a'lo")
 
     indikator = models.ForeignKey(
         BaholashIndikatori, verbose_name="Indikator", on_delete=models.CASCADE,
@@ -207,15 +208,15 @@ class BaholashKriteriyasi(models.Model):
 class Mavzu(models.Model):
 
     class MashgulotTuri(models.TextChoices):
-        NAZARIY = 'nazariy', "Nazariy"
-        AMALIY = 'amaliy', "Amaliy"
-        LABORATORIYA = 'laboratoriya', "Laboratoriya"
-        ISHLAB_CHIQARISH = 'ishlab_chiqarish', "Ishlab chiqarish amaliyoti"
-        MUSTAQIL = 'mustaqil', "Mustaqil ta'lim"
+        NAZARIY = 'nazariy', _("Nazariy")
+        AMALIY = 'amaliy', _("Amaliy")
+        LABORATORIYA = 'laboratoriya', _("Laboratoriya")
+        ISHLAB_CHIQARISH = 'ishlab_chiqarish', _("Ishlab chiqarish amaliyoti")
+        MUSTAQIL = 'mustaqil', _("Mustaqil ta'lim")
 
     class Holat(models.TextChoices):
-        QORALAMA = 'qoralama', "Qoralama"
-        TAYYOR = 'tayyor', "Tayyor"
+        QORALAMA = 'qoralama', _("Qoralama")
+        TAYYOR = 'tayyor', _("Tayyor")
 
     # --- Asosiy --------------------------------------------------------------
     indikator = models.ForeignKey(
@@ -313,17 +314,17 @@ def material_yuklash_yoli(instance, filename):
 class Material(models.Model):
 
     class Turi(models.TextChoices):
-        TAQDIMOT = 'taqdimot', "Taqdimot"
-        TEXNOLOGIK_XARITA = 'texnologik_xarita', "Texnologik xarita"
-        OQITISH_MODELI = 'oqitish_modeli', "O'qitish texnologiyasi modeli"
-        VIDEO = 'video', "Video"
-        AUDIO = 'audio', "Audio"
-        ANIMATSIYA = 'animatsiya', "Animatsiya"
-        PLAKAT = 'plakat', "Plakat"
-        RASM = 'rasm', "Rasm"
-        MASHQ = 'mashq', "Mashq va masalalar"
+        TAQDIMOT = 'taqdimot', _("Taqdimot")
+        TEXNOLOGIK_XARITA = 'texnologik_xarita', _("Texnologik xarita")
+        OQITISH_MODELI = 'oqitish_modeli', _("O'qitish texnologiyasi modeli")
+        VIDEO = 'video', _("Video")
+        AUDIO = 'audio', _("Audio")
+        ANIMATSIYA = 'animatsiya', _("Animatsiya")
+        PLAKAT = 'plakat', _("Plakat")
+        RASM = 'rasm', _("Rasm")
+        MASHQ = 'mashq', _("Mashq va masalalar")
         TEST = 'test', "Test / nazorat topshiriqlari"
-        QOSHIMCHA = 'qoshimcha', "Qo'shimcha material"
+        QOSHIMCHA = 'qoshimcha', _("Qo'shimcha material")
 
     mavzu = models.ForeignKey(
         Mavzu, verbose_name="Mavzu", on_delete=models.CASCADE, related_name='materiallar',
@@ -412,9 +413,9 @@ def mashq_yuklash_yoli(instance, filename):
 class AmaliyMashq(models.Model):
 
     class Turi(models.TextChoices):
-        AMALIY = 'amaliy', "Amaliy mashq"
-        MUSTAQIL = 'mustaqil', "Mustaqil topshiriq"
-        TEST = 'test', "Test savoli"
+        AMALIY = 'amaliy', _("Amaliy mashq")
+        MUSTAQIL = 'mustaqil', _("Mustaqil topshiriq")
+        TEST = 'test', _("Test savoli")
 
     mavzu = models.ForeignKey(
         Mavzu, verbose_name="Mavzu", on_delete=models.CASCADE, related_name='mashqlar',
@@ -475,9 +476,9 @@ class AmaliyMashq(models.Model):
 class ImtihonTalabi(models.Model):
 
     class Turi(models.TextChoices):
-        NAZARIY = 'nazariy', "Nazariy"
-        AMALIY = 'amaliy', "Amaliy"
-        XAVFSIZLIK = 'xavfsizlik', "Xavfsizlik"
+        NAZARIY = 'nazariy', _("Nazariy")
+        AMALIY = 'amaliy', _("Amaliy")
+        XAVFSIZLIK = 'xavfsizlik', _("Xavfsizlik")
 
     turi = models.CharField("Turi", max_length=15, choices=Turi.choices)
     matni = models.TextField("Talab")
@@ -498,8 +499,8 @@ class ImtihonTalabi(models.Model):
 class Adabiyot(models.Model):
 
     class Turi(models.TextChoices):
-        ASOSIY = 'asosiy', "Asosiy adabiyot"
-        INTERNET = 'internet', "Internet manba"
+        ASOSIY = 'asosiy', _("Asosiy adabiyot")
+        INTERNET = 'internet', _("Internet manba")
 
     turi = models.CharField("Turi", max_length=10, choices=Turi.choices)
     matni = models.TextField("Manba")

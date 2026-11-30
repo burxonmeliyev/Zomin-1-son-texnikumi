@@ -127,7 +127,7 @@ def mavzular(request):
 @require_POST
 def mavzu_organildi(request, pk):
     mavzu = get_object_or_404(Mavzu, pk=pk)
-    h, _ = MavzuHolati.objects.get_or_create(user=request.user, mavzu=mavzu)
+    h, _yangi = MavzuHolati.objects.get_or_create(user=request.user, mavzu=mavzu)
     if h.organilgan:
         h.organilgan = None
         messages.info(request, f"{mavzu.tartib}-mavzu «o'rganilmoqda» holatiga qaytarildi.")

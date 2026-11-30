@@ -11,6 +11,7 @@ from django.shortcuts import get_object_or_404, render
 
 from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
 from .models import BaholashIndikatori, BaholashKriteriyasi, Mavzu, OqitishNatijasi
+from django.utils.translation import gettext_lazy as _
 
 T = Mavzu.MashgulotTuri
 
@@ -18,8 +19,8 @@ T = Mavzu.MashgulotTuri
 #   1) auditoriya mashg'ulotlari — nazariy va amaliy (laboratoriya, ishlab chiqarish ham) birga;
 #   2) mustaqil ta'lim — alohida.
 GURUHLAR = [
-    ('auditoriya', "Nazariy va amaliy mashg'ulotlar", 'bi-journal-bookmark'),
-    ('mustaqil', "Mustaqil ta'lim", 'bi-person-workspace'),
+    ('auditoriya', _("Nazariy va amaliy mashg'ulotlar"), 'bi-journal-bookmark'),
+    ('mustaqil', _("Mustaqil ta'lim"), 'bi-person-workspace'),
 ]
 
 
@@ -165,7 +166,7 @@ def mavzu_bolim(request, slug, bolim):
     """Mavzuning bitta bo'limi alohida sahifada."""
     b = BOLIM_BY_SLUG.get(bolim)
     if b is None:
-        raise Http404("Bunday bo'lim yo'q")
+        raise Http404(_("Bunday bo'lim yo'q"))
     ctx = _talaba_konteksti(request, _mavzu_konteksti(slug), b['slug'])
     royxat = [m for m in ctx['materiallar'] if m.turi in b['turlar']]
     for m in royxat:
