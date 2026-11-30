@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.sarlavha }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="Joylashuv" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
+        <li><a href="{% url 'core:blog' %}">Blog</a></li>
+        <li aria-current="page">{{ post.sarlavha|truncatechars:50 }}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{{ post.sarlavha }}</h1>
+    <div class="blog-meta blog-meta--head">
+      <span><i class="bi bi-calendar3" aria-hidden="true"></i> <time datetime="{{ post.chop_sanasi|date:'c' }}">{{ post.chop_sanasi|date:"d.m.Y, H:i" }}</time></span>
+      {% if post.muallif_nomi %}<span><i class="bi bi-person" aria-hidden="true"></i> {{ post.muallif_nomi }}</span>{% endif %}
+      <span><i class="bi bi-clock" aria-hidden="true"></i> {{ post.oqish_vaqti }} daqiqa o'qish</span>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    <div class="blog-article">
+      {% if not post.korinadimi %}
+        <div class="flash flash--warning mb-4"><i class="bi bi-eye-slash" aria-hidden="true"></i><span>Bu post hali saytda ko'rinmaydi ({% if post.holati == 'qoralama' %}qoralama{% else %}{{ post.chop_sanasi|date:"d.m.Y H:i" }} da chop etiladi{% endif %}). Uni faqat boshqaruvchilar ko'ra oladi.</span></div>
+      {% endif %}
+      {% if blog_boshqaruv %}
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a class="btn-rtr-outline" href="{% url 'superadmin:kontent_tahrir' 'blog' post.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i> Tahrirlash</a>
+          <a class="btn-danger-rtr" href="{% url 'superadmin:kontent_ochirish' 'blog' post.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>
+        </div>
+      {% endif %}
+
+      {% if post.rasm %}<img class="blog-cover" src="{{ post.rasm.url }}" alt="{{ post.sarlavha }}">{% endif %}
+      {% if post.qisqacha %}<p class="blog-lead">{{ post.qisqacha }}</p>{% endif %}
+      <div class="prose">{{ post.matn|safe }}</div>
+
+      <div class="mt-5">
+        <a class="btn-rtr-outline" href="{% url 'core:blog' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Barcha postlar</a>
+      </div>
+    </div>
+
+    {% if boshqalar %}
+      <div class="blog-related">
+        <h2 class="section-title h4 mb-4">Boshqa postlar</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+          {% for post in boshqalar %}<div class="col">{% include 'core/_blog_karta.html' %}</div>{% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

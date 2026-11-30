@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="Joylashuv" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
+        <li aria-current="page">Blog</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">Yangiliklar va maqolalar</span>
+    <h1 class="page-title">Blog</h1>
+    <p class="page-lead">Muassasa hayoti, o'quv jarayoni va kasbiy yo'nalish bo'yicha so'nggi yangiliklar hamda foydali maqolalar.</p>
+  </div>
+</section>
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    <div class="blog-toolbar">
+      <form method="get" class="blog-search" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Postlardan qidirish..." aria-label="Postlardan qidirish">
+      </form>
+      {% if blog_boshqaruv %}
+        <a class="btn-rtr" href="{% url 'superadmin:kontent_yangi' 'blog' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi post</a>
+      {% endif %}
+    </div>
+
+    {% if sahifa.object_list %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 g-lg-4">
+        {% for post in sahifa %}
+          <div class="col" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">{% include 'core/_blog_karta.html' %}</div>
+        {% endfor %}
+      </div>
+
+      {% if sahifa.has_other_pages %}
+        <nav class="blog-pager" aria-label="Sahifalar">
+          {% if sahifa.has_previous %}<a class="btn-rtr-outline" href="?sahifa={{ sahifa.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Oldingi</a>{% endif %}
+          <span>{{ sahifa.number }} / {{ sahifa.paginator.num_pages }}</span>
+          {% if sahifa.has_next %}<a class="btn-rtr-outline" href="?sahifa={{ sahifa.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}">Keyingi <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <p class="empty-note">{% if q %}«{{ q }}» bo'yicha hech narsa topilmadi. <a href="{% url 'core:blog' %}">Barcha postlar</a>{% else %}Hozircha blog postlari yo'q.{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

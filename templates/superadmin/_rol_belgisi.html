@@ -1,4 +1,5 @@
 {% if u.is_superuser %}<span class="sa-role sa-role--admin">Super admin</span>
+{% elif u.admin_ruxsati %}<span class="sa-role sa-role--subadmin" title="{{ u.admin_ruxsati.ruxsat_nomlari|join:', ' }}">Admin · {{ u.admin_ruxsati.ruxsatlar|length }} ruxsat</span>
 {% elif u.profil.rol == 'oqituvchi' %}{% if u.profil.tasdiqlangan %}<span class="sa-role sa-role--teacher">O'qituvchi</span>{% else %}<span class="sa-role sa-role--wait">O'qituvchi · kutilmoqda</span>{% endif %}
 {% else %}<span class="sa-role">Talaba</span>{% endif %}
 {% if not u.is_active %}<span class="sa-role sa-role--blocked">Bloklangan</span>{% endif %}

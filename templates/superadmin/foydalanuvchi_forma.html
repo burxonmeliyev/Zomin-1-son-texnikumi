@@ -4,7 +4,7 @@
 {% block sarlavha %}{% if obj %}{{ obj.profil.toliq_ism|default:obj.username }}{% else %}Yangi foydalanuvchi{% endif %}{% endblock %}
 {% block crumbs %}<li><a href="{% url 'superadmin:foydalanuvchilar' %}">Foydalanuvchilar</a></li><li aria-current="page">{% if obj %}{{ obj.username }}{% else %}Yangi{% endif %}</li>{% endblock %}
 {% block tepa_tugmalar %}
-  {% if obj %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_parol' obj.pk %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni tiklash</a>{% endif %}
+  {% if obj and 'foyd_parol' in sa_ruxsat %}<a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_parol' obj.pk %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni tiklash</a>{% endif %}
 {% endblock %}
 
 {% block panel %}
@@ -23,8 +23,43 @@
     {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
 
     <div class="rtr-card panel mb-4">
-      <div class="panel-head"><h2 class="panel-title">1. Rol</h2></div>
-      {% include 'accounts/_rol_tanlash.html' with field=form.rol %}
+      <div class="panel-head"><h2 class="panel-title">1. Hisob turi</h2></div>
+      {% include 'superadmin/_hisob_turi.html' with field=form.rol %}    </div>
+
+    {# Admin ruxsatlari: ro'yxatdan keraklilarini belgilab, tasdiqlash #}
+    <div class="rtr-card panel mb-4" data-rol-blok="admin" data-ruxsatlar>
+      <div class="panel-head">
+        <h2 class="panel-title"><i class="bi bi-shield-check" aria-hidden="true"></i> Admin ruxsatlari</h2>
+        <span class="small text-muted-rtr">Belgilangan: <b data-ruxsat-soni>0</b> / {{ form.ruxsatlar.field.choices|length }}</span>
+      </div>
+      <p class="text-muted-rtr small mb-3">Admin super admin paneliga faqat quyida belgilangan bo'limlar doirasida kira oladi. Adminlar va super adminlarni boshqara olmaydi.
+        {% if admin_yozuvi and admin_yozuvi.tasdiqlangan_vaqt %}<br>Oxirgi tasdiq: <b>{{ admin_yozuvi.tasdiqlagan.username|default:"—" }}</b>, {{ admin_yozuvi.tasdiqlangan_vaqt|date:"d.m.Y H:i" }}{% endif %}
+      </p>
+      <div class="sa-perm-tools mb-3">
+        <button type="button" class="btn-rtr-outline btn-sm-rtr" data-ruxsat-hammasi><i class="bi bi-check2-all" aria-hidden="true"></i> Hammasini belgilash</button>
+        <button type="button" class="btn-rtr-outline btn-sm-rtr" data-ruxsat-tozala><i class="bi bi-x-lg" aria-hidden="true"></i> Tozalash</button>
+      </div>
+      {% for e in form.ruxsatlar.errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ e }}</span></div>{% endfor %}
+      <div class="sa-perm-grid">
+        {% for g in form.ruxsat_guruhlari %}
+          <fieldset class="sa-perm-group">
+            <legend><i class="bi {{ g.ikonka }}" aria-hidden="true"></i> {{ g.nomi }}</legend>
+            {% for p in g.bandlar %}
+              <label class="sa-perm">
+                <input type="checkbox" class="form-check-input" name="ruxsatlar" value="{{ p.kod }}"{% if p.belgilangan %} checked{% endif %} data-ruxsat>
+                <span><b>{{ p.nomi }}</b><small>{{ p.izoh }}</small></span>
+              </label>
+            {% endfor %}
+          </fieldset>
+        {% endfor %}
+      </div>
+      <div class="sa-perm-summary" data-ruxsat-xulosa hidden>
+        <div class="small fw-semibold mb-1">Tasdiqlanadigan ruxsatlar:</div>
+        <ul class="mb-0" data-ruxsat-royxat></ul>
+      </div>
+      <div class="sa-perm-confirm">
+        {% include 'accounts/_field.html' with field=form.ruxsat_tasdiq %}
+      </div>
     </div>
 
     <div class="rtr-card panel mb-4">
@@ -41,8 +76,10 @@
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.kurs %}</div>
         </div>
       </div>
-      <div data-rol-blok="oqituvchi">
+      <div data-rol-blok="oqituvchi admin superadmin">
         {% include 'accounts/_field.html' with field=form.lavozim %}
+      </div>
+      <div data-rol-blok="oqituvchi admin">
         {% include 'accounts/_field.html' with field=form.tasdiqlangan %}
       </div>
     </div>
@@ -56,14 +93,13 @@
         <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.parol2 %}</div>
       </div>
       {% include 'accounts/_field.html' with field=form.is_active %}
-      {% include 'accounts/_field.html' with field=form.is_superuser %}
     </div>
 
     <div class="form-actions form-actions--sticky">
       <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
       {% if not obj %}<button type="submit" name="va_yangi" class="btn-rtr-outline"><i class="bi bi-plus-lg" aria-hidden="true"></i> Saqlash va yana qo'shish</button>{% endif %}
       <a class="btn-rtr-outline" href="{% url 'superadmin:foydalanuvchilar' %}">Bekor qilish</a>
-      {% if obj and obj.pk != request.user.pk %}<a class="btn-danger-rtr ms-sm-auto" href="{% url 'superadmin:foydalanuvchi_ochirish' obj.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>{% endif %}
+      {% if obj and obj.pk != request.user.pk and 'foyd_ochirish' in sa_ruxsat %}<a class="btn-danger-rtr ms-sm-auto" href="{% url 'superadmin:foydalanuvchi_ochirish' obj.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>{% endif %}
     </div>
   </form>
 {% endblock %}
