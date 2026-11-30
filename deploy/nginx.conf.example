@@ -59,7 +59,9 @@ server {
 
     location = /kirish/ {
         limit_req zone=kirish burst=5 nodelay;
-        include proxy_params;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_pass http://127.0.0.1:8000;
     }
 

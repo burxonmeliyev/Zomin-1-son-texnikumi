@@ -69,6 +69,9 @@ python -m venv .venv
 # 4. Paketlarni o'rnatish
 pip install -r requirements.txt
 
+# 4a. Muhit sozlamalari (ishlab chiqish rejimi: DJANGO_DEBUG=1). Serverda — "Xavfsizlik" bo'limiga qarang
+copy .env.example .env
+
 # 5. Ma'lumotlar bazasini yaratish (boshlang'ich ma'lumotlar avtomatik kiritiladi)
 python manage.py migrate
 

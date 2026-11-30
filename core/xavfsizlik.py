@@ -36,7 +36,8 @@ def mijoz_ip(request):
     if _sozlama('PROXY_ISHONCHLI', False):
         xff = request.META.get('HTTP_X_FORWARDED_FOR', '')
         if xff:
-            return xff.split(',')[0].strip()[:64]
+            # Oxirgi qiymat — bizning proksi qo'shgani; birinchilarini mijoz soxtalashtira oladi
+            return xff.split(',')[-1].strip()[:64]
     return request.META.get('REMOTE_ADDR', '')[:64] or 'nomalum'
 
 
