@@ -68,6 +68,8 @@ TEMPLATES = [
                 'core.context_processors.sayt_malumoti',
                 # Talaba / o'qituvchi menyusidagi hisoblagichlar
                 'talaba.context_processors.talaba_hisoblagichlari',
+                # Super admin / admin ruxsatlari (sa_ruxsat, sa_panel, sa_admin)
+                'superadmin.context_processors.admin_huquqlari',
             ],
         },
     },

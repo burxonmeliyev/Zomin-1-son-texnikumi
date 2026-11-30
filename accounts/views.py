@@ -39,7 +39,8 @@ class KirishView(auth_views.LoginView):
         url = self.get_redirect_url()
         if url:
             return url
-        if self.request.user.is_superuser:
+        from superadmin.ruxsatlar import panelga_kira_oladi
+        if panelga_kira_oladi(self.request.user):
             return reverse('superadmin:bosh')
         return super().get_success_url()
 

@@ -31,10 +31,11 @@ from courses.models import Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, Imt
 from courses.statistika import tayyorlik_hisoboti
 from panel.forms import ModulForm
 
-from .decorators import superadmin_kerak
+from .decorators import ruxsat_kerak
 from .forms import FoydalanuvchiForm, ParolForm, SaytForm
 from .kontent import BOLIM, BOLIMLAR
 from .models import AmalJurnali, jurnalga_yoz
+from .ruxsatlar import RUXSATLAR, boshqara_oladi, foydalanuvchi_ruxsatlari
 
 A = AmalJurnali.Amal
 
@@ -49,7 +50,7 @@ def _keyingi(request, standart):
 # ==========================================================================
 # Bosh sahifa
 # ==========================================================================
-@superadmin_kerak
+@ruxsat_kerak()
 def bosh(request):
     profillar = Profil.objects.select_related('user')
     hafta = timezone.now() - timedelta(days=7)
@@ -57,8 +58,10 @@ def bosh(request):
     context = {
         'talabalar': profillar.filter(rol=Profil.Rol.TALABA).count(),
         'oqituvchilar': profillar.filter(rol=Profil.Rol.OQITUVCHI, tasdiqlangan=True).count(),
-        'kutayotganlar': profillar.filter(rol=Profil.Rol.OQITUVCHI, tasdiqlangan=False).count(),
+        'kutayotganlar': profillar.filter(rol=Profil.Rol.OQITUVCHI, tasdiqlangan=False,
+                                          user__admin_ruxsati__isnull=True).count(),
         'adminlar': User.objects.filter(is_superuser=True).count(),
+        'cheklangan_adminlar': User.objects.filter(admin_ruxsati__isnull=False, is_superuser=False).count(),
         'bloklanganlar': User.objects.filter(is_active=False).count(),
         'shu_hafta': User.objects.filter(date_joined__gte=hafta).count(),
         'jami_foydalanuvchi': User.objects.count(),
@@ -103,11 +106,31 @@ OMMAVIY_AMALLAR = {
     'bloklash': "Bloklash",
     'ochirish': "O'chirish",
 }
+# Amal -> kerakli admin ruxsati
+AMAL_RUXSATI = {
+    'tasdiqlash': 'foyd_tasdiqlash', 'tasdiq_bekor': 'foyd_tasdiqlash',
+    'faollashtirish': 'foyd_bloklash', 'bloklash': 'foyd_bloklash',
+    'ochirish': 'foyd_ochirish',
+}
+
+
+def _boshqariladiganlar(request, qs):
+    """Oddiy admin uchun: super admin va adminlarni chiqarib tashlash."""
+    if request.user.is_superuser:
+        return qs
+    return qs.filter(is_superuser=False, admin_ruxsati__isnull=True)
+
+
+def _boshqarish_mumkinmi(request, user):
+    if boshqara_oladi(request.user, user):
+        return True
+    messages.error(request, "Admin va super admin hisoblarini faqat super admin boshqara oladi.")
+    return False
 
 
 def _ommaviy_amal(request, amal, idlar):
     """Belgilangan foydalanuvchilar ustida amal. O'zingizga va oxirgi super adminga ta'sir qilmaydi."""
-    qs = User.objects.filter(pk__in=idlar).exclude(pk=request.user.pk)
+    qs = _boshqariladiganlar(request, User.objects.filter(pk__in=idlar).exclude(pk=request.user.pk))
     n = 0
     if amal in ('tasdiqlash', 'tasdiq_bekor'):
         holat = amal == 'tasdiqlash'
@@ -125,12 +148,16 @@ def _ommaviy_amal(request, amal, idlar):
     return n
 
 
-@superadmin_kerak
+@ruxsat_kerak('foyd_korish')
 def foydalanuvchilar(request):
+    ruxsat = foydalanuvchi_ruxsatlari(request.user)
+    amallar = {k: v for k, v in OMMAVIY_AMALLAR.items() if AMAL_RUXSATI[k] in ruxsat}
     if request.method == 'POST':
         amal = request.POST.get('amal')
         idlar = [int(i) for i in request.POST.getlist('tanlangan') if i.isdigit()]
-        if amal not in OMMAVIY_AMALLAR:
+        if amal in OMMAVIY_AMALLAR and amal not in amallar:
+            messages.error(request, "Bu amal uchun sizda ruxsat yo'q.")
+        elif amal not in OMMAVIY_AMALLAR:
             messages.error(request, "Amalni tanlang.")
         elif not idlar:
             messages.error(request, "Hech kim belgilanmagan.")
@@ -143,18 +170,21 @@ def foydalanuvchilar(request):
                          f"{OMMAVIY_AMALLAR[amal]}: {n} ta")
         return redirect(_keyingi(request, reverse('superadmin:foydalanuvchilar')))
 
-    qs = User.objects.select_related('profil').order_by('-date_joined')
+    qs = User.objects.select_related('profil', 'admin_ruxsati').order_by('-date_joined')
     f = {k: request.GET.get(k, '') for k in ('rol', 'holat', 'q', 'guruh')}
-    if f['rol'] == 'admin':
+    if f['rol'] == 'superadmin':
         qs = qs.filter(is_superuser=True)
+    elif f['rol'] == 'admin':
+        qs = qs.filter(is_superuser=False, admin_ruxsati__isnull=False)
     elif f['rol'] in Profil.Rol.values:
-        qs = qs.filter(profil__rol=f['rol'], is_superuser=False)
+        qs = qs.filter(profil__rol=f['rol'], is_superuser=False, admin_ruxsati__isnull=True)
     if f['holat'] == 'faol':
         qs = qs.filter(is_active=True)
     elif f['holat'] == 'bloklangan':
         qs = qs.filter(is_active=False)
     elif f['holat'] == 'kutilmoqda':
-        qs = qs.filter(profil__rol=Profil.Rol.OQITUVCHI, profil__tasdiqlangan=False)
+        qs = qs.filter(profil__rol=Profil.Rol.OQITUVCHI, profil__tasdiqlangan=False,
+                       is_superuser=False, admin_ruxsati__isnull=True)
     if f['guruh']:
         qs = qs.filter(profil__guruh__iexact=f['guruh'])
     if f['q']:
@@ -162,30 +192,40 @@ def foydalanuvchilar(request):
         qs = qs.filter(Q(username__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
                        | Q(email__icontains=q) | Q(profil__telefon__icontains=q) | Q(profil__guruh__icontains=q))
     sahifa = Paginator(qs, 25).get_page(request.GET.get('sahifa'))
+    for u in sahifa:
+        u.boshqara = u.pk != request.user.pk and boshqara_oladi(request.user, u)
+    oddiy = Profil.objects.filter(user__is_superuser=False, user__admin_ruxsati__isnull=True)
     soni = {
         'hammasi': User.objects.count(),
-        'talaba': Profil.objects.filter(rol=Profil.Rol.TALABA, user__is_superuser=False).count(),
-        'oqituvchi': Profil.objects.filter(rol=Profil.Rol.OQITUVCHI, user__is_superuser=False).count(),
-        'admin': User.objects.filter(is_superuser=True).count(),
+        'talaba': oddiy.filter(rol=Profil.Rol.TALABA).count(),
+        'oqituvchi': oddiy.filter(rol=Profil.Rol.OQITUVCHI).count(),
+        'admin': User.objects.filter(is_superuser=False, admin_ruxsati__isnull=False).count(),
+        'superadmin': User.objects.filter(is_superuser=True).count(),
     }
     guruhlar = (Profil.objects.exclude(guruh='').values_list('guruh', flat=True).distinct().order_by('guruh'))
     parametrlar = request.GET.copy()
     parametrlar.pop('sahifa', None)
     return render(request, 'superadmin/foydalanuvchilar.html', {
         'sahifa': sahifa, 'f': f, 'soni': soni, 'guruhlar': guruhlar,
-        'amallar': OMMAVIY_AMALLAR, 'parametrlar': parametrlar.urlencode(),
+        'amallar': amallar, 'parametrlar': parametrlar.urlencode(),
     })
 
 
-@superadmin_kerak
+@ruxsat_kerak('foyd_qoshish')
 def foydalanuvchi_forma(request, pk=None):
     user = get_object_or_404(User.objects.select_related('profil'), pk=pk) if pk else None
     if user is not None:
+        if not _boshqarish_mumkinmi(request, user):
+            return redirect('superadmin:foydalanuvchilar')
         profil_olish(user)
     initial = None
     if user is None:
-        initial = {'rol': request.GET.get('rol') if request.GET.get('rol') in Profil.Rol.values else Profil.Rol.TALABA,
-                   'is_active': True, 'tasdiqlangan': True}
+        rol = request.GET.get('rol')
+        ruxsatli = [k for k, _ in FoydalanuvchiForm.base_fields['rol'].choices]
+        if not request.user.is_superuser:
+            ruxsatli = list(Profil.Rol.values)
+        initial = {'rol': rol if rol in ruxsatli else Profil.Rol.TALABA,
+                   'is_active': True, 'tasdiqlangan': rol != 'admin'}
     kw = {'user': user, 'joriy_admin': request.user}
     if initial is not None:
         kw['initial'] = initial
@@ -202,12 +242,16 @@ def foydalanuvchi_forma(request, pk=None):
         if 'va_yangi' in request.POST:
             return redirect(reverse('superadmin:foydalanuvchi_yangi') + f"?rol={form.cleaned_data['rol']}")
         return redirect('superadmin:foydalanuvchilar')
-    return render(request, 'superadmin/foydalanuvchi_forma.html', {'form': form, 'obj': user})
+    return render(request, 'superadmin/foydalanuvchi_forma.html', {
+        'form': form, 'obj': user, 'admin_yozuvi': form.admin_yozuvi,
+    })
 
 
-@superadmin_kerak
+@ruxsat_kerak('foyd_parol')
 def foydalanuvchi_parol(request, pk):
     user = get_object_or_404(User, pk=pk)
+    if not _boshqarish_mumkinmi(request, user):
+        return redirect('superadmin:foydalanuvchilar')
     form = ParolForm(request.POST or None, user=user)
     yangi = None
     if request.method == 'POST' and form.is_valid():
@@ -224,13 +268,17 @@ def foydalanuvchi_parol(request, pk):
     return render(request, 'superadmin/parol.html', {'form': form, 'obj': user, 'yangi': yangi})
 
 
-@superadmin_kerak
+@ruxsat_kerak('foyd_tasdiqlash', 'foyd_bloklash')
 @require_POST
 def foydalanuvchi_tezkor(request, pk, amal):
     """Bitta foydalanuvchi uchun tezkor amal (ro'yxatdagi tugmalar)."""
     user = get_object_or_404(User, pk=pk)
     if user.pk == request.user.pk:
         messages.error(request, "Bu amalni o'z hisobingizga qo'llab bo'lmaydi.")
+    elif amal in AMAL_RUXSATI and AMAL_RUXSATI[amal] not in foydalanuvchi_ruxsatlari(request.user):
+        messages.error(request, "Bu amal uchun sizda ruxsat yo'q.")
+    elif not _boshqarish_mumkinmi(request, user):
+        pass
     elif amal in ('tasdiqlash', 'tasdiq_bekor', 'faollashtirish', 'bloklash'):
         _ommaviy_amal(request, amal, [user.pk])
         messages.success(request, f"«{user.username}»: {OMMAVIY_AMALLAR[amal].lower()}.")
@@ -238,11 +286,13 @@ def foydalanuvchi_tezkor(request, pk, amal):
     return redirect(_keyingi(request, reverse('superadmin:foydalanuvchilar')))
 
 
-@superadmin_kerak
+@ruxsat_kerak('foyd_ochirish')
 def foydalanuvchi_ochirish(request, pk):
     user = get_object_or_404(User.objects.select_related('profil'), pk=pk)
     if user.pk == request.user.pk:
         messages.error(request, "O'z hisobingizni o'chira olmaysiz.")
+        return redirect('superadmin:foydalanuvchilar')
+    if not _boshqarish_mumkinmi(request, user):
         return redirect('superadmin:foydalanuvchilar')
     if user.is_superuser and not User.objects.filter(is_superuser=True).exclude(pk=user.pk).exists():
         messages.error(request, "Oxirgi super adminni o'chirib bo'lmaydi.")
@@ -259,7 +309,7 @@ def foydalanuvchi_ochirish(request, pk):
 # ==========================================================================
 # Sayt sozlamalari
 # ==========================================================================
-@superadmin_kerak
+@ruxsat_kerak('sozlamalar')
 def sozlamalar(request):
     sayt = SaytMalumoti.load()
     form = SaytForm(request.POST or None, request.FILES or None, instance=sayt)
@@ -277,7 +327,7 @@ def sozlamalar(request):
 # ==========================================================================
 # Zaxira nusxa
 # ==========================================================================
-@superadmin_kerak
+@ruxsat_kerak('zaxira')
 def zaxira(request):
     db_yol = Path(settings.DATABASES['default']['NAME'])
     media = Path(settings.MEDIA_ROOT)
@@ -310,7 +360,7 @@ def zaxira(request):
 EXCEL_BOM = chr(0xFEFF)       # Excel UTF-8 ni to'g'ri ochishi uchun
 
 
-@superadmin_kerak
+@ruxsat_kerak('foyd_eksport')
 def foydalanuvchilar_eksport(request):
     javob = HttpResponse(content_type='text/csv; charset=utf-8')
     javob['Content-Disposition'] = f'attachment; filename="foydalanuvchilar_{timezone.localdate():%Y-%m-%d}.csv"'
@@ -318,11 +368,13 @@ def foydalanuvchilar_eksport(request):
     w = csv.writer(javob, delimiter=';')
     w.writerow(["Login", "Familiya", "Ism", "Otasining ismi", "Rol", "Guruh", "Kurs", "Lavozim",
                 "Telefon", "E-pochta", "Faol", "Super admin", "Ro'yxatdan o'tgan", "Oxirgi kirish"])
-    for u in User.objects.select_related('profil').order_by('last_name', 'first_name'):
+    for u in User.objects.select_related('profil', 'admin_ruxsati').order_by('last_name', 'first_name'):
         p = getattr(u, 'profil', None)
         w.writerow([
             u.username, u.last_name, u.first_name, p.otasining_ismi if p else '',
-            p.get_rol_display() if p else '', p.guruh if p else '', (p.kurs or '') if p else '',
+            "Super admin" if u.is_superuser else "Admin" if hasattr(u, 'admin_ruxsati')
+            else (p.get_rol_display() if p else ''),
+            p.guruh if p else '', (p.kurs or '') if p else '',
             p.lavozim if p else '', p.telefon if p else '', u.email,
             "ha" if u.is_active else "yo'q", "ha" if u.is_superuser else "yo'q",
             timezone.localtime(u.date_joined).strftime('%d.%m.%Y %H:%M'),
@@ -335,7 +387,7 @@ def foydalanuvchilar_eksport(request):
 # ==========================================================================
 # Modul pasporti (yagona yozuv)
 # ==========================================================================
-@superadmin_kerak
+@ruxsat_kerak('modul')
 def modul_pasport(request):
     modul = Modul.joriy()
     form = ModulForm(request.POST or None, instance=modul)
@@ -360,12 +412,27 @@ def _bolim(kalit):
     return b
 
 
-@superadmin_kerak
+def _bolim_ruxsati_yoq(request, b, ochirish=False):
+    """Bo'limning o'z ruxsati (masalan blog — «blog») bo'lmasa: redirect, aks holda None."""
+    mumkin = b.ochirish_mumkin(request.user) if ochirish else (
+        b.tahrir_mumkin(request.user) or b.ochirish_mumkin(request.user))
+    if mumkin:
+        return None
+    kod = b.ochirish_ruxsati if ochirish else b.ruxsat
+    messages.error(request, f"Sizda «{RUXSATLAR.get(kod, b.nomi)}» ruxsati yo'q. Super adminga murojaat qiling.")
+    return redirect('superadmin:bosh')
+
+
+@ruxsat_kerak()
 def kontent_royxat(request, kalit):
     b = _bolim(kalit)
+    if (javob := _bolim_ruxsati_yoq(request, b)):
+        return javob
     if request.method == 'POST':
         idlar = [int(i) for i in request.POST.getlist('tanlangan') if i.isdigit()]
-        if request.POST.get('amal') != 'ochirish':
+        if not b.ochirish_mumkin(request.user):
+            messages.error(request, f"{b.nomi}: o'chirish uchun sizda ruxsat yo'q.")
+        elif request.POST.get('amal') != 'ochirish':
             messages.error(request, "Amalni tanlang.")
         elif not idlar:
             messages.error(request, "Hech narsa belgilanmagan.")
@@ -403,9 +470,11 @@ def kontent_royxat(request, kalit):
     })
 
 
-@superadmin_kerak
+@ruxsat_kerak()
 def kontent_forma(request, kalit, pk=None):
     b = _bolim(kalit)
+    if not b.tahrir_mumkin(request.user):
+        return _bolim_ruxsati_yoq(request, b, ochirish=False) or redirect('superadmin:kontent', kalit)
     if b.kalit == 'natijalar' and Modul.joriy() is None:
         messages.warning(request, "Avval modul pasportini to'ldiring — o'qitish natijalari modulga bog'lanadi.")
         return redirect('superadmin:modul')
@@ -419,6 +488,8 @@ def kontent_forma(request, kalit, pk=None):
     form = b.forma(request.POST or None, request.FILES or None, instance=obj, **kw)
     if request.method == 'POST':
         if form.is_valid():
+            if obj is None and hasattr(form.instance, 'muallif_id') and not form.instance.muallif_id:
+                form.instance.muallif = request.user          # blog post muallifi
             saqlangan = form.save()
             havola = reverse('superadmin:kontent_tahrir', args=[kalit, saqlangan.pk])
             jurnalga_yoz(request, A.QOSHISH if obj is None else A.OZGARTIRISH, b.nomi, str(saqlangan), havola)
@@ -458,9 +529,11 @@ def _bogliq_obyektlar(obj):
     return sorted(natija.items())
 
 
-@superadmin_kerak
+@ruxsat_kerak()
 def kontent_ochirish(request, kalit, pk):
     b = _bolim(kalit)
+    if (javob := _bolim_ruxsati_yoq(request, b, ochirish=True)):
+        return javob
     obj = get_object_or_404(b.model, pk=pk)
     if request.method == 'POST':
         nom = str(obj)
@@ -476,11 +549,12 @@ def kontent_ochirish(request, kalit, pk):
 # ==========================================================================
 # Global qidiruv
 # ==========================================================================
-@superadmin_kerak
+@ruxsat_kerak()
 def qidiruv(request):
     q = request.GET.get('q', '').strip()
     natijalar = []
-    if len(q) >= 2:
+    ruxsat = foydalanuvchi_ruxsatlari(request.user)
+    if len(q) >= 2 and 'foyd_korish' in ruxsat:
         foyd = list(User.objects.select_related('profil').filter(
             Q(username__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
             | Q(email__icontains=q) | Q(profil__guruh__icontains=q) | Q(profil__telefon__icontains=q))[:10])
@@ -492,7 +566,10 @@ def qidiruv(request):
                                 'izoh': u.username, 'url': reverse('superadmin:foydalanuvchi', args=[u.pk])}
                                for u in foyd],
             })
+    if len(q) >= 2:
         for b in BOLIMLAR:
+            if not ({b.ruxsat, b.ochirish_ruxsati} & ruxsat):
+                continue
             topildi = list(b.qidir(b.queryset(), q)[:8])
             if topildi:
                 natijalar.append({
@@ -510,7 +587,7 @@ def qidiruv(request):
 # ==========================================================================
 # Amallar jurnali
 # ==========================================================================
-@superadmin_kerak
+@ruxsat_kerak('jurnal')
 def jurnal(request):
     qs = AmalJurnali.objects.select_related('foydalanuvchi')
     f = {k: request.GET.get(k, '') for k in ('amal', 'bolim', 'q')}

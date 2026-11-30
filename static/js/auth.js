@@ -14,7 +14,7 @@
       var tanlangan = form.querySelector('input[name="rol"]:checked');
       var rol = tanlangan ? tanlangan.value : 'talaba';
       bloklar.forEach(function (b) {
-        var korinadi = b.getAttribute('data-rol-blok') === rol;
+        var korinadi = b.getAttribute('data-rol-blok').split(' ').indexOf(rol) !== -1;
         b.hidden = !korinadi;
         b.querySelectorAll('input, select, textarea').forEach(function (el) { el.disabled = !korinadi; });
       });

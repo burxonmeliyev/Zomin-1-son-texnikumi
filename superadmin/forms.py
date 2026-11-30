@@ -4,12 +4,19 @@ import string
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
 from django.contrib.auth.validators import UnicodeUsernameValidator
+from django.utils import timezone
 
 from accounts.forms import BootstrapMixin
 from accounts.models import Profil
 from core.models import SaytMalumoti
 
+from .models import AdminRuxsati
+from .ruxsatlar import RUXSAT_GURUHLARI, RUXSATLAR, adminmi, toldirish
+
 User = get_user_model()
+
+ADMIN, SUPERADMIN = 'admin', 'superadmin'
+HISOB_TURLARI = list(Profil.Rol.choices) + [(ADMIN, "Admin"), (SUPERADMIN, "Super admin")]
 
 
 def tasodifiy_parol(uzunlik=10):
@@ -22,9 +29,12 @@ def tasodifiy_parol(uzunlik=10):
 
 
 class FoydalanuvchiForm(BootstrapMixin, forms.Form):
-    """Foydalanuvchi qo'shish va tahrirlash (User + Profil bitta formada)."""
+    """
+    Foydalanuvchi qo'shish va tahrirlash (User + Profil + admin ruxsatlari bitta formada).
+    Admin va super adminni faqat super admin tayinlay oladi.
+    """
 
-    rol = forms.ChoiceField(label="Rol", choices=Profil.Rol.choices,
+    rol = forms.ChoiceField(label="Hisob turi", choices=HISOB_TURLARI,
                             widget=forms.RadioSelect(attrs={'class': 'role-input'}))
     last_name = forms.CharField(label="Familiya", max_length=150)
     first_name = forms.CharField(label="Ism", max_length=150)
@@ -39,11 +49,18 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
                                   coerce=int, empty_value=None, required=False)
     lavozim = forms.CharField(label="Lavozim / fan", max_length=150, required=False)
 
-    tasdiqlangan = forms.BooleanField(label="O'qituvchi tasdiqlangan (o'qituvchi paneliga kira oladi)",
+    tasdiqlangan = forms.BooleanField(label="O'qituvchi paneliga kira oladi (tasdiqlangan)",
                                       required=False, initial=True)
-    is_active = forms.BooleanField(label="Hisob faol (o'chirilsa — tizimga kira olmaydi)",
+    is_active = forms.BooleanField(label="Hisob faol (belgi olib tashlansa — bloklanadi, tizimga kira olmaydi)",
                                    required=False, initial=True)
-    is_superuser = forms.BooleanField(label="Super admin (barcha huquqlar)", required=False)
+
+    ruxsatlar = forms.MultipleChoiceField(
+        label="Admin ruxsatlari", required=False, choices=list(RUXSATLAR.items()),
+        widget=forms.CheckboxSelectMultiple,
+    )
+    ruxsat_tasdiq = forms.BooleanField(
+        label="Belgilangan ruxsatlarni tekshirdim va tasdiqlayman", required=False,
+    )
 
     parol1 = forms.CharField(label="Parol", required=False, strip=False,
                              widget=forms.PasswordInput(attrs={'autocomplete': 'new-password'}))
@@ -53,17 +70,24 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
     def __init__(self, *args, user=None, joriy_admin=None, **kwargs):
         self.user = user
         self.joriy_admin = joriy_admin
+        self.admin_yozuvi = user.admin_ruxsati if user is not None and adminmi(user) else None
         if user is not None and 'initial' not in kwargs:
             p = getattr(user, 'profil', None)
+            rol = (SUPERADMIN if user.is_superuser else ADMIN if self.admin_yozuvi
+                   else (p.rol if p else Profil.Rol.TALABA))
             kwargs['initial'] = {
-                'rol': p.rol if p else Profil.Rol.TALABA,
+                'rol': rol,
                 'last_name': user.last_name, 'first_name': user.first_name, 'username': user.username,
-                'email': user.email, 'is_active': user.is_active, 'is_superuser': user.is_superuser,
+                'email': user.email, 'is_active': user.is_active,
                 'otasining_ismi': p.otasining_ismi if p else '', 'telefon': p.telefon if p else '',
                 'guruh': p.guruh if p else '', 'kurs': p.kurs if p else None,
                 'lavozim': p.lavozim if p else '', 'tasdiqlangan': p.tasdiqlangan if p else True,
+                'ruxsatlar': list(self.admin_yozuvi.ruxsatlar) if self.admin_yozuvi else [],
             }
         super().__init__(*args, **kwargs)
+        if joriy_admin is not None and not joriy_admin.is_superuser:
+            # Oddiy admin faqat talaba va o'qituvchi qo'sha oladi
+            self.fields['rol'].choices = list(Profil.Rol.choices)
         if user is None:
             self.fields['parol1'].required = True
             self.fields['parol2'].required = True
@@ -72,11 +96,22 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
             self.fields['parol1'].label = "Yangi parol (ixtiyoriy)"
             self.fields['parol1'].help_text = "Bo'sh qoldirilsa, parol o'zgarmaydi."
         if user is not None and joriy_admin is not None and user.pk == joriy_admin.pk:
-            # O'zini bloklash / super admin huquqini olib tashlashning oldini olish
+            # O'zini bloklash / huquqini pasaytirishning oldini olish
             self.fields['is_active'].disabled = True
-            self.fields['is_superuser'].disabled = True
+            self.fields['rol'].disabled = True
             self.fields['is_active'].help_text = "O'z hisobingizni bloklay olmaysiz."
+            self.fields['rol'].help_text = "O'z hisob turingizni o'zgartira olmaysiz."
         self._bootstrap()
+
+    def ruxsat_guruhlari(self):
+        """Shablon uchun: ruxsatlar guruhlab, belgilangan holati bilan."""
+        tanlangan = set(self['ruxsatlar'].value() or [])
+        return [
+            {'nomi': nomi, 'ikonka': ikonka,
+             'bandlar': [{'kod': kod, 'nomi': n, 'izoh': izoh, 'belgilangan': kod in tanlangan}
+                         for kod, n, izoh in royxat]}
+            for nomi, ikonka, royxat in RUXSAT_GURUHLARI
+        ]
 
     def clean_username(self):
         u = self.cleaned_data['username'].strip()
@@ -99,11 +134,18 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
 
     def clean(self):
         d = super().clean()
-        if d.get('rol') == Profil.Rol.TALABA and not d.get('is_superuser'):
+        rol = d.get('rol')
+        if rol == Profil.Rol.TALABA:
             if not d.get('guruh'):
                 self.add_error('guruh', "Talaba uchun guruhni kiriting.")
             if not d.get('kurs'):
                 self.add_error('kurs', "Talaba uchun kursni tanlang.")
+        if rol == ADMIN and not self.fields['rol'].disabled:
+            d['ruxsatlar'] = toldirish(d.get('ruxsatlar') or [])
+            if not d['ruxsatlar']:
+                self.add_error('ruxsatlar', "Admin uchun kamida bitta ruxsatni belgilang.")
+            elif not d.get('ruxsat_tasdiq'):
+                self.add_error('ruxsat_tasdiq', "Ruxsatlarni tekshirib, tasdiqlash belgisini qo'ying.")
         p1, p2 = d.get('parol1'), d.get('parol2')
         if p1 or p2:
             if p1 != p2:
@@ -114,13 +156,14 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
                 except forms.ValidationError as e:
                     self.add_error('parol1', e)
         # Oxirgi super adminni olib tashlashga yo'l qo'ymaslik
-        if self.user is not None and self.user.is_superuser and not d.get('is_superuser', True):
+        if self.user is not None and self.user.is_superuser and rol and rol != SUPERADMIN:
             if not User.objects.filter(is_superuser=True, is_active=True).exclude(pk=self.user.pk).exists():
-                self.add_error('is_superuser', "Bu oxirgi super admin — huquqini olib tashlab bo'lmaydi.")
+                self.add_error('rol', "Bu oxirgi super admin — hisob turini o'zgartirib bo'lmaydi.")
         return d
 
     def save(self):
         d = self.cleaned_data
+        rol = d['rol']
         user = self.user or User()
         user.username = d['username']
         user.first_name = d['first_name'].strip()
@@ -128,25 +171,40 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         user.email = d.get('email', '')
         if not self.fields['is_active'].disabled:
             user.is_active = d.get('is_active', True)
-        if not self.fields['is_superuser'].disabled:
-            user.is_superuser = d.get('is_superuser', False)
+        if not self.fields['rol'].disabled:
+            user.is_superuser = rol == SUPERADMIN
         if user.is_superuser:
             user.is_staff = True
         if d.get('parol1'):
             user.set_password(d['parol1'])
         user.save()
 
-        talaba = d['rol'] == Profil.Rol.TALABA
-        profil, _ = Profil.objects.get_or_create(user=user, defaults={'rol': d['rol']})
-        profil.rol = d['rol']
+        talaba = rol == Profil.Rol.TALABA
+        profil_rol = Profil.Rol.TALABA if talaba else Profil.Rol.OQITUVCHI
+        profil, _ = Profil.objects.get_or_create(user=user, defaults={'rol': profil_rol})
+        profil.rol = profil_rol
         profil.otasining_ismi = d.get('otasining_ismi', '').strip()
         profil.telefon = d.get('telefon', '').strip()
         profil.guruh = d.get('guruh', '').strip() if talaba else ''
         profil.kurs = d.get('kurs') if talaba else None
         profil.lavozim = '' if talaba else d.get('lavozim', '').strip()
-        profil.tasdiqlangan = True if talaba else bool(d.get('tasdiqlangan'))
+        profil.tasdiqlangan = True if (talaba or rol == SUPERADMIN) else bool(d.get('tasdiqlangan'))
         profil.save()      # signal: o'qituvchi huquqlari (is_staff + guruh)
+
+        if not self.fields['rol'].disabled:
+            self._admin_ruxsatini_saqlash(user, rol, d)
         return user
+
+    def _admin_ruxsatini_saqlash(self, user, rol, d):
+        if rol != ADMIN:
+            AdminRuxsati.objects.filter(user=user).delete()
+            return
+        yozuv, yangi = AdminRuxsati.objects.get_or_create(user=user)
+        if yangi or yozuv.ruxsatlar != d['ruxsatlar']:
+            yozuv.ruxsatlar = d['ruxsatlar']
+            yozuv.tasdiqlagan = self.joriy_admin
+            yozuv.tasdiqlangan_vaqt = timezone.now()
+            yozuv.save()
 
 
 class ParolForm(BootstrapMixin, forms.Form):

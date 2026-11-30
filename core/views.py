@@ -1,8 +1,13 @@
+from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch
-from django.shortcuts import render
+from django.http import Http404
+from django.shortcuts import get_object_or_404, render
 
 from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
+
+from .blog import blog_boshqara_oladi
+from .models import BlogPost
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
 # `url` hozircha '#' — keyingi bosqichlarda tegishli sahifalarga ulanadi.
@@ -75,8 +80,33 @@ def home(request):
         'yuklama': oquv_yuklamasi(modul),
         'natijalar': natijalar,
         'tarkib': RESURS_TARKIBI,
+        'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
+        'blog_boshqaruv': blog_boshqara_oladi(request.user),
     }
     return render(request, 'core/home.html', context)
+
+
+def blog_royxat(request):
+    qs = BlogPost.objects.chop_etilgan().select_related('muallif')
+    q = request.GET.get('q', '').strip()
+    if q:
+        from django.db.models import Q
+        qs = qs.filter(Q(sarlavha__icontains=q) | Q(qisqacha__icontains=q) | Q(matn__icontains=q))
+    sahifa = Paginator(qs, 9).get_page(request.GET.get('sahifa'))
+    return render(request, 'core/blog_royxat.html', {
+        'sahifa': sahifa, 'q': q, 'blog_boshqaruv': blog_boshqara_oladi(request.user),
+    })
+
+
+def blog_post(request, slug):
+    post = get_object_or_404(BlogPost.objects.select_related('muallif'), slug=slug)
+    boshqaruv = blog_boshqara_oladi(request.user)
+    if not post.korinadimi and not boshqaruv:      # qoralamani faqat boshqaruvchilar ko'radi
+        raise Http404
+    boshqalar = BlogPost.objects.chop_etilgan().exclude(pk=post.pk)[:3]
+    return render(request, 'core/blog_post.html', {
+        'post': post, 'boshqalar': boshqalar, 'blog_boshqaruv': boshqaruv,
+    })
 
 
 def request_sayt(request):

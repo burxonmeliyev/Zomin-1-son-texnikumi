@@ -39,3 +39,34 @@ def jurnalga_yoz(request, amal, bolim, obyekt='', havola=''):
         )
     except Exception:  # noqa: BLE001 — jurnal ixtiyoriy
         pass
+
+
+class AdminRuxsati(models.Model):
+    """
+    Cheklangan administrator: super admin tayinlaydi va ruxsatlarni ro'yxatdan
+    belgilab tasdiqlaydi (kodlar — superadmin/ruxsatlar.py).
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, verbose_name="Admin", on_delete=models.CASCADE,
+        related_name='admin_ruxsati',
+    )
+    ruxsatlar = models.JSONField("Ruxsatlar", default=list, blank=True)
+    tasdiqlagan = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name="Tasdiqlagan", on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='+',
+    )
+    tasdiqlangan_vaqt = models.DateTimeField("Tasdiqlangan vaqt", null=True, blank=True)
+    yaratilgan = models.DateTimeField("Tayinlangan sana", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Admin ruxsati"
+        verbose_name_plural = "Admin ruxsatlari"
+
+    def __str__(self):
+        return f"{self.user.username}: {len(self.ruxsatlar)} ta ruxsat"
+
+    @property
+    def ruxsat_nomlari(self):
+        from .ruxsatlar import RUXSATLAR
+        return [RUXSATLAR[k] for k in RUXSATLAR if k in self.ruxsatlar]

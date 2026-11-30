@@ -58,7 +58,8 @@ class RolliKirishForm(BootstrapMixin, AuthenticationForm):
 
     def confirm_login_allowed(self, user):
         super().confirm_login_allowed(user)
-        if user.is_superuser:          # super admin istalgan rol bilan kira oladi
+        from superadmin.ruxsatlar import adminmi
+        if user.is_superuser or adminmi(user):     # super admin / admin istalgan rol bilan kira oladi
             return
         profil = profil_olish(user)
         if profil.rol != self.cleaned_data.get('rol'):

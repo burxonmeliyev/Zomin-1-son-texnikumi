@@ -1,7 +1,7 @@
 """
 Talaba uchun o'quv sahifalari:
   /dastur/                     — 5 ta o'qitish natijasi (kartochkalar)
-  /dastur/natija/<raqam>/      — natija: indikatorlar, nazariy / amaliy / mustaqil mavzular, kriteriyalar
+  /dastur/natija/<raqam>/      — natija: indikatorlar, nazariy+amaliy va mustaqil ta'lim mavzulari, kriteriyalar
   /mavzu/<slug>/               — mavzu sahifasi
 """
 
@@ -14,13 +14,12 @@ from .models import BaholashIndikatori, BaholashKriteriyasi, Mavzu, OqitishNatij
 
 T = Mavzu.MashgulotTuri
 
-# Natija sahifasida guruhlash tartibi: (tur, sarlavha, ikonka)
-TUR_GURUHLARI = [
-    (T.NAZARIY, "Nazariy mashg'ulotlar", 'bi-book'),
-    (T.AMALIY, "Amaliy mashg'ulotlar", 'bi-tools'),
-    (T.LABORATORIYA, "Laboratoriya mashg'ulotlari", 'bi-cpu'),
-    (T.ISHLAB_CHIQARISH, "Ishlab chiqarish amaliyoti", 'bi-building-gear'),
-    (T.MUSTAQIL, "Mustaqil ta'lim", 'bi-person-workspace'),
+# Natija sahifasida mavzular ikki guruhga ajratiladi:
+#   1) auditoriya mashg'ulotlari — nazariy va amaliy (laboratoriya, ishlab chiqarish ham) birga;
+#   2) mustaqil ta'lim — alohida.
+GURUHLAR = [
+    ('auditoriya', "Nazariy va amaliy mashg'ulotlar", 'bi-journal-bookmark'),
+    ('mustaqil', "Mustaqil ta'lim", 'bi-person-workspace'),
 ]
 
 
@@ -45,7 +44,8 @@ def dastur(request):
         n.nazariy_soat = s.get(T.NAZARIY, 0)
         n.amaliy_soat = s.get(T.AMALIY, 0) + s.get(T.LABORATORIYA, 0) + s.get(T.ISHLAB_CHIQARISH, 0)
         n.mustaqil_soat = s.get(T.MUSTAQIL, 0)
-        n.jami_soat = n.nazariy_soat + n.amaliy_soat + n.mustaqil_soat
+        n.auditoriya_soat = n.nazariy_soat + n.amaliy_soat
+        n.jami_soat = n.auditoriya_soat + n.mustaqil_soat
     return render(request, 'courses/dastur.html', {'natijalar': natijalar})
 
 
@@ -59,27 +59,33 @@ def natija(request, raqami):
     jami = {'nazariy': 0, 'amaliy': 0, 'mustaqil': 0, 'mavzu': 0}
     for ind in indikatorlar:
         mavzular = list(ind.mavzular.all())
+        royxatlar = {
+            'auditoriya': [m for m in mavzular if m.mashgulot_turi != T.MUSTAQIL],
+            'mustaqil': [m for m in mavzular if m.mashgulot_turi == T.MUSTAQIL],
+        }
         guruhlar = []
-        for turi, sarlavha, ikonka in TUR_GURUHLARI:
-            royxat = [m for m in mavzular if m.mashgulot_turi == turi]
-            if royxat:
-                guruhlar.append({
-                    'turi': turi, 'sarlavha': sarlavha, 'ikonka': ikonka,
-                    'mavzular': royxat, 'soat': sum(m.soat for m in royxat),
-                })
-                if turi == T.NAZARIY:
-                    jami['nazariy'] += sum(m.soat for m in royxat)
-                elif turi == T.MUSTAQIL:
-                    jami['mustaqil'] += sum(m.soat for m in royxat)
-                else:
-                    jami['amaliy'] += sum(m.soat for m in royxat)
+        for kalit, sarlavha, ikonka in GURUHLAR:
+            royxat = royxatlar[kalit]
+            if not royxat:
+                continue
+            g = {'turi': kalit, 'sarlavha': sarlavha, 'ikonka': ikonka,
+                 'mavzular': royxat, 'soat': sum(m.soat for m in royxat)}
+            if kalit == 'auditoriya':
+                g['nazariy'] = sum(m.soat for m in royxat if m.mashgulot_turi == T.NAZARIY)
+                g['amaliy'] = g['soat'] - g['nazariy']
+                jami['nazariy'] += g['nazariy']
+                jami['amaliy'] += g['amaliy']
+            else:
+                jami['mustaqil'] += g['soat']
+            guruhlar.append(g)
         jami['mavzu'] += len(mavzular)
         bloklar.append({
             'indikator': ind, 'guruhlar': guruhlar,
             'kriteriyalar': list(ind.kriteriyalar.all()),
             'soat': sum(m.soat for m in mavzular), 'mavzu_soni': len(mavzular),
         })
-    jami['soat'] = jami['nazariy'] + jami['amaliy'] + jami['mustaqil']
+    jami['auditoriya'] = jami['nazariy'] + jami['amaliy']
+    jami['soat'] = jami['auditoriya'] + jami['mustaqil']
 
     barcha = list(OqitishNatijasi.objects.values_list('raqami', flat=True))
     i = barcha.index(natija.raqami)

@@ -22,9 +22,9 @@
     <ul class="page-facts">
       <li><b>{{ bloklar|length }}</b> indikator</li>
       <li><b>{{ jami.mavzu }}</b> mavzu</li>
-      <li><span class="fact-dot fact-dot--n"></span>Nazariy: <b>{{ jami.nazariy }}</b> soat</li>
-      <li><span class="fact-dot fact-dot--a"></span>Amaliy: <b>{{ jami.amaliy }}</b> soat</li>
-      <li><span class="fact-dot fact-dot--m"></span>Mustaqil: <b>{{ jami.mustaqil }}</b> soat</li>
+      <li><span class="fact-dot fact-dot--n"></span>Nazariy va amaliy: <b>{{ jami.auditoriya }}</b> soat <span class="fact-sub">(nazariy {{ jami.nazariy }} · amaliy {{ jami.amaliy }})</span></li>
+      <li><span class="fact-dot fact-dot--m"></span>Mustaqil ta'lim: <b>{{ jami.mustaqil }}</b> soat</li>
+      <li>Jami: <b>{{ jami.soat }}</b> soat</li>
     </ul>
   </div>
 </section>
@@ -63,15 +63,16 @@
               <div class="topic-group topic-group--{{ g.turi }}">
                 <h3 class="topic-group-title">
                   <i class="bi {{ g.ikonka }}" aria-hidden="true"></i> {{ g.sarlavha }}
-                  <span class="topic-group-hours">{{ g.soat }} soat</span>
+                  <span class="topic-group-hours">{% if g.turi == 'auditoriya' %}nazariy {{ g.nazariy }} · amaliy {{ g.amaliy }} · {% endif %}{{ g.soat }} soat</span>
                 </h3>
                 <ul class="topic-list">
                   {% for m in g.mavzular %}
-                    <li>
+                    <li class="topic-group--{{ m.mashgulot_turi }}">
                       <a class="topic-row" href="{{ m.get_absolute_url }}">
                         <span class="topic-num">{{ m.tartib }}</span>
                         <span class="topic-name">{{ m.nomi }}</span>
                         <span class="topic-meta">
+                          {% if g.turi == 'auditoriya' %}<span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span>{% endif %}
                           {% if m.materiallar.all %}<span class="topic-badge" title="Materiallar soni"><i class="bi bi-paperclip" aria-hidden="true"></i> {{ m.materiallar.all|length }}</span>{% endif %}
                           <span class="topic-hours">{{ m.soat }} s</span>
                           <i class="bi bi-chevron-right" aria-hidden="true"></i>

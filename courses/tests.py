@@ -266,7 +266,11 @@ class TalabaSahifalariTest(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual([b['indikator'].kodi for b in r.context['bloklar']], ['1.1', '1.2', '1.3'])
         html = r.content.decode()
-        self.assertIn("Nazariy mashg&#x27;ulotlar", html)
+        self.assertIn("Nazariy va amaliy mashg&#x27;ulotlar", html)
+        self.assertIn("Mustaqil ta&#x27;lim", html)
+        j = r.context['jami']
+        self.assertEqual(j['auditoriya'], j['nazariy'] + j['amaliy'])
+        self.assertEqual(j['soat'], j['auditoriya'] + j['mustaqil'])
         self.assertIn("Baholash kriteriyalari", html)
         jami_mavzu = sum(b['mavzu_soni'] for b in r.context['bloklar'])
         self.assertEqual(jami_mavzu, Mavzu.objects.filter(indikator__natija__raqami=1).count())

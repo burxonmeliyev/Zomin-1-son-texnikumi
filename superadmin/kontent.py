@@ -13,6 +13,8 @@ from courses.models import (
     Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, ImtihonTalabi, Material, Mavzu, Modul,
     OqitishNatijasi,
 )
+from core.forms import BlogPostForm
+from core.models import BlogPost
 from panel.forms import (
     AdabiyotForm, AtamaForm, ImtihonForm, IndikatorForm, MashqForm, MaterialForm, MavzuForm,
     NatijaForm,
@@ -79,13 +81,24 @@ class Filtr:
 class Bolim:
     def __init__(self, kalit, nomi, birlik, ikonka, model, forma, ustunlar, qidiruv,
                  filtrlar=(), tartib=None, select_related=(), forma_kwargs=None, sayt_url=None,
-                 tavsif='', maydon_guruhlari=None):
+                 tavsif='', maydon_guruhlari=None, ruxsat='kontent', ochirish_ruxsati='kontent_ochirish',
+                 guruh="O'quv dasturi"):
         self.kalit, self.nomi, self.birlik, self.ikonka = kalit, nomi, birlik, ikonka
         self.model, self.forma, self.ustunlar, self.qidiruv = model, forma, ustunlar, qidiruv
         self.filtrlar, self.tartib, self.select_related = list(filtrlar), tartib, select_related
         self.forma_kwargs = forma_kwargs or (lambda: {})
         self.sayt_url, self.tavsif = sayt_url, tavsif
         self.maydon_guruhlari = maydon_guruhlari
+        # Admin ruxsatlari (superadmin/ruxsatlar.py): qo'shish/tahrirlash va o'chirish uchun
+        self.ruxsat, self.ochirish_ruxsati, self.guruh = ruxsat, ochirish_ruxsati, guruh
+
+    def tahrir_mumkin(self, user):
+        from .ruxsatlar import foydalanuvchi_ruxsatlari
+        return self.ruxsat in foydalanuvchi_ruxsatlari(user)
+
+    def ochirish_mumkin(self, user):
+        from .ruxsatlar import foydalanuvchi_ruxsatlari
+        return self.ochirish_ruxsati in foydalanuvchi_ruxsatlari(user)
 
     def queryset(self):
         qs = self.model.objects.all()
@@ -230,6 +243,25 @@ BOLIMLAR = [
         ],
         qidiruv=['matni', 'havola'],
         filtrlar=[Filtr('turi', "Turi", Adabiyot.Turi.choices, 'turi')],
+    ),
+    Bolim(
+        'blog', "Blog", "blog post", 'bi-newspaper', BlogPost, BlogPostForm,
+        ustunlar=[
+            Ustun("Sarlavha", lambda o: o.sarlavha, keng=True),
+            Ustun("Holati", lambda o: belgi("Chop etilgan", 'ok') if o.korinadimi
+                  else belgi("Rejalashtirilgan" if o.holati == 'chop' else "Qoralama", 'warn')),
+            Ustun("Sana", lambda o: o.chop_sanasi.strftime('%d.%m.%Y %H:%M') if o.chop_sanasi else None),
+            Ustun("Muallif", lambda o: o.muallif_nomi),
+        ],
+        qidiruv=['sarlavha', 'qisqacha', 'matn'], select_related=['muallif'],
+        filtrlar=[Filtr('holati', "Holati", BlogPost.Holat.choices, 'holati')],
+        sayt_url=lambda o: o.get_absolute_url(),
+        tavsif="Yangiliklar va maqolalar — bosh sahifadagi «Blog» bo'limida ko'rinadi.",
+        maydon_guruhlari=[
+            ("Asosiy", 'bi-info-circle', ['sarlavha', 'qisqacha', 'rasm', 'holati', 'chop_sanasi', 'slug']),
+            ("Matn", 'bi-text-paragraph', ['matn']),
+        ],
+        ruxsat='blog', ochirish_ruxsati='blog', guruh="Sayt",
     ),
 ]
 

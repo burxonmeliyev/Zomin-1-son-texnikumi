@@ -1,6 +1,10 @@
 import re
 
+from django.conf import settings
+
 from django.db import models
+from django.db.models.signals import post_delete, pre_save
+from django.dispatch import receiver
 
 
 def _tel_havola(telefon):
@@ -247,3 +251,113 @@ class SaytMalumoti(models.Model):
     def joylashuv(self):
         """'Jizzax viloyati, Zomin tumani'"""
         return ', '.join(q for q in (self.viloyat, self.tuman) if q)
+
+
+# ==========================================================================
+# Blog: yangiliklar va maqolalar (super admin va "blog" ruxsatli admin qo'shadi)
+# ==========================================================================
+class BlogPostQuerySet(models.QuerySet):
+    def chop_etilgan(self):
+        """Saytda ko'rinadigan postlar: holati «chop etilgan» va sanasi kelgan."""
+        from django.utils import timezone
+        return self.filter(holati=BlogPost.Holat.CHOP, chop_sanasi__lte=timezone.now())
+
+
+class BlogPost(models.Model):
+    class Holat(models.TextChoices):
+        QORALAMA = 'qoralama', "Qoralama"
+        CHOP = 'chop', "Chop etilgan"
+
+    sarlavha = models.CharField("Sarlavha", max_length=200)
+    slug = models.SlugField("Havola nomi", max_length=220, unique=True, blank=True,
+                            help_text="Bo'sh qoldirilsa, sarlavhadan avtomatik yaratiladi.")
+    qisqacha = models.TextField(
+        "Qisqacha mazmuni", max_length=400, blank=True,
+        help_text="Bosh sahifa va ro'yxatdagi kartochkada ko'rinadi (400 belgigacha).",
+    )
+    rasm = models.ImageField("Muqova rasmi", upload_to='blog/', blank=True,
+                             help_text="Ixtiyoriy. Gorizontal (16:9) rasm tavsiya etiladi.")
+    matn = models.TextField("Matn")
+    holati = models.CharField("Holati", max_length=10, choices=Holat.choices, default=Holat.CHOP)
+    chop_sanasi = models.DateTimeField(
+        "Chop etish sanasi", default=None, null=True, blank=True,
+        help_text="Bo'sh qoldirilsa — hozirgi vaqt. Kelajakdagi sana qo'yilsa, o'sha vaqtda ko'rinadi.",
+    )
+    muallif = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name="Muallif", on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='blog_postlari',
+    )
+    yaratilgan = models.DateTimeField("Yaratilgan", auto_now_add=True)
+    yangilangan = models.DateTimeField("Yangilangan", auto_now=True)
+
+    objects = BlogPostQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "Blog post"
+        verbose_name_plural = "Blog postlari"
+        ordering = ['-chop_sanasi', '-id']
+
+    def __str__(self):
+        return self.sarlavha
+
+    def save(self, *args, **kwargs):
+        from django.utils import timezone
+        from django.utils.text import slugify
+
+        from courses.sanitize import html_tozalash
+
+        self.matn = html_tozalash(self.matn)          # XSS himoyasi
+        if self.chop_sanasi is None:
+            self.chop_sanasi = timezone.now()
+        if not self.slug:
+            asos = (slugify(self.sarlavha) or 'post')[:200]
+            slug, n = asos, 2
+            while BlogPost.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug, n = f"{asos}-{n}", n + 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse('core:blog_post', args=[self.slug])
+
+    @property
+    def korinadimi(self):
+        from django.utils import timezone
+        return self.holati == self.Holat.CHOP and self.chop_sanasi and self.chop_sanasi <= timezone.now()
+
+    @property
+    def annotatsiya(self):
+        """Kartochka uchun qisqa matn: `qisqacha` yoki matn boshidan."""
+        from django.utils.html import strip_tags
+        from django.utils.text import Truncator
+        return self.qisqacha or Truncator(strip_tags(self.matn)).words(30)
+
+    @property
+    def oqish_vaqti(self):
+        """Taxminiy o'qish vaqti (daqiqa)."""
+        from django.utils.html import strip_tags
+        return max(1, round(len(strip_tags(self.matn).split()) / 200))
+
+    @property
+    def muallif_nomi(self):
+        u = self.muallif
+        if u is None:
+            return ''
+        return u.get_full_name() or u.username
+
+
+@receiver(post_delete, sender=BlogPost)
+def _blog_rasmini_ochirish(sender, instance, **kwargs):
+    if instance.rasm:
+        instance.rasm.delete(save=False)
+
+
+@receiver(pre_save, sender=BlogPost)
+def _eski_rasmni_ochirish(sender, instance, **kwargs):
+    """Rasm almashtirilsa yoki tozalansa — eski fayl diskdan o'chiriladi."""
+    if not instance.pk:
+        return
+    eski = BlogPost.objects.filter(pk=instance.pk).values_list('rasm', flat=True).first()
+    if eski and eski != (instance.rasm.name if instance.rasm else ''):
+        instance.rasm.storage.delete(eski)
