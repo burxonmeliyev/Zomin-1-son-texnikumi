@@ -471,6 +471,7 @@ msgid "Bosh sahifa"
 msgstr "Home"
 
 #: templates/404.html
+#: templates/xato.html
 msgid "Bosh sahifaga qaytish"
 msgstr "Back to home"
 
@@ -536,6 +537,14 @@ msgstr "This post will be published on %(sana)s. For now, only managers can see 
 #: templates/core/blog_post.html
 msgid "Bu post qoralama — saytda ko'rinmaydi. Uni faqat boshqaruvchilar ko'ra oladi."
 msgstr "This post is a draft — it is not visible on the site. Only managers can see it."
+
+#: core/views.py
+msgid "Bu sahifani ko'rish uchun sizda ruxsat yo'q. Kerakli hisob bilan tizimga kiring."
+msgstr ""
+
+#: accounts/views.py
+msgid "Bu tarmoqdan juda ko'p hisob ochildi. Birozdan keyin qayta urinib ko'ring."
+msgstr ""
 
 #: talaba/views.py
 msgid "Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi."
@@ -864,6 +873,11 @@ msgstr "Current password"
 #: templates/courses/dastur.html
 msgid "Joylashuv"
 msgstr "Breadcrumb"
+
+#: accounts/forms.py
+#, python-format
+msgid "Juda ko'p muvaffaqiyatsiz urinish. %(daq)s daqiqadan keyin qayta urinib ko'ring."
+msgstr ""
 
 #: templates/accounts/_kabinet_layout.html
 msgid "Kabinet menyusi"
@@ -1314,6 +1328,10 @@ msgstr "Review questions, tests and practical assignments, assessment criteria."
 #: templates/talaba/test_natija.html
 msgid "Noto'g'ri"
 msgstr "Incorrect"
+
+#: core/views.py
+msgid "Noto'g'ri so'rov"
+msgstr ""
 
 #: templates/courses/mavzu_bolim.html
 msgid "Noto'g'ri. Yana urinib ko'ring."
@@ -1775,9 +1793,17 @@ msgstr "Contact the administrator to change your role."
 msgid "Ruxsat etilgan: %(t)s. Eng ko'pi %(mb)s MB."
 msgstr "Allowed: %(t)s. Maximum %(mb)s MB."
 
+#: core/views.py
+msgid "Ruxsat yo'q"
+msgstr ""
+
 #: templates/base.html
 msgid "Sahifa boshiga qaytish"
 msgstr "Back to top"
+
+#: core/views.py
+msgid "Sahifa muddati tugadi"
+msgstr ""
 
 #: templates/404.html
 msgid "Sahifa topilmadi"
@@ -1835,6 +1861,10 @@ msgstr "Recent results"
 #: templates/talaba/testlar.html
 msgid "So'nggi urinishlar"
 msgstr "Recent attempts"
+
+#: core/views.py
+msgid "So'rov noto'g'ri yoki buzilgan. Sahifani yangilab, qayta urinib ko'ring."
+msgstr ""
 
 #: templates/core/home.html
 msgid "Soat"
@@ -2042,10 +2072,6 @@ msgstr "Correct answer!"
 msgid "To'liqlik"
 msgstr "Completeness"
 
-#: templates/core/home.html
-msgid "To'xtatish"
-msgstr "Pause"
-
 #: templates/talaba/mavzular.html
 msgid "Topildi:"
 msgstr "Found:"
@@ -2144,6 +2170,10 @@ msgstr "View on map"
 #: courses/models.py
 msgid "Xavfsizlik"
 msgstr "Safety"
+
+#: core/views.py
+msgid "Xavfsizlik maqsadida forma rad etildi. Sahifani yangilang va qayta yuboring."
+msgstr ""
 
 #: accounts/views.py
 #, python-format

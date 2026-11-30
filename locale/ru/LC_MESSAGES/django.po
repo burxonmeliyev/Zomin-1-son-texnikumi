@@ -471,6 +471,7 @@ msgid "Bosh sahifa"
 msgstr "Главная"
 
 #: templates/404.html
+#: templates/xato.html
 msgid "Bosh sahifaga qaytish"
 msgstr "На главную"
 
@@ -536,6 +537,14 @@ msgstr "Эта публикация выйдет %(sana)s. Пока её вид�
 #: templates/core/blog_post.html
 msgid "Bu post qoralama — saytda ko'rinmaydi. Uni faqat boshqaruvchilar ko'ra oladi."
 msgstr "Это черновик — он не виден на сайте. Его видят только редакторы."
+
+#: core/views.py
+msgid "Bu sahifani ko'rish uchun sizda ruxsat yo'q. Kerakli hisob bilan tizimga kiring."
+msgstr ""
+
+#: accounts/views.py
+msgid "Bu tarmoqdan juda ko'p hisob ochildi. Birozdan keyin qayta urinib ko'ring."
+msgstr ""
 
 #: talaba/views.py
 msgid "Bu topshiriq baholangan — javobni o'zgartirib bo'lmaydi."
@@ -864,6 +873,11 @@ msgstr "Текущий пароль"
 #: templates/courses/dastur.html
 msgid "Joylashuv"
 msgstr "Навигационная цепочка"
+
+#: accounts/forms.py
+#, python-format
+msgid "Juda ko'p muvaffaqiyatsiz urinish. %(daq)s daqiqadan keyin qayta urinib ko'ring."
+msgstr ""
 
 #: templates/accounts/_kabinet_layout.html
 msgid "Kabinet menyusi"
@@ -1314,6 +1328,10 @@ msgstr "Контрольные вопросы, тесты и практичес�
 #: templates/talaba/test_natija.html
 msgid "Noto'g'ri"
 msgstr "Неверно"
+
+#: core/views.py
+msgid "Noto'g'ri so'rov"
+msgstr ""
 
 #: templates/courses/mavzu_bolim.html
 msgid "Noto'g'ri. Yana urinib ko'ring."
@@ -1775,9 +1793,17 @@ msgstr "Чтобы сменить роль, обратитесь к админи
 msgid "Ruxsat etilgan: %(t)s. Eng ko'pi %(mb)s MB."
 msgstr "Разрешено: %(t)s. Не более %(mb)s МБ."
 
+#: core/views.py
+msgid "Ruxsat yo'q"
+msgstr ""
+
 #: templates/base.html
 msgid "Sahifa boshiga qaytish"
 msgstr "Наверх страницы"
+
+#: core/views.py
+msgid "Sahifa muddati tugadi"
+msgstr ""
 
 #: templates/404.html
 msgid "Sahifa topilmadi"
@@ -1835,6 +1861,10 @@ msgstr "Последние результаты"
 #: templates/talaba/testlar.html
 msgid "So'nggi urinishlar"
 msgstr "Последние попытки"
+
+#: core/views.py
+msgid "So'rov noto'g'ri yoki buzilgan. Sahifani yangilab, qayta urinib ko'ring."
+msgstr ""
 
 #: templates/core/home.html
 msgid "Soat"
@@ -2042,10 +2072,6 @@ msgstr "Правильный ответ!"
 msgid "To'liqlik"
 msgstr "Полнота"
 
-#: templates/core/home.html
-msgid "To'xtatish"
-msgstr "Пауза"
-
 #: templates/talaba/mavzular.html
 msgid "Topildi:"
 msgstr "Найдено:"
@@ -2144,6 +2170,10 @@ msgstr "Показать на карте"
 #: courses/models.py
 msgid "Xavfsizlik"
 msgstr "Безопасность"
+
+#: core/views.py
+msgid "Xavfsizlik maqsadida forma rad etildi. Sahifani yangilang va qayta yuboring."
+msgstr ""
 
 #: accounts/views.py
 #, python-format
