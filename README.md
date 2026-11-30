@@ -137,7 +137,7 @@ python manage.py migrate
 
 ## 5. Admin panel
 
-Manzil: **http://127.0.0.1:8000/admin/** — `createsuperuser` da kiritilgan login va parol bilan kiring.
+Manzil: **http://127.0.0.1:8000/superadmin/** — `createsuperuser` da kiritilgan login va parol bilan kiring.
 
 **Asosiy sozlamalar → Sayt ma'lumotlari** — bosganda to'g'ridan-to'g'ri tahrirlash
 sahifasi ochiladi (bu yozuv yagona: qo'shish va o'chirish taqiqlangan).
@@ -260,41 +260,28 @@ Mavzu bayoni saqlanganda server tomonida tozalanadi (`courses/sanitize.py`): skr
 
 ---
 
-## 5a-5. Super admin panel (`/superadmin/`) — asosiy boshqaruv
+## 5a-5. Super admin panel (`/superadmin/`) — saytni to'liq boshqarish
 
-Django admin o'rniga ishlatiladigan qulay panel. Faqat super admin (`createsuperuser` bilan
-yaratilgan yoki panelda "Super admin" belgilangan) kiradi; kirgach avtomatik shu yerga o'tadi.
+**Django admin olib tashlangan** — `/admin/` (va `/admin/...`) manzillari shu panelga yo'naltiriladi.
+Faqat super admin kiradi (`createsuperuser` bilan yaratilgan yoki panelda "Super admin" belgilangan);
+kirgach avtomatik shu yerga o'tadi. Panel saytdan alohida: chap menyu (yig'iladi), yuqorida global
+qidiruv (`/` tugmasi), yorug'/qorong'i rejim, telefonga moslashgan.
 
 | Bo'lim | Imkoniyatlar |
 |---|---|
-| **Boshqaruv paneli** | Foydalanuvchilar statistikasi, tizim holati, o'quv dasturi ko'rsatkichlari, yangi va oxirgi kirgan foydalanuvchilar |
-| **Foydalanuvchilar** | Rol tablari, qidiruv, holat va guruh filtri; har qatorda tezkor tugmalar (tasdiqlash, bloklash/faollashtirish, parol, tahrir, o'chirish); belgilab **ommaviy amal** |
-| **Foydalanuvchi qo'shish / tahrirlash** | Rol, F.I.Sh, guruh/kurs yoki lavozim, login, parol, faol/bloklangan, super admin huquqi |
-| **Parolni tiklash** | Tasodifiy kuchli parol (bir marta ko'rsatiladi, "Nusxa olish") yoki qo'lda |
-| **Sayt sozlamalari** | Muassasa, logotip, muallif rasmi, resurs, mutaxassislik, tanlov; **Tizim**: o'qituvchilarni avtomatik tasdiqlash, ro'yxatdan o'tishni ochish/yopish |
-| **Zaxira nusxa** | Bazani bitta fayl qilib yuklab olish va tiklash yo'riqnomasi |
-| **O'quv dasturi** | O'qituvchi paneliga havolalar (natija, indikator, mavzu, material, import) |
+| **Boshqaruv paneli** | Ko'rsatkichlar, dastur tayyorligi (halqalar, soatlar mosligi), tezkor amallar, 14 kunlik ro'yxatdan o'tish grafigi, tizim holati, yangi/oxirgi kirganlar, so'nggi amallar |
+| **Foydalanuvchilar** | Rol tablari, qidiruv, filtr, tezkor tugmalar, **ommaviy amal**, qo'shish/tahrir, parolni tiklash, **CSV (Excel) eksport** |
+| **Modul pasporti** | Pasport, soatlar, mazmun va usullar, tuzuvchilar |
+| **O'quv kontenti** | O'qitish natijalari, baholash indikatorlari (2–5 kriteriyalar bilan), mavzular (boy matn muharriri), materiallar (fayl yuklash), glossariy, mashq va testlar, imtihon talablari, adabiyotlar — har birida **qidiruv, filtr, qo'shish, tahrir, o'chirish (birga o'chadiganlar ko'rsatiladi), ommaviy o'chirish** |
+| **Amallar jurnali** | Panelda kim, qachon, nimani qo'shgani / o'zgartirgani / o'chirgani |
+| **Qidiruv** | Foydalanuvchilar va butun kontent bo'yicha bitta joydan |
+| **Sayt sozlamalari** | Muassasa, logotip, muallif, resurs, mutaxassislik, tanlov; tizim kalitlari |
+| **Zaxira nusxa** | Bazani bitta fayl qilib yuklab olish |
 
+Yangi kontent bo'limi qo'shish: `superadmin/kontent.py` dagi `BOLIMLAR` ro'yxatiga bitta `Bolim(...)`.
 Himoya: o'z hisobingizni bloklash/o'chirish va oxirgi super adminni olib tashlash mumkin emas.
-Ro'yxatdan o'tish yopilsa, saytdagi "Ro'yxatdan o'tish" havolalari yashiriladi.
 
 ---
-
-## 5a-4. Admin panel (`/admin/`, texnik — faqat administrator)
-
-Sayt uslubidagi moslashtirilgan admin (`config/admin.py` → `RTRAdminSite`, `templates/admin/`,
-`static/css/admin.css`):
-
-- **Bosh sahifa:** talabalar, o'qituvchilar, mavzular, natijalar, materiallar soni va dastur tayyorligi;
-  tasdiq kutayotgan o'qituvchilar va soatlar nomuvofiqligi haqida ogohlantirish;
-  **tezkor amallar** (O'qituvchi paneli, Excel import, Sayt ma'lumotlari, Modul pasporti,
-  foydalanuvchi qo'shish); **yangi ro'yxatdan o'tganlar** jadvali.
-- **Bo'limlar tartibi:** Asosiy sozlamalar → Fan dasturi → Foydalanuvchilar → Huquqlar;
-  har bir modelda tezkor «+» (qo'shish) tugmasi.
-- Yuqorida «O'qituvchi paneli» va «Talaba ko'rinishi» havolalari; yorug'/qorong'i rejim.
-
----
-
 ## 5a-3. O'qituvchi paneli (`/oqituvchi/`)
 
 Tasdiqlangan o'qituvchi (va administrator) dasturni **admin panelga kirmasdan**, sayt ichida boshqaradi.
@@ -338,7 +325,7 @@ kriteriyalar o'chadi, mavzular esa saqlanib indikatorsiz qoladi).
 - Noto'g'ri rol tanlansa (masalan talaba "O'qituvchi" bilan kirmoqchi bo'lsa) kirish rad etiladi.
 - `createsuperuser` bilan yaratilgan admin "O'qituvchi" rolida kiradi.
 - Parolni unutgan foydalanuvchi uchun (internetsiz rejimda pochta yo'q): administrator
-  `/admin/auth/user/` da parolni yangilaydi yoki `python manage.py changepassword <login>`.
+  **Super admin → Foydalanuvchilar → Parolni tiklash** orqali yangilaydi yoki `python manage.py changepassword <login>`.
 
 ---
 
@@ -525,12 +512,13 @@ Ranglar `static/css/style.css` dagi `:root` ichida CSS o'zgaruvchilari sifatida:
 - [ ] Footer'da tanlov nomi va joriy yil (©)
 - [ ] http://127.0.0.1:8000/404/ — 404 sahifasi shu dizaynda
 
-### http://127.0.0.1:8000/admin/
+### http://127.0.0.1:8000/superadmin/
 
-- [ ] Sarlavha: "RTR boshqaruv paneli", menyu o'zbek tilida
-- [ ] "Sayt ma'lumotlari" → to'g'ridan-to'g'ri tahrirlash sahifasi, 4 ta bo'lim
-- [ ] "Qo'shish" va "O'chirish" tugmalari yo'q
-- [ ] Logotip yuklansa — header, footer, favicon va muassasa bo'limida ko'rinadi
+- [ ] http://127.0.0.1:8000/admin/ ochilganda super admin paneliga o'tadi
+- [ ] Chap menyuda barcha bo'limlar va sonlar; menyu yig'iladi, telefonda chetdan chiqadi
+- [ ] Har bir kontent bo'limida qidiruv, filtr, qo'shish, tahrir va o'chirish ishlaydi
+- [ ] "Sayt sozlamalari" da logotip yuklansa — header, footer, favicon va muassasa bo'limida ko'rinadi
+- [ ] "Amallar jurnali" da qilingan o'zgarishlar ko'rinadi
 
 ### Oflayn tekshiruv
 
