@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static panel_tags %}
 
 {% block title %}{% block sahifa_nomi %}O'qituvchi paneli{% endblock %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
@@ -7,7 +7,7 @@
 
 {% block content %}
 {% with j=request.resolver_match.url_name %}
-<section class="panel-top">
+<section data-pane-head class="panel-top">
   <div class="container">
     <div class="panel-top-row">
       <div class="min-w-0">
@@ -28,12 +28,14 @@
 <section class="section panel-section">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-3">
+      <div class="col-md-4 col-lg-3 side-col">
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
           <div class="panel-side-title">Dastur</div>
           <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' %}active{% endif %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
+          {% dastur_daraxti %}
           <a href="{% url 'panel:pasport' %}" class="{% if j == 'pasport' %}active{% endif %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Modul pasporti</a>
           <a href="{% url 'panel:mavzular' %}" class="{% if j == 'mavzular' or j == 'mavzu' %}active{% endif %}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzular</a>
+          <a href="{% url 'panel:resurslar' %}" class="{% if j == 'resurslar' or j == 'resurs_bolim' %}active{% endif %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi</a>
           <div class="panel-side-title">Qo'shish</div>
           <a href="{% url 'panel:natija_yangi' %}" class="{% if j == 'natija_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> O'qitish natijasi</a>
           <a href="{% url 'panel:indikator_yangi' %}" class="{% if j == 'indikator_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Baholash indikatori</a>
@@ -46,7 +48,7 @@
           <a href="{% url 'courses:dastur' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Talaba ko'rinishi</a>
         </nav>
       </div>
-      <div class="col-lg-9">
+      <div class="col-md-8 col-lg-9 pane-col" data-pane>
         {% block panel %}{% endblock %}
       </div>
     </div>
@@ -56,6 +58,7 @@
 {% endblock %}
 
 {% block extra_js %}
-  <script src="{% static 'js/auth.js' %}"></script>
-  {% block panel_js %}{% endblock %}
+  <script src="{% static 'js/auth.js' %}" data-pane-rerun></script>
+  <div data-pane-js hidden>{% block panel_js %}{% endblock %}</div>
+  <script src="{% static 'js/panel-nav.js' %}"></script>
 {% endblock %}

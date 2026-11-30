@@ -5,6 +5,7 @@
 {% block sarlavha %}{% if obj %}{{ obj.tartib }}-mavzu: {{ obj.nomi }}{% else %}Yangi mavzu{% endif %}{% endblock %}
 {% block crumbs %}<li><a href="{% url 'panel:mavzular' %}">Mavzular</a></li><li aria-current="page">{% if obj %}{{ obj.tartib }}-mavzu{% else %}Yangi{% endif %}</li>{% endblock %}
 {% block tepa_tugmalar %}
+  {% if obj %}<a class="btn-rtr btn-rtr--gold" href="{% url 'panel:resurs_bolim' obj.pk 'talim-texnologiyalari' %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> 7 bo'lim resurslari</a>{% endif %}
   {% if obj %}<a class="btn-rtr btn-rtr--ghost" href="{{ obj.get_absolute_url }}" target="_blank" rel="noopener"><i class="bi bi-eye" aria-hidden="true"></i> Saytda ko'rish</a>{% endif %}
 {% endblock %}
 
@@ -132,6 +133,7 @@
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=atama_form.atama %}</div>
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=atama_form.inglizcha %}</div>
           <div class="col-12">{% include 'accounts/_field.html' with field=atama_form.tarifi %}</div>
+          <div class="col-12">{% include 'accounts/_field.html' with field=atama_form.havola %}</div>
         </div>
         <button type="submit" class="btn-rtr"><i class="bi bi-plus-lg" aria-hidden="true"></i> Atamani qo'shish</button>
       </form>

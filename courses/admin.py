@@ -8,7 +8,7 @@ from django.utils.html import format_html, format_html_join
 from django.utils.text import Truncator
 
 from .models import (
-    Adabiyot, Atama, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
+    Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
     Material, Mavzu, Modul, OqitishNatijasi,
 )
 from .statistika import tayyorlik_hisoboti
@@ -253,8 +253,16 @@ class MaterialInline(admin.TabularInline):
 class AtamaInline(admin.TabularInline):
     model = Atama
     extra = 1
-    fields = ('atama', 'inglizcha', 'tarifi')
+    fields = ('atama', 'inglizcha', 'tarifi', 'havola')
     formfield_overrides = {models.TextField: {'widget': forms.Textarea(attrs={'rows': 2, 'cols': 40})}}
+
+
+class MashqInline(admin.StackedInline):
+    model = AmaliyMashq
+    extra = 0
+    fields = (('turi', 'sarlavha', 'ball', 'tartib'), 'topshiriq', ('variantlar', 'togri_javob'),
+              ('bajarish_tartibi', 'kutilgan_natija'), ('fayl', 'havola'))
+    formfield_overrides = {models.TextField: {'widget': forms.Textarea(attrs={'rows': 3, 'cols': 40})}}
 
 
 class MavzuAdminForm(forms.ModelForm):
@@ -272,7 +280,7 @@ class MavzuAdminForm(forms.ModelForm):
 @admin.register(Mavzu)
 class MavzuAdmin(admin.ModelAdmin):
     form = MavzuAdminForm
-    inlines = [MaterialInline, AtamaInline]
+    inlines = [MaterialInline, AtamaInline, MashqInline]
     save_on_top = True
     list_per_page = 100
     autocomplete_fields = ('indikator',)

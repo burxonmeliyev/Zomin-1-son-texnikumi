@@ -165,13 +165,14 @@ class MavzuForm(_Asos, forms.ModelForm):
 class AtamaForm(_Asos, forms.ModelForm):
     class Meta:
         model = Atama
-        fields = ['atama', 'inglizcha', 'tarifi']
+        fields = ['atama', 'inglizcha', 'tarifi', 'havola']
         widgets = {'tarifi': matn_maydon(2)}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['atama'].widget.attrs['placeholder'] = "Masalan: Protsessor"
         self.fields['inglizcha'].widget.attrs['placeholder'] = "Processor / Процессор"
+        self.fields['havola'].widget.attrs['placeholder'] = "https://uz.wikipedia.org/wiki/..."
         self._tayyorla()
 
 
@@ -179,7 +180,7 @@ class MashqForm(_Asos, forms.ModelForm):
     class Meta:
         model = AmaliyMashq
         fields = ['turi', 'sarlavha', 'topshiriq', 'variantlar', 'togri_javob',
-                  'bajarish_tartibi', 'kutilgan_natija', 'ball', 'fayl', 'tartib']
+                  'bajarish_tartibi', 'kutilgan_natija', 'ball', 'fayl', 'havola', 'tartib']
         widgets = {
             'topshiriq': matn_maydon(3, "Topshiriq yoki savol matni"),
             'variantlar': matn_maydon(4, "A) ...\nB) ...\nC) ...\nD) ..."),
@@ -192,10 +193,46 @@ class MashqForm(_Asos, forms.ModelForm):
         if mavzu is not None and not self.instance.pk:
             self.fields['tartib'].initial = mavzu.mashqlar.count() + 1
         self.fields['sarlavha'].widget.attrs['placeholder'] = "Masalan: 1-amaliy mashq. Kompyuterni yig'ish"
+        self.fields['havola'].widget.attrs['placeholder'] = "https://..."
         self._tayyorla()
 
     def clean_fayl(self):
         return MaterialForm.clean_fayl(self)
+
+
+class HavolalarForm(_Asos, forms.Form):
+    """Bir nechta URL havolani birdaniga material sifatida qo'shish."""
+    havolalar = forms.CharField(label="URL havolalar", required=False, widget=matn_maydon(3))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._tayyorla()
+
+    def clean_havolalar(self):
+        from django.core.exceptions import ValidationError as VE
+        from django.core.validators import URLValidator
+        tekshir = URLValidator(schemes=['http', 'https'])
+        natija, xato = [], []
+        for i, q in enumerate(self.cleaned_data['havolalar'].splitlines(), 1):
+            q = q.strip()
+            if not q:
+                continue
+            sarlavha, _, url = q.rpartition('|') if '|' in q else ('', '', q)
+            url, sarlavha = url.strip(), sarlavha.strip()
+            if url and not url.startswith(('http://', 'https://')):
+                url = 'https://' + url
+            try:
+                tekshir(url)
+            except VE:
+                xato.append(str(i))
+                continue
+            if not sarlavha:
+                from urllib.parse import urlparse
+                sarlavha = urlparse(url).netloc.removeprefix('www.') or url
+            natija.append((sarlavha[:255], url[:500]))
+        if xato:
+            raise forms.ValidationError(f"{', '.join(xato)}-qatordagi havola noto'g'ri.")
+        return natija
 
 
 class OmmaviyAtamaForm(_Asos, forms.Form):

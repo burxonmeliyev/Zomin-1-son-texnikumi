@@ -191,3 +191,133 @@ class OqituvchiJarayoniTest(TestCase):
             self.assertContains(r, "Faqat .xlsx")
         finally:
             shutil.rmtree(papka, ignore_errors=True)
+
+
+@override_settings(MEDIA_ROOT=MEDIA)
+class ResurslarMarkaziTest(TestCase):
+    def setUp(self):
+        foydalanuvchi('oqit', 'oqituvchi')
+        self.client.login(username='oqit', password=PAROL)
+        self.m = Mavzu.objects.create(tartib=1, nomi="Protsessor tuzilishi")
+        self.url = lambda b: reverse('panel:resurs_bolim', args=[self.m.pk, b])
+
+    def test_jadval_va_barcha_bolimlar(self):
+        from courses.bolimlar import BOLIMLAR
+        r = self.client.get(reverse('panel:resurslar'))
+        self.assertEqual(r.status_code, 200)
+        for b in BOLIMLAR:
+            self.assertContains(r, self.url(b['slug']))
+            self.assertEqual(self.client.get(self.url(b['slug'])).status_code, 200, b['slug'])
+        self.assertEqual(self.client.get(self.url('yoq')).status_code, 404)
+
+    def test_kop_fayl_va_tahrir(self):
+        r = self.client.post(self.url('media'), {
+            'amal': 'kop_fayl', 'turi': 'video',
+            'fayllar': [SimpleUploadedFile('dars_1.mp4', b'x' * 50), SimpleUploadedFile('dars_2.mp3', b'x' * 50),
+                        SimpleUploadedFile('virus.exe', b'x')],
+        })
+        self.assertRedirects(r, self.url('media'))
+        self.assertEqual(self.m.materiallar.count(), 2)
+        self.assertTrue(self.m.materiallar.filter(sarlavha='dars 1', turi='video').exists())
+        # Boshqa bo'lim turi qabul qilinmaydi -> birinchi tur
+        self.client.post(self.url('taqdimot'), {'amal': 'kop_fayl', 'turi': 'video',
+                                                'fayllar': [SimpleUploadedFile('slayd.pptx', b'x')]})
+        self.assertEqual(self.m.materiallar.get(sarlavha='slayd').turi, 'taqdimot')
+        # Tahrirlash
+        mat = self.m.materiallar.get(sarlavha='dars 1')
+        self.client.post(self.url('media') + f'?tahrir=material-{mat.pk}', {
+            'amal': 'material', 'tahrir': f'material-{mat.pk}', 'turi': 'video', 'sarlavha': "1-video dars", 'tartib': 1,
+        })
+        mat.refresh_from_db()
+        self.assertEqual(mat.sarlavha, "1-video dars")
+        self.assertTrue(mat.fayl)
+        # O'chirish
+        self.client.post(self.url('media'), {'amal': 'ochirish', 'obyekt': f'material-{mat.pk}'})
+        self.assertFalse(Material.objects.filter(pk=mat.pk).exists())
+
+    def test_glossariy_ommaviy(self):
+        self.client.post(self.url('glossariy'), {
+            'amal': 'atama_ommaviy',
+            'matn': "RAM — tezkor xotira\nWi-Fi — simsiz tarmoq\nBIOS - asosiy tizim\nCPU: protsessor",
+        })
+        self.assertEqual(sorted(self.m.atamalar.values_list('atama', flat=True)), ['BIOS', 'CPU', 'RAM', 'Wi-Fi'])
+        r = self.client.post(self.url('glossariy'), {'amal': 'atama_ommaviy', 'matn': "ajratuvchisiz qator"})
+        self.assertContains(r, "ajratuvchi topilmadi")
+        self.assertContains(self.client.get(f'/mavzu/{self.m.slug}/glossariy/'), 'Wi-Fi')
+
+    def test_amaliy_mashq_va_test(self):
+        self.client.post(self.url('baholash'), {
+            'amal': 'mashq', 'turi': 'amaliy', 'sarlavha': "Kompyuterni yig'ish", 'tartib': 1,
+            'topshiriq': "Tizim blokini yig'ing", 'bajarish_tartibi': "Korpusni oching\nPlatani o'rnating",
+        })
+        r = self.client.post(self.url('baholash'), {
+            'amal': 'mashq', 'turi': 'test', 'sarlavha': "1-savol", 'tartib': 2,
+            'topshiriq': "RAM nima?", 'variantlar': "Tezkor xotira\nProtsessor", 'togri_javob': 5,
+        })
+        self.assertEqual(r.status_code, 200)                       # noto'g'ri variant raqami
+        self.client.post(self.url('baholash'), {
+            'amal': 'mashq', 'turi': 'test', 'sarlavha': "1-savol", 'tartib': 2,
+            'topshiriq': "RAM nima?", 'variantlar': "Tezkor xotira\nProtsessor", 'togri_javob': 1,
+        })
+        self.assertEqual(self.m.mashqlar.count(), 2)
+        r = self.client.get(f'/mavzu/{self.m.slug}/baholash/')
+        self.assertContains(r, "Platani o&#x27;rnating")
+        self.assertContains(r, 'data-togri="1"')
+
+    def test_url_havolalar(self):
+        r = self.client.post(self.url('media'), {
+            'amal': 'kop_fayl', 'turi': 'video',
+            'havolalar': "https://www.youtube.com/watch?v=dQw4w9WgXcQ\nProtsessor videosi | youtu.be/abcdefghijk",
+        })
+        self.assertRedirects(r, self.url('media'))
+        self.assertEqual(self.m.materiallar.count(), 2)
+        v = self.m.materiallar.get(sarlavha='Protsessor videosi')
+        self.assertEqual((v.havola, v.youtube_id), ('https://youtu.be/abcdefghijk', 'abcdefghijk'))
+        self.assertTrue(self.m.materiallar.filter(sarlavha='youtube.com').exists())
+        r = self.client.post(self.url('media'), {'amal': 'kop_fayl', 'turi': 'video', 'havolalar': "bu havola emas"})
+        self.assertContains(r, "noto&#x27;g&#x27;ri")
+        # Fayl va havola birga
+        self.client.post(self.url('media'), {'amal': 'kop_fayl', 'turi': 'video', 'havolalar': "https://example.com/v",
+                                             'fayllar': [SimpleUploadedFile('dars.mp4', b'x')]})
+        self.assertEqual(self.m.materiallar.count(), 4)
+        # Bo'sh yuborilsa — xabar, hech narsa qo'shilmaydi
+        self.client.post(self.url('media'), {'amal': 'kop_fayl', 'turi': 'video', 'havolalar': ''})
+        self.assertEqual(self.m.materiallar.count(), 4)
+        self.assertContains(self.client.get(f'/mavzu/{self.m.slug}/media/'), 'youtube-nocookie.com/embed/abcdefghijk')
+        # Atama va mashq havolasi
+        self.client.post(self.url('glossariy'), {'amal': 'atama', 'atama': 'RAM', 'tarifi': 'Xotira',
+                                                 'havola': 'https://uz.wikipedia.org/wiki/RAM'})
+        self.assertContains(self.client.get(f'/mavzu/{self.m.slug}/glossariy/'), 'https://uz.wikipedia.org/wiki/RAM')
+        self.client.post(self.url('baholash'), {'amal': 'mashq', 'turi': 'amaliy', 'sarlavha': 'Simulyator',
+                                                'topshiriq': 'Bajaring', 'tartib': 1, 'havola': 'https://example.com/sim'})
+        self.assertContains(self.client.get(f'/mavzu/{self.m.slug}/baholash/'), 'https://example.com/sim')
+
+    def test_kop_ochirish_va_almashtirish(self):
+        self.client.post(self.url('media'), {'amal': 'kop_fayl', 'turi': 'video', 'fayllar': [
+            SimpleUploadedFile('a.mp4', b'x'), SimpleUploadedFile('b.mp4', b'x'), SimpleUploadedFile('c.mp4', b'x')]})
+        self.client.post(self.url('taqdimot'), {'amal': 'kop_fayl', 'turi': 'taqdimot',
+                                                'fayllar': [SimpleUploadedFile('s.pptx', b'x')]})
+        self.assertEqual(self.m.materiallar.count(), 4)
+        a, b = self.m.materiallar.filter(turi='video')[:2]
+        yol = Path(a.fayl.path)
+        self.assertTrue(yol.exists())
+        r = self.client.post(self.url('media'), {'amal': 'ochirish_kop', 'tur': 'material', 'rejim': 'tanlangan',
+                                                 'tanlangan': [a.pk, b.pk]})
+        self.assertRedirects(r, self.url('media'))
+        self.assertEqual(self.m.materiallar.filter(turi='video').count(), 1)
+        self.assertFalse(yol.exists())                                  # fayl diskdan ham o'chdi
+        # Boshqa bo'limdagi material shu bo'lim orqali o'chirilmaydi
+        s = self.m.materiallar.get(turi='taqdimot')
+        self.client.post(self.url('media'), {'amal': 'ochirish_kop', 'tur': 'material', 'rejim': 'tanlangan', 'tanlangan': [s.pk]})
+        self.assertTrue(Material.objects.filter(pk=s.pk).exists())
+        # Almashtirish: eski video o'chadi, yangisi qoladi, taqdimotga tegilmaydi
+        self.client.post(self.url('media'), {'amal': 'kop_fayl', 'turi': 'video', 'almashtirish': '1',
+                                             'havolalar': 'https://youtu.be/abcdefghijk'})
+        self.assertEqual(list(self.m.materiallar.filter(turi='video').values_list('havola', flat=True)),
+                         ['https://youtu.be/abcdefghijk'])
+        self.assertTrue(Material.objects.filter(pk=s.pk).exists())
+        # Hammasini o'chirish (glossariy)
+        self.client.post(self.url('glossariy'), {'amal': 'atama_ommaviy', 'matn': "A — 1\nB — 2"})
+        self.client.post(self.url('glossariy'), {'amal': 'ochirish_kop', 'tur': 'atama', 'rejim': 'hammasi'})
+        self.assertEqual(self.m.atamalar.count(), 0)
+        self.assertContains(self.client.get(self.url('media')), 'Tanlanganlarni o')

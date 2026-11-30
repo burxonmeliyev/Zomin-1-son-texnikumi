@@ -1,0 +1,335 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ bolim.nomi }} · {{ mavzu.tartib }}-mavzu{% endblock %}
+{% block sarlavha %}{{ bolim.nomi }}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:resurslar' %}">Resurslar markazi</a></li><li aria-current="page">{{ mavzu.tartib }}-mavzu</li>{% endblock %}
+{% block tepa_tugmalar %}
+  <a class="btn-rtr btn-rtr--ghost" href="{% url 'courses:mavzu_bolim' mavzu.slug bolim.slug %}" target="_blank" rel="noopener"><i class="bi bi-eye" aria-hidden="true"></i> Talaba ko'rinishi</a>
+{% endblock %}
+
+{% block panel %}
+  {# ---------- Mavzu tanlash ---------- #}
+  <div class="rtr-card panel mb-3">
+    <div class="res-mavzu-row">
+      <div class="min-w-0 flex-grow-1">
+        <label class="form-label small mb-1" for="mavzu-tanlash">Mavzu</label>
+        <select id="mavzu-tanlash" class="form-select" data-mavzu-tanlash>
+          {% for m in barcha_mavzular %}
+            <option value="{% url 'panel:resurs_bolim' m.pk bolim.slug %}" {% if m.pk == mavzu.pk %}selected{% endif %}>{{ m.tartib }}. {{ m.nomi|truncatechars:90 }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="d-flex gap-2 align-self-end">
+        {% if oldingi_mavzu %}<a class="icon-btn" href="{% url 'panel:resurs_bolim' oldingi_mavzu.pk bolim.slug %}" title="Oldingi mavzu" aria-label="Oldingi mavzu"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>{% endif %}
+        {% if keyingi_mavzu %}<a class="icon-btn" href="{% url 'panel:resurs_bolim' keyingi_mavzu.pk bolim.slug %}" title="Keyingi mavzu" aria-label="Keyingi mavzu"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {# ---------- 7 bo'lim yorliqlari ---------- #}
+  <nav class="res-tabs mb-4" aria-label="Bo'limlar">
+    {% for x in bolimlar %}
+      <a href="{% url 'panel:resurs_bolim' mavzu.pk x.slug %}" class="res-tab{% if x.slug == bolim.slug %} active{% endif %}"{% if x.slug == bolim.slug %} aria-current="page"{% endif %}>
+        <i class="bi {{ x.ikonka }}" aria-hidden="true"></i>
+        <span class="res-tab-nom">{{ x.raqam }}. {{ x.nomi }}</span>
+        <span class="res-tab-n{% if x.n %} is-bor{% endif %}">{{ x.n }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <p class="text-muted-rtr mb-3"><i class="bi {{ bolim.ikonka }} text-gold" aria-hidden="true"></i> {{ bolim.izoh }}</p>
+
+  {# ---------- Bo'limga xos eslatmalar ---------- #}
+  {% if bolim.slug == 'talim-texnologiyalari' %}
+    <div class="flash flash--info mb-4"><i class="bi bi-lightbulb" aria-hidden="true"></i><span>Mashg'ulot maqsadi <a href="{% url 'panel:mavzu' mavzu.pk %}">mavzu formasida</a>, o'qitish shakl va usullari <a href="{% url 'panel:pasport' %}">modul pasportida</a> kiritiladi. Bu yerda texnologik xarita va o'qitish modeli fayllarini yuklang.</span></div>
+  {% elif bolim.slug == 'mavzular-toplami' %}
+    <div class="flash flash--info mb-4"><i class="bi bi-pencil-square" aria-hidden="true"></i><span>Maqsad, reja va mavzu bayoni matnini <a href="{% url 'panel:mavzu' mavzu.pk %}"><b>mavzu formasida</b></a> yozasiz. Bu yerda qo'shimcha o'quv materiallarini (ma'ruza matni PDF/DOCX va h.k.) yuklang.</span></div>
+  {% elif bolim.slug == 'baholash' %}
+    <div class="flash flash--info mb-4"><i class="bi bi-question-circle" aria-hidden="true"></i><span>Nazorat savollari <a href="{% url 'panel:mavzu' mavzu.pk %}">mavzu formasida</a> ({{ mavzu.savollar_royxati|length }} ta), baholash kriteriyalari indikatorda kiritiladi. Bu yerda amaliy mashq, mustaqil topshiriq va test savollarini qo'shing.</span></div>
+  {% endif %}
+
+  {# ===================== MATERIALLAR (fayllar) ===================== #}
+  {% if material_form %}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">Yuklangan fayllar</h2><span class="text-muted-rtr small">{{ materiallar|length }} ta</span></div>
+      {% if materiallar %}
+        {% include 'panel/_kop_ochirish.html' with tur='material' soni=materiallar|length nomi='fayl' %}
+        <ul class="material-list">
+          {% for m in materiallar %}
+            <li class="material-admin-row{% if tahrir_tur == 'material' and tahrir_obj.pk == m.pk %} is-tahrir{% endif %}">
+              <input type="checkbox" class="kop-belgi" name="tanlangan" value="{{ m.pk }}" form="kop-material" data-kop-belgi aria-label="Belgilash">
+              <a href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}" target="_blank" rel="noopener" class="material-row flex-grow-1">
+                <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
+                <span class="min-w-0"><b>{{ m.sarlavha }}</b><small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small></span>
+              </a>
+              <a class="icon-btn icon-btn--sm" href="?tahrir=material-{{ m.pk }}#forma" title="Tahrirlash" aria-label="«{{ m.sarlavha }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+              <form method="post" onsubmit="return window.confirm('«{{ m.sarlavha|escapejs }}» o\'chirilsinmi?');">
+                {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="material-{{ m.pk }}">
+                <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ m.sarlavha }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted-rtr mb-0">Hali fayl yuklanmagan.</p>
+      {% endif %}
+    </div>
+
+    {% if tahrir_tur != 'material' %}
+      {# --- Tezkor: bir nechta faylni birdaniga --- #}
+      <form method="post" enctype="multipart/form-data" class="rtr-card panel mb-4 auth-form" novalidate>
+        {% csrf_token %}<input type="hidden" name="amal" value="kop_fayl">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="bi bi-cloud-arrow-up text-gold" aria-hidden="true"></i> Tezkor yuklash</h2>
+          <div class="d-flex align-items-center gap-2">
+            <label class="form-label small mb-0" for="kop-turi">Turi</label>
+            <select class="form-select form-select-sm" id="kop-turi" name="turi">
+              {% for v, l in material_form.fields.turi.choices %}<option value="{{ v }}">{{ l }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="zone-title"><i class="bi bi-file-earmark-arrow-up" aria-hidden="true"></i> Fayl yuklash</div>
+            <label class="drop-zone" data-drop-zone>
+              <input type="file" name="fayllar" multiple data-drop-input>
+              <i class="bi bi-upload" aria-hidden="true"></i>
+              <span data-drop-matn>Fayllarni shu yerga tashlang yoki <u>tanlang</u></span>
+            </label>
+            <p class="form-text mb-0">Ruxsat: {{ ruxsat }}. Har bir fayl {{ max_mb }} MB gacha.</p>
+          </div>
+          <div class="col-md-6">
+            <div class="zone-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> URL havola</div>
+            <label class="drop-zone drop-zone--url{% if havola_form.errors %} is-xato{% endif %}" data-url-zone>
+              <textarea name="havolalar" rows="3" placeholder="https://www.youtube.com/watch?v=...&#10;Sarlavha | https://..." aria-label="URL havolalar" data-url-input>{{ havola_form.data.havolalar|default:'' }}</textarea>
+            </label>
+            {% for e in havola_form.havolalar.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% empty %}<p class="form-text mb-0">Har qatorda bitta havola (YouTube, Google Drive, sayt). Sarlavha: «Sarlavha | URL».</p>{% endfor %}
+          </div>
+        </div>
+        <p class="form-text mt-2 mb-3">Fayl, havola yoki ikkalasini birga yuklashingiz mumkin. Sarlavha fayl nomidan yoki sayt nomidan olinadi.</p>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <button type="submit" class="btn-rtr"><i class="bi bi-upload" aria-hidden="true"></i> Yuklash</button>
+          {% if materiallar %}
+            <label class="almashtir-belgi">
+              <input type="checkbox" name="almashtirish" value="1" data-almashtir>
+              <span><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Eski {{ materiallar|length }} ta resursni o'chirib, yangisi bilan almashtirish</span>
+            </label>
+          {% endif %}
+        </div>
+      </form>
+    {% endif %}
+
+    {# --- Bitta material (sarlavha, izoh, havola bilan) --- #}
+    <form method="post" enctype="multipart/form-data" class="rtr-card panel mb-4 auth-form upload-box" id="forma" novalidate>
+      {% csrf_token %}<input type="hidden" name="amal" value="material">
+      {% if tahrir_tur == 'material' %}<input type="hidden" name="tahrir" value="material-{{ tahrir_obj.pk }}">{% endif %}
+      <div class="panel-head">
+        <h2 class="panel-title">{% if tahrir_tur == 'material' %}<i class="bi bi-pencil text-gold" aria-hidden="true"></i> «{{ tahrir_obj.sarlavha }}» ni tahrirlash{% else %}<i class="bi bi-file-earmark-plus text-gold" aria-hidden="true"></i> Bitta material qo'shish (izoh yoki havola bilan){% endif %}</h2>
+      </div>
+      {% if material_form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ material_form.non_field_errors|join:" " }}</span></div>{% endif %}
+      <div class="row g-3">
+        <div class="col-sm-5">{% include 'accounts/_field.html' with field=material_form.turi %}</div>
+        <div class="col-sm-7">{% include 'accounts/_field.html' with field=material_form.sarlavha %}</div>
+        <div class="col-sm-7">{% include 'accounts/_field.html' with field=material_form.fayl %}</div>
+        <div class="col-sm-5">{% include 'accounts/_field.html' with field=material_form.havola %}</div>
+        <div class="col-sm-9">{% include 'accounts/_field.html' with field=material_form.izoh %}</div>
+        <div class="col-sm-3">{% include 'accounts/_field.html' with field=material_form.tartib %}</div>
+      </div>
+      <p class="form-text">Fayl yuklang <b>yoki</b> havola kiriting (masalan YouTube video).</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+        {% if tahrir_tur == 'material' %}<a class="btn-rtr-outline" href="{% url 'panel:resurs_bolim' mavzu.pk bolim.slug %}">Bekor qilish</a>{% endif %}
+      </div>
+    </form>
+  {% endif %}
+
+  {# ===================== GLOSSARIY ===================== #}
+  {% if bolim.slug == 'glossariy' %}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">Atamalar</h2><span class="text-muted-rtr small">{{ atamalar|length }} ta</span></div>
+      {% if atamalar %}
+        {% include 'panel/_kop_ochirish.html' with tur='atama' soni=atamalar|length nomi='atama' %}
+        <ul class="material-list">
+          {% for a in atamalar %}
+            <li class="material-admin-row{% if tahrir_tur == 'atama' and tahrir_obj.pk == a.pk %} is-tahrir{% endif %}">
+              <input type="checkbox" class="kop-belgi" name="tanlangan" value="{{ a.pk }}" form="kop-atama" data-kop-belgi aria-label="Belgilash">
+              <div class="material-row flex-grow-1">
+                <span class="material-ext"><i class="bi bi-book-half" aria-hidden="true"></i></span>
+                <span class="min-w-0"><b>{{ a.atama }}{% if a.inglizcha %} <span class="text-muted-rtr fw-normal">({{ a.inglizcha }})</span>{% endif %}{% if a.havola %} <i class="bi bi-link-45deg text-gold" title="Havola bor" aria-label="Havola bor"></i>{% endif %}</b><small>{{ a.tarifi|truncatechars:160 }}</small></span>
+              </div>
+              <a class="icon-btn icon-btn--sm" href="?tahrir=atama-{{ a.pk }}#atama-forma" title="Tahrirlash" aria-label="«{{ a.atama }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+              <form method="post" onsubmit="return window.confirm('Atama o\'chirilsinmi?');">
+                {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="atama-{{ a.pk }}">
+                <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ a.atama }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted-rtr mb-0">Hali atama qo'shilmagan.</p>
+      {% endif %}
+    </div>
+
+    <div class="row g-4">
+      <div class="col-xl-6">
+        <form method="post" class="rtr-card panel h-100 auth-form upload-box" id="atama-forma" novalidate>
+          {% csrf_token %}<input type="hidden" name="amal" value="atama">
+          {% if tahrir_tur == 'atama' %}<input type="hidden" name="tahrir" value="atama-{{ tahrir_obj.pk }}">{% endif %}
+          <h2 class="panel-title mb-3">{% if tahrir_tur == 'atama' %}Atamani tahrirlash{% else %}Bitta atama{% endif %}</h2>
+          {% include 'accounts/_field.html' with field=atama_form.atama %}
+          {% include 'accounts/_field.html' with field=atama_form.inglizcha %}
+          {% include 'accounts/_field.html' with field=atama_form.tarifi %}
+          {% include 'accounts/_field.html' with field=atama_form.havola %}
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+            {% if tahrir_tur == 'atama' %}<a class="btn-rtr-outline" href="{% url 'panel:resurs_bolim' mavzu.pk bolim.slug %}">Bekor qilish</a>{% endif %}
+          </div>
+        </form>
+      </div>
+      <div class="col-xl-6">
+        <form method="post" class="rtr-card panel h-100 auth-form upload-box" novalidate>
+          {% csrf_token %}<input type="hidden" name="amal" value="atama_ommaviy">
+          <h2 class="panel-title mb-3">Ro'yxat bilan (tezkor)</h2>
+          {% include 'accounts/_field.html' with field=ommaviy_form.matn %}
+          <button type="submit" class="btn-rtr"><i class="bi bi-list-check" aria-hidden="true"></i> Hammasini qo'shish</button>
+        </form>
+      </div>
+    </div>
+  {% endif %}
+
+  {# ===================== BAHOLASH: amaliy mashqlar ===================== #}
+  {% if bolim.slug == 'baholash' %}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">Amaliy mashqlar, topshiriqlar va testlar</h2><span class="text-muted-rtr small">{{ mashqlar|length }} ta</span></div>
+      {% if mashqlar %}
+        {% include 'panel/_kop_ochirish.html' with tur='mashq' soni=mashqlar|length nomi='mashq' %}
+        <ul class="material-list">
+          {% for x in mashqlar %}
+            <li class="material-admin-row{% if tahrir_tur == 'mashq' and tahrir_obj.pk == x.pk %} is-tahrir{% endif %}">
+              <input type="checkbox" class="kop-belgi" name="tanlangan" value="{{ x.pk }}" form="kop-mashq" data-kop-belgi aria-label="Belgilash">
+              <div class="material-row flex-grow-1">
+                <span class="material-ext">{% if x.turi == 'test' %}<i class="bi bi-ui-radios" aria-hidden="true"></i>{% elif x.turi == 'mustaqil' %}<i class="bi bi-person-workspace" aria-hidden="true"></i>{% else %}<i class="bi bi-tools" aria-hidden="true"></i>{% endif %}</span>
+                <span class="min-w-0"><b>{{ x.sarlavha }}{% if x.havola %} <i class="bi bi-link-45deg text-gold" title="Havola bor" aria-label="Havola bor"></i>{% endif %}</b><small>{{ x.get_turi_display }}{% if x.ball %} · {{ x.ball }} ball{% endif %} · {{ x.topshiriq|truncatechars:90 }}</small></span>
+              </div>
+              <a class="icon-btn icon-btn--sm" href="?tahrir=mashq-{{ x.pk }}#mashq-forma" title="Tahrirlash" aria-label="«{{ x.sarlavha }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+              <form method="post" onsubmit="return window.confirm('O\'chirilsinmi?');">
+                {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="mashq-{{ x.pk }}">
+                <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ x.sarlavha }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted-rtr mb-0">Hali amaliy mashq qo'shilmagan.</p>
+      {% endif %}
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="rtr-card panel mb-4 auth-form upload-box" id="mashq-forma" novalidate data-mashq-forma>
+      {% csrf_token %}<input type="hidden" name="amal" value="mashq">
+      {% if tahrir_tur == 'mashq' %}<input type="hidden" name="tahrir" value="mashq-{{ tahrir_obj.pk }}">{% endif %}
+      <div class="panel-head"><h2 class="panel-title">{% if tahrir_tur == 'mashq' %}<i class="bi bi-pencil text-gold" aria-hidden="true"></i> Tahrirlash{% else %}<i class="bi bi-plus-square text-gold" aria-hidden="true"></i> Amaliy mashq / topshiriq / test qo'shish{% endif %}</h2></div>
+      {% if mashq_form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ mashq_form.non_field_errors|join:" " }}</span></div>{% endif %}
+      <div class="row g-3">
+        <div class="col-sm-4">{% include 'accounts/_field.html' with field=mashq_form.turi %}</div>
+        <div class="col-sm-8">{% include 'accounts/_field.html' with field=mashq_form.sarlavha %}</div>
+        <div class="col-12">{% include 'accounts/_field.html' with field=mashq_form.topshiriq %}</div>
+        <div class="col-sm-8" data-faqat-test>{% include 'accounts/_field.html' with field=mashq_form.variantlar %}</div>
+        <div class="col-sm-4" data-faqat-test>{% include 'accounts/_field.html' with field=mashq_form.togri_javob %}</div>
+        <div class="col-sm-7" data-test-emas>{% include 'accounts/_field.html' with field=mashq_form.bajarish_tartibi %}</div>
+        <div class="col-sm-5" data-test-emas>{% include 'accounts/_field.html' with field=mashq_form.kutilgan_natija %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=mashq_form.fayl %}</div>
+        <div class="col-sm-6">{% include 'accounts/_field.html' with field=mashq_form.havola %}</div>
+        <div class="col-sm-3">{% include 'accounts/_field.html' with field=mashq_form.ball %}</div>
+        <div class="col-sm-3">{% include 'accounts/_field.html' with field=mashq_form.tartib %}</div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+        {% if tahrir_tur == 'mashq' %}<a class="btn-rtr-outline" href="{% url 'panel:resurs_bolim' mavzu.pk bolim.slug %}">Bekor qilish</a>{% endif %}
+      </div>
+    </form>
+  {% endif %}
+
+  {# ---------- Bo'limlar bo'yicha o'tish ---------- #}
+  <nav class="pager" aria-label="Bo'limlar bo'yicha o'tish">
+    {% if oldingi_bolim %}
+      <a class="btn-rtr-outline" href="{% url 'panel:resurs_bolim' mavzu.pk oldingi_bolim.slug %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ oldingi_bolim.nomi }}</a>
+    {% else %}
+      <a class="btn-rtr-outline" href="{% url 'panel:resurslar' %}"><i class="bi bi-grid-3x3" aria-hidden="true"></i> Resurslar markazi</a>
+    {% endif %}
+    {% if keyingi_bolim %}
+      <a class="btn-rtr" href="{% url 'panel:resurs_bolim' mavzu.pk keyingi_bolim.slug %}">{{ keyingi_bolim.nomi }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    {% elif keyingi_mavzu %}
+      <a class="btn-rtr" href="{% url 'panel:resurs_bolim' keyingi_mavzu.pk 'talim-texnologiyalari' %}">{{ keyingi_mavzu.tartib }}-mavzu <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    {% endif %}
+  </nav>
+{% endblock %}
+
+{% block panel_js %}
+<script>
+(function () {
+  var sel = document.querySelector('[data-mavzu-tanlash]');
+  if (sel) sel.addEventListener('change', function () { window.location.href = sel.value; });
+
+  var zone = document.querySelector('[data-drop-zone]');
+  if (zone) {
+    var inp = zone.querySelector('[data-drop-input]'), matn = zone.querySelector('[data-drop-matn]');
+    var yangila = function () {
+      var n = inp.files.length;
+      matn.textContent = n ? (n === 1 ? inp.files[0].name : n + ' ta fayl tanlandi') : 'Fayllarni shu yerga tashlang yoki tanlang';
+      zone.classList.toggle('has-files', n > 0);
+    };
+    inp.addEventListener('change', yangila);
+    ['dragenter', 'dragover'].forEach(function (e) { zone.addEventListener(e, function (ev) { ev.preventDefault(); zone.classList.add('is-over'); }); });
+    ['dragleave', 'drop'].forEach(function (e) { zone.addEventListener(e, function () { zone.classList.remove('is-over'); }); });
+    zone.addEventListener('drop', function (ev) { ev.preventDefault(); inp.files = ev.dataTransfer.files; yangila(); });
+  }
+
+  /* Ko'plab o'chirish: belgilash, soni, tasdiqlash */
+  document.querySelectorAll('[data-kop-ochir]').forEach(function (f) {
+    var belgilar = document.querySelectorAll('[data-kop-belgi][form="' + f.id + '"]');
+    var hammasi = f.querySelector('[data-kop-hammasi]');
+    var btn = f.querySelector('[data-kop-tanlangan]'), soni = f.querySelector('[data-kop-soni]');
+    var nomi = f.getAttribute('data-tur-nomi');
+    var yangila = function () {
+      var n = 0;
+      belgilar.forEach(function (c) { if (c.checked) n++; c.closest('li').classList.toggle('is-belgi', c.checked); });
+      soni.textContent = n; btn.disabled = n === 0;
+      hammasi.checked = n > 0 && n === belgilar.length;
+      hammasi.indeterminate = n > 0 && n < belgilar.length;
+    };
+    belgilar.forEach(function (c) { c.addEventListener('change', yangila); });
+    hammasi.addEventListener('change', function () { belgilar.forEach(function (c) { c.checked = hammasi.checked; }); yangila(); });
+    f.addEventListener('submit', function (e) {
+      var rejim = e.submitter ? e.submitter.value : 'tanlangan';
+      var n = rejim === 'hammasi' ? belgilar.length : f.querySelector('[data-kop-soni]').textContent;
+      if (!window.confirm(n + ' ta ' + nomi + " o'chirilsinmi? Fayllar diskdan ham o'chadi, bu amalni qaytarib bo'lmaydi.")) e.preventDefault();
+    });
+    yangila();
+  });
+
+  var almashtir = document.querySelector('[data-almashtir]');
+  if (almashtir) almashtir.form.addEventListener('submit', function (e) {
+    if (almashtir.checked && !window.confirm("Bu bo'limdagi eski resurslar o'chiriladi va yangilari yuklanadi. Davom etilsinmi?")) e.preventDefault();
+  });
+
+  var urlZone = document.querySelector('[data-url-zone]');
+  if (urlZone) {
+    var ta = urlZone.querySelector('[data-url-input]');
+    var belgi = function () { urlZone.classList.toggle('has-files', ta.value.trim().length > 0); };
+    ta.addEventListener('input', belgi); belgi();
+  }
+
+  var forma = document.querySelector('[data-mashq-forma]');
+  if (forma) {
+    var turi = forma.querySelector('select[name=turi]');
+    var almash = function () {
+      var test = turi.value === 'test';
+      forma.querySelectorAll('[data-faqat-test]').forEach(function (el) { el.hidden = !test; });
+      forma.querySelectorAll('[data-test-emas]').forEach(function (el) { el.hidden = test; });
+    };
+    turi.addEventListener('change', almash);
+    almash();
+  }
+})();
+</script>
+{% endblock %}

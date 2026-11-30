@@ -10,7 +10,7 @@
     <div class="row g-4">
 
       {# Chap: 7 bo'lim navigatsiyasi #}
-      <div class="col-lg-3 order-lg-1 order-2">
+      <div class="col-md-4 col-lg-3 order-md-1 order-2 side-col">
         <nav class="outcome-nav rtr-card" aria-label="Mavzu bo'limlari">
           <div class="outcome-nav-title"><a href="{{ mavzu.get_absolute_url }}">{{ mavzu.tartib }}-mavzu bo'limlari</a></div>
           {% for b in bolimlar %}
@@ -22,7 +22,7 @@
         </nav>
       </div>
 
-      <div class="col-lg-9 order-lg-2 order-1">
+      <div class="col-md-8 col-lg-9 order-md-2 order-1">
 
         {# ---------- 1. Ta'lim texnologiyalari ---------- #}
         {% if bolim.slug == 'talim-texnologiyalari' %}
@@ -84,7 +84,7 @@
                 {% for a in atamalar %}
                   <div class="glos-item">
                     <dt>{{ a.atama }}{% if a.inglizcha %} <span class="glos-en">({{ a.inglizcha }})</span>{% endif %}</dt>
-                    <dd>{{ a.tarifi|linebreaksbr }}</dd>
+                    <dd>{{ a.tarifi|linebreaksbr }}{% if a.havola %} <a class="glos-link" href="{{ a.havola }}" target="_blank" rel="noopener">Batafsil <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>{% endif %}</dd>
                   </div>
                 {% endfor %}
               </dl>
@@ -118,7 +118,12 @@
                 <h3 class="mashq-sub">Kutilgan natija</h3>
                 <p class="mb-0">{{ x.kutilgan_natija|linebreaksbr }}</p>
               {% endif %}
-              {% if x.fayl %}<a class="btn-rtr-outline btn-sm-rtr mt-3" href="{{ x.fayl.url }}" download><i class="bi bi-download" aria-hidden="true"></i> Ilova faylni yuklab olish</a>{% endif %}
+              {% if x.fayl or x.havola %}
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                  {% if x.fayl %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ x.fayl.url }}" download><i class="bi bi-download" aria-hidden="true"></i> Ilova faylni yuklab olish</a>{% endif %}
+                  {% if x.havola %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ x.havola }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Havolani ochish</a>{% endif %}
+                </div>
+              {% endif %}
             </article>
           {% endfor %}
           {% if mavzu.savollar_royxati %}

@@ -1,0 +1,33 @@
+{# Chap menyudagi dastur daraxti — bosilgan band o'ng tomonda ochiladi #}
+{% if natijalar %}
+<div class="side-tree" aria-label="Dastur daraxti">
+  {% for n in natijalar %}
+    <details class="side-tree-n" data-key="n{{ n.pk }}"{% if n.ochiq %} open{% endif %}>
+      <summary>
+        <span class="side-tree-num">{{ n.raqami }}</span>
+        <span class="side-tree-txt">{{ n.raqami }}-natija</span>
+        <i class="bi bi-chevron-down side-tree-chev" aria-hidden="true"></i>
+      </summary>
+      <a class="side-tree-link{% if n.faol %} active{% endif %}" href="{% url 'panel:natija' n.pk %}" title="{{ n.matni }}">
+        <i class="bi bi-pencil" aria-hidden="true"></i> Natijani tahrirlash
+      </a>
+      {% for i in n.indikatorlar.all %}
+        <details class="side-tree-i" data-key="i{{ i.pk }}"{% if i.ochiq %} open{% endif %}>
+          <summary title="{{ i.matni }}">
+            <span class="side-tree-kod">{{ i.kodi }}</span>
+            <span class="side-tree-txt">{{ i.matni|truncatechars:38 }}</span>
+            <span class="side-tree-soni">{{ i.mavzu_soni }}</span>
+          </summary>
+          <a class="side-tree-link{% if i.faol %} active{% endif %}" href="{% url 'panel:indikator' i.pk %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Indikator va kriteriyalar</a>
+          {% for m in i.mavzular.all %}
+            <a class="side-tree-link side-tree-mavzu{% if m.faol %} active{% endif %}" href="{% url 'panel:mavzu' m.pk %}" title="{{ m.tartib }}. {{ m.nomi }}">
+              <span class="side-tree-dot side-tree-dot--{{ m.mashgulot_turi }}" aria-hidden="true"></span>{{ m.tartib }}. {{ m.nomi|truncatechars:40 }}
+            </a>
+          {% endfor %}
+          <a class="side-tree-link side-tree-add" href="{% url 'panel:mavzu_yangi' %}?indikator={{ i.pk }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Mavzu qo'shish</a>
+        </details>
+      {% endfor %}
+    </details>
+  {% endfor %}
+</div>
+{% endif %}

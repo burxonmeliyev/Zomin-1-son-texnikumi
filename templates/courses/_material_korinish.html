@@ -1,6 +1,8 @@
 {# Bitta materialni turiga qarab ko'rsatish: rasm / video / audio / pdf / fayl / havola #}
 <figure class="rtr-card res-item res-item--{{ m.korinish }}">
-  {% if m.fayl and m.korinish == 'rasm' %}
+  {% if not m.fayl and m.youtube_id %}
+    <div class="res-media res-media--video"><iframe src="https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}" title="{{ m.sarlavha }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  {% elif m.fayl and m.korinish == 'rasm' %}
     <a href="{{ m.fayl.url }}" target="_blank" rel="noopener" class="res-media"><img src="{{ m.fayl.url }}" alt="{{ m.sarlavha }}" loading="lazy"></a>
   {% elif m.fayl and m.korinish == 'video' %}
     <div class="res-media"><video controls preload="metadata" src="{{ m.fayl.url }}"></video></div>

@@ -194,8 +194,14 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function boshlash() {
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
-    document.querySelectorAll('textarea.boy-matn').forEach(ornatish);
-  });
+    document.querySelectorAll('textarea.boy-matn:not([data-boy-tayyor])').forEach(function (t) {
+      t.setAttribute('data-boy-tayyor', '');
+      ornatish(t);
+    });
+  }
+  // Oddiy yuklanishda ham, panel ichida yonma-yon ochilganda ham ishlaydi
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boshlash);
+  else boshlash();
 })();

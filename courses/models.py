@@ -373,6 +373,13 @@ class Material(models.Model):
     def hajm_matn(self):
         return odam_oqiydigan_hajm(self.hajm)
 
+    @property
+    def youtube_id(self):
+        """YouTube havolasidan video ID (sahifaga joylash uchun) yoki ''."""
+        m = re.search(r'(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})',
+                      self.havola or '')
+        return m.group(1) if m else ''
+
 
 # ==========================================================================
 # 6a. Glossariy atamasi
@@ -384,6 +391,7 @@ class Atama(models.Model):
     atama = models.CharField("Atama", max_length=200)
     tarifi = models.TextField("Ta'rifi (izohi)")
     inglizcha = models.CharField("Inglizcha / ruscha muqobili", max_length=200, blank=True)
+    havola = models.URLField("Havola (batafsil manba)", max_length=500, blank=True)
 
     class Meta:
         verbose_name = "Glossariy atamasi"
@@ -427,6 +435,10 @@ class AmaliyMashq(models.Model):
     fayl = models.FileField(
         "Ilova fayl (ixtiyoriy)", upload_to=mashq_yuklash_yoli, blank=True, max_length=300,
         validators=[FileExtensionValidator(RUXSAT_ETILGAN_KENGAYTMALAR)],
+    )
+    havola = models.URLField(
+        "Havola (ixtiyoriy)", max_length=500, blank=True,
+        help_text="Masalan: video yo'riqnoma, onlayn test yoki simulyator manzili.",
     )
     ball = models.PositiveSmallIntegerField("Ball", null=True, blank=True)
     tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)

@@ -1,0 +1,85 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Resurslar markazi{% endblock %}
+{% block sarlavha %}Resurslar markazi{% endblock %}
+{% block crumbs %}<li aria-current="page">Resurslar markazi</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel mb-3 res-yoriqnoma">
+    <h2 class="panel-title mb-2"><i class="bi bi-info-circle text-gold" aria-hidden="true"></i> Qanday ishlaydi?</h2>
+    <ol class="mb-0 small">
+      <li>Jadvaldan mavzuni toping.</li>
+      <li>Kerakli bo'lim katakchasini bosing (masalan <b>Media</b> yoki <b>Glossariy</b>).</li>
+      <li>Ochilgan sahifada fayl yuklang, atama yoki amaliy mashq qo'shing — u darhol talaba sahifasida chiqadi.</li>
+    </ol>
+  </div>
+
+  <form method="get" class="rtr-card panel filter-bar mb-3 auth-form" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-sm-4 col-xl-3">
+        <label class="form-label" for="f-natija">Natija</label>
+        <select class="form-select" id="f-natija" name="natija" onchange="this.form.submit()">
+          <option value="">Barchasi</option>
+          {% for n in natijalar %}<option value="{{ n.raqami }}" {% if f.natija == n.raqami|stringformat:"s" %}selected{% endif %}>{{ n.raqami }}-natija</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-4 col-xl-3">
+        <label class="form-label" for="f-turi">Mashg'ulot turi</label>
+        <select class="form-select" id="f-turi" name="turi" onchange="this.form.submit()">
+          <option value="">Barchasi</option>
+          {% for v, l in turlar %}<option value="{{ v }}" {% if f.turi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-4 col-xl-6">
+        <label class="form-label" for="f-q">Qidirish</label>
+        <div class="d-flex gap-2">
+          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="Mavzu nomi">
+          <button class="btn-rtr" type="submit" aria-label="Qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="rtr-card table-card">
+    <div class="table-scroll">
+      <table class="data-table res-matritsa">
+        <thead>
+          <tr>
+            <th scope="col">№</th>
+            <th scope="col">Mavzu</th>
+            {% for b in bolimlar %}
+              <th scope="col" class="text-center" title="{{ b.nomi }}"><i class="bi {{ b.ikonka }}" aria-hidden="true"></i><span class="res-th">{{ b.raqam }}</span></th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in mavzular %}
+            <tr>
+              <td class="fw-bold">{{ m.tartib }}</td>
+              <td class="cell-wide">
+                <a href="{% url 'panel:resurs_bolim' m.pk 'talim-texnologiyalari' %}" class="fw-semibold">{{ m.nomi }}</a>
+                <div class="small text-muted-rtr">{{ m.get_mashgulot_turi_display }}{% if m.indikator %} · {{ m.indikator.kodi }}{% endif %} · {{ m.toldirilgan }}/7 bo'lim</div>
+              </td>
+              {% for k in m.katakchalar %}
+                <td class="text-center">
+                  <a class="res-katak{% if k.n %} is-bor{% endif %}" href="{% url 'panel:resurs_bolim' m.pk k.b.slug %}" title="{{ k.b.nomi }} — {{ k.n }} ta">{% if k.n %}{{ k.n }}{% else %}<i class="bi bi-plus" aria-hidden="true"></i>{% endif %}</a>
+                </td>
+              {% endfor %}
+            </tr>
+          {% empty %}
+            <tr><td colspan="9" class="text-center text-muted-rtr py-4">Mavzular topilmadi.</td></tr>
+          {% endfor %}
+        </tbody>
+        {% if mavzular %}
+          <tfoot>
+            <tr><th colspan="2">Jami resurslar</th>{% for n in jami %}<th class="text-center">{{ n }}</th>{% endfor %}</tr>
+          </tfoot>
+        {% endif %}
+      </table>
+    </div>
+  </div>
+
+  <ul class="res-legend small text-muted-rtr">
+    {% for b in bolimlar %}<li><i class="bi {{ b.ikonka }}" aria-hidden="true"></i> {{ b.raqam }} — {{ b.nomi }}</li>{% endfor %}
+  </ul>
+{% endblock %}

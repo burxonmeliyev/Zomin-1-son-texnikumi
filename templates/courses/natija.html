@@ -34,7 +34,7 @@
     <div class="row g-4">
 
       {# Chap: natijalar bo'yicha navigatsiya #}
-      <div class="col-lg-3 order-lg-1 order-2">
+      <div class="col-md-4 col-lg-3 order-md-1 order-2 side-col">
         <nav class="outcome-nav rtr-card" aria-label="O'qitish natijalari">
           <div class="outcome-nav-title">O'qitish natijalari</div>
           {% for n in barcha_natijalar %}
@@ -47,7 +47,7 @@
       </div>
 
       {# O'ng: indikatorlar va mavzular #}
-      <div class="col-lg-9 order-lg-2 order-1">
+      <div class="col-md-8 col-lg-9 order-md-2 order-1">
         {% for b in bloklar %}
           <article class="rtr-card indicator-card" id="ind-{{ b.indikator.kodi|slugify }}" data-animate="fade-up">
             <header class="indicator-head">

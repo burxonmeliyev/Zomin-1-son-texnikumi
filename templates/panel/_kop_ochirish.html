@@ -1,0 +1,17 @@
+{# Ro'yxat ustidagi o'chirish paneli. Parametrlar: tur (material/atama/mashq), soni #}
+<form method="post" id="kop-{{ tur }}" class="kop-ochir" data-kop-ochir data-tur-nomi="{{ nomi|default:'resurs' }}">
+  {% csrf_token %}
+  <input type="hidden" name="amal" value="ochirish_kop">
+  <input type="hidden" name="tur" value="{{ tur }}">
+  <label class="kop-ochir-hammasi">
+    <input type="checkbox" data-kop-hammasi aria-label="Hammasini belgilash"> Hammasini belgilash
+  </label>
+  <div class="kop-ochir-tugmalar">
+    <button type="submit" name="rejim" value="tanlangan" class="btn-danger-rtr btn-sm-rtr" data-kop-tanlangan disabled>
+      <i class="bi bi-trash" aria-hidden="true"></i> Tanlanganlarni o'chirish (<span data-kop-soni>0</span>)
+    </button>
+    <button type="submit" name="rejim" value="hammasi" class="btn-rtr-outline btn-sm-rtr btn-outline-danger-rtr">
+      <i class="bi bi-trash3" aria-hidden="true"></i> Hammasini o'chirish ({{ soni }})
+    </button>
+  </div>
+</form>

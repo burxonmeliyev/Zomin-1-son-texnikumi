@@ -5,7 +5,7 @@
 
 {% block content %}
 {% with j=request.resolver_match.url_name %}
-<section class="panel-top sa-top">
+<section data-pane-head class="panel-top sa-top">
   <div class="container">
     <div class="panel-top-row">
       <div class="min-w-0">
@@ -25,7 +25,7 @@
 <section class="section panel-section">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-3">
+      <div class="col-md-4 col-lg-3 side-col">
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Super admin menyusi">
           <div class="panel-side-title">Boshqaruv</div>
           <a href="{% url 'superadmin:bosh' %}" class="{% if j == 'bosh' %}active{% endif %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Boshqaruv paneli</a>
@@ -35,6 +35,7 @@
           <a href="{% url 'superadmin:zaxira' %}" class="{% if j == 'zaxira' %}active{% endif %}"><i class="bi bi-hdd" aria-hidden="true"></i> Zaxira nusxa</a>
           <div class="panel-side-title">O'quv dasturi</div>
           <a href="{% url 'panel:bosh' %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
+          <a href="{% url 'panel:resurslar' %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi (yuklash)</a>
           <a href="{% url 'panel:mavzular' %}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzular va materiallar</a>
           <a href="{% url 'panel:pasport' %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Modul pasporti</a>
           <a href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> Excel'dan import</a>
@@ -43,7 +44,7 @@
           <a href="{% url 'admin:index' %}" class="sa-muted-link"><i class="bi bi-gear" aria-hidden="true"></i> Texnik admin (Django)</a>
         </nav>
       </div>
-      <div class="col-lg-9">
+      <div class="col-md-8 col-lg-9 pane-col" data-pane>
         {% block panel %}{% endblock %}
       </div>
     </div>
@@ -53,7 +54,8 @@
 {% endblock %}
 
 {% block extra_js %}
-  <script src="{% static 'js/auth.js' %}"></script>
-  <script src="{% static 'js/superadmin.js' %}"></script>
-  {% block panel_js %}{% endblock %}
+  <script src="{% static 'js/auth.js' %}" data-pane-rerun></script>
+  <script src="{% static 'js/superadmin.js' %}" data-pane-rerun></script>
+  <div data-pane-js hidden>{% block panel_js %}{% endblock %}</div>
+  <script src="{% static 'js/panel-nav.js' %}"></script>
 {% endblock %}

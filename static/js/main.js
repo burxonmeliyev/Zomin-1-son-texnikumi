@@ -153,3 +153,22 @@
     if (history.pushState) history.pushState(null, '', hash);
   });
 })();
+
+/* Chap menyu: sahifa almashganda aylantirish holati saqlanadi, faol band ko'rinib turadi */
+(function () {
+  var nav = document.querySelector('.side-col > .panel-side, .side-col > .outcome-nav');
+  if (!nav) return;
+  var kalit = 'rtr-side:' + (nav.getAttribute('aria-label') || '');
+  try {
+    var s = sessionStorage.getItem(kalit);
+    if (s !== null) nav.scrollTop = parseInt(s, 10) || 0;
+  } catch (e) {}
+  var faol = nav.querySelector('a.active');
+  if (faol) {
+    var n = nav.getBoundingClientRect(), f = faol.getBoundingClientRect();
+    if (f.top < n.top || f.bottom > n.bottom) nav.scrollTop += f.top - n.top - n.height / 3;
+  }
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(kalit, String(nav.scrollTop)); } catch (e) {}
+  });
+})();
