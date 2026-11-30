@@ -25,10 +25,16 @@
     return url;
   }
 
+  var nonceli = document.querySelector('script[nonce]');
+  var SAHIFA_NONCE = nonceli ? (nonceli.nonce || nonceli.getAttribute('nonce')) : '';
+
   function scriptYukla(eski, joy) {
     return new Promise(function (tayyor) {
       var s = document.createElement('script');
-      for (var i = 0; i < eski.attributes.length; i++) s.setAttribute(eski.attributes[i].name, eski.attributes[i].value);
+      for (var i = 0; i < eski.attributes.length; i++) {
+        if (eski.attributes[i].name !== 'nonce') s.setAttribute(eski.attributes[i].name, eski.attributes[i].value);
+      }
+      if (SAHIFA_NONCE) s.nonce = SAHIFA_NONCE;      // CSP: yangi sahifa nonce'i bu yerda yaroqsiz
       if (eski.src) {
         s.onload = s.onerror = function () { tayyor(); };
         s.src = eski.src;
