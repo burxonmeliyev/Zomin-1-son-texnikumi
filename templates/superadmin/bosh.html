@@ -1,92 +1,168 @@
 {% extends 'superadmin/_layout.html' %}
 
 {% block sahifa_nomi %}Boshqaruv paneli{% endblock %}
+{% block sarlavha %}Xush kelibsiz, {{ user.first_name|default:user.username }}!{% endblock %}
+{% block izoh %}<p class="sa-lead">{% now "j-E, Y" %} · {{ sayt.muassasa_nomi }} — saytning barcha qismlari shu yerdan boshqariladi.</p>{% endblock %}
 {% block tepa_tugmalar %}
-  <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:foydalanuvchi_yangi' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> Foydalanuvchi</a>
-  <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:sozlamalar' %}"><i class="bi bi-sliders" aria-hidden="true"></i> Sozlamalar</a>
+  <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:kontent_yangi' 'mavzular' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi mavzu</a>
+  <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> Foydalanuvchi</a>
 {% endblock %}
 
 {% block panel %}
-  {# ---------- Foydalanuvchilar ---------- #}
-  <h2 class="sa-section-title">Foydalanuvchilar</h2>
-  <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-4">
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'superadmin:foydalanuvchilar' %}"><span class="kpi-label">Jami</span><span class="kpi-value">{{ jami_foydalanuvchi }}</span><span class="kpi-note">shu hafta +{{ shu_hafta }}</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'superadmin:foydalanuvchilar' %}?rol=talaba"><span class="kpi-label">Talabalar</span><span class="kpi-value">{{ talabalar }}</span><span class="kpi-note">ro'yxatdan o'tgan</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'superadmin:foydalanuvchilar' %}?rol=oqituvchi"><span class="kpi-label">O'qituvchilar</span><span class="kpi-value">{{ oqituvchilar }}</span><span class="kpi-note">tasdiqlangan</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link {% if kutayotganlar %}kpi--warn{% endif %}" href="{% url 'superadmin:foydalanuvchilar' %}?holat=kutilmoqda"><span class="kpi-label">Kutilmoqda</span><span class="kpi-value">{{ kutayotganlar }}</span><span class="kpi-note">o'qituvchi tasdig'i</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'superadmin:foydalanuvchilar' %}?holat=bloklangan"><span class="kpi-label">Bloklangan</span><span class="kpi-value">{{ bloklanganlar }}</span><span class="kpi-note">kira olmaydi</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'superadmin:foydalanuvchilar' %}?rol=admin"><span class="kpi-label">Super adminlar</span><span class="kpi-value">{{ adminlar }}</span><span class="kpi-note">to'liq huquq</span></a></div>
+  {% if kutayotganlar %}
+    <a class="sa-alert" href="{% url 'superadmin:foydalanuvchilar' %}?holat=kutilmoqda">
+      <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+      <span><b>{{ kutayotganlar }} ta o'qituvchi</b> tasdiqlashingizni kutmoqda.</span>
+      <span class="ms-auto fw-semibold">Ko'rish <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  {% endif %}
+
+  {# ---------- Asosiy ko'rsatkichlar ---------- #}
+  <div class="sa-kpis">
+    <a class="sa-kpi" href="{% url 'superadmin:foydalanuvchilar' %}" style="--k1:#2563EB;--k2:#7C3AED">
+      <span class="sa-kpi-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+      <span class="sa-kpi-body"><span class="sa-kpi-label">Foydalanuvchilar</span><span class="sa-kpi-value" data-count="{{ jami_foydalanuvchi }}">{{ jami_foydalanuvchi }}</span><span class="sa-kpi-note">shu hafta +{{ shu_hafta }}</span></span>
+    </a>
+    <a class="sa-kpi" href="{% url 'superadmin:foydalanuvchilar' %}?rol=talaba" style="--k1:#10B981;--k2:#059669">
+      <span class="sa-kpi-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+      <span class="sa-kpi-body"><span class="sa-kpi-label">Talabalar</span><span class="sa-kpi-value" data-count="{{ talabalar }}">{{ talabalar }}</span><span class="sa-kpi-note">ro'yxatdan o'tgan</span></span>
+    </a>
+    <a class="sa-kpi" href="{% url 'superadmin:foydalanuvchilar' %}?rol=oqituvchi" style="--k1:#F59E0B;--k2:#EA580C">
+      <span class="sa-kpi-icon"><i class="bi bi-person-video3" aria-hidden="true"></i></span>
+      <span class="sa-kpi-body"><span class="sa-kpi-label">O'qituvchilar</span><span class="sa-kpi-value" data-count="{{ oqituvchilar }}">{{ oqituvchilar }}</span><span class="sa-kpi-note">{% if kutayotganlar %}{{ kutayotganlar }} ta kutmoqda{% else %}tasdiqlangan{% endif %}</span></span>
+    </a>
+    <a class="sa-kpi" href="{% url 'superadmin:kontent' 'mavzular' %}" style="--k1:#EC4899;--k2:#DB2777">
+      <span class="sa-kpi-icon"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+      <span class="sa-kpi-body"><span class="sa-kpi-label">Mavzular</span><span class="sa-kpi-value" data-count="{{ hisobot.jami }}">{{ hisobot.jami }}</span><span class="sa-kpi-note">{{ hisobot.jami_soat }} soat · {{ hisobot.tayyor }} tayyor</span></span>
+    </a>
+    <a class="sa-kpi" href="{% url 'superadmin:kontent' 'materiallar' %}" style="--k1:#06B6D4;--k2:#0891B2">
+      <span class="sa-kpi-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
+      <span class="sa-kpi-body"><span class="sa-kpi-label">Materiallar</span><span class="sa-kpi-value" data-count="{{ hisobot.materiallar }}">{{ hisobot.materiallar }}</span><span class="sa-kpi-note">video: {{ hisobot.videolar }}</span></span>
+    </a>
+    <a class="sa-kpi" href="{% url 'superadmin:kontent' 'glossariy' %}" style="--k1:#8B5CF6;--k2:#6D28D9">
+      <span class="sa-kpi-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
+      <span class="sa-kpi-body"><span class="sa-kpi-label">Atamalar</span><span class="sa-kpi-value" data-count="{{ atamalar }}">{{ atamalar }}</span><span class="sa-kpi-note">mashq/test: {{ mashqlar }}</span></span>
+    </a>
   </div>
 
-  {# ---------- Tizim holati ---------- #}
-  <div class="rtr-card panel mb-4">
-    <div class="panel-head"><h2 class="panel-title">Tizim holati</h2><a class="small fw-semibold" href="{% url 'superadmin:sozlamalar' %}#tizim">O'zgartirish</a></div>
-    <div class="sa-status-grid">
-      <div class="sa-status {% if sayt.royxatdan_otish_ochiq %}is-on{% endif %}">
-        <i class="bi {% if sayt.royxatdan_otish_ochiq %}bi-unlock{% else %}bi-lock{% endif %}" aria-hidden="true"></i>
-        <span><b>Ro'yxatdan o'tish</b><small>{% if sayt.royxatdan_otish_ochiq %}Ochiq — har kim hisob ocha oladi{% else %}Yopiq — faqat super admin qo'shadi{% endif %}</small></span>
+  <div class="row g-4 mb-4">
+    {# ---------- Dastur tayyorligi ---------- #}
+    <div class="col-xl-7">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">O'quv dasturi tayyorligi</h2><a class="small fw-semibold" href="{% url 'superadmin:kontent' 'mavzular' %}?holati=qoralama">Qoralamalar</a></div>
+        <div class="sa-rings">
+          <div class="sa-ring" style="--v:{{ hisobot.tayyorlik_foizi }};--c:#2563EB">
+            <span><b>{{ hisobot.tayyorlik_foizi }}%</b><small>tayyor mavzular</small></span>
+          </div>
+          <div class="sa-ring" style="--v:{{ hisobot.umumiy_toliqlik }};--c:#F59E0B">
+            <span><b>{{ hisobot.umumiy_toliqlik }}%</b><small>materiallar to'liqligi</small></span>
+          </div>
+          <ul class="sa-mini-stats">
+            <li><a href="{% url 'superadmin:kontent' 'natijalar' %}"><i class="bi bi-bullseye" aria-hidden="true"></i> Natijalar <b>{{ hisobot.natijalar }}</b></a></li>
+            <li><a href="{% url 'superadmin:kontent' 'indikatorlar' %}"><i class="bi bi-clipboard-data" aria-hidden="true"></i> Indikatorlar <b>{{ indikatorlar }}</b></a></li>
+            <li><a href="{% url 'superadmin:kontent' 'imtihon' %}"><i class="bi bi-mortarboard" aria-hidden="true"></i> Imtihon talablari <b>{{ imtihon }}</b></a></li>
+            <li><a href="{% url 'superadmin:kontent' 'adabiyotlar' %}"><i class="bi bi-bookshelf" aria-hidden="true"></i> Adabiyotlar <b>{{ adabiyot }}</b></a></li>
+          </ul>
+        </div>
+        {% if hisobot.soatlar %}
+          <div class="sa-hours">
+            {% for s in hisobot.soatlar %}
+              <div class="sa-hours-row">
+                <span class="sa-hours-name"><span class="load-swatch" style="--sw:{{ s.rang }}"></span>{{ s.nomi }}</span>
+                <span class="sa-hours-val {% if not s.mos %}is-bad{% endif %}">{{ s.amalda }} / {{ s.rejada }} soat {% if s.mos %}<i class="bi bi-check-circle-fill" aria-hidden="true"></i>{% else %}<i class="bi bi-exclamation-circle-fill" aria-hidden="true" title="Pasportdagi soat bilan mos emas"></i>{% endif %}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
-      <div class="sa-status {% if sayt.oqituvchi_avto_tasdiq %}is-on{% endif %}">
-        <i class="bi {% if sayt.oqituvchi_avto_tasdiq %}bi-patch-check{% else %}bi-hourglass-split{% endif %}" aria-hidden="true"></i>
-        <span><b>O'qituvchilarni tasdiqlash</b><small>{% if sayt.oqituvchi_avto_tasdiq %}Avtomatik{% else %}Qo'lda (siz tasdiqlaysiz){% endif %}</small></span>
-      </div>
-      <div class="sa-status {% if hisobot.soatlar_mos and hisobot.soatlar %}is-on{% endif %}">
-        <i class="bi bi-clock-history" aria-hidden="true"></i>
-        <span><b>Soatlar va pasport</b><small>{% if not hisobot.soatlar %}Dastur kiritilmagan{% elif hisobot.soatlar_mos %}Mos keladi{% else %}Mos emas — tekshiring{% endif %}</small></span>
+    </div>
+
+    {# ---------- Tezkor amallar ---------- #}
+    <div class="col-xl-5">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">Tezkor amallar</h2></div>
+        <div class="sa-quick">
+          <a href="{% url 'superadmin:kontent_yangi' 'materiallar' %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i><span>Material yuklash</span></a>
+          <a href="{% url 'superadmin:kontent_yangi' 'glossariy' %}"><i class="bi bi-book" aria-hidden="true"></i><span>Atama qo'shish</span></a>
+          <a href="{% url 'superadmin:kontent_yangi' 'mashqlar' %}"><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Test / mashq</span></a>
+          <a href="{% url 'superadmin:modul' %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Modul pasporti</span></a>
+          <a href="{% url 'superadmin:sozlamalar' %}"><i class="bi bi-sliders" aria-hidden="true"></i><span>Sayt sozlamalari</span></a>
+          <a href="{% url 'superadmin:zaxira' %}"><i class="bi bi-hdd-stack" aria-hidden="true"></i><span>Zaxira nusxa</span></a>
+          <a href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span>Excel import</span></a>
+          <a href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i><span>Foydalanuvchilar (CSV)</span></a>
+        </div>
       </div>
     </div>
   </div>
 
-  {# ---------- O'quv dasturi ---------- #}
-  <h2 class="sa-section-title">O'quv dasturi{% if modul %} · {{ modul.modul_nomi }}{% endif %}</h2>
-  <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-3">
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'panel:bosh' %}"><span class="kpi-label">Natijalar</span><span class="kpi-value">{{ hisobot.natijalar }}</span><span class="kpi-note">indikator: {{ indikatorlar }}</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'panel:mavzular' %}"><span class="kpi-label">Mavzular</span><span class="kpi-value">{{ hisobot.jami }}</span><span class="kpi-note">{{ hisobot.jami_soat }} soat</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'panel:mavzular' %}?holat=tayyor"><span class="kpi-label">Tayyor</span><span class="kpi-value">{{ hisobot.tayyor }}</span><span class="kpi-note">{{ hisobot.tayyorlik_foizi }}%</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'panel:mavzular' %}"><span class="kpi-label">Materiallar</span><span class="kpi-value">{{ hisobot.materiallar }}</span><span class="kpi-note">video: {{ hisobot.videolar }}</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'panel:royxat' 'imtihon' %}"><span class="kpi-label">Imtihon talablari</span><span class="kpi-value">{{ imtihon }}</span><span class="kpi-note">ta</span></a></div>
-    <div class="col"><a class="rtr-card kpi kpi--link" href="{% url 'panel:royxat' 'adabiyot' %}"><span class="kpi-label">Adabiyotlar</span><span class="kpi-value">{{ adabiyot }}</span><span class="kpi-note">ta</span></a></div>
-  </div>
-  <div class="rtr-card panel mb-4">
-    <div class="d-flex justify-content-between small text-muted-rtr mb-1"><span>Dastur tayyorligi</span><b>{{ hisobot.tayyorlik_foizi }}%</b></div>
-    <div class="progress-rtr"><div class="progress-rtr-fill" style="--value:{{ hisobot.tayyorlik_foizi }}%"></div></div>
-    <div class="d-flex justify-content-between small text-muted-rtr mt-3 mb-1"><span>Materiallar to'liqligi (7 qism)</span><b>{{ hisobot.umumiy_toliqlik }}%</b></div>
-    <div class="progress-rtr"><div class="progress-rtr-fill progress-rtr-fill--gold" style="--value:{{ hisobot.umumiy_toliqlik }}%"></div></div>
+  <div class="row g-4 mb-4">
+    {# ---------- Ro'yxatdan o'tish grafigi ---------- #}
+    <div class="col-xl-7">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">Ro'yxatdan o'tganlar · 14 kun</h2><span class="small text-muted-rtr">shu hafta: <b>{{ shu_hafta }}</b></span></div>
+        <div class="sa-bars" role="img" aria-label="Oxirgi 14 kunda ro'yxatdan o'tganlar soni">
+          {% for k in royxat_grafik %}
+            <div class="sa-bar" title="{{ k.sana|date:'d.m' }}: {{ k.n }} ta">
+              <span class="sa-bar-n">{% if k.n %}{{ k.n }}{% endif %}</span>
+              <span class="sa-bar-fill" style="--h:{{ k.foiz }}%"></span>
+              <span class="sa-bar-label">{{ k.sana|date:'d' }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {# ---------- Tizim holati ---------- #}
+    <div class="col-xl-5">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">Tizim holati</h2><a class="small fw-semibold" href="{% url 'superadmin:sozlamalar' %}#tizim">O'zgartirish</a></div>
+        <ul class="sa-status-list">
+          <li class="{% if sayt.royxatdan_otish_ochiq %}is-on{% endif %}"><i class="bi {% if sayt.royxatdan_otish_ochiq %}bi-unlock{% else %}bi-lock{% endif %}" aria-hidden="true"></i><span><b>Ro'yxatdan o'tish</b><small>{% if sayt.royxatdan_otish_ochiq %}Ochiq — har kim hisob ocha oladi{% else %}Yopiq — faqat siz qo'shasiz{% endif %}</small></span></li>
+          <li class="{% if sayt.oqituvchi_avto_tasdiq %}is-on{% endif %}"><i class="bi {% if sayt.oqituvchi_avto_tasdiq %}bi-patch-check{% else %}bi-hourglass-split{% endif %}" aria-hidden="true"></i><span><b>O'qituvchilarni tasdiqlash</b><small>{% if sayt.oqituvchi_avto_tasdiq %}Avtomatik{% else %}Qo'lda (siz tasdiqlaysiz){% endif %}</small></span></li>
+          <li class="{% if hisobot.soatlar_mos and hisobot.soatlar %}is-on{% endif %}"><i class="bi bi-clock-history" aria-hidden="true"></i><span><b>Soatlar va pasport</b><small>{% if not hisobot.soatlar %}Dastur kiritilmagan{% elif hisobot.soatlar_mos %}Mos keladi{% else %}Mos emas — tekshiring{% endif %}</small></span></li>
+          <li class="{% if not bloklanganlar %}is-on{% endif %}"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>Bloklangan hisoblar</b><small>{{ bloklanganlar }} ta · super adminlar: {{ adminlar }}</small></span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <div class="row g-4">
-    <div class="col-xl-7">
-      <div class="rtr-card panel">
-        <div class="panel-head"><h2 class="panel-title">Yangi ro'yxatdan o'tganlar</h2><a class="small fw-semibold" href="{% url 'superadmin:foydalanuvchilar' %}">Barchasi</a></div>
+    <div class="col-xl-4 col-lg-6">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">Yangi foydalanuvchilar</h2><a class="small fw-semibold" href="{% url 'superadmin:foydalanuvchilar' %}">Barchasi</a></div>
         <ul class="sa-user-list">
           {% for u in yangilar %}
             <li>
               <span class="sa-avatar" aria-hidden="true">{{ u.profil.bosh_harflar|default:u.username|slice:":2"|upper }}</span>
-              <a class="min-w-0 flex-grow-1" href="{% url 'superadmin:foydalanuvchi' u.pk %}">
-                <b>{{ u.profil.toliq_ism|default:u.username }}</b>
-                <small>{{ u.username }}{% if u.profil.guruh %} · {{ u.profil.guruh }}{% endif %}</small>
-              </a>
+              <a class="min-w-0 flex-grow-1" href="{% url 'superadmin:foydalanuvchi' u.pk %}"><b>{{ u.profil.toliq_ism|default:u.username }}</b><small>{{ u.date_joined|date:"d.m.Y" }}{% if u.profil.guruh %} · {{ u.profil.guruh }}{% endif %}</small></a>
               {% include 'superadmin/_rol_belgisi.html' with u=u %}
-              <small class="text-muted-rtr text-nowrap">{{ u.date_joined|date:"d.m.Y" }}</small>
             </li>
-          {% empty %}
-            <li class="text-muted-rtr">Hali foydalanuvchi yo'q.</li>
-          {% endfor %}
+          {% empty %}<li class="text-muted-rtr">Hali foydalanuvchi yo'q.</li>{% endfor %}
         </ul>
       </div>
     </div>
-    <div class="col-xl-5">
-      <div class="rtr-card panel">
+    <div class="col-xl-4 col-lg-6">
+      <div class="rtr-card panel h-100">
         <div class="panel-head"><h2 class="panel-title">Oxirgi kirganlar</h2></div>
         <ul class="sa-user-list">
           {% for u in oxirgi_kirganlar %}
             <li>
               <span class="sa-avatar" aria-hidden="true">{{ u.profil.bosh_harflar|default:u.username|slice:":2"|upper }}</span>
-              <span class="min-w-0 flex-grow-1"><b>{{ u.profil.toliq_ism|default:u.username }}</b><small>{{ u.last_login|timesince }} oldin</small></span>
+              <a class="min-w-0 flex-grow-1" href="{% url 'superadmin:foydalanuvchi' u.pk %}"><b>{{ u.profil.toliq_ism|default:u.username }}</b><small>{{ u.last_login|timesince }} oldin</small></a>
             </li>
-          {% empty %}
-            <li class="text-muted-rtr">Ma'lumot yo'q.</li>
-          {% endfor %}
+          {% empty %}<li class="text-muted-rtr">Ma'lumot yo'q.</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="col-xl-4">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">So'nggi amallar</h2><a class="small fw-semibold" href="{% url 'superadmin:jurnal' %}">Jurnal</a></div>
+        <ul class="sa-timeline sa-timeline--compact">
+          {% for a in oxirgi_amallar %}
+            <li class="sa-timeline-item sa-timeline-item--{{ a.amal }}">
+              <span class="sa-timeline-dot" aria-hidden="true"><i class="bi {% if a.amal == 'qoshish' %}bi-plus-lg{% elif a.amal == 'ochirish' %}bi-trash{% elif a.amal == 'ozgartirish' %}bi-pencil{% else %}bi-lightning{% endif %}"></i></span>
+              <div class="min-w-0 flex-grow-1"><div class="sa-timeline-obj">{{ a.obyekt|truncatechars:60 }}</div><small class="text-muted-rtr">{{ a.bolim }} · {{ a.vaqt|timesince }} oldin</small></div>
+            </li>
+          {% empty %}<li class="text-muted-rtr">Hali amal yo'q.</li>{% endfor %}
         </ul>
       </div>
     </div>

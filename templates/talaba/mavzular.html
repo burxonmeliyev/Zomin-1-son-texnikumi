@@ -1,0 +1,109 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+
+{% block title %}Mavzularim — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}Talaba kabineti · Mavzularim{% endblock %}
+
+{% block cabinet %}
+  <div class="tl-page-head">
+    <div>
+      <h2 class="tl-page-title">Mavzularim</h2>
+      <p class="text-muted-rtr mb-0">O'qituvchi joylagan barcha mavzular tartib bilan. O'rganib bo'lgach, mavzu sahifasida <b>«O'rgandim»</b> tugmasini bosing.</p>
+    </div>
+    <div class="tl-mini-progress" title="O'rganilgan mavzular">
+      <b>{{ hisobot.organilgan }}/{{ hisobot.jami_mavzu }}</b>
+      <span class="tl-bar{% if hisobot.foiz >= 100 %} tl-bar--ok{% endif %}"><span style="width:{{ hisobot.foiz }}%"></span></span>
+    </div>
+  </div>
+
+  <form method="get" class="rtr-card panel filter-bar mb-3 auth-form" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-sm-6 col-xl-3">
+        <label class="form-label" for="f-natija">O'qitish natijasi</label>
+        <select class="form-select" id="f-natija" name="natija">
+          <option value="">Barchasi</option>
+          {% for n in natijalar %}<option value="{{ n.raqami }}" {% if f.natija == n.raqami|stringformat:"s" %}selected{% endif %}>{{ n.raqami }}-natija</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <label class="form-label" for="f-turi">Mashg'ulot turi</label>
+        <select class="form-select" id="f-turi" name="turi">
+          <option value="">Barchasi</option>
+          {% for v, l in turlar %}<option value="{{ v }}" {% if f.turi == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-6 col-xl-2">
+        <label class="form-label" for="f-holat">Holati</label>
+        <select class="form-select" id="f-holat" name="holat">
+          <option value="">Barchasi</option>
+          <option value="yangi" {% if f.holat == 'yangi' %}selected{% endif %}>Boshlanmagan</option>
+          <option value="jarayonda" {% if f.holat == 'jarayonda' %}selected{% endif %}>O'rganilmoqda</option>
+          <option value="organilgan" {% if f.holat == 'organilgan' %}selected{% endif %}>O'rganilgan</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-xl-4">
+        <label class="form-label" for="f-q">Qidirish</label>
+        <div class="d-flex gap-2">
+          <input class="form-control" id="f-q" type="search" name="q" value="{{ f.q }}" placeholder="Mavzu nomi">
+          <button class="btn-rtr" type="submit" aria-label="Qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-muted-rtr small mb-3">Topildi: <b>{{ topildi }}</b> ta mavzu{% if f.natija or f.turi or f.holat or f.q %} · <a href="{% url 'talaba:mavzular' %}">filtrni tozalash</a>{% endif %}</p>
+
+  {% for g in guruhlar %}
+    <section class="rtr-card tl-group mb-3">
+      <header class="tl-group-head">
+        {% if g.natija %}
+          <span class="outcome-list-num">{{ g.natija.raqami }}</span>
+          <div class="min-w-0 flex-grow-1">
+            <span class="indicator-label">{{ g.natija.raqami }}-o'qitish natijasi</span>
+            <h3 class="tl-group-title">{{ g.natija.matni }}</h3>
+          </div>
+        {% else %}
+          <div class="min-w-0 flex-grow-1"><h3 class="tl-group-title">Qo'shimcha mavzular</h3></div>
+        {% endif %}
+        <span class="tl-group-count">{{ g.organilgan }}/{{ g.mavzular|length }}</span>
+      </header>
+      <ul class="tl-topics">
+        {% for m in g.mavzular %}
+          <li class="tl-topic tl-topic--{{ m.holat }}">
+            <span class="tl-topic-mark" aria-hidden="true">
+              {% if m.holat == 'organilgan' %}<i class="bi bi-check-lg"></i>{% elif m.holat == 'jarayonda' %}<i class="bi bi-play-fill"></i>{% else %}{{ m.tartib }}{% endif %}
+            </span>
+            <div class="tl-topic-body min-w-0">
+              <a class="tl-topic-name" href="{{ m.get_absolute_url }}">{{ m.tartib }}. {{ m.nomi }}</a>
+              <div class="tl-topic-meta">
+                <span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span>
+                <span><i class="bi bi-clock" aria-hidden="true"></i> {{ m.soat }} soat</span>
+                {% if m.indikator %}<span class="outcome-code">{{ m.indikator.kodi }}</span>{% endif %}
+                {% if m.mat_soni %}<span><i class="bi bi-paperclip" aria-hidden="true"></i> {{ m.mat_soni }} material</span>{% endif %}
+                {% if m.holat_obj and m.holat_obj.korilgan_bolimlar and m.holat != 'organilgan' %}<span><i class="bi bi-eye" aria-hidden="true"></i> {{ m.holat_obj.korilgan_bolimlar|length }}/7 bo'lim</span>{% endif %}
+              </div>
+            </div>
+            <div class="tl-topic-actions">
+              {% if m.savol_soni %}
+                <a class="tl-chip{% if m.test %} tl-chip--done{% endif %}" href="{% url 'talaba:test' m.slug %}" title="Test: {{ m.savol_soni }} ta savol">
+                  <i class="bi bi-ui-checks" aria-hidden="true"></i> {% if m.test %}{{ m.test.foiz }}%{% else %}Test{% endif %}
+                </a>
+              {% endif %}
+              {% if m.topshiriq %}
+                <a class="tl-chip{% if m.topshiriq.yuborilgan == m.topshiriq.jami %} tl-chip--done{% endif %}" href="{% url 'talaba:topshiriqlar' %}?q={{ m.nomi|urlencode }}" title="Topshiriqlar: yuborilgan / jami">
+                  <i class="bi bi-clipboard-check" aria-hidden="true"></i> {{ m.topshiriq.yuborilgan }}/{{ m.topshiriq.jami }}
+                </a>
+              {% endif %}
+              <a class="btn-rtr{% if m.holat == 'organilgan' %}-outline{% endif %} btn-sm-rtr" href="{{ m.get_absolute_url }}">
+                {% if m.holat == 'organilgan' %}Takrorlash{% elif m.holat == 'jarayonda' %}Davom etish{% else %}Boshlash{% endif %}
+              </a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% empty %}
+    <div class="empty-note">
+      {% if f.natija or f.turi or f.holat or f.q %}Filtr bo'yicha mavzu topilmadi. <a href="{% url 'talaba:mavzular' %}">Filtrni tozalash</a>{% else %}O'qituvchi hali mavzu joylamagan.{% endif %}
+    </div>
+  {% endfor %}
+{% endblock %}
