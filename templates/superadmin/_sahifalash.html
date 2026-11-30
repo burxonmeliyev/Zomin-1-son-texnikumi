@@ -1,0 +1,13 @@
+{% if sahifa.paginator.num_pages > 1 %}
+  <nav class="sa-pager" aria-label="Sahifalar">
+    {% if sahifa.has_previous %}
+      <a class="icon-btn" href="?{{ parametrlar }}&amp;sahifa=1" aria-label="Birinchi sahifa"><i class="bi bi-chevron-double-left" aria-hidden="true"></i></a>
+      <a class="icon-btn" href="?{{ parametrlar }}&amp;sahifa={{ sahifa.previous_page_number }}" aria-label="Oldingi sahifa"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+    {% endif %}
+    <span class="sa-pager-info">{{ sahifa.number }} / {{ sahifa.paginator.num_pages }}</span>
+    {% if sahifa.has_next %}
+      <a class="icon-btn" href="?{{ parametrlar }}&amp;sahifa={{ sahifa.next_page_number }}" aria-label="Keyingi sahifa"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+      <a class="icon-btn" href="?{{ parametrlar }}&amp;sahifa={{ sahifa.paginator.num_pages }}" aria-label="Oxirgi sahifa"><i class="bi bi-chevron-double-right" aria-hidden="true"></i></a>
+    {% endif %}
+  </nav>
+{% endif %}

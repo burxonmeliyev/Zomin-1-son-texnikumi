@@ -1,0 +1,110 @@
+{% load static sa_tags %}<!doctype html>
+<html lang="uz" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0F1B3D">
+  <title>{% block title %}{% block sahifa_nomi %}Boshqaruv{% endblock %} — Super admin · {{ sayt.muassasa_qisqa_nomi }}{% endblock %}</title>
+  {% if sayt.logotip %}<link rel="icon" href="{{ sayt.logotip.url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">{% endif %}
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add('js');
+      try { t = localStorage.getItem('rtr-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', t);
+      d.setAttribute('data-bs-theme', t);
+      try { if (localStorage.getItem('sa-yigilgan') === '1') d.classList.add('sa-collapsed'); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'vendor/fonts/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/superadmin.css' %}">
+  {% block panel_css %}{% endblock %}
+</head>
+<body class="sa-body">
+<a class="skip-link" href="#sa-main">Asosiy mazmunga o'tish</a>
+{% sa_menyu as menyu %}
+<div class="sa-shell">
+
+  {# ======================= Chap menyu ======================= #}
+  <aside class="sa-sidebar" id="saSidebar" aria-label="Super admin menyusi">
+    <a class="sa-brand" href="{% url 'superadmin:bosh' %}">
+      {% if sayt.logotip %}<img class="sa-brand-logo" src="{{ sayt.logotip.url }}" alt="" width="40" height="40">
+      {% else %}<span class="sa-brand-logo sa-brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>{% endif %}
+      <span class="sa-brand-text"><b>{{ sayt.muassasa_qisqa_nomi }}</b><small>Boshqaruv markazi</small></span>
+    </a>
+    <nav class="sa-nav">
+      {% for guruh, bandlar in menyu %}
+        <div class="sa-nav-group">
+          <div class="sa-nav-title">{{ guruh }}</div>
+          {% for b in bandlar %}
+            <a href="{{ b.url }}" class="sa-nav-link{% if b.faol %} active{% endif %}"{% if b.faol %} aria-current="page"{% endif %}{% if b.tashqi %} target="_blank" rel="noopener"{% endif %} title="{{ b.nomi }}">
+              <i class="bi {{ b.ikonka }}" aria-hidden="true"></i>
+              <span class="sa-nav-text">{{ b.nomi }}</span>
+              {% if b.soni is not None %}<span class="sa-nav-count{% if b.ogoh %} is-warn{% endif %}">{{ b.soni }}</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </nav>
+    <div class="sa-sidebar-foot">
+      <span class="sa-avatar sa-avatar--sm" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
+      <span class="sa-nav-text min-w-0"><b>{{ user.get_full_name|default:user.username }}</b><small>Super admin</small></span>
+    </div>
+  </aside>
+  <div class="sa-backdrop" data-sa-close hidden></div>
+
+  {# ======================= Asosiy qism ======================= #}
+  <div class="sa-main">
+    <header class="sa-topbar">
+      <button type="button" class="icon-btn sa-menu-btn" data-sa-toggle aria-controls="saSidebar" aria-label="Menyuni ochish/yig'ish" title="Menyu">
+        <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+      </button>
+      <form class="sa-search" method="get" action="{% url 'superadmin:qidiruv' %}" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Hamma joydan qidirish: foydalanuvchi, mavzu, atama..." aria-label="Qidirish" autocomplete="off" data-sa-search>
+        <kbd class="d-none d-lg-inline">/</kbd>
+      </form>
+      <div class="sa-topbar-actions">
+        <a class="icon-btn d-none d-sm-inline-grid" href="{% url 'core:home' %}" target="_blank" rel="noopener" title="Saytni ochish" aria-label="Saytni ochish"><i class="bi bi-globe2" aria-hidden="true"></i></a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Qorong'i rejimga o'tish" title="Qorong'i rejimga o'tish" aria-pressed="false">
+          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown">
+          <button class="sa-user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Hisob menyusi">
+            <span class="sa-avatar" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
+            <i class="bi bi-chevron-down small d-none d-sm-inline" aria-hidden="true"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><span class="dropdown-item-text small text-muted-rtr">{{ user.username }}</span></li>
+            <li><a class="dropdown-item" href="{% url 'superadmin:foydalanuvchi' user.pk %}"><i class="bi bi-person-gear" aria-hidden="true"></i> Mening hisobim</a></li>
+            <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a></li>
+            <li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:home' %}"><i class="bi bi-house" aria-hidden="true"></i> Saytga qaytish</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><form method="post" action="{% url 'accounts:chiqish' %}">{% csrf_token %}<button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button></form></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="sa-content" id="sa-main" tabindex="-1">
+      {% include 'partials/messages.html' %}
+      {% block body %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+<script src="{% static 'js/superadmin.js' %}"></script>
+{% block panel_js %}{% endblock %}
+</body>
+</html>

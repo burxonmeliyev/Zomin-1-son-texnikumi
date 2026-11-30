@@ -1,0 +1,42 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}Amallar jurnali{% endblock %}
+{% block sarlavha %}<i class="bi bi-clock-history sa-title-icon" aria-hidden="true"></i> Amallar jurnali{% endblock %}
+{% block izoh %}<p class="sa-lead">Panelda kim, qachon va nimani o'zgartirgani.</p>{% endblock %}
+{% block crumbs %}<li aria-current="page">Amallar jurnali</li>{% endblock %}
+
+{% block panel %}
+  <form method="get" class="sa-toolbar" role="search">
+    <div class="sa-toolbar-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input class="form-control" type="search" name="q" value="{{ f.q }}" placeholder="Obyekt yoki login" aria-label="Qidirish">
+    </div>
+    <select class="form-select" name="amal" aria-label="Amal turi" data-auto-submit>
+      <option value="">Amal: barchasi</option>
+      {% for k, v in amallar %}<option value="{{ k }}"{% if f.amal == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+    <select class="form-select" name="bolim" aria-label="Bo'lim" data-auto-submit>
+      <option value="">Bo'lim: barchasi</option>
+      {% for bl in bolimlar %}<option value="{{ bl }}"{% if f.bolim == bl %} selected{% endif %}>{{ bl }}</option>{% endfor %}
+    </select>
+    <button class="btn-rtr" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrlash</button>
+  </form>
+
+  <div class="rtr-card panel">
+    <ul class="sa-timeline">
+      {% for a in sahifa %}
+        <li class="sa-timeline-item sa-timeline-item--{{ a.amal }}">
+          <span class="sa-timeline-dot" aria-hidden="true"><i class="bi {% if a.amal == 'qoshish' %}bi-plus-lg{% elif a.amal == 'ochirish' %}bi-trash{% elif a.amal == 'ozgartirish' %}bi-pencil{% else %}bi-lightning{% endif %}"></i></span>
+          <div class="min-w-0 flex-grow-1">
+            <div><b>{{ a.foydalanuvchi.username|default:"—" }}</b> · {{ a.get_amal_display|lower }} · <span class="sa-chip">{{ a.bolim }}</span></div>
+            <div class="sa-timeline-obj">{% if a.havola and a.amal != 'ochirish' %}<a href="{{ a.havola }}">{{ a.obyekt }}</a>{% else %}{{ a.obyekt }}{% endif %}</div>
+          </div>
+          <time class="small text-muted-rtr text-nowrap" datetime="{{ a.vaqt|date:'c' }}" title="{{ a.vaqt|date:'d.m.Y H:i' }}">{{ a.vaqt|timesince }} oldin</time>
+        </li>
+      {% empty %}
+        <li><div class="sa-empty"><i class="bi bi-clock-history" aria-hidden="true"></i><b>Hali amal yo'q</b><span class="text-muted-rtr">Panelda biror narsa o'zgartirilganda shu yerda ko'rinadi.</span></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% include 'superadmin/_sahifalash.html' %}
+{% endblock %}

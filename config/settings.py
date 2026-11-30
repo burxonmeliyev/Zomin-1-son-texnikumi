@@ -23,7 +23,7 @@ ALLOWED_HOSTS = ['*'] if DEBUG else ['127.0.0.1', 'localhost']
 
 # --- Ilovalar ---------------------------------------------------------------
 INSTALLED_APPS = [
-    'config.admin.RTRAdminConfig',      # moslashtirilgan admin panel (django.contrib.admin o'rniga)
+    # Django admin ishlatilmaydi — saytni to'liq boshqarish: /superadmin/ (superadmin ilovasi)
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'courses.apps.CoursesConfig',
     'accounts.apps.AccountsConfig',
     'panel.apps.PanelConfig',
+    'talaba.apps.TalabaConfig',
     'superadmin.apps.SuperadminConfig',
 ]
 
@@ -65,6 +66,8 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 # Sayt ma'lumotlari barcha sahifalarga
                 'core.context_processors.sayt_malumoti',
+                # Talaba / o'qituvchi menyusidagi hisoblagichlar
+                'talaba.context_processors.talaba_hisoblagichlari',
             ],
         },
     },

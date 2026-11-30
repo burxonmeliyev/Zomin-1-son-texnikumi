@@ -1,0 +1,80 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}{{ b.nomi }}{% endblock %}
+{% block sarlavha %}<i class="bi {{ b.ikonka }} sa-title-icon" aria-hidden="true"></i> {{ b.nomi }} <span class="sa-title-count">{{ jami }}</span>{% endblock %}
+{% block izoh %}{% if b.tavsif %}<p class="sa-lead">{{ b.tavsif }}</p>{% endif %}{% endblock %}
+{% block crumbs %}<li>O'quv dasturi</li><li aria-current="page">{{ b.nomi }}</li>{% endblock %}
+{% block tepa_tugmalar %}
+  <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:kontent_yangi' b.kalit %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi {{ b.birlik }}</a>
+{% endblock %}
+
+{% block panel %}
+  <form method="get" class="sa-toolbar" role="search">
+    <div class="sa-toolbar-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input class="form-control" type="search" name="q" value="{{ f.q }}" placeholder="{{ b.nomi }} ichidan qidirish..." aria-label="Qidirish">
+    </div>
+    {% for fl, qiymat in filtr_qiymatlari %}
+      <select class="form-select" name="{{ fl.param }}" aria-label="{{ fl.nomi }}" data-auto-submit>
+        <option value="">{{ fl.nomi }}: barchasi</option>
+        {% for k, v in fl.tanlovlar %}<option value="{{ k }}"{% if qiymat == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    {% endfor %}
+    <button class="btn-rtr" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrlash</button>
+    {% if filtrlangan %}<a class="btn-rtr-outline" href="?"><i class="bi bi-x-lg" aria-hidden="true"></i> Tozalash</a>{% endif %}
+  </form>
+
+  <form method="post" id="bulkForm">
+    {% csrf_token %}
+    <input type="hidden" name="keyingi" value="{{ request.get_full_path }}">
+    <input type="hidden" name="amal" value="ochirish">
+
+    <div class="rtr-card table-card sa-table-card">
+      <div class="sa-table-head">
+        <span class="small text-muted-rtr">Topildi: <b>{{ sahifa.paginator.count }}</b>{% if filtrlangan %} (filtr bo'yicha){% endif %}</span>
+        <div class="sa-bulk-actions" data-bulk-bar>
+          <span class="small text-muted-rtr">Belgilangan: <b data-bulk-count>0</b></span>
+          <button type="submit" class="btn-danger-rtr btn-sm-rtr" data-bulk-submit data-bulk-delete="{{ b.birlik }}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table sa-data-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:1%"><input type="checkbox" class="form-check-input" data-check-all aria-label="Hammasini belgilash"></th>
+              {% for u in b.ustunlar %}<th scope="col" class="{{ u.sinf }}">{{ u.sarlavha }}</th>{% endfor %}
+              <th scope="col" class="text-end">Amallar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for obj, kataklar, sayt_url in qatorlar %}
+              <tr>
+                <td><input type="checkbox" class="form-check-input" name="tanlangan" value="{{ obj.pk }}" data-check aria-label="Belgilash"></td>
+                {% for u, v in kataklar %}
+                  <td class="{{ u.sinf }}{% if u.keng %} cell-wide{% endif %}">
+                    {% if forloop.first or u.keng %}<a class="sa-row-link" href="{% url 'superadmin:kontent_tahrir' b.kalit obj.pk %}">{{ v }}</a>{% else %}{{ v }}{% endif %}
+                  </td>
+                {% endfor %}
+                <td class="text-end text-nowrap">
+                  {% if sayt_url %}<a class="icon-btn icon-btn--sm" href="{{ sayt_url }}" target="_blank" rel="noopener" title="Saytda ko'rish" aria-label="Saytda ko'rish"><i class="bi bi-eye" aria-hidden="true"></i></a>{% endif %}
+                  <a class="icon-btn icon-btn--sm" href="{% url 'superadmin:kontent_tahrir' b.kalit obj.pk %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                  <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'superadmin:kontent_ochirish' b.kalit obj.pk %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="99">
+                <div class="sa-empty">
+                  <i class="bi {{ b.ikonka }}" aria-hidden="true"></i>
+                  <b>{% if filtrlangan %}Hech narsa topilmadi{% else %}Hali {{ b.birlik }} qo'shilmagan{% endif %}</b>
+                  {% if filtrlangan %}<a href="?">Filtrni tozalash</a>{% else %}<a class="btn-rtr" href="{% url 'superadmin:kontent_yangi' b.kalit %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Birinchisini qo'shish</a>{% endif %}
+                </div>
+              </td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </form>
+
+  {% include 'superadmin/_sahifalash.html' %}
+{% endblock %}

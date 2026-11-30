@@ -1,0 +1,24 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}O'chirish{% endblock %}
+{% block sarlavha %}O'chirishni tasdiqlang{% endblock %}
+{% block crumbs %}<li><a href="{% url 'superadmin:kontent' b.kalit %}">{{ b.nomi }}</a></li><li aria-current="page">O'chirish</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel sa-danger-card">
+    <div class="sa-danger-icon" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></div>
+    <h2 class="h5">«{{ obj|truncatechars:120 }}» butunlay o'chirilsinmi?</h2>
+    <p class="text-muted-rtr mb-3">Bu amalni qaytarib bo'lmaydi.{% if obj.fayl %} Yuklangan fayl ham diskdan o'chiriladi.{% endif %}</p>
+    {% if bogliqlar %}
+      <div class="sa-cascade">
+        <b><i class="bi bi-diagram-2" aria-hidden="true"></i> U bilan birga o'chadi:</b>
+        <ul>{% for nomi, soni in bogliqlar %}<li>{{ nomi }}: <b>{{ soni }}</b> ta</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+    <form method="post" class="form-actions">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger-rtr"><i class="bi bi-trash" aria-hidden="true"></i> Ha, o'chirish</button>
+      <a class="btn-rtr-outline" href="{% url 'superadmin:kontent_tahrir' b.kalit obj.pk %}">Bekor qilish</a>
+    </form>
+  </div>
+{% endblock %}

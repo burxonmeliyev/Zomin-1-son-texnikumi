@@ -96,6 +96,8 @@ def kabinet(request):
     if profil.oqituvchimi:
         context['imtihon_soni'] = ImtihonTalabi.objects.count()
         return render(request, 'accounts/kabinet_oqituvchi.html', context)
+    from talaba.views import bosh_konteksti
+    context.update(bosh_konteksti(request.user))
     return render(request, 'accounts/kabinet_talaba.html', context)
 
 

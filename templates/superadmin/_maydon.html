@@ -1,0 +1,19 @@
+{# Super admin formalari uchun bitta maydon (rasm/fayl, belgi va oddiy maydonlar) #}
+{% if field.widget_type == 'clearablefile' %}
+  <div class="auth-field">
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="req" aria-hidden="true">*</span>{% endif %}</label>
+    {% if field.value and field.value.url %}
+      <div class="sa-file-current"><i class="bi bi-paperclip" aria-hidden="true"></i> <a href="{{ field.value.url }}" target="_blank" rel="noopener">{{ field.value.name|cut:"materiallar/"|cut:"mashqlar/" }}</a></div>
+    {% endif %}
+    {{ field }}
+    {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+    {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+  </div>
+{% elif field.widget_type == 'checkbox' %}
+  <div class="sa-switch">
+    {% include 'accounts/_field.html' with field=field %}
+    {% if field.help_text %}<div class="form-text ms-4">{{ field.help_text }}</div>{% endif %}
+  </div>
+{% else %}
+  {% include 'accounts/_field.html' with field=field %}
+{% endif %}

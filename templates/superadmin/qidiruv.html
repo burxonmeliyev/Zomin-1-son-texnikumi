@@ -1,0 +1,34 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}Qidiruv{% endblock %}
+{% block sarlavha %}<i class="bi bi-search sa-title-icon" aria-hidden="true"></i> Qidiruv{% endblock %}
+{% block izoh %}<p class="sa-lead">{% if q|length >= 2 %}«{{ q }}» bo'yicha {{ jami }} ta natija{% else %}Kamida 2 ta harf yozing — foydalanuvchilar va butun o'quv kontenti bo'yicha qidiriladi.{% endif %}</p>{% endblock %}
+{% block crumbs %}<li aria-current="page">Qidiruv</li>{% endblock %}
+
+{% block panel %}
+  <form method="get" class="sa-toolbar" role="search">
+    <div class="sa-toolbar-search sa-toolbar-search--lg">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Masalan: protsessor, 21-guruh, taqdimot..." aria-label="Qidirish" autofocus>
+    </div>
+    <button class="btn-rtr" type="submit">Qidirish</button>
+  </form>
+
+  {% if q|length >= 2 %}
+    {% for guruh in natijalar %}
+      <div class="rtr-card panel mb-3">
+        <div class="panel-head">
+          <h2 class="panel-title"><i class="bi {{ guruh.ikonka }} text-gold" aria-hidden="true"></i> {{ guruh.nomi }} <span class="sa-title-count">{{ guruh.elementlar|length }}</span></h2>
+          <a class="small fw-semibold" href="{{ guruh.royxat_url }}?q={{ q|urlencode }}">Barchasini ko'rish <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <ul class="sa-result-list">
+          {% for e in guruh.elementlar %}
+            <li><a href="{{ e.url }}"><span class="min-w-0"><b>{{ e.sarlavha|truncatechars:110 }}</b><small>{{ e.izoh }}</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% empty %}
+      <div class="rtr-card panel"><div class="sa-empty"><i class="bi bi-search" aria-hidden="true"></i><b>Hech narsa topilmadi</b><span class="text-muted-rtr">Boshqa so'z bilan urinib ko'ring.</span></div></div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

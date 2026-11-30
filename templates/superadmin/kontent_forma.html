@@ -1,0 +1,67 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block panel_css %}{{ form.media.css }}{% endblock %}
+{% block sahifa_nomi %}{% if obj %}{{ obj }}{% else %}Yangi {{ b.birlik }}{% endif %}{% endblock %}
+{% block sarlavha %}{% if obj %}{{ obj|truncatechars:90 }}{% else %}Yangi {{ b.birlik }}{% endif %}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'superadmin:kontent' b.kalit %}">{{ b.nomi }}</a></li><li aria-current="page">{% if obj %}Tahrirlash{% else %}Yangi{% endif %}</li>{% endblock %}
+{% block tepa_tugmalar %}
+  {% if sayt_url %}<a class="btn-rtr btn-rtr--ghost" href="{{ sayt_url }}" target="_blank" rel="noopener"><i class="bi bi-eye" aria-hidden="true"></i> Saytda ko'rish</a>{% endif %}
+  {% if obj and b.kalit == 'mavzular' %}
+    <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:kontent_yangi' 'materiallar' %}?mavzu={{ obj.pk }}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Material qo'shish</a>
+  {% endif %}
+{% endblock %}
+
+{% block panel %}
+  {% if obj and b.kalit == 'mavzular' %}
+    {# Mavzu to'liqligi: 7 qism #}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head"><h2 class="panel-title">To'liqlik</h2><b>{{ obj.toliqlik_foizi }}%</b></div>
+      <div class="progress-rtr mb-3"><div class="progress-rtr-fill" style="--value:{{ obj.toliqlik_foizi }}%"></div></div>
+      <div class="sa-checklist">
+        {% for nomi, bor in obj.tarkib_holati %}<span class="{% if bor %}is-ok{% endif %}"><i class="bi {% if bor %}bi-check-circle-fill{% else %}bi-circle{% endif %}" aria-hidden="true"></i> {{ nomi }}</span>{% endfor %}
+      </div>
+      <div class="sa-related">
+        <a href="{% url 'superadmin:kontent' 'materiallar' %}?mavzu={{ obj.pk }}"><i class="bi bi-folder2-open" aria-hidden="true"></i> Materiallar <b>{{ obj.materiallar.count }}</b></a>
+        <a href="{% url 'superadmin:kontent' 'glossariy' %}?mavzu={{ obj.pk }}"><i class="bi bi-book" aria-hidden="true"></i> Atamalar <b>{{ obj.atamalar.count }}</b></a>
+        <a href="{% url 'superadmin:kontent' 'mashqlar' %}?mavzu={{ obj.pk }}"><i class="bi bi-ui-checks" aria-hidden="true"></i> Mashq va testlar <b>{{ obj.mashqlar.count }}</b></a>
+      </div>
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="auth-form" novalidate>
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ e }}</span></div>{% endfor %}
+
+    {% if guruhlar %}
+      {% for nom, ikonka, maydonlar in guruhlar %}
+        <div class="rtr-card panel mb-4">
+          <div class="panel-head"><h2 class="panel-title"><i class="bi {{ ikonka }} text-gold" aria-hidden="true"></i> {{ nom }}</h2></div>
+          <div class="row g-3">
+            {% for field in maydonlar %}
+              <div class="{% if field.widget_type == 'textarea' or field.widget_type == 'boymatn' or field.name == 'nomi' or field.name == 'indikator' %}col-12{% else %}col-sm-6 col-xl-4{% endif %}">{% include 'superadmin/_maydon.html' %}</div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="rtr-card panel mb-4">
+        <div class="row g-3">
+          {% for field in form.visible_fields %}
+            <div class="{% if field.widget_type == 'textarea' or field.widget_type == 'select' and field.name != 'turi' %}col-12{% else %}col-sm-6{% endif %}">{% include 'superadmin/_maydon.html' %}</div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+    {% for h in form.hidden_fields %}{{ h }}{% endfor %}
+
+    <div class="form-actions form-actions--sticky">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      <button type="submit" name="davom" class="btn-rtr-outline"><i class="bi bi-pencil-square" aria-hidden="true"></i> Saqlab, tahrirda qolish</button>
+      <button type="submit" name="va_yangi" class="btn-rtr-outline"><i class="bi bi-plus-lg" aria-hidden="true"></i> Saqlab, yana qo'shish</button>
+      <a class="btn-rtr-outline" href="{% url 'superadmin:kontent' b.kalit %}">Bekor qilish</a>
+      {% if obj %}<a class="btn-danger-rtr ms-sm-auto" href="{% url 'superadmin:kontent_ochirish' b.kalit obj.pk %}"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</a>{% endif %}
+    </div>
+  </form>
+{% endblock %}
+
+{% block panel_js %}{{ form.media.js }}{% endblock %}

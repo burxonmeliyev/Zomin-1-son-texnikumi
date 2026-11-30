@@ -30,12 +30,25 @@
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-3">
-        <nav class="cabinet-nav rtr-card" aria-label="Kabinet menyusi">
-          <a href="{% url 'accounts:kabinet' %}" class="{% if joriy == 'kabinet' %}active{% endif %}"{% if joriy == 'kabinet' %} aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i> Umumiy ko'rinish</a>
+        <nav class="cabinet-nav rtr-card panel-side" aria-label="Kabinet menyusi">
+          {% if profil.talabami %}
+            {% with ns=request.resolver_match.namespace %}
+            <div class="panel-side-title">O'qish</div>
+            <a href="{% url 'accounts:kabinet' %}" class="{% if joriy == 'kabinet' %}active{% endif %}"{% if joriy == 'kabinet' %} aria-current="page"{% endif %}><i class="bi bi-speedometer2" aria-hidden="true"></i> Bosh sahifa</a>
+            <a href="{% url 'talaba:mavzular' %}" class="{% if ns == 'talaba' and joriy == 'mavzular' %}active{% endif %}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzularim</a>
+            <a href="{% url 'talaba:testlar' %}" class="{% if ns == 'talaba' and joriy == 'testlar' or joriy == 'test' or joriy == 'test_natija' %}active{% endif %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> Testlar</a>
+            <a href="{% url 'talaba:topshiriqlar' %}" class="{% if joriy == 'topshiriqlar' or joriy == 'topshiriq' %}active{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Topshiriqlar{% if talaba_qaytarilgan %} <span class="nav-count nav-count--bad" title="Qayta ishlash kerak">{{ talaba_qaytarilgan }}</span>{% endif %}</a>
+            <a href="{% url 'talaba:baholarim' %}" class="{% if joriy == 'baholarim' %}active{% endif %}"><i class="bi bi-award" aria-hidden="true"></i> Baholarim</a>
+            <a href="{% url 'courses:dastur' %}"><i class="bi bi-list-ol" aria-hidden="true"></i> Modul mundarijasi</a>
+            <div class="panel-side-title">Hisob</div>
+            {% endwith %}
+          {% else %}
+            <a href="{% url 'accounts:kabinet' %}" class="{% if joriy == 'kabinet' %}active{% endif %}"{% if joriy == 'kabinet' %} aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i> Umumiy ko'rinish</a>
+          {% endif %}
           <a href="{% url 'accounts:profil' %}" class="{% if joriy == 'profil' %}active{% endif %}"{% if joriy == 'profil' %} aria-current="page"{% endif %}><i class="bi bi-person-lines-fill" aria-hidden="true"></i> Profil</a>
           <a href="{% url 'accounts:parol' %}" class="{% if joriy == 'parol' %}active{% endif %}"{% if joriy == 'parol' %} aria-current="page"{% endif %}><i class="bi bi-key" aria-hidden="true"></i> Parolni almashtirish</a>
           {% if user.is_superuser or profil.faol_oqituvchi %}<a href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> O'qituvchi paneli</a>{% endif %}
-          {% if user.is_superuser %}<a href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Admin panel</a>{% endif %}
+          {% if user.is_superuser %}<a href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Super admin panel</a>{% endif %}
           <form method="post" action="{% url 'accounts:chiqish' %}">
             {% csrf_token %}
             <button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Chiqish</button>
