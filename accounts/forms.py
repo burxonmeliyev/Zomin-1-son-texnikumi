@@ -57,6 +57,27 @@ class RolliKirishForm(BootstrapMixin, AuthenticationForm):
         self.fields['password'].widget.attrs.update({'placeholder': _("Parol"), 'autocomplete': 'current-password'})
         self._bootstrap()
 
+    def clean(self):
+        """Brute-force himoyasi: ko'p xato urinishdan keyin login + IP vaqtincha bloklanadi."""
+        from core.xavfsizlik import login_blok_qoldi, login_muvaffaqiyat, login_xato
+
+        login = str(self.data.get('username') or '').strip()[:150]
+        if self.request is not None:
+            qoldi = login_blok_qoldi(self.request, login)
+            if qoldi:
+                raise forms.ValidationError(
+                    _("Juda ko'p muvaffaqiyatsiz urinish. %(daq)s daqiqadan keyin qayta urinib ko'ring.")
+                    % {'daq': max(1, round(qoldi / 60))}, code='bloklangan')
+        try:
+            natija = super().clean()
+        except forms.ValidationError as e:
+            if self.request is not None and getattr(e, 'code', None) == 'invalid_login':
+                login_xato(self.request, login)
+            raise
+        if self.request is not None and self.get_user():
+            login_muvaffaqiyat(self.request, login)
+        return natija
+
     def confirm_login_allowed(self, user):
         super().confirm_login_allowed(user)
         from superadmin.ruxsatlar import adminmi

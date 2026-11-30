@@ -4,21 +4,74 @@ config loyihasi sozlamalari.
 Zomin tumani 1-son texnikumi — raqamli ta'lim resursi (LMS).
 """
 
+import os
+import secrets
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 
 # Loyiha ildiz papkasi: BASE_DIR / 'papka'
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# --- Muhit o'zgaruvchilari (.env) -------------------------------------------
+# Serverdagi sozlamalar kodda emas, muhitda saqlanadi. Namuna: .env.example
+def _env_yukla(fayl):
+    if not fayl.exists():
+        return
+    for qator in fayl.read_text(encoding='utf-8').splitlines():
+        qator = qator.strip()
+        if qator and not qator.startswith('#') and '=' in qator:
+            kalit, qiymat = qator.split('=', 1)
+            os.environ.setdefault(kalit.strip(), qiymat.strip().strip('"').strip("'"))
+
+
+_env_yukla(BASE_DIR / '.env')
+
+
+def env(nom, standart=''):
+    return os.environ.get(nom, standart)
+
+
+def env_bool(nom, standart=False):
+    return env(nom, '1' if standart else '0').strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def env_list(nom, standart=''):
+    return [x.strip() for x in env(nom, standart).split(',') if x.strip()]
+
+
 # --- Xavfsizlik -------------------------------------------------------------
-# DIQQAT: haqiqiy serverga qo'yishdan oldin kalitni almashtiring.
-SECRET_KEY = 'django-insecure-&u6et@&q5z-zapjr4qyw6$&@nx%4r5wo&jyqx@do3_yf&fgp73'
+# DEBUG faqat .env da DJANGO_DEBUG=1 bo'lsa yoqiladi (standart — o'chiq, ya'ni xavfsiz).
+DEBUG = env_bool('DJANGO_DEBUG', False)
 
-DEBUG = True
 
-# DEBUG rejimida telefon orqali (bir Wi-Fi tarmog'ida) tekshirish uchun barcha
-# hostlarga ruxsat beriladi. Ishlab chiqarishda aniq domenlarni yozing.
-ALLOWED_HOSTS = ['*'] if DEBUG else ['127.0.0.1', 'localhost']
+def _maxfiy_kalit():
+    """DJANGO_SECRET_KEY -> .secret_key fayli (birinchi ishga tushishda yaratiladi, git'ga tushmaydi)."""
+    kalit = env('DJANGO_SECRET_KEY')
+    if kalit:
+        return kalit
+    fayl = BASE_DIR / '.secret_key'
+    if fayl.exists():
+        return fayl.read_text(encoding='utf-8').strip()
+    kalit = secrets.token_urlsafe(64)
+    try:
+        fayl.write_text(kalit, encoding='utf-8')
+        os.chmod(fayl, 0o600)
+    except OSError as e:
+        raise ImproperlyConfigured("DJANGO_SECRET_KEY o'rnatilmagan va .secret_key yozib bo'lmadi.") from e
+    return kalit
+
+
+SECRET_KEY = _maxfiy_kalit()
+if not DEBUG and (len(SECRET_KEY) < 50 or SECRET_KEY.startswith('django-insecure')):
+    raise ImproperlyConfigured("Ishlab chiqarish uchun kuchli DJANGO_SECRET_KEY kerak (50+ belgi).")
+
+# DEBUG rejimida telefon orqali (bir Wi-Fi tarmog'ida) tekshirish uchun barcha hostlarga ruxsat.
+# Serverda: DJANGO_ALLOWED_HOSTS=texnikum.uz,www.texnikum.uz
+ALLOWED_HOSTS = ['*'] if DEBUG else env_list('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost')
+# HTTPS orqali POST formalar uchun: https://texnikum.uz,https://www.texnikum.uz
+CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
 
 
 # --- Sayt dasturchisi ------------------------------------------------------
@@ -47,6 +100,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'core.xavfsizlik.XavfsizlikSarlavhalariMiddleware',   # CSP (nonce), Permissions-Policy, media sandbox
     'django.contrib.sessions.middleware.SessionMiddleware',
     'core.middleware.TilMiddleware',        # til: ?til= / cookie / o'zbekcha (Accept-Language'siz)
     'django.middleware.common.CommonMiddleware',
@@ -97,7 +151,7 @@ DATABASES = {
 # --- Parol tekshiruvi -------------------------------------------------------
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator', 'OPTIONS': {'min_length': 8}},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
@@ -146,7 +200,81 @@ LOGOUT_REDIRECT_URL = 'core:home'
 # Sessiya: brauzer yopilganda ham 2 hafta saqlanadi
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 SESSION_COOKIE_HTTPONLY = True
-CSRF_COOKIE_HTTPONLY = False
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_HTTPONLY = False        # JS (panel) CSRF tokenni o'qiy olishi uchun
+CSRF_COOKIE_SAMESITE = 'Lax'
+CSRF_FAILURE_VIEW = 'core.views.csrf_xato'
+LANGUAGE_COOKIE_HTTPONLY = True
+LANGUAGE_COOKIE_SAMESITE = 'Lax'
+
+
+# ==========================================================================
+# Xavfsizlik sarlavhalari va HTTPS
+# ==========================================================================
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin'
+X_FRAME_OPTIONS = 'SAMEORIGIN'      # o'z PDF materiallarini iframe'da ko'rsatish uchun; tashqi saytlar — taqiqlangan
+
+if not DEBUG:
+    # Server HTTPS bilan ishlaydi (nginx/proxy ortida bo'lsa DJANGO_BEHIND_PROXY=1)
+    if env_bool('DJANGO_BEHIND_PROXY', False):
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = env_bool('DJANGO_SSL_REDIRECT', True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    LANGUAGE_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(env('DJANGO_HSTS_SECONDS', str(60 * 60 * 24 * 365)))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool('DJANGO_HSTS_SUBDOMAINS', True)
+    SECURE_HSTS_PRELOAD = env_bool('DJANGO_HSTS_PRELOAD', False)
+
+# Fayl yuklash: katta so'rovlar xotirada emas, vaqtinchalik faylda; huquqlar cheklangan
+DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024        # formadagi oddiy maydonlar (fayllarsiz)
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 2000
+FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
+FILE_UPLOAD_PERMISSIONS = 0o640
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o750
+
+# Kirishni cheklash (brute-force himoyasi): core/xavfsizlik.py
+XAVFSIZLIK = {
+    'LOGIN_URINISH': 5,            # bitta login + IP uchun xato urinishlar
+    'LOGIN_IP_URINISH': 20,        # bitta IP dan barcha loginlar bo'yicha
+    'LOGIN_BLOK_SONIYA': 15 * 60,  # bloklash muddati
+    'ROYXAT_IP_SOAT': 5,           # bitta IP dan soatiga nechta yangi hisob
+    # Proksi (nginx) ortida haqiqiy IP X-Forwarded-For dan olinadi — faqat ishonchli proksi bo'lsa!
+    'PROXY_ISHONCHLI': env_bool('DJANGO_BEHIND_PROXY', False),
+}
+
+# Bir nechta jarayon (gunicorn worker) urinishlar sonini bo'lishishi uchun fayl kesh
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': BASE_DIR / '.cache',
+        'TIMEOUT': 60 * 60,
+        'OPTIONS': {'MAX_ENTRIES': 5000},
+    }
+}
+
+# Xavfsizlik jurnali: logs/xavfsizlik.log (muvaffaqiyatsiz kirishlar, bloklar, CSRF, server xatolari)
+(BASE_DIR / 'logs').mkdir(exist_ok=True)
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {'oddiy': {'format': '%(asctime)s %(levelname)s %(name)s: %(message)s'}},
+    'handlers': {
+        'konsol': {'class': 'logging.StreamHandler', 'formatter': 'oddiy'},
+        'fayl': {
+            'class': 'logging.handlers.RotatingFileHandler', 'formatter': 'oddiy',
+            'filename': BASE_DIR / 'logs' / 'xavfsizlik.log', 'maxBytes': 5 * 1024 * 1024, 'backupCount': 5,
+            'encoding': 'utf-8', 'delay': True,
+        },
+    },
+    'loggers': {
+        'xavfsizlik': {'handlers': ['fayl', 'konsol'], 'level': 'INFO', 'propagate': False},
+        'django.security': {'handlers': ['fayl', 'konsol'], 'level': 'WARNING', 'propagate': False},
+        'django.request': {'handlers': ['fayl'], 'level': 'ERROR', 'propagate': True},
+    },
+}
 
 # Xabarlar (messages) uchun Bootstrap klasslari
 from django.contrib.messages import constants as message_constants  # noqa: E402

@@ -67,9 +67,15 @@ def royxatdan_otish(request):
     if request.GET.get('rol') in Profil.Rol.values:
         initial['rol'] = request.GET['rol']
 
+    from core.xavfsizlik import royxat_cheklovi_oshdimi, royxat_hisobla
+
     form = RoyxatForm(request.POST or None, initial=initial)
+    if request.method == 'POST' and royxat_cheklovi_oshdimi(request):
+        messages.error(request, _("Bu tarmoqdan juda ko'p hisob ochildi. Birozdan keyin qayta urinib ko'ring."))
+        return render(request, 'accounts/royxat.html', {'form': form}, status=429)
     if request.method == 'POST' and form.is_valid():
         user = form.save()
+        royxat_hisobla(request)
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
         user.profil.refresh_from_db()
         if user.profil.talabami:
