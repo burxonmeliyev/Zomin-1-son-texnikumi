@@ -110,9 +110,44 @@ def _mavzu_konteksti(slug):
     }
 
 
+def _talaba_konteksti(request, ctx, bolim_slug=None):
+    """
+    Kirgan talaba uchun: o'qish holatini yozib boradi va sahifaga
+    «O'rgandim» tugmasi, test va topshiriqlar holatini qo'shadi.
+    """
+    from talaba import servis
+    from talaba.decorators import talabami
+    from talaba.models import TestUrinish, TopshiriqJavobi
+
+    if not talabami(request.user):
+        return ctx
+    mavzu = ctx['mavzu']
+    holat = servis.bolimni_belgilash(request.user, mavzu, bolim_slug)
+    mashqlar = list(mavzu.mashqlar.all())
+    javoblar = {j.mashq_id: j for j in TopshiriqJavobi.objects.filter(user=request.user, mashq__mavzu=mavzu)}
+    for x in mashqlar:
+        x.javob = javoblar.get(x.pk)
+    eng = TestUrinish.objects.filter(user=request.user, mavzu=mavzu).order_by('-foiz').first()
+    ctx.update({
+        'talaba_rejimi': True,
+        'oqish': holat,
+        'oqish_bolimlar': len(holat.korilgan_bolimlar),
+        'test_savol_soni': sum(1 for x in mashqlar if x.turi == 'test'),
+        'test_eng_yaxshi': eng.foiz if eng else None,
+        'mavzu_topshiriqlari': [x for x in mashqlar if x.turi in servis.TOPSHIRIQ_TURLARI],
+        'mashq_javoblari': javoblar,
+    })
+    return ctx
+
+
 def mavzu(request, slug):
     """Mavzu bosh sahifasi: 7 ta bo'lim kartochkasi."""
-    return render(request, 'courses/mavzu.html', _mavzu_konteksti(slug))
+    ctx = _talaba_konteksti(request, _mavzu_konteksti(slug))
+    if ctx.get('talaba_rejimi'):
+        korilgan = set(ctx['oqish'].korilgan_bolimlar)
+        for b in ctx['bolimlar']:
+            b['korilgan'] = b['slug'] in korilgan
+    return render(request, 'courses/mavzu.html', ctx)
 
 
 RASM_KENGAYTMALARI = {'jpg', 'jpeg', 'png', 'gif', 'svg'}
@@ -125,7 +160,7 @@ def mavzu_bolim(request, slug, bolim):
     b = BOLIM_BY_SLUG.get(bolim)
     if b is None:
         raise Http404("Bunday bo'lim yo'q")
-    ctx = _mavzu_konteksti(slug)
+    ctx = _talaba_konteksti(request, _mavzu_konteksti(slug), b['slug'])
     royxat = [m for m in ctx['materiallar'] if m.turi in b['turlar']]
     for m in royxat:
         k = m.kengaytma
@@ -142,4 +177,10 @@ def mavzu_bolim(request, slug, bolim):
         'atamalar': ctx['mavzu'].atamalar.all() if b['slug'] == 'glossariy' else [],
         'mashqlar': list(ctx['mavzu'].mashqlar.all()) if b['slug'] == 'baholash' else [],
     })
+    if ctx.get('talaba_rejimi'):
+        for x in ctx['mashqlar']:
+            x.javob = ctx['mashq_javoblari'].get(x.pk)
+        korilgan = set(ctx['oqish'].korilgan_bolimlar)
+        for x in ctx['bolimlar']:
+            x['korilgan'] = x['slug'] in korilgan
     return render(request, 'courses/mavzu_bolim.html', ctx)

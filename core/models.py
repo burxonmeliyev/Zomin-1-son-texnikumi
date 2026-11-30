@@ -3,6 +3,28 @@ import re
 from django.db import models
 
 
+def _tel_havola(telefon):
+    """tel: havolasi uchun faqat + va raqamlar."""
+    return re.sub(r'[^\d+]', '', telefon or '')
+
+
+def _tg_havola(telegram):
+    """'@username' / 't.me/username' / to'liq havola -> https://t.me/username"""
+    t = (telegram or '').strip()
+    if not t:
+        return ''
+    if t.startswith(('http://', 'https://')):
+        return t
+    return 'https://t.me/' + t.replace('t.me/', '').lstrip('@')
+
+
+def _tg_nomi(telegram):
+    t = (telegram or '').strip().rstrip('/')
+    if not t:
+        return ''
+    return '@' + t.split('/')[-1].lstrip('@')
+
+
 class SaytMalumoti(models.Model):
     """
     Sayt haqidagi umumiy ma'lumot — SINGLETON (bazada faqat bitta yozuv, pk=1).
@@ -33,13 +55,28 @@ class SaytMalumoti(models.Model):
     telefon = models.CharField(
         "Telefon", max_length=50, blank=True, help_text="Masalan: +998 90 123 45 67",
     )
+    telefon_2 = models.CharField(
+        "Qo'shimcha telefon", max_length=50, blank=True, help_text="Ixtiyoriy",
+    )
     email = models.EmailField("Elektron pochta", blank=True)
+    email_2 = models.EmailField("Qo'shimcha elektron pochta", blank=True, help_text="Ixtiyoriy")
     veb_sayt = models.URLField("Veb-sayt", blank=True)
     telegram = models.CharField(
         "Telegram", max_length=150, blank=True,
         help_text="@username yoki to'liq havola (https://t.me/...)",
     )
-    xarita_havolasi = models.URLField("Google Maps havolasi", max_length=500, blank=True)
+    telegram_2 = models.CharField(
+        "Qo'shimcha Telegram", max_length=150, blank=True,
+        help_text="Ixtiyoriy. @username yoki to'liq havola",
+    )
+    ish_vaqti = models.CharField(
+        "Ish vaqti", max_length=150, blank=True,
+        help_text="Ixtiyoriy. Masalan: Dushanba–Shanba, 08:00–17:00",
+    )
+    xarita_havolasi = models.URLField(
+        "Xarita havolasi", max_length=500, blank=True,
+        help_text="Ixtiyoriy. Google yoki Yandex xaritadagi havola — kiritilsa, manzil bosiladigan bo'ladi.",
+    )
 
     # --- Muallif -------------------------------------------------------------
     muallif_fish = models.CharField("F.I.Sh", max_length=200)
@@ -147,24 +184,48 @@ class SaytMalumoti(models.Model):
 
     @property
     def telefon_havola(self):
-        """tel: havolasi uchun faqat + va raqamlar."""
-        return re.sub(r'[^\d+]', '', self.telefon)
+        return _tel_havola(self.telefon)
 
     @property
     def telegram_havola(self):
-        t = self.telegram.strip()
-        if not t:
-            return ''
-        if t.startswith(('http://', 'https://')):
-            return t
-        return 'https://t.me/' + t.lstrip('@').replace('t.me/', '')
+        return _tg_havola(self.telegram)
 
     @property
     def telegram_nomi(self):
-        t = self.telegram.strip().rstrip('/')
-        if not t:
-            return ''
-        return '@' + t.split('/')[-1].lstrip('@')
+        return _tg_nomi(self.telegram)
+
+    @property
+    def aloqa_kartochkalari(self):
+        """
+        Bosh sahifadagi aloqa kartochkalari. Asosiy maydonlar bo'sh bo'lsa ham
+        chiqadi ("Kiritilmagan"), qo'shimchalari esa faqat to'ldirilganda.
+        Har biri: (yorliq, ikonka, qiymat, havola, yangi_oynada, majburiy)
+        """
+        manzil_havola = self.xarita_havolasi if self.manzil else ''
+        kartochkalar = [
+            ("Manzil", 'bi-pin-map', self.manzil, manzil_havola, True, True),
+            ("Telefon", 'bi-telephone', self.telefon,
+             'tel:' + _tel_havola(self.telefon) if self.telefon else '', False, True),
+            ("Qo'shimcha telefon", 'bi-telephone-plus', self.telefon_2,
+             'tel:' + _tel_havola(self.telefon_2) if self.telefon_2 else '', False, False),
+            ("Elektron pochta", 'bi-envelope', self.email,
+             'mailto:' + self.email if self.email else '', False, True),
+            ("Qo'shimcha elektron pochta", 'bi-envelope-plus', self.email_2,
+             'mailto:' + self.email_2 if self.email_2 else '', False, False),
+            ("Telegram", 'bi-telegram', _tg_nomi(self.telegram), _tg_havola(self.telegram), True, True),
+            ("Qo'shimcha Telegram", 'bi-telegram', _tg_nomi(self.telegram_2),
+             _tg_havola(self.telegram_2), True, False),
+            ("Ish vaqti", 'bi-clock', self.ish_vaqti, '', False, False),
+        ]
+        return [
+            {'yorliq': y, 'ikonka': i, 'qiymat': q, 'havola': h, 'yangi_oyna': o}
+            for y, i, q, h, o, majburiy in kartochkalar if q or majburiy
+        ]
+
+    @property
+    def footer_aloqalari(self):
+        """Footer uchun: faqat to'ldirilgan aloqalar (bo'shlari ko'rsatilmaydi)."""
+        return [k for k in self.aloqa_kartochkalari if k['qiymat'] and k['yorliq'] != "Ish vaqti"]
 
     @property
     def mutaxassislik(self):

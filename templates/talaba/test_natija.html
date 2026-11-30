@@ -1,0 +1,58 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+
+{% block title %}Test natijasi — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}Talaba kabineti · Test natijasi{% endblock %}
+
+{% block cabinet %}
+  <nav aria-label="Joylashuv" class="crumbs mb-2">
+    <ol>
+      <li><a href="{% url 'talaba:testlar' %}">Testlar</a></li>
+      <li><a href="{% url 'talaba:test' mavzu.slug %}">{{ mavzu.tartib }}-mavzu</a></li>
+      <li aria-current="page">Natija</li>
+    </ol>
+  </nav>
+
+  <div class="rtr-card panel tl-overview mb-4">
+    <div class="tl-ring tl-ring--{{ urinish.baho }}" role="img" aria-label="Natija {{ urinish.foiz }}%">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="tl-ring-bg" cx="18" cy="18" r="15.9155"></circle>
+        <circle class="tl-ring-fill" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="{{ urinish.foiz }} 100"></circle>
+      </svg>
+      <span class="tl-ring-text"><b>{{ urinish.foiz }}%</b><small>{{ urinish.togri }}/{{ urinish.jami }} to'g'ri</small></span>
+    </div>
+    <div class="tl-overview-body min-w-0">
+      <span class="eyebrow">{{ mavzu.tartib }}-mavzu testi · {{ urinish.sana|date:"d.m.Y H:i" }}</span>
+      <h2 class="tl-overview-title">
+        {% if urinish.baho == 5 %}A'lo natija!{% elif urinish.baho == 4 %}Yaxshi natija{% elif urinish.baho == 3 %}Qoniqarli natija{% else %}Mavzuni qayta o'rganing{% endif %}
+        <span class="grade grade--{{ urinish.baho }} ms-1">{{ urinish.baho }}</span>
+      </h2>
+      <p class="text-muted-rtr small mb-3">{{ mavzu.nomi }}{% if eng_yaxshi != urinish.foiz %} · eng yaxshi natijangiz: <b>{{ eng_yaxshi }}%</b>{% endif %}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Qayta topshirish</a>
+        <a class="btn-rtr-outline" href="{{ mavzu.get_absolute_url }}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzuga qaytish</a>
+        <a class="btn-rtr-outline" href="{% url 'talaba:testlar' %}">Barcha testlar</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="tl-section-title">Javoblar tahlili</h3>
+  {% for s in savollar %}
+    <article class="rtr-card panel tl-q mb-3 {% if s.togrimi %}tl-q--ok{% else %}tl-q--bad{% endif %}">
+      <div class="tl-q-head">
+        <span class="tl-q-num">{{ forloop.counter }}</span>
+        <span class="tl-q-title">{{ s.sarlavha }}</span>
+        <span class="ms-auto tl-st {% if s.togrimi %}tl-st--baholangan{% else %}tl-st--qaytarilgan{% endif %}">{% if s.togrimi %}<i class="bi bi-check-lg" aria-hidden="true"></i> To'g'ri{% elif s.tanlangan %}<i class="bi bi-x-lg" aria-hidden="true"></i> Noto'g'ri{% else %}Javob berilmagan{% endif %}</span>
+      </div>
+      {% if s.topshiriq %}<p class="mb-3">{{ s.topshiriq|linebreaksbr }}</p>{% endif %}
+      <div class="test-variantlar">
+        {% for q in s.qatorlar %}
+          <div class="test-variant{% if q.togri %} is-ok{% elif q.tanlangan %} is-bad{% endif %}">
+            <span class="tl-q-icon" aria-hidden="true">{% if q.togri %}<i class="bi bi-check-circle-fill"></i>{% elif q.tanlangan %}<i class="bi bi-x-circle-fill"></i>{% else %}<i class="bi bi-circle"></i>{% endif %}</span>
+            <span><b class="tl-q-letter">{{ q.n }})</b> {{ q.matn }}{% if q.tanlangan %} <small class="text-muted-rtr">— sizning javobingiz</small>{% endif %}</span>
+          </div>
+        {% endfor %}
+      </div>
+      {% if s.kutilgan_natija %}<p class="tl-q-explain mb-0"><i class="bi bi-lightbulb" aria-hidden="true"></i> {{ s.kutilgan_natija|linebreaksbr }}</p>{% endif %}
+    </article>
+  {% endfor %}
+{% endblock %}

@@ -4,6 +4,7 @@
 
 {% block content %}
 {% include 'courses/_mavzu_head.html' %}
+{% include 'courses/_oqish_paneli.html' %}
 
 <section class="section pt-4 pt-lg-5">
   <div class="container">
@@ -17,6 +18,7 @@
             <a href="{% url 'courses:mavzu_bolim' mavzu.slug b.slug %}" class="{% if b.slug == bolim.slug %}active{% endif %}"{% if b.slug == bolim.slug %} aria-current="page"{% endif %}>
               <span class="outcome-nav-num"><i class="bi {{ b.ikonka }}" aria-hidden="true"></i></span>
               <span class="outcome-nav-text">{{ b.nomi }}{% if b.soni %} <small class="text-muted-rtr">({{ b.soni }})</small>{% endif %}</span>
+              {% if b.korilgan %}<i class="bi bi-check2 tl-nav-seen" aria-label="Ko'rilgan"></i>{% endif %}
             </a>
           {% endfor %}
         </nav>
@@ -94,7 +96,18 @@
 
         {# ---------- 7. Baholash vositalari ---------- #}
         {% elif bolim.slug == 'baholash' %}
+          {% if talaba_rejimi and test_savol_soni %}
+            <div class="rtr-card panel mb-4 mashq mashq--test tl-test-cta">
+              <div class="min-w-0">
+                <h2 class="panel-title"><span class="mashq-tur">Test</span> Mavzu bo'yicha test — {{ test_savol_soni }} ta savol</h2>
+                <p class="text-muted-rtr small mb-0">{% if test_eng_yaxshi is not None %}Eng yaxshi natijangiz: <b>{{ test_eng_yaxshi }}%</b>. Natijani yaxshilash uchun qayta topshirishingiz mumkin.{% else %}Natija saqlanadi va «Baholarim» bo'limida ko'rinadi.{% endif %}</p>
+              </div>
+              <a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% if test_eng_yaxshi is not None %}Qayta topshirish{% else %}Testni boshlash{% endif %}</a>
+            </div>
+          {% endif %}
+          <span id="topshiriqlar"></span>
           {% for x in mashqlar %}
+            {% if talaba_rejimi and x.turi == 'test' %}{# talaba testni alohida sahifada topshiradi #}{% else %}
             <article class="rtr-card panel mb-4 mashq mashq--{{ x.turi }}"{% if x.turi == 'test' %} data-test data-togri="{{ x.togri_javob }}"{% endif %}>
               <div class="panel-head">
                 <h2 class="panel-title"><span class="mashq-tur">{{ x.get_turi_display }}</span> {{ x.sarlavha }}</h2>
@@ -124,7 +137,21 @@
                   {% if x.havola %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ x.havola }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Havolani ochish</a>{% endif %}
                 </div>
               {% endif %}
+              {% if talaba_rejimi and x.turi != 'test' %}
+                <div class="tl-mashq-foot">
+                  {% if not x.javob %}<span class="tl-st tl-st--bajarilmagan">Bajarilmagan</span>
+                  {% elif x.javob.holati == 'yuborilgan' %}<span class="tl-st tl-st--yuborilgan"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Tekshirilmoqda</span>
+                  {% elif x.javob.holati == 'qaytarilgan' %}<span class="tl-st tl-st--qaytarilgan"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Qaytarilgan</span>
+                  {% else %}<span class="grade grade--{{ x.javob.baho }}">{{ x.javob.get_baho_display }}</span>{% endif %}
+                  <a class="btn-rtr btn-sm-rtr ms-auto" href="{% url 'talaba:topshiriq' x.pk %}">
+                    {% if not x.javob %}<i class="bi bi-send" aria-hidden="true"></i> Bajarish va yuborish{% elif x.javob.holati == 'qaytarilgan' %}<i class="bi bi-pencil" aria-hidden="true"></i> Tuzatib yuborish{% else %}Javobni ko'rish{% endif %}
+                  </a>
+                </div>
+              {% elif not user.is_authenticated and x.turi != 'test' %}
+                <p class="small text-muted-rtr mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> Javob yuborish uchun <a href="{% url 'accounts:kirish' %}?next={{ request.path|urlencode }}">tizimga kiring</a>.</p>
+              {% endif %}
             </article>
+            {% endif %}
           {% endfor %}
           {% if mavzu.savollar_royxati %}
             <div class="rtr-card panel mb-4">

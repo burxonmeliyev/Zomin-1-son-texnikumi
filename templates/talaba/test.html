@@ -1,0 +1,80 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+
+{% block title %}{{ mavzu.tartib }}-mavzu testi — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}Talaba kabineti · Test{% endblock %}
+
+{% block cabinet %}
+  <nav aria-label="Joylashuv" class="crumbs mb-2">
+    <ol>
+      <li><a href="{% url 'talaba:testlar' %}">Testlar</a></li>
+      <li aria-current="page">{{ mavzu.tartib }}-mavzu</li>
+    </ol>
+  </nav>
+  <div class="tl-page-head">
+    <div class="min-w-0">
+      <h2 class="tl-page-title">{{ mavzu.tartib }}-mavzu testi</h2>
+      <p class="text-muted-rtr mb-0">{{ mavzu.nomi }}</p>
+    </div>
+    <ul class="tl-facts">
+      <li><b>{{ savollar|length }}</b> savol</li>
+      <li><b>{{ urinishlar_soni }}</b> urinish</li>
+      {% if eng_yaxshi is not None %}<li>Eng yaxshi: <b>{{ eng_yaxshi }}%</b></li>{% endif %}
+    </ul>
+  </div>
+
+  <form method="post" class="tl-test" data-tl-test>
+    {% csrf_token %}
+    {% for s in savollar %}
+      <fieldset class="rtr-card panel tl-q mb-3{% if xatolar and not s.tanlangan %} tl-q--empty{% endif %}" id="savol-{{ s.pk }}">
+        <legend class="tl-q-head">
+          <span class="tl-q-num">{{ forloop.counter }}</span>
+          <span class="tl-q-title">{{ s.sarlavha }}</span>
+          {% if s.ball %}<span class="bolim-badge ms-auto">{{ s.ball }} ball</span>{% endif %}
+        </legend>
+        {% if s.topshiriq %}<p class="mb-3">{{ s.topshiriq|linebreaksbr }}</p>{% endif %}
+        <div class="test-variantlar">
+          {% for v in s.variantlar_royxati %}
+            <label class="test-variant">
+              <input type="radio" name="savol-{{ s.pk }}" value="{{ forloop.counter }}"{% if s.tanlangan == forloop.counter %} checked{% endif %}>
+              <span><b class="tl-q-letter">{{ forloop.counter }})</b> {{ v }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {% endfor %}
+
+    <div class="rtr-card panel tl-test-foot">
+      <span class="text-muted-rtr" data-tl-test-count aria-live="polite">Javob berildi: <b>0</b> / {{ savollar|length }}</span>
+      <div class="d-flex flex-wrap gap-2">
+        {% if xatolar %}<button type="submit" name="baribir" value="1" class="btn-rtr-outline">Shunday topshirish</button>{% endif %}
+        <button type="submit" class="btn-rtr"><i class="bi bi-send" aria-hidden="true"></i> Testni topshirish</button>
+      </div>
+    </div>
+  </form>
+{% endblock %}
+
+{% block extra_js %}
+  {{ block.super }}
+  <script>
+  (function () {
+    var form = document.querySelector('[data-tl-test]');
+    if (!form) return;
+    var out = form.querySelector('[data-tl-test-count] b');
+    function sana() {
+      var n = 0;
+      form.querySelectorAll('fieldset').forEach(function (fs) {
+        if (fs.querySelector('input:checked')) { n++; fs.classList.remove('tl-q--empty'); }
+      });
+      out.textContent = n;
+    }
+    form.addEventListener('change', sana);
+    sana();
+    // Ikki marta bosilib, ikkita urinish saqlanmasligi uchun
+    form.addEventListener('submit', function () {
+      setTimeout(function () {
+        form.querySelectorAll('button[type=submit]').forEach(function (b) { b.disabled = true; });
+      }, 0);
+    });
+  })();
+  </script>
+{% endblock %}

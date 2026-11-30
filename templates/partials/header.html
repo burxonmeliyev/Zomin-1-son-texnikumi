@@ -51,7 +51,7 @@
             {% endwith %}
             <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-book" aria-hidden="true"></i> Glossariy</a></li>
             <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-play-btn" aria-hidden="true"></i> Media</a></li>
-            <li class="nav-item"><a class="nav-link" href="#"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Testlar</a></li>
+            <li class="nav-item"><a class="nav-link{% if request.resolver_match.namespace == 'talaba' and joriy == 'testlar' %} active{% endif %}" href="{% if user.profil.talabami %}{% url 'talaba:testlar' %}{% else %}#{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Testlar</a></li>
           </ul>
           {# Telefon menyusi: hisob tugmalari #}
           <div class="d-lg-none mt-4 d-grid gap-2">

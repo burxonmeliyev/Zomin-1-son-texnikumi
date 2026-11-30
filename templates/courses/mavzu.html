@@ -4,6 +4,7 @@
 
 {% block content %}
 {% include 'courses/_mavzu_head.html' %}
+{% include 'courses/_oqish_paneli.html' %}
 
 <section class="section pt-4 pt-lg-5">
   <div class="container">
@@ -23,7 +24,9 @@
             <h3 class="bolim-tile-title">{{ b.nomi }}</h3>
             <p class="bolim-tile-text">{{ b.izoh }}</p>
             <div class="bolim-tile-foot">
-              {% if b.soni %}
+              {% if b.korilgan %}
+                <span class="bolim-badge tl-badge-seen"><i class="bi bi-eye-fill" aria-hidden="true"></i> Ko'rildi{% if b.soni %} · {{ b.soni }}{% endif %}</span>
+              {% elif b.soni %}
                 <span class="bolim-badge bolim-badge--ok"><i class="bi bi-check2-circle" aria-hidden="true"></i> {{ b.soni }} ta resurs</span>
               {% else %}
                 <span class="bolim-badge">Tayyorlanmoqda</span>

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import resurs_views, views
+from . import resurs_views, talaba_views, views
 
 app_name = 'panel'
 
@@ -28,6 +28,11 @@ urlpatterns = [
 
     path('resurslar/', resurs_views.resurslar, name='resurslar'),
     path('resurslar/<int:pk>/<slug:bolim>/', resurs_views.resurs_bolim, name='resurs_bolim'),
+
+    path('javoblar/', talaba_views.javoblar, name='javoblar'),
+    path('javob/<int:pk>/', talaba_views.javob, name='javob'),
+    path('talabalar/', talaba_views.talabalar, name='talabalar'),
+    path('talaba/<int:pk>/', talaba_views.talaba, name='talaba'),
 
     path('royxat/<str:tur>/', views.royxat, name='royxat'),
     path('royxat/<str:tur>/<int:pk>/', views.royxat, name='royxat_tahrir'),

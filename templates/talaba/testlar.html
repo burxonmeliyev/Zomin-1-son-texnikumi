@@ -1,0 +1,65 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+
+{% block title %}Testlar — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}Talaba kabineti · Testlar{% endblock %}
+
+{% block cabinet %}
+  <div class="tl-page-head">
+    <div>
+      <h2 class="tl-page-title">Testlar</h2>
+      <p class="text-muted-rtr mb-0">Har bir mavzu testini bir necha marta topshirish mumkin — eng yaxshi natija hisobga olinadi. Baho: 86%+ — 5, 71%+ — 4, 56%+ — 3.</p>
+    </div>
+    <div class="tl-mini-progress"><b>{{ topshirilgan }}/{{ mavzular|length }}</b><small class="text-muted-rtr">topshirildi</small></div>
+  </div>
+
+  {% if mavzular %}
+    <div class="rtr-card table-card mb-4">
+      <div class="table-scroll">
+        <table class="data-table tl-table">
+          <thead>
+            <tr><th scope="col">№</th><th scope="col">Mavzu</th><th scope="col" class="num">Savollar</th><th scope="col">Eng yaxshi natija</th><th scope="col" class="num">Urinish</th><th scope="col"><span class="visually-hidden">Amal</span></th></tr>
+          </thead>
+          <tbody>
+            {% for m in mavzular %}
+              <tr>
+                <td class="fw-bold">{{ m.tartib }}</td>
+                <td class="cell-wide"><a class="fw-semibold" href="{{ m.get_absolute_url }}">{{ m.nomi }}</a></td>
+                <td class="num">{{ m.savol_soni }}</td>
+                <td>
+                  {% if m.natija %}
+                    <span class="mini-bar {% if m.natija.foiz >= 86 %}mini-bar--ok{% elif m.natija.foiz >= 56 %}mini-bar--mid{% else %}mini-bar--low{% endif %}"><span style="width:{{ m.natija.foiz }}%"></span></span>
+                    <b>{{ m.natija.foiz }}%</b> <span class="grade grade--{{ m.baho }} ms-1">{{ m.baho }}</span>
+                  {% else %}<span class="tl-st tl-st--bajarilmagan">Topshirilmagan</span>{% endif %}
+                </td>
+                <td class="num">{% if m.natija %}{{ m.natija.soni }}{% else %}0{% endif %}</td>
+                <td class="text-nowrap"><a class="btn-rtr{% if m.natija %}-outline{% endif %} btn-sm-rtr" href="{% url 'talaba:test' m.slug %}">{% if m.natija %}Qayta topshirish{% else %}Boshlash{% endif %}</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% if urinishlar %}
+      <div class="rtr-card panel">
+        <div class="panel-head"><h2 class="panel-title"><i class="bi bi-clock-history text-gold" aria-hidden="true"></i> So'nggi urinishlar</h2></div>
+        <ul class="tl-list">
+          {% for u in urinishlar %}
+            <li>
+              <a class="tl-list-row" href="{% url 'talaba:test_natija' u.pk %}">
+                <span class="tl-list-num">{{ u.mavzu.tartib }}</span>
+                <span class="min-w-0 flex-grow-1">
+                  <b class="tl-list-title">{{ u.mavzu.nomi }}</b>
+                  <small class="text-muted-rtr">{{ u.togri }}/{{ u.jami }} to'g'ri · {{ u.sana|date:"d.m.Y H:i" }}</small>
+                </span>
+                <span class="grade grade--{{ u.baho }}">{{ u.foiz }}%</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-note"><i class="bi bi-ui-checks d-block fs-2 mb-2" aria-hidden="true"></i>O'qituvchi hali test savollarini joylamagan.</div>
+  {% endif %}
+{% endblock %}

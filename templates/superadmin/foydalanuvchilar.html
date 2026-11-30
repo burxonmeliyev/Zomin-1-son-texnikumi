@@ -6,6 +6,7 @@
 {% block tepa_tugmalar %}
   <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=talaba"><i class="bi bi-person-plus" aria-hidden="true"></i> Talaba</a>
   <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchi_yangi' %}?rol=oqituvchi"><i class="bi bi-person-plus" aria-hidden="true"></i> O'qituvchi</a>
+  <a class="btn-rtr btn-rtr--ghost" href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i> Excel (CSV)</a>
 {% endblock %}
 
 {% block panel %}

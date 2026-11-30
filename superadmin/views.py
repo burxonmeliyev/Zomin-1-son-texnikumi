@@ -27,10 +27,7 @@ from django.views.decorators.http import require_POST
 from accounts.models import Profil
 from accounts.permissions import profil_olish
 from core.models import SaytMalumoti
-from courses.models import (
-    Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, ImtihonTalabi, Material, Mavzu, Modul,
-    OqitishNatijasi,
-)
+from courses.models import Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, ImtihonTalabi, Material, Modul
 from courses.statistika import tayyorlik_hisoboti
 from panel.forms import ModulForm
 
@@ -77,8 +74,6 @@ def bosh(request):
         'sayt': sayt,
         'royxat_grafik': _royxat_grafigi(14),
         'oxirgi_amallar': AmalJurnali.objects.select_related('foydalanuvchi')[:8],
-        'material_turlari': (Material.objects.values('turi').annotate(n=Count('id')).order_by('-n')[:6]),
-        'material_nomlari': dict(Material.Turi.choices),
     }
     return render(request, 'superadmin/bosh.html', context)
 
