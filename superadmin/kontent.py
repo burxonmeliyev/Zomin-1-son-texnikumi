@@ -13,8 +13,8 @@ from courses.models import (
     Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, ImtihonTalabi, Material, Mavzu, Modul,
     OqitishNatijasi,
 )
-from core.forms import BlogPostForm
-from core.models import BlogPost
+from core.forms import BlogPostForm, OqituvchiForm
+from core.models import BlogPost, Oqituvchi
 from panel.forms import (
     AdabiyotForm, AtamaForm, ImtihonForm, IndikatorForm, MashqForm, MaterialForm, MavzuForm,
     NatijaForm,
@@ -262,6 +262,26 @@ BOLIMLAR = [
             ("Matn", 'bi-text-paragraph', ['matn']),
         ],
         ruxsat='blog', ochirish_ruxsati='blog', guruh="Sayt",
+    ),
+    Bolim(
+        'oqituvchilar', "O'qituvchilar (bosh sahifa)", "o'qituvchi", 'bi-person-badge', Oqituvchi, OqituvchiForm,
+        ustunlar=[
+            Ustun("Rasm", lambda o: format_html('<img class="sa-thumb" src="{}" alt="" width="40" height="40">', o.rasm.url)
+                  if o.rasm else format_html('<span class="sa-avatar sa-avatar--sm">{}</span>', o.bosh_harflar)),
+            Ustun("F.I.Sh.", lambda o: o.fish, keng=True),
+            Ustun("Lavozimi", lambda o: o.lavozim),
+            Ustun("Tartib", lambda o: format_html('<b class="sa-num">{}</b>', o.tartib)),
+            Ustun("Holati", lambda o: belgi("Ko'rinadi", 'ok') if o.faol else belgi("Yashirin", 'warn')),
+        ],
+        qidiruv=['fish', 'lavozim', 'fan'],
+        filtrlar=[Filtr('faol', "Holati", [('1', "Ko'rinadi"), ('0', "Yashirin")], 'faol')],
+        sayt_url=lambda o: '/#oqituvchilar',
+        tavsif="Bosh sahifadagi «Pedagoglar jamoasi» slayd-shousi: rasm, F.I.Sh. va lavozim.",
+        maydon_guruhlari=[
+            ("Asosiy", 'bi-person-badge', ['fish', 'lavozim', 'rasm']),
+            ("Qo'shimcha", 'bi-sliders', ['fan', 'tajriba', 'tartib', 'faol']),
+        ],
+        ruxsat='oqituvchilar', ochirish_ruxsati='oqituvchilar', guruh="Sayt",
     ),
 ]
 

@@ -361,3 +361,56 @@ def _eski_rasmni_ochirish(sender, instance, **kwargs):
     eski = BlogPost.objects.filter(pk=instance.pk).values_list('rasm', flat=True).first()
     if eski and eski != (instance.rasm.name if instance.rasm else ''):
         instance.rasm.storage.delete(eski)
+
+
+# ==========================================================================
+# Bosh sahifadagi o'qituvchilar slayd-shousi (super admin va «oqituvchilar» ruxsatli admin qo'shadi)
+# ==========================================================================
+class OqituvchiQuerySet(models.QuerySet):
+    def korinadigan(self):
+        return self.filter(faol=True)
+
+
+class Oqituvchi(models.Model):
+    fish = models.CharField("F.I.Sh.", max_length=200)
+    lavozim = models.CharField("Lavozimi", max_length=200,
+                               help_text="Masalan: Kompyuter tizimlari fani o'qituvchisi")
+    rasm = models.ImageField(
+        "Rasmi", upload_to='oqituvchilar/', blank=True,
+        help_text="Kvadrat (1:1) yoki portret rasm tavsiya etiladi. Bo'lmasa — bosh harflar ko'rsatiladi.",
+    )
+    fan = models.CharField("Fan / yo'nalish", max_length=200, blank=True)
+    tajriba = models.PositiveSmallIntegerField("Pedagogik tajriba (yil)", null=True, blank=True)
+    tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1,
+                                              help_text="Slayd-shouda kichik raqam oldinroq chiqadi.")
+    faol = models.BooleanField("Bosh sahifada ko'rinsin", default=True)
+    yaratilgan = models.DateTimeField("Qo'shilgan", auto_now_add=True)
+
+    objects = OqituvchiQuerySet.as_manager()
+
+    class Meta:
+        verbose_name = "O'qituvchi (bosh sahifa)"
+        verbose_name_plural = "O'qituvchilar (bosh sahifa)"
+        ordering = ['tartib', 'fish', 'id']
+
+    def __str__(self):
+        return self.fish
+
+    @property
+    def bosh_harflar(self):
+        return ''.join(q[0] for q in self.fish.split()[:2] if q).upper() or '?'
+
+    def save(self, *args, **kwargs):
+        # Rasm almashtirilsa — eski faylni diskdan o'chirish
+        if self.pk:
+            eski = Oqituvchi.objects.filter(pk=self.pk).values_list('rasm', flat=True).first()
+            if eski and eski != (self.rasm.name if self.rasm else ''):
+                self.rasm.storage.delete(eski)
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        rasm = self.rasm.name if self.rasm else ''
+        natija = super().delete(*args, **kwargs)
+        if rasm:
+            self.rasm.storage.delete(rasm)
+        return natija

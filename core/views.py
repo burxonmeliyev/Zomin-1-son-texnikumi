@@ -7,7 +7,7 @@ from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
-from .models import BlogPost
+from .models import BlogPost, Oqituvchi
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
 # `url` hozircha '#' — keyingi bosqichlarda tegishli sahifalarga ulanadi.
@@ -82,8 +82,15 @@ def home(request):
         'tarkib': RESURS_TARKIBI,
         'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
         'blog_boshqaruv': blog_boshqara_oladi(request.user),
+        'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
+        'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),
     }
     return render(request, 'core/home.html', context)
+
+
+def _oqituvchi_boshqara_oladi(user):
+    from superadmin.ruxsatlar import foydalanuvchi_ruxsatlari
+    return bool(user.is_authenticated and (user.is_superuser or 'oqituvchilar' in foydalanuvchi_ruxsatlari(user)))
 
 
 def blog_royxat(request):

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
 
@@ -105,6 +106,66 @@
     </div>
   </div>
 </section>
+
+
+{# ==================== 2a. PEDAGOGLAR JAMOASI (slayd-shou) ==================== #}
+{% if oqituvchilar or oqituvchi_boshqaruv %}
+<section class="section team" id="oqituvchilar" aria-labelledby="teamTitle">
+  <div class="team-glow" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">Pedagoglar jamoasi</span>
+      <h2 class="section-title" id="teamTitle">Bizning o'qituvchilar</h2>
+      <p class="section-lead">Modulni o'qitadigan va resursni tayyorlagan tajribali pedagoglar.</p>
+    </div>
+
+    {% if oqituvchilar %}
+      <div class="team-slider" data-slider data-animate="fade-up"
+           role="region" aria-roledescription="carousel" aria-label="O'qituvchilar slayd-shousi">
+        <div class="team-viewport">
+          <ul class="team-track" data-slider-track>
+            {% for o in oqituvchilar %}
+              <li class="team-slide" data-slide aria-roledescription="slide" aria-label="{{ forloop.counter }} / {{ oqituvchilar|length }}: {{ o.fish }}">
+                <article class="team-card">
+                  <div class="team-photo">
+                    <span class="team-ring" aria-hidden="true"></span>
+                    {% if o.rasm %}
+                      <img src="{{ o.rasm.url }}" alt="{{ o.fish }}" width="180" height="180" loading="lazy" decoding="async">
+                    {% else %}
+                      <span class="team-initials" role="img" aria-label="{{ o.fish }}">{{ o.bosh_harflar }}</span>
+                    {% endif %}
+                    {% if o.tajriba %}<span class="team-badge" title="Pedagogik tajriba">{{ o.tajriba }}<small>yil</small></span>{% endif %}
+                  </div>
+                  <div class="team-body">
+                    <h3 class="team-name">{{ o.fish }}</h3>
+                    <p class="team-role">{{ o.lavozim }}</p>
+                    {% if o.fan %}<span class="team-chip"><i class="bi bi-journal-bookmark" aria-hidden="true"></i> {{ o.fan }}</span>{% endif %}
+                  </div>
+                </article>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="team-controls" data-slider-controls>
+          <button type="button" class="team-arrow" data-slider-prev aria-label="Oldingi o'qituvchi"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <div class="team-dots" data-slider-dots role="group" aria-label="Slaydlar"></div>
+          <button type="button" class="team-arrow" data-slider-next aria-label="Keyingi o'qituvchi"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          <button type="button" class="team-arrow team-arrow--play" data-slider-play aria-label="To'xtatish" title="To'xtatish"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    {% else %}
+      <p class="empty-note" data-animate="fade-up">Hozircha o'qituvchilar qo'shilmagan.</p>
+    {% endif %}
+
+    {% if oqituvchi_boshqaruv %}
+      <div class="text-center mt-4">
+        <a class="btn-rtr" href="{% url 'superadmin:kontent_yangi' 'oqituvchilar' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> O'qituvchi qo'shish</a>
+        {% if oqituvchilar %}<a class="btn-rtr-outline" href="{% url 'superadmin:kontent' 'oqituvchilar' %}"><i class="bi bi-pencil" aria-hidden="true"></i> Boshqarish</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 
 {# ==================== 3. DASTUR BO'YICHA TAYYORLIK ==================== #}
@@ -450,3 +511,5 @@
 </section>
 
 {% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script>{% endblock %}

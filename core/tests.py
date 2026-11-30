@@ -82,3 +82,86 @@ class BlogTest(TestCase):
         self.assertEqual(r.status_code, 302)
         self.assertContains(self.client.get(reverse('core:blog')), 'Boss posti')
         self.assertContains(self.client.get(reverse('core:home')), 'Yangi post')
+
+
+class OqituvchilarSlaydShouTest(TestCase):
+    """Bosh sahifadagi o'qituvchilar slayd-shousi va ularni panelda qo'shish."""
+
+    def setUp(self):
+        import shutil
+        import tempfile
+
+        from django.test import override_settings
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media, ignore_errors=True)
+        sozlama = override_settings(MEDIA_ROOT=self.media)
+        sozlama.enable()
+        self.addCleanup(sozlama.disable)
+        self.boss = User.objects.create_superuser('boss', 'b@x.uz', 'parol12345')
+
+    def _rasm(self):
+        from io import BytesIO
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+        b = BytesIO()
+        Image.new('RGB', (20, 20), '#2563EB').save(b, 'PNG')
+        return SimpleUploadedFile('ustoz.png', b.getvalue(), content_type='image/png')
+
+    def test_superadmin_qoshadi_va_bosh_sahifada_korinadi(self):
+        from .models import Oqituvchi
+
+        self.client.force_login(self.boss)
+        r = self.client.post('/superadmin/kontent/oqituvchilar/yangi/', {
+            'fish': "Karimov Jasur", 'lavozim': "Kompyuter tizimlari o'qituvchisi", 'rasm': self._rasm(),
+            'fan': "Kompyuter tizimlari", 'tajriba': 7, 'tartib': 1, 'faol': 'on',
+        })
+        self.assertRedirects(r, '/superadmin/kontent/oqituvchilar/')
+        o = Oqituvchi.objects.get()
+        self.assertTrue(o.rasm.name.startswith('oqituvchilar/'))
+        Oqituvchi.objects.create(fish="Yashirin Ustoz", lavozim="Usta", faol=False)
+
+        self.client.logout()
+        r = self.client.get('/')
+        self.assertContains(r, 'id="oqituvchilar"')
+        self.assertContains(r, "Karimov Jasur")
+        self.assertContains(r, "Kompyuter tizimlari o&#x27;qituvchisi")
+        self.assertContains(r, o.rasm.url)
+        self.assertContains(r, 'js/slayd.js')
+        self.assertNotContains(r, "Yashirin Ustoz")
+        self.assertNotContains(r, "O'qituvchi qo'shish")
+
+        # O'chirilsa — rasm fayli ham diskdan o'chadi
+        from django.core.files.storage import default_storage
+        nom = o.rasm.name
+        self.client.force_login(self.boss)
+        self.client.post(f'/superadmin/kontent/oqituvchilar/{o.pk}/ochirish/')
+        self.assertFalse(Oqituvchi.objects.filter(pk=o.pk).exists())
+        self.assertFalse(default_storage.exists(nom))
+
+    def test_bosh_sahifa_oqituvchisiz_bolimni_yashiradi(self):
+        self.assertNotContains(self.client.get('/'), 'id="oqituvchilar"')
+        self.client.force_login(self.boss)
+        r = self.client.get('/')
+        self.assertContains(r, "Hozircha o'qituvchilar qo'shilmagan")
+        self.assertContains(r, '/superadmin/kontent/oqituvchilar/yangi/')
+
+    def test_admin_faqat_ruxsat_bilan(self):
+        from .models import Oqituvchi
+
+        ruxsatli = User.objects.create_user('adm1', password='parol12345')
+        AdminRuxsati.objects.create(user=ruxsatli, ruxsatlar=['oqituvchilar'])
+        ruxsatsiz = User.objects.create_user('adm2', password='parol12345')
+        AdminRuxsati.objects.create(user=ruxsatsiz, ruxsatlar=['blog'])
+        malumot = {'fish': "Aliyev Bobur", 'lavozim': "Katta o'qituvchi", 'tartib': 2, 'faol': 'on'}
+
+        self.client.force_login(ruxsatsiz)
+        self.assertRedirects(self.client.get('/superadmin/kontent/oqituvchilar/'), '/superadmin/')
+        self.client.post('/superadmin/kontent/oqituvchilar/yangi/', malumot)
+        self.assertFalse(Oqituvchi.objects.exists())
+
+        self.client.force_login(ruxsatli)
+        self.assertEqual(self.client.get('/superadmin/kontent/oqituvchilar/').status_code, 200)
+        self.client.post('/superadmin/kontent/oqituvchilar/yangi/', malumot)
+        self.assertEqual(Oqituvchi.objects.get().bosh_harflar, 'AB')
+        self.assertContains(self.client.get('/'), '/superadmin/kontent/oqituvchilar/yangi/')
