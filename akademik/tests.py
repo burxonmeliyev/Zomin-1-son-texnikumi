@@ -72,7 +72,7 @@ class OquvJarayoniTest(TestCase):
         t = [talaba(f't{i}') for i in range(MAKS_TALABA + 1)]
         r = self.guruh_post('KT-21', t)
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, f"ko'pi bilan {MAKS_TALABA} ta talaba")
+        self.assertContains(r, f"(tanlangan: {MAKS_TALABA + 1})")
         self.assertFalse(Guruh.objects.exists())
         self.assertEqual(self.guruh_post('KT-21', t[:MAKS_TALABA]).status_code, 302)
 
@@ -81,7 +81,7 @@ class OquvJarayoniTest(TestCase):
         self.guruh_post('KT-21', t[:30])
         r = self.guruh_post('KT-22', t[30:])            # 30 + 6 = 36
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, "yo'nalishiga ko'pi bilan")
+        self.assertContains(r, "(saqlansa 36 ta bo")
         self.assertEqual(self.guruh_post('KT-22', t[30:35]).status_code, 302)   # 35 — mumkin
         # Guruhdagi talabani boshqa guruhga ko'chirish yo'nalish sonini oshirmaydi
         self.assertEqual(self.guruh_post('KT-22', t[29:35], pk=Guruh.objects.get(nomi='KT-22').pk).status_code, 302)
@@ -96,6 +96,7 @@ class OquvJarayoniTest(TestCase):
                 'guruh': 'kt-21', 'kurs': '1', 'is_active': 'on', 'parol1': PAROL, 'parol2': PAROL}
         r = self.client.post('/superadmin/foydalanuvchilar/yangi/', data)
         self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "(tanlangan: 36)")
         self.assertFalse(User.objects.filter(username='yangi').exists())
         Profil.objects.filter(user__username='t0').update(oquv_guruhi=None)
         r = self.client.post('/superadmin/foydalanuvchilar/yangi/', data)

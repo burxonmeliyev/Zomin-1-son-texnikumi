@@ -7,6 +7,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from accounts.models import Profil
+from akademik.models import Guruh, Yonalish
 from courses.models import AmaliyMashq, BaholashIndikatori, Modul, Mavzu, OqitishNatijasi
 
 from .models import MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
@@ -16,14 +17,24 @@ MEDIA = tempfile.mkdtemp()
 H = TopshiriqJavobi.Holat
 
 
+def asosiy_yonalish():
+    return Yonalish.objects.get_or_create(nomi="Kompyuter tizimlari")[0]
+
+
 def foydalanuvchi(login, rol, **qoshimcha):
+    """Talaba standart holda dastur biriktirilgan yo'nalishdagi KT-21 guruhiga kiritiladi."""
     u = User.objects.create_user(login, password=PAROL, first_name=login.title(), last_name='Testov')
-    Profil.objects.create(user=u, rol=rol, tasdiqlangan=True, guruh=qoshimcha.get('guruh', 'KT-21'), kurs=2)
+    guruh = qoshimcha.get('oquv_guruhi')
+    if guruh is None and rol == 'talaba':
+        guruh = Guruh.objects.get_or_create(nomi='KT-21', defaults={'yonalish': asosiy_yonalish(), 'kurs': 2})[0]
+    Profil.objects.create(user=u, rol=rol, tasdiqlangan=True, guruh=qoshimcha.get('guruh', 'KT-21'), kurs=2,
+                          oquv_guruhi=guruh)
     return u
 
 
 def dastur():
     modul = Modul.objects.create(modul_nomi="Kompyuter tizimlari")
+    modul.yonalishlar.add(asosiy_yonalish())
     n = OqitishNatijasi.objects.create(modul=modul, raqami=1, matni="Kompyuterni yig'adi")
     ind = BaholashIndikatori.objects.create(natija=n, kodi='1.1', matni="Qismlarni ajratadi")
     m1 = Mavzu.objects.create(indikator=ind, tartib=1, nomi="Protsessor", bayon="<p>Bayon</p>")
@@ -266,3 +277,75 @@ class TopshiriqJarayoniTest(TestCase):
         self.assertTrue(storage.exists(nom))
         j.delete()
         self.assertFalse(storage.exists(nom))
+
+
+class YonalishCheklovTest(TestCase):
+    """Talaba faqat o'ziga biriktirilgan yo'nalish dasturiga kira oladi."""
+
+    YOPIQ_SAHIFALAR = ('courses:dastur', 'talaba:mavzular', 'talaba:testlar', 'talaba:topshiriqlar',
+                       'talaba:baholarim')
+
+    def setUp(self):
+        self.m1, self.m2, self.amaliy = dastur()
+        self.boshqa = Yonalish.objects.create(nomi="Elektrotexnika")
+        self.boshqa_guruh = Guruh.objects.create(nomi='ET-11', yonalish=self.boshqa)
+
+    def kirish(self, login, **kw):
+        foydalanuvchi(login, 'talaba', **kw)
+        self.client.login(username=login, password=PAROL)
+
+    def yopiq(self, matn):
+        for nom in self.YOPIQ_SAHIFALAR:
+            r = self.client.get(reverse(nom))
+            self.assertEqual(r.status_code, 403, nom)
+            self.assertContains(r, matn, status_code=403)
+        for url in (self.m1.get_absolute_url(), reverse('talaba:test', args=[self.m1.slug]),
+                    reverse('talaba:topshiriq', args=[self.amaliy.pk])):
+            self.assertEqual(self.client.get(url).status_code, 403, url)
+        # POST ham yopiq: test topshirib bo'lmaydi
+        r = self.client.post(reverse('talaba:test', args=[self.m1.slug]), {'baribir': '1'})
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(TestUrinish.objects.exists())
+        # Kabinet ochiladi, lekin dastur o'rniga izoh ko'rsatiladi; profil ochiq
+        r = self.client.get(reverse('accounts:kabinet'))
+        self.assertContains(r, matn)
+        self.assertNotContains(r, self.m1.nomi)
+        self.assertEqual(self.client.get(reverse('accounts:profil')).status_code, 200)
+
+    def test_oz_yonalishi_talabasi_kiradi(self):
+        self.kirish('ali')
+        for nom in self.YOPIQ_SAHIFALAR:
+            self.assertEqual(self.client.get(reverse(nom)).status_code, 200, nom)
+        self.assertEqual(self.client.get(self.m1.get_absolute_url()).status_code, 200)
+        self.assertContains(self.client.get(reverse('accounts:kabinet')), "Kompyuter tizimlari")
+
+    def test_boshqa_yonalish_talabasi_kirmaydi(self):
+        self.kirish('vali', oquv_guruhi=self.boshqa_guruh)
+        self.yopiq("Bu dastur sizning yo")
+
+    def test_guruhsiz_talaba_kirmaydi(self):
+        u = foydalanuvchi('guruhsiz', 'talaba')
+        Profil.objects.filter(user=u).update(oquv_guruhi=None)
+        self.client.login(username='guruhsiz', password=PAROL)
+        self.yopiq("guruhga biriktirilmagansiz")
+
+    def test_faol_bolmagan_yonalish(self):
+        Yonalish.objects.filter(nomi="Kompyuter tizimlari").update(faol=False)
+        self.kirish('ali')
+        self.yopiq("vaqtincha yopiq")
+
+    def test_dastur_yonalishga_biriktirilmagan(self):
+        Modul.joriy().yonalishlar.clear()
+        self.kirish('ali')
+        self.yopiq("hali tayyor emas")
+
+    def test_ikki_yonalishga_biriktirilgan_dastur(self):
+        Modul.joriy().yonalishlar.add(self.boshqa)
+        self.kirish('vali', oquv_guruhi=self.boshqa_guruh)
+        self.assertEqual(self.client.get(reverse('talaba:mavzular')).status_code, 200)
+
+    def test_oqituvchi_va_mehmonga_cheklov_yoq(self):
+        self.assertEqual(self.client.get(reverse('courses:dastur')).status_code, 200)
+        foydalanuvchi('ustoz', 'oqituvchi')
+        self.client.login(username='ustoz', password=PAROL)
+        self.assertEqual(self.client.get(self.m1.get_absolute_url()).status_code, 200)

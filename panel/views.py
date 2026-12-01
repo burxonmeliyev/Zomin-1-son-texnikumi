@@ -132,7 +132,7 @@ def indikator_forma(request, pk=None):
         return redirect('panel:natija_yangi')
     obj = get_object_or_404(BaholashIndikatori, pk=pk) if pk else None
     initial = {}
-    if obj is None and request.GET.get('natija'):
+    if obj is None and request.GET.get('natija', '').isdigit():
         natija = OqitishNatijasi.objects.filter(pk=request.GET['natija']).first()
         if natija:
             initial = {'natija': natija, 'kodi': IndikatorForm().keyingi_kod(natija)}
@@ -370,9 +370,14 @@ def excel_import(request):
         if not nom or not yol.exists():
             messages.error(request, "Fayl topilmadi. Qaytadan yuklang.")
             return redirect('panel:import')
-        natija = _import_ishga_tushir(yol, quruq=False)
-        yol.unlink(missing_ok=True)
-        request.session.pop('import_fayl', None)
+        try:
+            natija = _import_ishga_tushir(yol, quruq=False)
+        except Exception as xato:  # noqa: BLE001 — 500 o'rniga tushunarli xabar
+            messages.error(request, f"Import bajarilmadi: {xato}")
+            return redirect('panel:import')
+        finally:
+            yol.unlink(missing_ok=True)
+            request.session.pop('import_fayl', None)
         messages.success(request, "Ishchi dastur bazaga import qilindi.")
         return render(request, 'panel/import.html', {'form': form, 'natija': natija, 'yakun': True})
 

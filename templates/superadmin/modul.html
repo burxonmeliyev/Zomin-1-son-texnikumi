@@ -19,7 +19,7 @@
         <div class="panel-head"><h2 class="panel-title">{{ nom }}</h2>{% if nom == 'Soatlar' and modul %}<span class="small text-muted-rtr">Jami: <b>{{ modul.jami_soat }}</b> soat</span>{% endif %}</div>
         <div class="row g-3">
           {% for field in maydonlar %}
-            <div class="{% if field.widget_type == 'textarea' %}col-12{% elif nom == 'Soatlar' %}col-sm-6 col-xl{% else %}col-sm-6{% endif %}">{% include 'superadmin/_maydon.html' %}</div>
+            <div class="{% if field.widget_type == 'textarea' or field.widget_type == 'checkboxselectmultiple' %}col-12{% elif nom == 'Soatlar' %}col-sm-6 col-xl{% else %}col-sm-6{% endif %}">{% include 'superadmin/_maydon.html' %}</div>
           {% endfor %}
         </div>
       </div>

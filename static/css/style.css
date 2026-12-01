@@ -1805,3 +1805,255 @@ a.contact-item:hover .icon-box { background: var(--grad-primary); color: #fff; }
 /* Loyiha logotipi (static/img/logo.svg) — o'z foni bor, qo'shimcha ramka kerak emas */
 .brand-logo--svg { border-radius: 12px; box-shadow: 0 6px 16px rgba(37, 99, 235, .30); }
 .auth-emblem--svg { border: 0; border-radius: 18px; background: none; padding: 0; box-shadow: 0 10px 28px rgba(79, 70, 229, .45); }
+
+/* ==========================================================================
+   32. AKADEMIK DIZAYN QATLAMI — jiddiy universitet uslubi
+   To'q ko'k (Oxford navy) + oltin · serif sarlavhalar · tartibli chiziqlar.
+   Bu qatlam oxirida turadi va 31-qatlamdagi gradient/o'ynoqi effektlarni bosadi.
+   ========================================================================== */
+
+/* 32.1 Tokenlar */
+:root {
+  --c-primary: #12355B;
+  --c-primary-dark: #0B2545;
+  --c-primary-text: #12355B;
+  --c-primary-soft: rgba(18, 53, 91, .07);
+  --c-accent: #B8892F;
+  --c-accent-text: #8A6420;
+  --c-accent-soft: rgba(184, 137, 47, .12);
+  --c-secondary: #2E6B4F;
+  --c-secondary-text: #24573F;
+  --c-secondary-soft: rgba(46, 107, 79, .10);
+  --c-violet: #5B4B8A;
+  --c-danger: #A4262C;
+
+  --c-bg: #FAF9F6;
+  --c-bg-alt: #F2F0EA;
+  --c-card: #FFFFFF;
+  --c-text: #1A1F2B;
+  --c-muted: #4F5866;
+  --c-border: #E4E0D6;
+  --c-border-strong: #CFC9BB;
+
+  --brand-deep: #0B2545;
+  --brand-deeper: #081B33;
+  --accent-on-dark: #D9B56C;
+  --accent-on-dark-2: #E8CC8E;
+  --accent-hover: #D9B56C;
+  --accent-rgb: 184 137 47;
+  --grad-primary: linear-gradient(180deg, #12355B, #0B2545);
+
+  --hero-bg: #0B2545;
+  --hero-text: #F7F5EF;
+  --hero-muted: #C3CBD8;
+  --header-bg: rgba(255, 255, 255, .97);
+  --topbar-bg: #081B33;
+  --footer-bg: #081B33;
+  --footer-text: #AEB8C8;
+
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow-lg: 0 2px 4px rgba(16, 24, 40, .05), 0 12px 28px rgba(16, 24, 40, .08);
+  --r-card: 8px;
+  --r-btn: 6px;
+
+  --font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+[data-theme="dark"] {
+  --c-primary: #8DB3E2;
+  --c-primary-dark: #B5CDEB;
+  --c-primary-text: #A9C6EA;
+  --c-primary-soft: rgba(141, 179, 226, .10);
+  --c-accent: #D9B56C;
+  --c-accent-text: #E3C485;
+  --c-accent-soft: rgba(217, 181, 108, .14);
+  --c-secondary: #6FBF97;
+  --c-secondary-text: #8FD1AF;
+  --c-secondary-soft: rgba(111, 191, 151, .14);
+  --c-danger: #E57373;
+
+  --c-bg: #0D1520;
+  --c-bg-alt: #111B28;
+  --c-card: #142131;
+  --c-text: #E6E8EC;
+  --c-muted: #A0AAB8;
+  --c-border: #233246;
+  --c-border-strong: #31455E;
+
+  --brand-deep: #0A1A2E;
+  --brand-deeper: #071322;
+  --accent-rgb: 217 181 108;
+  --grad-primary: linear-gradient(180deg, #1B4677, #12355B);
+  --hero-bg: #0A1A2E;
+  --header-bg: rgba(13, 21, 32, .97);
+  --topbar-bg: #071322;
+  --footer-bg: #071322;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 12px 28px rgba(0, 0, 0, .4);
+}
+
+/* 32.2 Tipografiya */
+h1, h2, h3, h4, h5, h6, .font-head { font-family: var(--font-head); font-weight: 700; letter-spacing: -.01em; }
+.hero-title, .page-title, .section-title { font-weight: 700; letter-spacing: -.015em; }
+.section-title { font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.5rem); }
+.section-lead { font-size: 1.05rem; line-height: 1.7; }
+::selection { background: rgba(184, 137, 47, .25); color: inherit; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+/* Raqamlar va interfeys elementlari sans-serifda qoladi — aniq o'qilishi uchun */
+.stat-number, .outcome-num, .step-num, .readiness-percent, .load-table, .btn-rtr, .btn-rtr-outline, .tag,
+.site-nav .nav-link, .brand-sub, .eyebrow, .section-kicker, .footer-title, .stat-label { font-family: var(--font-ui); }
+
+/* 32.3 O'qilish chizig'i */
+.scroll-progress span { background: var(--c-accent); }
+
+/* 32.4 Topbar va header */
+.topbar { border-bottom: 1px solid rgba(217, 181, 108, .22); }
+.site-header { -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--c-border); }
+.site-header.is-scrolled { box-shadow: 0 4px 14px rgba(16, 24, 40, .06); }
+.brand-name { font-family: var(--font-head); font-weight: 700; letter-spacing: 0; font-size: 1.08rem; }
+.brand-logo--svg { border-radius: 8px; box-shadow: none; }
+.site-nav .nav-link { position: relative; border-radius: 0; padding: .55rem .8rem; font-weight: 500; color: var(--c-text); }
+.site-nav .nav-link:hover { background: transparent; color: var(--c-primary-text); }
+.site-nav .nav-link.active { background: transparent; color: var(--c-primary-text); font-weight: 600; }
+@media (min-width: 992px) {
+  .site-nav .nav-link::after {
+    display: block; content: ""; position: absolute; left: .8rem; right: .8rem; bottom: -2px; height: 2px;
+    background: var(--c-accent); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
+  }
+  .site-nav .nav-link:hover::after, .site-nav .nav-link.active::after { transform: scaleX(1); }
+}
+@media (max-width: 991.98px) {
+  .site-header .offcanvas .nav-link { border-radius: var(--r-btn); }
+  .site-header .offcanvas .nav-link.active { background: var(--c-primary-soft); box-shadow: inset 3px 0 0 var(--c-accent); }
+}
+.icon-btn { border-radius: var(--r-btn); }
+.icon-btn:hover, .theme-toggle:hover .bi { transform: none; }
+.user-chip-avatar { background: var(--c-primary) !important; color: #fff !important; }
+
+/* 32.5 Tugmalar — tekis va aniq (Material uslubida) */
+.btn-rtr, .btn-rtr-outline { border-radius: var(--r-btn); font-weight: 600; letter-spacing: .01em; }
+.btn-rtr::after { display: none; }
+.btn-rtr { background: var(--c-primary); border-color: var(--c-primary); box-shadow: none; color: #fff; }
+.btn-rtr:hover, .btn-rtr:focus-visible { background: var(--c-primary-dark); border-color: var(--c-primary-dark); box-shadow: 0 2px 6px rgba(11, 37, 69, .25); transform: none; color: #fff; }
+[data-theme="dark"] .btn-rtr, [data-theme="dark"] .btn-rtr:hover { background: #1B4677; border-color: #1B4677; color: #fff; }
+.btn-rtr-outline { background: transparent; border-color: var(--c-border-strong); }
+.btn-rtr-outline:hover { transform: none; background: var(--c-primary-soft); border-color: var(--c-primary); }
+.btn-rtr--gold, [data-theme="dark"] .btn-rtr--gold { background: var(--accent-on-dark); border-color: var(--accent-on-dark); color: #0B2545; box-shadow: none; }
+.btn-rtr--gold:hover, .btn-rtr--gold:focus-visible, [data-theme="dark"] .btn-rtr--gold:hover { background: #E8CC8E; border-color: #E8CC8E; color: #0B2545; box-shadow: none; }
+.btn-rtr--ghost, [data-theme="dark"] .btn-rtr--ghost { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.btn-rtr--ghost:hover, .btn-rtr--ghost:focus-visible { background: rgba(255, 255, 255, .08); border-color: #fff; color: #fff; }
+
+/* 32.6 Yorliqlar va sarlavha belgilari */
+.tag { border-radius: 4px; padding: .25rem .6rem; font-size: .78rem; }
+.eyebrow { padding: 0; border: 0; background: none; border-radius: 0; font-size: .74rem; font-weight: 600; letter-spacing: .18em; }
+.eyebrow::before { width: 32px; height: 1px; border-radius: 0; background: currentColor; box-shadow: none; }
+.js .hero-anim > .eyebrow::before { animation: none; }
+.section-kicker { padding: 0; background: none; border-radius: 0; color: var(--c-accent-text); font-size: .74rem; font-weight: 600; letter-spacing: .2em; }
+.section-title::after { width: 48px; height: 2px; border-radius: 0; background: var(--c-accent); }
+
+/* 32.7 Bo'limlar */
+.section--alt { background: var(--c-bg-alt); border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+.section--alt::before { display: none; }
+
+/* 32.8 Hero — tinch to'q ko'k, nozik chiziqlar, oltin hoshiya */
+.hero, [data-theme="dark"] .hero { background: var(--hero-bg); }
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 1;
+  background: linear-gradient(90deg, transparent, var(--accent-on-dark) 20%, var(--accent-on-dark) 80%, transparent); opacity: .7;
+}
+.orb { display: none; }
+.hero-grid {
+  background:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 72px 72px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+.hero-title { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; -webkit-text-fill-color: #fff; }
+.js .hero-anim > .hero-title { animation-name: fade-rise; }
+@keyframes fade-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero .tag { background: transparent; border-color: rgba(255, 255, 255, .25); color: #E6E9EF; }
+.hero-doc { border-radius: var(--r-card); background: #fff; box-shadow: 0 24px 60px rgba(3, 10, 24, .45); }
+[data-theme="dark"] .hero-doc { background: var(--c-card); box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 0 1px var(--c-border); }
+.hero-doc::before { left: 0; right: 0; height: 3px; border-radius: var(--r-card) var(--r-card) 0 0; background: var(--c-accent); }
+.hero-doc-seal { border-radius: 50%; background: #0B2545; color: var(--accent-on-dark); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--c-accent); }
+[data-theme="dark"] .hero-doc-seal { background: #0B2545; box-shadow: 0 0 0 3px var(--c-card), 0 0 0 4px var(--c-accent); }
+.js .hero-doc-seal { animation: fade-rise .6s var(--ease-out) .6s both; }
+.hero-image { border-radius: var(--r-card); }
+
+/* 32.9 Statistika */
+.stats-grid { border-radius: var(--r-card); box-shadow: 0 10px 30px rgba(16, 24, 40, .10); }
+.stat-item:hover { background: var(--c-bg); }
+.stat-item .bi,
+.stat-item:nth-child(2) .bi, .stat-item:nth-child(3) .bi, .stat-item:nth-child(4) .bi, .stat-item:nth-child(5) .bi {
+  width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem;
+  background: var(--c-primary-soft); color: var(--c-primary-text); box-shadow: inset 0 0 0 1px var(--c-border);
+}
+.stat-item:hover .bi { transform: none; }
+.stat-number { font-weight: 700; letter-spacing: -.02em; }
+
+/* 32.10 Kartochkalar */
+.rtr-card--hover:hover, .rtr-card--hover:focus-within { transform: translateY(-2px); border-color: var(--c-border-strong); box-shadow: var(--shadow-lg); }
+.icon-box { border-radius: var(--r-btn); background: var(--c-primary-soft); color: var(--c-primary-text); }
+.rtr-card--hover:hover .icon-box { background: var(--c-primary); color: #fff; transform: none; box-shadow: none; }
+[data-theme="dark"] .rtr-card--hover:hover .icon-box { background: #1B4677; color: #fff; transform: none; box-shadow: none; }
+.outcome-num { border-radius: var(--r-btn); color: var(--c-primary-text); background: var(--c-primary-soft); box-shadow: inset 0 0 0 1px var(--c-border); font-size: 1.2rem; }
+.outcome-card:hover .outcome-num { transform: none; background: var(--c-primary); color: #fff; }
+[data-theme="dark"] .outcome-card:hover .outcome-num { background: #1B4677; }
+.outcome-card { border-top: 3px solid var(--c-primary); }
+.info-card::before, .author-card::before, .inst-card::before { height: 3px; background: var(--c-accent); }
+
+/* 32.11 Tayyorlik va yuklama */
+.readiness-title { background: none; color: var(--c-primary-text); -webkit-text-fill-color: currentColor; }
+.progress-rtr { height: 8px; }
+.progress-rtr-fill, [data-theme="dark"] .progress-rtr-fill { background: var(--c-primary); }
+.progress-rtr-fill::after { display: none; }
+
+/* 32.12 Qadamlar */
+.step-num { color: var(--c-primary-text); background: var(--c-card); box-shadow: 0 0 0 6px var(--c-bg), inset 0 0 0 2px var(--c-primary); }
+.step:hover .step-num { transform: none; background: var(--c-primary); color: #fff; }
+.steps::before { background: var(--c-border-strong); height: 1px; }
+@media (max-width: 767.98px) { .steps::before { width: 1px; background: var(--c-border-strong); } }
+
+/* 32.13 Muallif va muassasa */
+.avatar-wrap { padding: 3px; background: var(--c-accent); }
+.avatar--fallback, [data-theme="dark"] .avatar--fallback { background: var(--c-primary); color: #fff; }
+.inst-logo--fallback, [data-theme="dark"] .inst-logo--fallback { border-radius: 50%; background: #12355B; color: var(--accent-on-dark); box-shadow: 0 0 0 4px var(--c-card), 0 0 0 5px var(--c-accent); }
+.contact-item { border-radius: var(--r-card); }
+a.contact-item:hover { transform: none; border-color: var(--c-border-strong); }
+a.contact-item:hover .icon-box { background: var(--c-primary); color: #fff; }
+
+/* 32.14 Ichki sahifa sarlavhalari (kabinet, panel, kirish) */
+.page-head, .cabinet-hero, .panel-top, .auth-aside {
+  background:
+    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 64px 64px,
+    var(--hero-bg);
+}
+.page-head::after, .cabinet-hero::after, .panel-top::after { height: 3px; background: var(--accent-on-dark); opacity: .75; }
+.crumbs a { color: var(--accent-on-dark-2); }
+.page-head-num { background: none; color: var(--accent-on-dark); -webkit-text-fill-color: currentColor; }
+.auth-emblem--svg { border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+
+/* 32.15 Pedagoglar jamoasi */
+.team { background: var(--hero-bg); }
+.team-glow { display: none; }
+.team-card { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .1); border-radius: var(--r-card); }
+.team-ring { background: var(--accent-on-dark); }
+
+/* 32.16 Footer */
+.site-footer { background: var(--footer-bg); }
+.site-footer::before { height: 3px; background: var(--accent-on-dark); opacity: .75; }
+.footer-title { color: var(--accent-on-dark); letter-spacing: .16em; }
+.footer-contest { border-radius: var(--r-card); background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+.footer-links a:hover { transform: none; color: #fff; }
+
+/* 32.17 Mayda elementlar */
+.back-to-top, .back-to-top:hover { border-radius: var(--r-btn); background: #12355B; box-shadow: 0 4px 14px rgba(11, 37, 69, .3); }
+.flash { border-radius: var(--r-btn); }
+.form-control, .form-select { border-radius: var(--r-btn); }
+.form-control:focus, .form-select:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-primary-soft); }
+.dropdown-menu { border-radius: var(--r-card); }
+.dropdown-item { border-radius: 4px; }
+.blog-card-placeholder { background: var(--c-bg-alt); color: var(--c-primary-text); }

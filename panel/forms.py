@@ -56,6 +56,21 @@ class ModulForm(_Asos, forms.ModelForm):
         return [(nom, [self[f] for f in maydonlar]) for nom, maydonlar in self.GURUHLAR]
 
 
+class SuperModulForm(ModulForm):
+    """Super admin uchun: pasport + dasturga kira oladigan yo'nalishlar."""
+
+    class Meta(ModulForm.Meta):
+        fields = ModulForm.Meta.fields + ['yonalishlar']
+        widgets = {**ModulForm.Meta.widgets, 'yonalishlar': forms.CheckboxSelectMultiple}
+
+    GURUHLAR = [("Yo'nalishlar (kimlar o'qiydi)", ['yonalishlar']), *ModulForm.GURUHLAR]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from akademik.models import Yonalish
+        self.fields['yonalishlar'].queryset = Yonalish.objects.order_by('nomi')
+
+
 # --------------------------------------------------------------------------
 class NatijaForm(_Asos, forms.ModelForm):
     class Meta:

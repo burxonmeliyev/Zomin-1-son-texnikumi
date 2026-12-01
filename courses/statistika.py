@@ -9,11 +9,11 @@ T = Mavzu.MashgulotTuri
 
 # (mashg'ulot turi, Modul'dagi maydon, nomi, rangi)
 YUKLAMA_TURLARI = [
-    (T.NAZARIY, 'nazariy_soat', _("Nazariy"), '#1E5EFF'),
-    (T.AMALIY, 'amaliy_soat', _("Amaliy"), '#10B981'),
-    (T.LABORATORIYA, 'laboratoriya_soat', _("Laboratoriya"), '#8B5CF6'),
-    (T.ISHLAB_CHIQARISH, 'ishlab_chiqarish_soat', _("Ishlab chiqarish amaliyoti"), '#EC4899'),
-    (T.MUSTAQIL, 'mustaqil_soat', _("Mustaqil ta'lim"), '#F59E0B'),
+    (T.NAZARIY, 'nazariy_soat', _("Nazariy"), '#2F5D8C'),
+    (T.AMALIY, 'amaliy_soat', _("Amaliy"), '#3E8063'),
+    (T.LABORATORIYA, 'laboratoriya_soat', _("Laboratoriya"), '#6C7A96'),
+    (T.ISHLAB_CHIQARISH, 'ishlab_chiqarish_soat', _("Ishlab chiqarish amaliyoti"), '#9E3B47'),
+    (T.MUSTAQIL, 'mustaqil_soat', _("Mustaqil ta'lim"), '#C29A45'),
 ]
 
 

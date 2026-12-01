@@ -29,7 +29,7 @@ from accounts.permissions import profil_olish
 from core.models import SaytMalumoti
 from courses.models import Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, ImtihonTalabi, Material, Modul
 from courses.statistika import tayyorlik_hisoboti
-from panel.forms import ModulForm
+from panel.forms import SuperModulForm
 
 from .decorators import ruxsat_kerak
 from .forms import FoydalanuvchiForm, ParolForm, SaytForm
@@ -391,7 +391,7 @@ def foydalanuvchilar_eksport(request):
 @ruxsat_kerak('modul')
 def modul_pasport(request):
     modul = Modul.joriy()
-    form = ModulForm(request.POST or None, instance=modul)
+    form = SuperModulForm(request.POST or None, instance=modul)
     if request.method == 'POST':
         if form.is_valid():
             form.save()
