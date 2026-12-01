@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0F1B3D">
   <title>{% block title %}{% block sahifa_nomi %}Boshqaruv{% endblock %} — Super admin · {{ sayt.muassasa_qisqa_nomi }}{% endblock %}</title>
-  {% if sayt.logotip %}<link rel="icon" href="{{ sayt.logotip.url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">{% endif %}
+  {% if sayt.logotip %}<link rel="icon" href="{{ sayt.logotip.url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}"><link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">{% endif %}
   <script nonce="{{ request.csp_nonce }}">
     (function () {
       var d = document.documentElement, t = null;
@@ -36,7 +36,7 @@
   <aside class="sa-sidebar" id="saSidebar" aria-label="Super admin menyusi">
     <a class="sa-brand" href="{% url 'superadmin:bosh' %}">
       {% if sayt.logotip %}<img class="sa-brand-logo" src="{{ sayt.logotip.url }}" alt="" width="40" height="40">
-      {% else %}<span class="sa-brand-logo sa-brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>{% endif %}
+      {% else %}<img class="sa-brand-logo sa-brand-logo--svg" src="{% static 'img/logo.svg' %}" alt="" width="40" height="40">{% endif %}
       <span class="sa-brand-text"><b>{{ sayt.muassasa_qisqa_nomi }}</b><small>Boshqaruv markazi</small></span>
     </a>
     <nav class="sa-nav">

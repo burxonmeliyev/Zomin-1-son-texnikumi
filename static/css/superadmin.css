@@ -354,3 +354,5 @@
   .sa-sidebar, .sa-topbar, .form-actions { display: none !important; }
   .sa-main { margin: 0 !important; }
 }
+
+.sa-brand-logo--svg { background: none; box-shadow: 0 6px 16px rgba(37, 99, 235, .45); }

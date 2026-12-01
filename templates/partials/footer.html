@@ -1,4 +1,4 @@
-{% load i18n %}<footer class="site-footer">
+{% load static i18n %}<footer class="site-footer">
   <div class="container">
     <div class="row g-4 g-lg-5">
 
@@ -7,7 +7,7 @@
           {% if sayt.logotip %}
             <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="52" height="52">
           {% else %}
-            <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+            <img class="brand-logo brand-logo--svg" src="{% static 'img/logo.svg' %}" alt="" width="52" height="52">
           {% endif %}
           <div>
             <h2 class="h6 mb-1">{{ sayt.muassasa_nomi }}</h2>

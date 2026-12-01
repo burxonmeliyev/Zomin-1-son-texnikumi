@@ -1,4 +1,4 @@
-{% load i18n %}{% with joriy=request.resolver_match.url_name %}
+{% load static i18n %}{% with joriy=request.resolver_match.url_name %}
 {# Yuqori rasmiy qator: muassasa va aloqa #}
 <div class="topbar" role="complementary" aria-label="{% translate "Muassasa ma'lumotlari" %}">
   <div class="container">
@@ -22,7 +22,7 @@
         {% if sayt.logotip %}
           <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="46" height="46">
         {% else %}
-          <span class="brand-logo brand-logo--fallback" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+          <img class="brand-logo brand-logo--svg" src="{% static 'img/logo.svg' %}" alt="" width="46" height="46">
         {% endif %}
         <span class="brand-text">
           <span class="brand-name">{{ sayt.muassasa_qisqa_nomi }}</span>

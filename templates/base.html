@@ -46,7 +46,9 @@
     <link rel="icon" href="{{ sayt.logotip.url }}">
   {% else %}
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
   {% endif %}
+  <link rel="apple-touch-icon" href="{% if sayt.logotip %}{{ sayt.logotip.url }}{% else %}{% static 'img/apple-touch-icon.png' %}{% endif %}">
 
   {# Mavzuni sahifa chizilishidan OLDIN qo'llash (miltillash bo'lmasligi uchun) #}
   <script nonce="{{ request.csp_nonce }}">
