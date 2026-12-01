@@ -72,6 +72,13 @@ class Modul(models.Model):
         "O'qitish usullari", blank=True, help_text="Har birini yangi qatordan yozing.",
     )
 
+    # --- Kimlar uchun ---------------------------------------------------------
+    yonalishlar = models.ManyToManyField(
+        'akademik.Yonalish', verbose_name="Yo'nalishlar", blank=True, related_name='moduller',
+        help_text="Bu o'quv dasturiga faqat shu yo'nalish(lar) guruhlaridagi talabalar kira oladi. "
+                  "Hech biri belgilanmasa — talabalar uchun dastur yopiq.",
+    )
+
     # --- Tuzuvchilar ---------------------------------------------------------
     tuzuvchi = models.TextField("Tuzuvchi", blank=True)
     taqrizchi = models.TextField("Taqrizchi", blank=True)

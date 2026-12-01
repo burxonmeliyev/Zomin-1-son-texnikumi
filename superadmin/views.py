@@ -454,6 +454,8 @@ def kontent_royxat(request, kalit):
     filtrlangan = bool(f['q'])
     for fl in b.filtrlar:
         v = request.GET.get(fl.param, '')
+        if v and v not in {k for k, _ in fl.tanlovlar}:
+            v = ''                     # noto'g'ri qiymat (?natija=abc) — 500 emas, filtrsiz
         f[fl.param] = v
         if v:
             qs = qs.filter(**{fl.lookup: v})
