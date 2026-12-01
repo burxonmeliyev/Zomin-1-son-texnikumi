@@ -5,7 +5,6 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils.http import url_has_allowed_host_and_scheme
 
 from core.models import SaytMalumoti
 from django.views.decorators.http import require_http_methods
@@ -88,10 +87,8 @@ def royxatdan_otish(request):
                 request,
                 _("Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi."),
             )
-        keyingi = request.GET.get('next', '')
-        if keyingi and url_has_allowed_host_and_scheme(keyingi, {request.get_host()}, request.is_secure()):
-            return redirect(keyingi)
-        return redirect('accounts:kabinet')
+        from core.xavfsizlik import xavfsiz_yol
+        return redirect(xavfsiz_yol(request, request.GET.get('next', ''), reverse('accounts:kabinet')))
     return render(request, 'accounts/royxat.html', {'form': form})
 
 

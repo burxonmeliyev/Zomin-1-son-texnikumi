@@ -50,7 +50,8 @@ def _kalit(*qismlar):
 # ==========================================================================
 def xavfsiz_yol(request, url, standart):
     """`url` shu saytga tegishli bo'lsa — uni, aks holda `standart` ni qaytaradi."""
-    if url and url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()},
+    # Faqat "/..." yo'llar: "abc" kabi qiymat redirect() da URL nomi deb o'qilib, NoReverseMatch (500) beradi
+    if url and url.startswith('/') and url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()},
                                                require_https=request.is_secure()):
         return url
     return standart

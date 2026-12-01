@@ -464,21 +464,25 @@ foreach($f in 'inter','montserrat'){ foreach($s in 'latin','latin-ext'){ foreach
 
 ## 9. Dizayn tizimi
 
-Ranglar `static/css/style.css` dagi `:root` ichida CSS o'zgaruvchilari sifatida:
+Ranglar `static/css/style.css` oxiridagi **32-bo'lim (akademik dizayn qatlami)** `:root` ichida CSS o'zgaruvchilari sifatida:
 
 | Nomi | Yorug' rejim | Qorong'i rejim |
 |---|---|---|
-| Asosiy (akademik to'q ko'k) | `#0B2A4A`, to'q `#071C33` | `#8FB3E0` |
-| Urg'u (oltin) | `#B08D3C` | `#D4B062` |
-| Tasdiq (yashil) | `#1F6F5C` | `#4FB39A` |
-| Fon | `#F5F6F8` | `#0B1220` |
-| Kartochka | `#FFFFFF` | `#111A2E` |
-| Matn | `#111827` | `#E2E8F0` |
-| Ikkinchi matn | `#4B5563` | `#A0AEC0` |
+| Asosiy (akademik to'q ko'k) | `#12355B`, to'q `#0B2545` | `#8DB3E2` |
+| Urg'u (oltin) | `#B8892F`, to'q fonda `#D9B56C` | `#D9B56C` |
+| Tasdiq (yashil) | `#2E6B4F` | `#6FBF97` |
+| Fon | `#FAF9F6` | `#0D1520` |
+| Kartochka | `#FFFFFF` | `#142131` |
+| Matn | `#1A1F2B` | `#E6E8EC` |
+| Ikkinchi matn | `#4F5866` | `#A0AAB8` |
 
 - Uslub: rasmiy akademik (universitet) — yuqori rasmiy qator, to'q ko'k hero, oltin chiziqlar,
   jadval ko'rinishidagi pasport, yumshoq animatsiyalar
-- Burchaklar: kartochka 6px, tugma 4px; soyalar yengil, chegaralar aniq
+- Burchaklar: kartochka 8px, tugma 6px; soyalar yengil, chegaralar aniq; gradient va "suzuvchi" effektlar ishlatilmaydi
+- Logotip: `static/img/logo.svg` (protsessor + bitiruvchi qalpoqchasi, to'q ko'k va oltin); favicon: `favicon.svg`,
+  `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, katta nusxa `logo-512.png`
+- Diagramma ranglari (`courses/statistika.py`): nazariy `#2F5D8C`, amaliy `#3E8063`, laboratoriya `#6C7A96`,
+  ishlab chiqarish `#9E3B47`, mustaqil `#C29A45`
 - Shriftlar: sarlavhalar **Source Serif 4 (600/700)**, matn **Inter 400–700**, 16–17px, satr oralig'i 1.6
   (`static/vendor/fonts/source-serif/`, @fontsource/source-serif-4@5.1.0, latin + latin-ext)
 - Breakpoint'lar: 576 / 768 / 992 / 1200 px (mobile-first)

@@ -24,7 +24,7 @@
 
 /* --- Progress chizig'i --------------------------------------------------- */
 .tl-bar { display: block; height: 8px; border-radius: 999px; background: var(--c-bg-alt); overflow: hidden; }
-.tl-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--grad-primary); transition: width .6s var(--ease-out); }
+.tl-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--c-primary); transition: width .6s var(--ease-out); }
 .tl-bar--ok > span { background: var(--c-secondary); }
 
 /* --- Umumiy o'zlashtirish kartasi (halqa) ------------------------------- */
