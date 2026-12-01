@@ -96,6 +96,7 @@ INSTALLED_APPS = [
     'panel.apps.PanelConfig',
     'talaba.apps.TalabaConfig',
     'superadmin.apps.SuperadminConfig',
+    'akademik.apps.AkademikConfig',
 ]
 
 MIDDLEWARE = [

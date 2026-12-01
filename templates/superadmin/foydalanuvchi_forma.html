@@ -73,6 +73,7 @@
       <div data-rol-blok="talaba">
         <div class="row g-3">
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.guruh %}</div>
+          <datalist id="guruhlar-royxati">{% for g in form.guruh_nomlari %}<option value="{{ g }}">{% endfor %}</datalist>
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.kurs %}</div>
         </div>
       </div>

@@ -13,6 +13,8 @@ from courses.models import (
     Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, ImtihonTalabi, Material, Mavzu, Modul,
     OqitishNatijasi,
 )
+from akademik.forms import FanForm, GuruhForm, YonalishForm
+from akademik.models import MAKS_TALABA, Fan, Guruh, Yonalish
 from core.forms import BlogPostForm, OqituvchiForm
 from core.models import BlogPost, Oqituvchi
 from panel.forms import (
@@ -127,6 +129,23 @@ def _mavzular():
 
 
 HOLAT_RANGI = {'tayyor': 'ok', 'qoralama': 'warn'}
+
+
+def _yonalishlar():
+    return [(y.pk, y.nomi) for y in Yonalish.objects.all()]
+
+
+def _sigim(n):
+    """«n / 35» belgisi: to'lgan bo'lsa ogohlantirish rangida."""
+    return belgi(f"{n} / {MAKS_TALABA}", 'warn' if n >= MAKS_TALABA else ('ok' if n else ''))
+
+
+def _ismlar(users):
+    ism = [u.profil.toliq_ism if hasattr(u, 'profil') else u.username for u in users]
+    return ', '.join(ism) if ism else None
+
+
+OQUV = "O'quv jarayoni"
 
 BOLIMLAR = [
     Bolim(
@@ -282,6 +301,67 @@ BOLIMLAR = [
             ("Qo'shimcha", 'bi-sliders', ['fan', 'tajriba', 'tartib', 'faol']),
         ],
         ruxsat='oqituvchilar', ochirish_ruxsati='oqituvchilar', guruh="Sayt",
+    ),
+    Bolim(
+        'yonalishlar', "Yo'nalishlar", "yo'nalish", 'bi-signpost-split', Yonalish, YonalishForm,
+        ustunlar=[
+            Ustun("Kod", lambda o: format_html('<b class="sa-code">{}</b>', o.kodi) if o.kodi else None),
+            Ustun("Yo'nalish", lambda o: o.nomi, keng=True),
+            Ustun("Fanlar", lambda o: o.fanlar.count(), sinf='text-center'),
+            Ustun("O'qituvchilar", lambda o: o.oqituvchilar.count(), sinf='text-center'),
+            Ustun("Guruhlar", lambda o: o.guruhlar.count(), sinf='text-center'),
+            Ustun("Talabalar", lambda o: _sigim(o.talabalar_soni), sinf='text-center'),
+            Ustun("Holati", lambda o: belgi("Faol", 'ok') if o.faol else belgi("Nofaol", 'warn')),
+        ],
+        qidiruv=['kodi', 'nomi', 'tavsif'],
+        filtrlar=[Filtr('faol', "Holati", [('1', "Faol"), ('0', "Nofaol")], 'faol')],
+        tavsif=f"Ta'lim yo'nalishlari: fanlar, o'qituvchilar va guruhlar. Har bir yo'nalishga ko'pi bilan {MAKS_TALABA} talaba.",
+        maydon_guruhlari=[
+            ("Asosiy", 'bi-info-circle', ['kodi', 'nomi', 'faol', 'tavsif']),
+            ("O'qituvchilar", 'bi-person-badge', ['oqituvchilar']),
+        ],
+        ruxsat='oquv_jarayoni', ochirish_ruxsati='oquv_jarayoni', guruh=OQUV,
+    ),
+    Bolim(
+        'fanlar', "Fanlar", "fan", 'bi-book-half', Fan, FanForm,
+        ustunlar=[
+            Ustun("Fan", lambda o: o.nomi, keng=True),
+            Ustun("Kod", lambda o: o.kodi),
+            Ustun("Yo'nalish", lambda o: o.yonalish.nomi),
+            Ustun("Soat", lambda o: o.soat, sinf='text-center'),
+            Ustun("O'qituvchilar", lambda o: _ismlar(o.oqituvchilar.select_related('profil'))),
+        ],
+        qidiruv=['nomi', 'kodi', 'yonalish__nomi'], select_related=['yonalish'],
+        filtrlar=[Filtr('yonalish', "Yo'nalish", _yonalishlar, 'yonalish_id')],
+        tavsif="Yo'nalishga biriktirilgan fanlar va ularni o'qitadigan o'qituvchilar.",
+        maydon_guruhlari=[
+            ("Asosiy", 'bi-info-circle', ['yonalish', 'nomi', 'kodi', 'soat']),
+            ("O'qituvchilar", 'bi-person-badge', ['oqituvchilar']),
+        ],
+        ruxsat='oquv_jarayoni', ochirish_ruxsati='oquv_jarayoni', guruh=OQUV,
+    ),
+    Bolim(
+        'guruhlar', "Guruhlar", "guruh", 'bi-people-fill', Guruh, GuruhForm,
+        ustunlar=[
+            Ustun("Guruh", lambda o: format_html('<b>{}</b>', o.nomi)),
+            Ustun("Yo'nalish", lambda o: o.yonalish.nomi, keng=True),
+            Ustun("Kurs", lambda o: o.get_kurs_display()),
+            Ustun("Rahbar", lambda o: _ismlar([o.rahbar]) if o.rahbar else None),
+            Ustun("O'qituvchilar", lambda o: o.oqituvchilar.count(), sinf='text-center'),
+            Ustun("Talabalar", lambda o: _sigim(o.talabalar.count()), sinf='text-center'),
+        ],
+        qidiruv=['nomi', 'yonalish__nomi'], select_related=['yonalish', 'rahbar__profil'],
+        filtrlar=[
+            Filtr('yonalish', "Yo'nalish", _yonalishlar, 'yonalish_id'),
+            Filtr('kurs', "Kurs", Guruh.Kurs.choices, 'kurs'),
+        ],
+        tavsif=f"Guruh shakllantirish: yo'nalish, rahbar, o'qituvchilar va talabalar (ko'pi bilan {MAKS_TALABA} ta).",
+        maydon_guruhlari=[
+            ("Asosiy", 'bi-info-circle', ['nomi', 'yonalish', 'kurs', 'rahbar']),
+            ("O'qituvchilar", 'bi-person-badge', ['oqituvchilar']),
+            ("Talabalar", 'bi-people', ['talabalar']),
+        ],
+        ruxsat='oquv_jarayoni', ochirish_ruxsati='oquv_jarayoni', guruh=OQUV,
     ),
 ]
 

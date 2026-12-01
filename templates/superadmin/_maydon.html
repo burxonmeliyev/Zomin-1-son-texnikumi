@@ -9,6 +9,16 @@
     {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
     {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
   </div>
+{% elif field.widget_type == 'checkboxselectmultiple' %}
+  <fieldset class="auth-field">
+    <legend class="form-label">{{ field.label }}</legend>
+    <div class="sa-multi{% if field.errors %} is-invalid{% endif %}">
+      {% for ch in field %}<label class="sa-multi__item">{{ ch.tag }}<span>{{ ch.choice_label }}</span></label>
+      {% empty %}<span class="sa-multi__bosh">Tanlash uchun hali hech kim yo'q.</span>{% endfor %}
+    </div>
+    {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+    {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+  </fieldset>
 {% elif field.widget_type == 'checkbox' %}
   <div class="sa-switch">
     {% include 'accounts/_field.html' with field=field %}

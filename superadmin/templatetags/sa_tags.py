@@ -64,6 +64,8 @@ def sa_menyu(context):
     if superadmin:
         dastur.append(band("Excel'dan import", 'bi-file-earmark-spreadsheet', reverse('panel:import')))
 
+    oquv = kontent_bandlari("O'quv jarayoni")   # Yo'nalishlar, fanlar, guruhlar
+
     sayt = kontent_bandlari("Sayt")          # Blog
     if 'sozlamalar' in ruxsat:
         sayt.append(band("Sayt sozlamalari", 'bi-sliders', reverse('superadmin:sozlamalar'), nom == 'sozlamalar'))
@@ -72,5 +74,5 @@ def sa_menyu(context):
     sayt.append(band("Saytni ochish", 'bi-box-arrow-up-right', reverse('core:home'), tashqi=True))
 
     return [(g, bandlar) for g, bandlar in (
-        ("Asosiy", asosiy), ("Foydalanuvchilar", foyd), ("O'quv dasturi", dastur), ("Sayt", sayt),
+        ("Asosiy", asosiy), ("Foydalanuvchilar", foyd), ("O'quv jarayoni", oquv), ("O'quv dasturi", dastur), ("Sayt", sayt),
     ) if bandlar]

@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from accounts.forms import BootstrapMixin
 from accounts.models import Profil
+from akademik.models import Guruh, sigim_xatolari
 from core.models import SaytMalumoti
 
 from .models import AdminRuxsati
@@ -44,7 +45,10 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
     email = forms.EmailField(label="Elektron pochta", required=False)
     telefon = forms.CharField(label="Telefon", max_length=30, required=False)
 
-    guruh = forms.CharField(label="Guruh", max_length=50, required=False)
+    guruh = forms.CharField(label="Guruh", max_length=50, required=False,
+                            widget=forms.TextInput(attrs={'list': 'guruhlar-royxati', 'autocomplete': 'off'}),
+                            help_text="Super admin panelida shakllantirilgan guruh nomi kiritilsa, talaba shu "
+                                      "guruhga biriktiriladi (guruh va yo'nalishga ko'pi bilan 35 ta talaba).")
     kurs = forms.TypedChoiceField(label="Kurs", choices=[('', "— tanlang —")] + list(Profil.Kurs.choices),
                                   coerce=int, empty_value=None, required=False)
     lavozim = forms.CharField(label="Lavozim / fan", max_length=150, required=False)
@@ -153,6 +157,7 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
                 self.add_error('guruh', "Talaba uchun guruhni kiriting.")
             if not d.get('kurs'):
                 self.add_error('kurs', "Talaba uchun kursni tanlang.")
+            self._oquv_guruhini_tekshirish(d)
         if rol == ADMIN and not self.fields['rol'].disabled:
             d['ruxsatlar'] = toldirish(d.get('ruxsatlar') or [])
             if not d['ruxsatlar']:
@@ -173,6 +178,24 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
             if not User.objects.filter(is_superuser=True, is_active=True).exclude(pk=self.user.pk).exists():
                 self.add_error('rol', "Bu oxirgi super admin — hisob turini o'zgartirib bo'lmaydi.")
         return d
+
+    def guruh_nomlari(self):
+        return list(Guruh.objects.values_list('nomi', flat=True))
+
+    def _oquv_guruhini_tekshirish(self, d):
+        """Guruh nomi mavjud o'quv guruhiga mos kelsa — 35 talik cheklovni tekshirish."""
+        nomi = (d.get('guruh') or '').strip()
+        g = Guruh.objects.select_related('yonalish').filter(nomi__iexact=nomi).first() if nomi else None
+        d['oquv_guruhi'] = g
+        if g is None:
+            return
+        profil = getattr(self.user, 'profil', None) if self.user is not None else None
+        if profil is not None and profil.oquv_guruhi_id == g.pk:
+            return
+        idlar = list(g.talabalar.values_list('pk', flat=True))
+        idlar.append(profil.pk if profil is not None else 0)    # 0 — hali yaratilmagan talaba
+        for xato in sigim_xatolari(g, g.yonalish, idlar):
+            self.add_error('guruh', xato)
 
     def save(self):
         d = self.cleaned_data
@@ -200,8 +223,10 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         profil.rol = profil_rol
         profil.otasining_ismi = d.get('otasining_ismi', '').strip()
         profil.telefon = d.get('telefon', '').strip()
-        profil.guruh = d.get('guruh', '').strip() if talaba else ''
-        profil.kurs = d.get('kurs') if talaba else None
+        oquv_guruhi = d.get('oquv_guruhi') if talaba else None
+        profil.oquv_guruhi = oquv_guruhi
+        profil.guruh = (oquv_guruhi.nomi if oquv_guruhi else d.get('guruh', '').strip()) if talaba else ''
+        profil.kurs = (oquv_guruhi.kurs if oquv_guruhi else d.get('kurs')) if talaba else None
         profil.lavozim = '' if talaba else d.get('lavozim', '').strip()
         if talaba or rol == SUPERADMIN:
             profil.tasdiqlangan = True

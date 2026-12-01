@@ -27,6 +27,11 @@ class Profil(models.Model):
     # Talaba uchun
     guruh = models.CharField("Guruh", max_length=50, blank=True)
     kurs = models.PositiveSmallIntegerField("Kurs", choices=Kurs.choices, null=True, blank=True)
+    oquv_guruhi = models.ForeignKey(
+        'akademik.Guruh', verbose_name="O'quv guruhi", on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='talabalar',
+        help_text="Super admin panelida shakllantirilgan guruh (ko'pi bilan 35 talaba).",
+    )
 
     # O'qituvchi uchun
     lavozim = models.CharField("Lavozim", max_length=150, blank=True)

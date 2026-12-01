@@ -23,6 +23,10 @@ RUXSAT_GURUHLARI = [
         ('kontent', "O'quv kontentini qo'shish va tahrirlash", "Natijalar, indikatorlar, mavzular, materiallar, glossariy, testlar"),
         ('kontent_ochirish', "O'quv kontentini o'chirish", "Mavzu, material va boshqa yozuvlarni o'chirish"),
     ]),
+    ("O'quv jarayoni", 'bi-diagram-3', [
+        ('oquv_jarayoni', "Yo'nalish, fan va guruhlarni boshqarish",
+         "Yo'nalish qo'shish, fan va o'qituvchilarni biriktirish, guruh shakllantirish"),
+    ]),
     ("Sayt", 'bi-sliders', [
         ('blog', "Blog postlarini boshqarish", "Yangilik va maqolalarni qo'shish, tahrirlash va o'chirish"),
         ('oqituvchilar', "Bosh sahifa o'qituvchilari", "Slayd-shoudagi o'qituvchilar: rasm, lavozim, tartib"),

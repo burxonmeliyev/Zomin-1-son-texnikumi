@@ -38,7 +38,7 @@
           <div class="panel-head"><h2 class="panel-title"><i class="bi {{ ikonka }} text-gold" aria-hidden="true"></i> {{ nom }}</h2></div>
           <div class="row g-3">
             {% for field in maydonlar %}
-              <div class="{% if field.widget_type == 'textarea' or field.widget_type == 'boymatn' or field.name == 'nomi' or field.name == 'sarlavha' or field.name == 'indikator' %}col-12{% else %}col-sm-6 col-xl-4{% endif %}">{% include 'superadmin/_maydon.html' %}</div>
+              <div class="{% if field.widget_type == 'textarea' or field.widget_type == 'boymatn' or field.widget_type == 'checkboxselectmultiple' or field.name == 'nomi' or field.name == 'sarlavha' or field.name == 'indikator' %}col-12{% else %}col-sm-6 col-xl-4{% endif %}">{% include 'superadmin/_maydon.html' %}</div>
             {% endfor %}
           </div>
         </div>
