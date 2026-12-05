@@ -373,7 +373,7 @@ class OmmaviySahifalarTest(TestCase):
         Atama.objects.create(mavzu=self.m, atama="BIOS", tarifi="Boshlang'ich kiritish-chiqarish tizimi")
         Material.objects.create(mavzu=self.m, turi='video', sarlavha="CPU qanday ishlaydi",
                                 havola="https://youtu.be/abcdefghijk")
-        Material.objects.create(mavzu=self.m, turi='texnologik_xarita', sarlavha="Texnologik xarita",
+        Material.objects.create(mavzu=self.m, turi='texnologik_xarita', sarlavha="1-dars xaritasi",
                                 havola="https://example.com/x")
 
     def test_glossariy(self):
@@ -388,9 +388,9 @@ class OmmaviySahifalarTest(TestCase):
         r = self.client.get(reverse('courses:media'))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "CPU qanday ishlaydi")
-        self.assertContains(r, "Texnologik xarita")
+        self.assertContains(r, "1-dars xaritasi")
         r = self.client.get(reverse('courses:media') + '?turi=video')
-        self.assertNotContains(r, "Texnologik xarita")
+        self.assertNotContains(r, "1-dars xaritasi")
         r = self.client.get(reverse('courses:media'))
         self.assertContains(r, "youtube-nocookie.com/embed/abcdefghijk")
         r = self.client.get(reverse('courses:media') + '?turi=audio')

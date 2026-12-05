@@ -262,7 +262,9 @@ class ResurslarMarkaziTest(TestCase):
         self.assertEqual(self.m.mashqlar.count(), 2)
         r = self.client.get(f'/mavzu/{self.m.slug}/baholash/')
         self.assertContains(r, "Platani o&#x27;rnating")
-        self.assertContains(r, 'data-togri="1"')
+        # O'qituvchi to'g'ri variantni belgilangan holda ko'radi (data-togri sahifaga chiqmaydi)
+        self.assertContains(r, 'test-variant is-ok')
+        self.assertNotContains(r, 'data-togri')
 
     def test_url_havolalar(self):
         r = self.client.post(self.url('media'), {
