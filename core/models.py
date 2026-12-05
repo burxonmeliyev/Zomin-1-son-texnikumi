@@ -142,7 +142,7 @@ class SaytMalumoti(models.Model):
 
     # --- Tizim sozlamalari ---------------------------------------------------
     oqituvchi_avto_tasdiq = models.BooleanField(
-        "O'qituvchilarni avtomatik tasdiqlash", default=True,
+        "O'qituvchilarni avtomatik tasdiqlash", default=False,
         help_text="Yoqilgan bo'lsa, ro'yxatdan o'tgan o'qituvchi darhol o'qituvchi paneliga kiradi. "
                   "O'chirilgan bo'lsa, super admin tasdiqlaydi.",
     )

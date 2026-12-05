@@ -41,7 +41,7 @@
    "korekvizit": "",
    "tanlov_nomi": "«Eng yaxshi raqamli ta'lim resurslari» respublika ko'rik-tanlovi",
    "tanlov_yili": 2027,
-   "oqituvchi_avto_tasdiq": true,
+   "oqituvchi_avto_tasdiq": false,
    "royxatdan_otish_ochiq": true,
    "test_urinish_limiti": 3,
    "test_vaqti": 0,
