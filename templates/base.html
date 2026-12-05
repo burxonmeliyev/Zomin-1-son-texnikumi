@@ -61,6 +61,7 @@
       }
       d.setAttribute('data-theme', t);
       d.setAttribute('data-bs-theme', t);
+      try { if (localStorage.getItem('rtr-rail') === '1') d.classList.add('app-rail'); } catch (e) {}
     })();
   </script>
 
@@ -78,8 +79,9 @@
   <a class="skip-link" href="#asosiy">{% translate "Asosiy mazmunga o'tish" %}</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-  {# Karkas: yuqori navbar + sahifa mazmuni #}
+  {# LMS karkasi: chapda yon menyu, o'ngda yuqori panel + sahifa mazmuni #}
   <div class="app">
+    {% include 'partials/sidebar.html' %}
     <div class="app-main">
       {% include 'partials/header.html' %}
 

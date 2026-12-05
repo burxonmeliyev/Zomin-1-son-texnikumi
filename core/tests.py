@@ -140,19 +140,11 @@ class OqituvchilarSlaydShouTest(TestCase):
         self.assertFalse(Oqituvchi.objects.filter(pk=o.pk).exists())
         self.assertFalse(default_storage.exists(nom))
 
-    def test_oqituvchisiz_bosh_sahifada_bosh_kartochkalar(self):
-        r = self.client.get('/')
-        self.assertContains(r, 'id="oqituvchilar"')
-        self.assertContains(r, "Tez orada")
-
-    def test_bosh_bannerda_muassasa_nomi_va_rasm(self):
-        r = self.client.get('/')
-        self.assertContains(r, 'class="bosh-hero"')
-        self.assertContains(r, 'hero-vitrina')
-
-    def test_boshqaruvchiga_oqituvchi_qoshish_tugmasi(self):
+    def test_bosh_sahifa_oqituvchisiz_bolimni_yashiradi(self):
+        self.assertNotContains(self.client.get('/'), 'id="oqituvchilar"')
         self.client.force_login(self.boss)
         r = self.client.get('/')
+        self.assertContains(r, "Hozircha o'qituvchilar qo'shilmagan")
         self.assertContains(r, '/superadmin/kontent/oqituvchilar/yangi/')
 
     def test_admin_faqat_ruxsat_bilan(self):

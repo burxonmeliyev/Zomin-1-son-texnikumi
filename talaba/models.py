@@ -95,19 +95,6 @@ class TestUrinish(models.Model):
         return foizdan_baho(self.foiz)
 
 
-class TestBoshlanishi(models.Model):
-    """Boshlangan, hali topshirilmagan test. Bazada turadi: chiqib qayta kirish taymerni yangilamaydi."""
-
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
-    mavzu = models.ForeignKey(Mavzu, on_delete=models.CASCADE, related_name='+')
-    urug = models.PositiveIntegerField()                    # savollarni aralashtirish tartibi
-    vaqt_limiti = models.PositiveSmallIntegerField()        # boshlanganda amalda bo'lgan limit (daqiqa)
-    boshlangan = models.DateTimeField(default=timezone.now)
-
-    class Meta:
-        constraints = [models.UniqueConstraint(fields=['user', 'mavzu'], name='talaba_test_boshlanishi_yagona')]
-
-
 # ==========================================================================
 # Topshiriq javobi
 # ==========================================================================

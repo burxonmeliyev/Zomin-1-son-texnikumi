@@ -58,28 +58,22 @@ def _bolim_qs(mavzu, bolim, tur):
     return None
 
 
-def _fayllarni_saralash(fayllar):
-    """(qabul qilinadigan fayllar, rad sabablari) — bazaga va diskka tegmaydi."""
-    yaroqli, rad = [], []
-    for f in fayllar:
-        if Path(f.name).suffix.lstrip('.').lower() not in RUXSAT_ETILGAN_KENGAYTMALAR:
-            rad.append(f"{f.name} (ruxsat etilmagan tur)")
-        elif f.size > MAX_FAYL_MB * 1024 * 1024:
-            rad.append(f"{f.name} ({MAX_FAYL_MB} MB dan katta)")
-        else:
-            yaroqli.append(f)
-    return yaroqli, rad
-
-
 def _kop_fayl_saqlash(request, mavzu, bolim):
     """Bir nechta faylni birdaniga yuklash: sarlavha — fayl nomidan."""
-    fayllar, rad = _fayllarni_saralash(request.FILES.getlist('fayllar'))
+    fayllar = request.FILES.getlist('fayllar')
     turi = request.POST.get('turi')
     if turi not in bolim['turlar']:
         turi = bolim['turlar'][0]
     tartib = mavzu.materiallar.count()
-    qoshildi = 0
+    qoshildi, rad = 0, []
     for f in fayllar:
+        kengaytma = Path(f.name).suffix.lstrip('.').lower()
+        if kengaytma not in RUXSAT_ETILGAN_KENGAYTMALAR:
+            rad.append(f"{f.name} (ruxsat etilmagan tur)")
+            continue
+        if f.size > MAX_FAYL_MB * 1024 * 1024:
+            rad.append(f"{f.name} ({MAX_FAYL_MB} MB dan katta)")
+            continue
         tartib += 1
         Material.objects.create(
             mavzu=mavzu, turi=turi, sarlavha=Path(f.name).stem.replace('_', ' ')[:255],
@@ -136,11 +130,6 @@ def resurs_bolim(request, pk, bolim):
                     messages.error(request, "Fayl tanlang yoki URL havola yozing.")
                     return redirect(shu_sahifa)
                 if request.POST.get('almashtirish'):
-                    # Eskilari faqat barcha yangi fayllar yaroqli bo'lsa o'chiriladi
-                    _yaroqli, rad = _fayllarni_saralash(request.FILES.getlist('fayllar'))
-                    if rad:
-                        messages.error(request, "Hech narsa o'zgartirilmadi. Yaroqsiz fayllar: " + "; ".join(rad))
-                        return redirect(shu_sahifa)
                     eskilar = list(_bolim_qs(mavzu, b, 'material'))
                     for obj in eskilar:
                         obj.delete()

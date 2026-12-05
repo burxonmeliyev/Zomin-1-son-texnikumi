@@ -344,10 +344,10 @@ kriteriyalar o'chadi, mavzular esa saqlanib indikatorsiz qoladi).
 | `/chiqish/` | Chiqish (faqat POST, header menyusidagi tugma) |
 
 - **Talaba:** familiya, ism, guruh va kurs majburiy; ro'yxatdan o'tgach darhol kabinetga kiradi.
-- **O'qituvchi:** ro'yxatdan o'tgach **super admin tasdiqlashini kutadi** (**Super admin →
-  Foydalanuvchilar**); huquqni istalgan payt "Tasdiqni bekor qilish" bilan yopish mumkin. Avtomatik
-  tasdiqlashni **Super admin → Sayt sozlamalari → Tizim** da yoqish mumkin, lekin ro'yxatdan o'tish
-  ochiq bo'lsa, bu istalgan odamga o'qituvchi panelini ochib beradi.
+- **O'qituvchi:** ro'yxatdan o'tishi bilan **avtomatik tasdiqlanadi** va darhol O'qituvchi paneliga
+  o'tadi. O'zgartirish: **Super admin → Sayt sozlamalari → Tizim**. Qo'lda tasdiqlash rejimida
+  o'qituvchilarni **Super admin → Foydalanuvchilar** da tasdiqlaysiz; huquqni istalgan payt
+  "Tasdiqni bekor qilish" bilan yopish mumkin.
 - Tasdiqlangan o'qituvchi avtomatik **"O'qituvchilar"** guruhiga qo'shiladi: mavzular, materiallar,
   natijalar, indikatorlar, kriteriyalar, imtihon talablari, adabiyotlar va modulni boshqara oladi;
   foydalanuvchilar va sayt sozlamalariga ruxsat yo'q.
@@ -634,7 +634,7 @@ Asosiy qolgan ish — **kontent**: 48 ta mavzuning bayoni, materiallari, glossar
 | DEBUG serverda yoqilib qolishi | Standart — **o'chiq**; faqat `.env` da `DJANGO_DEBUG=1` | `.env` |
 | XSS (skript joylash) | Shablonlarda avtomatik ekranlash; HTML matnlar server tomonida tozalanadi; **Content-Security-Policy** — inline skript faqat har so'rovda yangi `nonce` bilan; `onclick=` kabi atributlar yo'q | `core/xavfsizlik.py`, `courses/sanitize.py`, `static/js/amallar.js` |
 | Zararli fayl yuklash | Kengaytmalar ro'yxati (SVG taqiqlangan), hajm cheklovi; `/media/` fayllariga `sandbox` CSP va `nosniff`; talabalar javoblari faqat ruxsat tekshiradigan view orqali | `courses/models.py`, `talaba/models.py` |
-| Parolni tanlash (brute-force) | 5 xato urinish (login + IP) yoki 100 xato (IP) → 15 daqiqa blok; ro'yxatdan o'tish — IP dan soatiga 120 ta (butun texnikum bitta IP da bo'lishi mumkin) | `core/xavfsizlik.py`, `accounts/forms.py` |
+| Parolni tanlash (brute-force) | 5 xato urinish (login + IP) yoki 20 xato (IP) → 15 daqiqa blok; ro'yxatdan o'tish — IP dan soatiga 5 ta | `core/xavfsizlik.py`, `accounts/forms.py` |
 | CSRF | Barcha POST formalar tokenli; chiqish va holat o'zgartirish faqat POST; `SameSite=Lax` cookie | Django + `CSRF_FAILURE_VIEW` |
 | Clickjacking | `X-Frame-Options: DENY`, `frame-ancestors 'none'` | `config/settings.py` |
 | Open redirect | `?next=` / `?keyingi=` faqat sayt ichidagi manzil (`/\evil.com` kabi aylanmalar ham) | `core.xavfsizlik.xavfsiz_yol` |

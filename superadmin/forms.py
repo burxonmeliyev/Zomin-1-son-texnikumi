@@ -237,7 +237,6 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         talaba = rol == Profil.Rol.TALABA
         profil_rol = Profil.Rol.TALABA if talaba else Profil.Rol.OQITUVCHI
         profil, yangi_profil = Profil.objects.get_or_create(user=user, defaults={'rol': profil_rol})
-        talabadan_otdi = not yangi_profil and profil.rol == Profil.Rol.TALABA and not talaba
         profil.rol = profil_rol
         profil.otasining_ismi = d.get('otasining_ismi', '').strip()
         profil.telefon = d.get('telefon', '').strip()
@@ -251,7 +250,7 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
             profil.tasdiqlangan = True
         elif not self.fields['tasdiqlangan'].disabled:
             profil.tasdiqlangan = bool(d.get('tasdiqlangan'))
-        elif yangi_profil or self.user is None or talabadan_otdi:
+        elif yangi_profil or self.user is None:
             profil.tasdiqlangan = False         # ruxsatsiz admin o'qituvchini tasdiqlay olmaydi
         profil.save()      # signal: o'qituvchi huquqlari (is_staff + guruh)
 

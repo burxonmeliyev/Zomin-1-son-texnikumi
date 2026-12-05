@@ -6,7 +6,6 @@ sayt sozlamalari, global qidiruv, amallar jurnali va zaxira nusxa.
 
 import csv
 import os
-import re
 import shutil
 import sqlite3
 import tempfile
@@ -398,14 +397,6 @@ def zaxira(request):
 EXCEL_BOM = chr(0xFEFF)       # Excel UTF-8 ni to'g'ri ochishi uchun
 
 
-def _csv_xavfsiz(qiymat):
-    """Excel formula sifatida o'qimasin: =, +, -, @ bilan boshlangan matn oldiga ' qo'yiladi."""
-    s = str(qiymat)
-    if s.startswith(('=', '+', '-', '@', '\t', '\r')) and not re.fullmatch(r'\+[\d ()-]+', s):
-        return "'" + s
-    return s
-
-
 @ruxsat_kerak('foyd_eksport')
 def foydalanuvchilar_eksport(request):
     javob = HttpResponse(content_type='text/csv; charset=utf-8')
@@ -416,7 +407,7 @@ def foydalanuvchilar_eksport(request):
                 "Telefon", "E-pochta", "Faol", "Super admin", "Ro'yxatdan o'tgan", "Oxirgi kirish"])
     for u in User.objects.select_related('profil', 'admin_ruxsati').order_by('last_name', 'first_name'):
         p = getattr(u, 'profil', None)
-        w.writerow([_csv_xavfsiz(v) for v in (
+        w.writerow([
             u.username, u.last_name, u.first_name, p.otasining_ismi if p else '',
             "Super admin" if u.is_superuser else "Admin" if hasattr(u, 'admin_ruxsati')
             else (p.get_rol_display() if p else ''),
@@ -425,7 +416,7 @@ def foydalanuvchilar_eksport(request):
             "ha" if u.is_active else "yo'q", "ha" if u.is_superuser else "yo'q",
             timezone.localtime(u.date_joined).strftime('%d.%m.%Y %H:%M'),
             timezone.localtime(u.last_login).strftime('%d.%m.%Y %H:%M') if u.last_login else '',
-        )])
+        ])
     jurnalga_yoz(request, A.BOSHQA, "Foydalanuvchilar", "CSV eksport")
     return javob
 

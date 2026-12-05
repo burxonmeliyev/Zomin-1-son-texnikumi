@@ -25,9 +25,6 @@ if not exist "%PY%" (
     "%PY%" -m pip install --disable-pip-version-check -q -r requirements.txt || goto :xato
 )
 
-rem .env bo'lmasa DEBUG o'chiq bo'ladi va runserver (HTTPSsiz) saytni ocholmaydi
-if not exist ".env" copy ".env.example" ".env" >nul || goto :xato
-
 set "YANGI_BAZA=0"
 if not exist "db.sqlite3" set "YANGI_BAZA=1"
 

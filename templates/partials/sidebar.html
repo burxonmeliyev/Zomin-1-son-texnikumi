@@ -1,0 +1,100 @@
+{% load static i18n %}{% with joriy=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+{# LMS yon menyusi: katta ekranda doim ko'rinadi (yig'ish mumkin), telefonda chapdan chiqadi #}
+<aside class="app-side offcanvas-lg offcanvas-start" tabindex="-1" id="appSide" aria-labelledby="appSideLabel">
+  <div class="side-head">
+    <a class="side-brand" href="{% url 'core:home' %}" aria-label="{{ sayt.muassasa_qisqa_nomi }} — {% translate "bosh sahifa" %}">
+      {% if sayt.logotip %}
+        <img class="side-logo" src="{{ sayt.logotip.url }}" alt="" width="40" height="40">
+      {% else %}
+        <img class="side-logo" src="{% static 'img/logo.svg' %}" alt="" width="40" height="40">
+      {% endif %}
+      <span class="side-brand-text">
+        <span class="side-brand-name" id="appSideLabel">{{ sayt.muassasa_qisqa_nomi }}</span>
+        <span class="side-brand-sub">{% translate "Raqamli ta'lim resursi" %}</span>
+      </span>
+    </a>
+    <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSide" aria-label="{% translate "Menyuni yopish" %}"></button>
+  </div>
+
+  <div class="side-body">
+    <nav class="side-nav" aria-label="{% translate "Asosiy menyu" %}">
+      <p class="side-label">{% translate "O'quv kursi" %}</p>
+      <a class="side-link{% if joriy == 'home' %} active{% endif %}" href="{% url 'core:home' %}"{% if joriy == 'home' %} aria-current="page"{% endif %} title="{% translate "Bosh sahifa" %}">
+        <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>{% translate "Bosh sahifa" %}</span>
+      </a>
+      <a class="side-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}" title="{% translate "Mundarija" %}">
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span>{% translate "Mundarija" %}</span>
+      </a>
+      <a class="side-link{% if joriy == 'glossariy' %} active{% endif %}" href="{% url 'courses:glossariy' %}" title="{% translate "Glossariy" %}">
+        <i class="bi bi-book" aria-hidden="true"></i><span>{% translate "Glossariy" %}</span>
+      </a>
+      <a class="side-link{% if joriy == 'media' %} active{% endif %}" href="{% url 'courses:media' %}" title="{% translate "Media" %}">
+        <i class="bi bi-play-btn" aria-hidden="true"></i><span>{% translate "Media" %}</span>
+      </a>
+      <a class="side-link{% if joriy == 'blog' or joriy == 'blog_post' %} active{% endif %}" href="{% url 'core:blog' %}" title="{% translate "Blog" %}">
+        <i class="bi bi-newspaper" aria-hidden="true"></i><span>{% translate "Blog" %}</span>
+      </a>
+
+      {% if user.profil.talabami %}
+        <p class="side-label">{% translate "Mening o'qishim" %}</p>
+        <a class="side-link{% if ns == 'talaba' and joriy == 'mavzular' %} active{% endif %}" href="{% url 'talaba:mavzular' %}" title="{% translate "Mavzularim" %}">
+          <i class="bi bi-collection" aria-hidden="true"></i><span>{% translate "Mavzularim" %}</span>
+        </a>
+        <a class="side-link{% if ns == 'talaba' and joriy == 'testlar' or ns == 'talaba' and joriy == 'test' or ns == 'talaba' and joriy == 'test_natija' %} active{% endif %}" href="{% url 'talaba:testlar' %}" title="{% translate "Testlar" %}">
+          <i class="bi bi-clipboard-check" aria-hidden="true"></i><span>{% translate "Testlar" %}</span>
+        </a>
+        <a class="side-link{% if ns == 'talaba' and joriy == 'topshiriqlar' or ns == 'talaba' and joriy == 'topshiriq' %} active{% endif %}" href="{% url 'talaba:topshiriqlar' %}" title="{% translate "Topshiriqlar" %}">
+          <i class="bi bi-pencil-square" aria-hidden="true"></i><span>{% translate "Topshiriqlar" %}</span>
+          {% if talaba_qaytarilgan %}<b class="side-badge" title="{% translate "Qayta ishlash uchun qaytarilgan" %}">{{ talaba_qaytarilgan }}</b>{% endif %}
+        </a>
+        <a class="side-link{% if ns == 'talaba' and joriy == 'baholarim' %} active{% endif %}" href="{% url 'talaba:baholarim' %}" title="{% translate "Baholarim" %}">
+          <i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>{% translate "Baholarim" %}</span>
+        </a>
+      {% endif %}
+
+      {% if user.is_superuser or user.profil.faol_oqituvchi or sa_panel %}
+        <p class="side-label">{% translate "Boshqaruv" %}</p>
+        {% if user.is_superuser or user.profil.faol_oqituvchi %}
+          <a class="side-link{% if ns == 'panel' %} active{% endif %}" href="{% url 'panel:bosh' %}" title="{% translate "O'qituvchi paneli" %}">
+            <i class="bi bi-easel" aria-hidden="true"></i><span>{% translate "O'qituvchi paneli" %}</span>
+            {% if tekshiruv_kutilmoqda %}<b class="side-badge" title="{% translate "Tekshiruv kutilmoqda" %}">{{ tekshiruv_kutilmoqda }}</b>{% endif %}
+          </a>
+        {% endif %}
+        {% if sa_panel %}
+          <a class="side-link" href="{% url 'superadmin:bosh' %}" title="{% if user.is_superuser %}{% translate "Super admin panel" %}{% else %}{% translate "Admin panel" %}{% endif %}">
+            <i class="bi bi-speedometer2" aria-hidden="true"></i><span>{% if user.is_superuser %}{% translate "Super admin panel" %}{% else %}{% translate "Admin panel" %}{% endif %}</span>
+          </a>
+        {% endif %}
+      {% endif %}
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-course">
+        <span class="side-course-icon" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+        <span class="side-course-text">
+          <span class="side-course-name">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</span>
+          {% if sayt.oquv_yili %}<span class="side-course-sub">{% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</span>{% endif %}
+        </span>
+      </div>
+
+      <div class="d-lg-none mt-3">{% include 'partials/_til_tanlash.html' with variant='segment' %}</div>
+
+      {% if user.is_authenticated %}
+        <a class="side-user" href="{% url 'accounts:kabinet' %}" title="{% translate "Shaxsiy kabinet" %}">
+          <span class="side-avatar" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
+          <span class="side-user-text">
+            <span class="side-user-name">{{ user.first_name|default:user.username }}</span>
+            <span class="side-user-role">{% if user.profil %}{{ user.profil.get_rol_display }}{% elif user.is_superuser %}{% translate "Administrator" %}{% endif %}</span>
+          </span>
+          <i class="bi bi-chevron-right side-user-go" aria-hidden="true"></i>
+        </a>
+      {% else %}
+        <div class="side-auth">
+          <a class="btn-rtr" href="{% url 'accounts:kirish' %}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> <span>{% translate "Kirish" %}</span></a>
+          {% if sayt.royxatdan_otish_ochiq %}<a class="btn-rtr-outline" href="{% url 'accounts:royxat' %}"><span>{% translate "Ro'yxatdan o'tish" %}</span></a>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</aside>
+{% endwith %}

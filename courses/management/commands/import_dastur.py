@@ -366,15 +366,12 @@ class Command(BaseCommand):
             self._saqla(V, obj, yangi, yangilash(obj, {'tavsifi': tavsifi}))
 
     def _royxat(self, V, ws, Model, turi_fn, qoshimcha=None):
-        """Imtihon talablari / adabiyotlar: (turi, tartib) bo'yicha; faylda yo'qlari o'chiriladi.
-
-        Tartib raqami qator o'rnidan olinadi, shuning uchun bitta qator ham xato bo'lsa
-        varaqqa umuman tegilmaydi (aks holda raqamlar surilib, yozuvlar o'chib ketadi).
-        """
+        """Imtihon talablari / adabiyotlar: (turi, tartib) bo'yicha; faylda yo'qlari o'chiriladi."""
         if ws is None:
             self.ogohlantirishlar.append(f"[{V}] varag'i topilmadi.")
             return
-        yozuvlar, xato_bor = [], False
+        sanoq = {}
+        saqlangan = set()
         for n, q in qatorlar(ws):
             try:
                 turi = turi_fn(q[0])
@@ -383,15 +380,7 @@ class Command(BaseCommand):
                     raise ValueError("matn bo'sh")
             except ValueError as e:
                 self._xato(V, n, e)
-                xato_bor = True
                 continue
-            yozuvlar.append((turi, matni))
-        if xato_bor:
-            self.ogohlantirishlar.append(f"[{V}] xato borligi uchun bu varaq import qilinmadi.")
-            return
-        sanoq = {}
-        saqlangan = set()
-        for turi, matni in yozuvlar:
             sanoq[turi] = sanoq.get(turi, 0) + 1
             tartib = sanoq[turi]
             qiymatlar = {'matni': matni}
