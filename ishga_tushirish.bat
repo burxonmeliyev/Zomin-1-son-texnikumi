@@ -1,0 +1,45 @@
+@echo off
+rem ====================================================================
+rem  Raqamli ta'lim resursi - bitta bosishda ishga tushirish (internetsiz)
+rem  Fleshkadan ham ishlaydi: faylga ikki marta bosing.
+rem ====================================================================
+chcp 65001 >nul
+setlocal
+cd /d "%~dp0"
+title Raqamli ta'lim resursi
+
+set "PY=.venv\Scripts\python.exe"
+set "PORT=8000"
+
+if not exist "%PY%" (
+    echo [1/3] Virtual muhit topilmadi - yaratilmoqda...
+    where python >nul 2>nul || (
+        echo.
+        echo XATO: Python o'rnatilmagan. python.org dan Python 3.12 ni o'rnating
+        echo      va o'rnatishda "Add Python to PATH" belgisini qo'ying.
+        pause
+        exit /b 1
+    )
+    python -m venv .venv || goto :xato
+    echo [2/3] Kerakli paketlar o'rnatilmoqda ^(internet kerak, faqat birinchi marta^)...
+    "%PY%" -m pip install --disable-pip-version-check -q -r requirements.txt || goto :xato
+)
+
+echo Baza tekshirilmoqda...
+"%PY%" manage.py migrate --noinput >nul || goto :xato
+
+echo.
+echo  Sayt ishga tushdi:  http://127.0.0.1:%PORT%/
+echo  To'xtatish uchun shu oynani yoping yoki Ctrl+C bosing.
+echo.
+rem Server tayyor bo'lishi uchun brauzer 3 soniyadan keyin ochiladi
+start "" /b cmd /c "timeout /t 3 /nobreak >nul & start "" http://127.0.0.1:%PORT%/"
+"%PY%" manage.py runserver 127.0.0.1:%PORT%
+goto :eof
+
+:xato
+echo.
+echo XATO yuz berdi. Yuqoridagi xabarni o'qing yoki README.md ning
+echo "Ko'p uchraydigan muammolar" bo'limiga qarang.
+pause
+exit /b 1

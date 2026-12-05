@@ -12,7 +12,10 @@
         <p>Barcha foydalanuvchilar, o'quv dasturi, mavzular va sozlamalar shu faylda saqlanadi. Muhim o'zgarishlardan oldin nusxa olib qo'ying.</p>
         <form method="post">
           {% csrf_token %}
-          <button type="submit" class="btn-rtr"><i class="bi bi-download" aria-hidden="true"></i> Bazaning nusxasini yuklab olish</button>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" name="tur" value="baza" class="btn-rtr"><i class="bi bi-download" aria-hidden="true"></i> Bazaning nusxasini yuklab olish</button>
+            <button type="submit" name="tur" value="toliq" class="btn-rtr-outline"><i class="bi bi-file-earmark-zip" aria-hidden="true"></i> To'liq zaxira (baza + fayllar, ZIP)</button>
+          </div>
         </form>
         <p class="form-text mt-3 mb-0">Faylda foydalanuvchi parollarining shifrlangan ko'rinishi bor — uni begonalarga bermang.</p>
       </div>
@@ -22,7 +25,7 @@
         <div class="panel-head"><h2 class="panel-title"><i class="bi bi-folder2 text-gold" aria-hidden="true"></i> Yuklangan fayllar</h2><span class="small text-muted-rtr">{{ media_hajm|filesizeformat }}</span></div>
         <p class="mb-2">{{ material_soni }} ta material, logotip va rasmlar shu papkada:</p>
         <code class="sa-path">{{ media_yol }}</code>
-        <p class="form-text mt-2 mb-0">Bu papkani fleshkaga to'liq nusxalang (video fayllar katta bo'lishi mumkin).</p>
+        <p class="form-text mt-2 mb-0">«To'liq zaxira» tugmasi bu papkani ham ZIP ichiga qo'shadi. Video fayllar ko'p bo'lsa, fayl katta bo'ladi.</p>
       </div>
     </div>
   </div>
@@ -31,7 +34,8 @@
     <div class="panel-head"><h2 class="panel-title">Nusxadan tiklash</h2></div>
     <ol class="guide-steps mb-0">
       <li>Serverni to'xtating (terminalda <code>Ctrl + C</code>).</li>
-      <li>Yuklab olingan faylni <code>db.sqlite3</code> deb qayta nomlang va loyiha papkasidagi eski fayl o'rniga qo'ying: <code class="sa-path">{{ db_yol }}</code></li>
+      <li>ZIP bo'lsa — oching: ichida <code>db.sqlite3</code> va <code>media</code> papkasi bor.</li>
+      <li>Baza faylini <code>db.sqlite3</code> deb qayta nomlang va loyiha papkasidagi eski fayl o'rniga qo'ying: <code class="sa-path">{{ db_yol }}</code></li>
       <li>Kerak bo'lsa <code>media</code> papkasini ham nusxadan tiklang.</li>
       <li>Serverni qayta ishga tushiring: <code>python manage.py runserver</code></li>
     </ol>

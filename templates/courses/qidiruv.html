@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Qidiruv" %}{% if q %}: {{ q }}{% endif %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li aria-current="page">{% translate "Qidiruv" %}</li>
+      </ol>
+    </nav>
+    <h1 class="page-title">{% translate "Sayt bo'yicha qidiruv" %}</h1>
+    <form method="get" class="blog-search mt-3" role="search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate "Mavzu, atama yoki material..." %}" aria-label="{% translate "Qidiruv so'zi" %}" autofocus>
+    </form>
+  </div>
+</section>
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    {% if not q %}
+      <p class="empty-note">{% translate "Qidirish uchun kamida 2 ta harf kiriting." %}</p>
+    {% elif q|length < 2 %}
+      <p class="empty-note">{% translate "Qidiruv so'zi juda qisqa — kamida 2 ta harf kiriting." %}</p>
+    {% elif not jami %}
+      <p class="empty-note">{% blocktranslate %}«{{ q }}» bo'yicha hech narsa topilmadi.{% endblocktranslate %}</p>
+    {% else %}
+      <p class="text-muted-rtr mb-4">{% blocktranslate count n=jami %}«{{ q }}» bo'yicha {{ n }} ta natija.{% plural %}«{{ q }}» bo'yicha {{ n }} ta natija.{% endblocktranslate %}</p>
+
+      {% if natijalar.mavzular %}
+        <div class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-journal-text text-gold" aria-hidden="true"></i> {% translate "Mavzular" %} ({{ natijalar.mavzular|length }})</h2>
+          <ul class="qidiruv-royxat">
+            {% for m in natijalar.mavzular %}
+              <li><a href="{{ m.get_absolute_url }}"><b>{{ m.tartib }}. {{ m.nomi }}</b></a><small>{{ m.get_mashgulot_turi_display }} · {{ m.soat }} {% translate "soat" %}</small></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if natijalar.atamalar %}
+        <div class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-book-half text-gold" aria-hidden="true"></i> {% translate "Glossariy" %} ({{ natijalar.atamalar|length }})</h2>
+          <ul class="qidiruv-royxat">
+            {% for a in natijalar.atamalar %}
+              <li><a href="{% url 'courses:glossariy' %}?q={{ a.atama|urlencode }}"><b>{{ a.atama }}</b></a><small>{{ a.tarifi|truncatewords:25 }}</small></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if natijalar.materiallar %}
+        <div class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-collection-play text-gold" aria-hidden="true"></i> {% translate "Materiallar" %} ({{ natijalar.materiallar|length }})</h2>
+          <ul class="qidiruv-royxat">
+            {% for m in natijalar.materiallar %}
+              <li><a href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}" target="_blank" rel="noopener"><b>{{ m.sarlavha }}</b></a><small>{{ m.get_turi_display }} · {{ m.mavzu.tartib }}. {{ m.mavzu.nomi }}</small></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if natijalar.postlar %}
+        <div class="rtr-card panel mb-4">
+          <h2 class="panel-title mb-3"><i class="bi bi-newspaper text-gold" aria-hidden="true"></i> {% translate "Blog" %} ({{ natijalar.postlar|length }})</h2>
+          <ul class="qidiruv-royxat">
+            {% for p in natijalar.postlar %}
+              <li><a href="{{ p.get_absolute_url }}"><b>{{ p.sarlavha }}</b></a><small>{{ p.chop_sanasi|date:"d.m.Y" }}</small></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

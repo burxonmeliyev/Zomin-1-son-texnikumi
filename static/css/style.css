@@ -2165,3 +2165,19 @@ a.contact-item:hover .icon-box { background: var(--c-primary); color: #fff; }
   .js .girih .g-dot { transform: none; animation: none; }
 }
 @media print { .hero-girih, .hero-pattern, .hero::after, .site-footer::before { display: none !important; } }
+
+/* ===== Glossariy, media kutubxona, qidiruv ===== */
+.glos-harflar { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1.25rem; }
+.glos-harflar a { min-width: 2.2rem; padding: .3rem .55rem; text-align: center; font-weight: 700; border: 1px solid var(--c-border); background: var(--c-card); color: var(--c-primary-text); text-decoration: none; }
+.glos-harflar a:hover { border-color: var(--c-primary); }
+.glos-harf { font-family: var(--font-head); font-size: 1.6rem; color: var(--c-gold, var(--c-primary-text)); margin: 0 0 .25rem; }
+.glos-meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .35rem; font-size: .85rem; }
+.media-tablar { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
+.media-tablar a { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border: 1px solid var(--c-border); background: var(--c-card); color: var(--c-text); text-decoration: none; font-size: .88rem; font-weight: 600; }
+.media-tablar a span { font-size: .75rem; color: var(--c-muted); }
+.media-tablar a.is-active { border-color: var(--c-primary); color: var(--c-primary-text); box-shadow: inset 0 -2px 0 var(--c-primary); }
+.media-mavzu { display: inline-flex; gap: .35rem; margin-top: .45rem; font-size: .85rem; color: var(--c-muted); }
+.qidiruv-royxat { list-style: none; margin: 0; padding: 0; }
+.qidiruv-royxat li { padding: .7rem 0; border-top: 1px solid var(--c-border); }
+.qidiruv-royxat li:first-child { border-top: 0; padding-top: 0; }
+.qidiruv-royxat small { display: block; color: var(--c-muted); margin-top: .15rem; }

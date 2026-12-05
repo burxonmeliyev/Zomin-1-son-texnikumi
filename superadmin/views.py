@@ -5,8 +5,11 @@ sayt sozlamalari, global qidiruv, amallar jurnali va zaxira nusxa.
 """
 
 import csv
+import os
+import shutil
 import sqlite3
 import tempfile
+import zipfile
 from datetime import timedelta
 from pathlib import Path
 
@@ -328,6 +331,41 @@ def sozlamalar(request):
 # ==========================================================================
 # Zaxira nusxa
 # ==========================================================================
+def _zaxira_tayyorlash(db_yol, media=None):
+    """Ishlab turgan SQLite bazadan xavfsiz nusxa oladi.
+
+    media berilsa — baza va media papkasi bitta ZIP faylga joylanadi.
+    Natija — yopilganda o'zi o'chadigan vaqtinchalik fayl (diskda keraksiz nusxa qolmaydi).
+    """
+    fd, nusxa_nomi = tempfile.mkstemp(suffix='.sqlite3', prefix='rtr_zaxira_')
+    os.close(fd)
+    nusxa = Path(nusxa_nomi)
+    try:
+        manba = sqlite3.connect(str(db_yol))
+        nishon = sqlite3.connect(str(nusxa))
+        try:
+            with nishon:
+                manba.backup(nishon)       # ishlab turgan bazadan xavfsiz nusxa
+        finally:
+            manba.close()
+            nishon.close()
+        natija = tempfile.TemporaryFile()
+        if media is None:
+            with open(nusxa, 'rb') as f:
+                shutil.copyfileobj(f, natija)
+        else:
+            with zipfile.ZipFile(natija, 'w', zipfile.ZIP_DEFLATED) as z:
+                z.write(nusxa, 'db.sqlite3')
+                if media.exists():
+                    for f in sorted(media.rglob('*')):
+                        if f.is_file():
+                            z.write(f, Path('media') / f.relative_to(media))
+        natija.seek(0)
+        return natija
+    finally:
+        nusxa.unlink(missing_ok=True)
+
+
 @ruxsat_kerak('zaxira')
 def zaxira(request):
     db_yol = Path(settings.DATABASES['default']['NAME'])
@@ -338,15 +376,13 @@ def zaxira(request):
             messages.error(request, "Zaxira faqat SQLite bazasi uchun ishlaydi.")
             return redirect('superadmin:zaxira')
         vaqt = timezone.localtime().strftime('%Y-%m-%d_%H-%M')
-        nusxa = Path(tempfile.gettempdir()) / f"rtr_zaxira_{vaqt}.sqlite3"
-        manba = sqlite3.connect(str(db_yol))
-        nishon = sqlite3.connect(str(nusxa))
-        with nishon:
-            manba.backup(nishon)       # ishlab turgan bazadan xavfsiz nusxa
-        manba.close()
-        nishon.close()
+        toliq = request.POST.get('tur') == 'toliq'
+        fayl = _zaxira_tayyorlash(db_yol, media if toliq else None)
+        if toliq:
+            jurnalga_yoz(request, A.BOSHQA, "Zaxira nusxa", f"Baza va fayllar (ZIP) yuklab olindi ({vaqt})")
+            return FileResponse(fayl, as_attachment=True, filename=f"rtr_toliq_zaxira_{vaqt}.zip")
         jurnalga_yoz(request, A.BOSHQA, "Zaxira nusxa", f"Baza yuklab olindi ({vaqt})")
-        return FileResponse(open(nusxa, 'rb'), as_attachment=True, filename=f"rtr_zaxira_{vaqt}.sqlite3")
+        return FileResponse(fayl, as_attachment=True, filename=f"rtr_zaxira_{vaqt}.sqlite3")
     return render(request, 'superadmin/zaxira.html', {
         'db_hajm': db_yol.stat().st_size if db_yol.exists() else 0,
         'media_hajm': media_hajm,

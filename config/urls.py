@@ -5,10 +5,14 @@ from django.conf.urls.static import static
 from django.urls import include, path, re_path
 from django.views.generic import RedirectView
 
+from django.contrib.sitemaps.views import sitemap
+
 from core import views as core_views
+from core.sitemaps import SITEMAPS
 
 urlpatterns = [
     path('robots.txt', core_views.robots_txt, name='robots'),
+    path('sitemap.xml', sitemap, {'sitemaps': SITEMAPS}, name='sitemap'),
     path('til/', include('django.conf.urls.i18n')),       # til almashtirish: POST /til/setlang/
     path('', include('core.urls')),
     path('', include('accounts.urls')),

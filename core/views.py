@@ -167,4 +167,5 @@ Allow: /
 
 def robots_txt(request):
     from django.http import HttpResponse
-    return HttpResponse(ROBOTS, content_type='text/plain; charset=utf-8')
+    matn = ROBOTS + f"\nSitemap: {request.build_absolute_uri('/sitemap.xml')}\n"
+    return HttpResponse(matn, content_type='text/plain; charset=utf-8')
