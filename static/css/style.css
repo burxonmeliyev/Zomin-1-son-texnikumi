@@ -2519,4 +2519,6 @@ body { background: var(--canvas); }
 .bosh-hero-lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #DBE6FF; margin-bottom: .75rem; }
 .bosh-hero-modul { color: #B9CBF2; margin-bottom: 1.75rem; }
 .bosh-hero-art img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.bosh-hero + .dash .team { margin-top: 0; padding-top: 2.5rem; }
+.bosh-hero + .dash { padding-top: 0; }
 .bosh-hero-foto { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }

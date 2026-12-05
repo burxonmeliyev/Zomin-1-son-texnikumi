@@ -68,7 +68,10 @@ def home(request):
         .annotate(mavzular_soni=Count('indikatorlar__mavzular', distinct=True))
         .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
     )
+    sayt = request_sayt(request)
     context = {
+        # «1-son» sarlavhada ikki qatorga bo'linmasin (U+2011 — uzilmas chiziqcha)
+        'hero_nomi': sayt.muassasa_nomi.replace('-', '‑'),
         # Statistika — bazadan
         'mavzular_soni': hisobot['jami'],
         'video_soni': hisobot['videolar'],
@@ -77,7 +80,7 @@ def home(request):
         'atama_soni': Atama.objects.count(),
         'tayyorlik': hisobot,
         'modul': modul,
-        'pasport': _pasport(modul, request_sayt(request)),
+        'pasport': _pasport(modul, sayt),
         'yuklama': oquv_yuklamasi(modul),
         'natijalar': natijalar,
         'tarkib': RESURS_TARKIBI,

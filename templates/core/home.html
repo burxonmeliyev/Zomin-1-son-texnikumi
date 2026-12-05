@@ -12,7 +12,7 @@
         {% if sayt.joylashuv %}<span class="chip"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</span>{% endif %}
         {% if sayt.oquv_yili %}<span class="chip"><i class="bi bi-calendar3" aria-hidden="true"></i> {% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</span>{% endif %}
       </div>
-      <h1 class="bosh-hero-title" id="heroTitle" style="--d:1">{{ sayt.muassasa_nomi }}</h1>
+      <h1 class="bosh-hero-title" id="heroTitle" style="--d:1">{{ hero_nomi }}</h1>
       <p class="bosh-hero-lead" style="--d:2">{% translate "Bilim, kasb va kelajak shu yerdan boshlanadi." %}</p>
       <p class="bosh-hero-modul" style="--d:3"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>
         {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}
