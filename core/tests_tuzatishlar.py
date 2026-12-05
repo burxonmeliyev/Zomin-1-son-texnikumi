@@ -190,7 +190,7 @@ class YonalishKartochkalariTest(TestCase):
 
     def test_bosh_sahifada_kartochkalar_va_navbar(self):
         r = self.client.get('/')
-        self.assertContains(r, 'class="yon-card"', count=13)
+        self.assertContains(r, 'class="yon-card yon-card--rasm"', count=13)
         self.assertContains(r, 'class="nav-links"')
         self.assertNotContains(r, 'id="natijalar"')
         self.assertNotContains(r, 'class="kpi-card"')

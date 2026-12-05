@@ -24,9 +24,12 @@
   var havolalar = document.querySelectorAll('.nav-links a[data-bolim]');
   function belgila() {
     var joriy = 'bosh';
+    var engPast = -Infinity; // chegaradan o'tgan bo'limlarning eng pastdagisi
     havolalar.forEach(function (a) {
       var bolim = document.getElementById(a.getAttribute('data-bolim'));
-      if (bolim && bolim.getBoundingClientRect().top < window.innerHeight * 0.4) joriy = bolim.id;
+      if (!bolim) return;
+      var tepa = bolim.getBoundingClientRect().top;
+      if (tepa < window.innerHeight * 0.4 && tepa > engPast) { engPast = tepa; joriy = bolim.id; }
     });
     havolalar.forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-bolim') === joriy);
