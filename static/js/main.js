@@ -29,7 +29,7 @@
     root.setAttribute('data-theme', theme);
     root.setAttribute('data-bs-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#0F1B3D');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0F22' : '#12235E');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       var label = theme === 'dark'
         ? (btn.getAttribute('data-label-light') || "Yorug' rejimga o'tish")
@@ -134,20 +134,6 @@
       if (!reduceMotion) el.textContent = '0';
       counterObserver.observe(el);
     });
-  }
-
-  /* ---------- 4a. Hero hujjat kartochkasi: sichqoncha bilan yengil og'ish ---------- */
-  var heroDoc = document.querySelector('.hero-doc');
-  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (heroDoc && finePointer && !reduceMotion) {
-    var heroSec = heroDoc.closest('.hero') || heroDoc;
-    heroSec.addEventListener('mousemove', function (e) {
-      var r = heroDoc.getBoundingClientRect();
-      var x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
-      var yy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
-      heroDoc.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-yy * 6).toFixed(2) + 'deg)';
-    });
-    heroSec.addEventListener('mouseleave', function () { heroDoc.style.transform = ''; });
   }
 
   /* ---------- 5. Sahifa ichida silliq skroll ---------- */
