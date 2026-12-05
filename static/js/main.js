@@ -136,6 +136,32 @@
     });
   }
 
+  /* ---------- 3a. Yon menyuni yig'ish (katta ekranda) ---------- */
+  function setRail(on) {
+    root.classList.toggle('app-rail', on);
+    document.querySelectorAll('[data-rail-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { localStorage.setItem('rtr-rail', on ? '1' : '0'); } catch (e) { /* e'tiborsiz */ }
+  }
+  document.querySelectorAll('[data-rail-toggle]').forEach(function (btn) {
+    btn.setAttribute('aria-pressed', root.classList.contains('app-rail') ? 'true' : 'false');
+    btn.addEventListener('click', function () { setRail(!root.classList.contains('app-rail')); });
+  });
+
+  /* ---------- 3b. "/" tugmasi — qidiruvga o'tish ---------- */
+  var searchInput = document.querySelector('[data-search-input]');
+  if (searchInput) {
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  }
+
   /* ---------- 4a. Hero sarlavhasi: so'zlar navbat bilan ko'tariladi ---------- */
   document.querySelectorAll('[data-split]').forEach(function (el) {
     var words = el.textContent.trim().split(/\s+/);
