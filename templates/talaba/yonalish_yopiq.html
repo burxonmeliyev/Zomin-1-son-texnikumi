@@ -13,17 +13,17 @@
       <h2 class="h4 mb-2">{{ holat.sarlavha }}</h2>
 
       {% if holat.sabab == 'guruh_yoq' %}
-        <p class="mb-2">{% translate "Darslar, testlar va topshiriqlar faqat o'zingizning yo'nalishingiz bo'yicha ochiladi. Yo'nalish esa o'quv guruhingiz orqali aniqlanadi — siz hali hech qaysi guruhga kiritilmagansiz." %}</p>
-        <p class="mb-0">{% translate "Administrator sizni guruhga biriktirgach, shu sahifani yangilang — dastur avtomatik ochiladi." %}</p>
+        <p class="mb-2">{% translate "Darslar, testlar va topshiriqlar faqat o'zingizning yo'nalishingiz bo'yicha ochiladi. Sizning yo'nalishingiz hali belgilanmagan." %}</p>
+        <p class="mb-0">{% translate "Administrator yo'nalishingizni belgilagach, shu sahifani yangilang — dastur avtomatik ochiladi." %}</p>
 
       {% elif holat.sabab == 'yonalish_faol_emas' %}
-        <p class="mb-0">{% blocktranslate with y=holat.yonalish.nomi g=holat.guruh.nomi %}Siz «{{ g }}» guruhi orqali «{{ y }}» yo'nalishiga biriktirilgansiz, lekin bu yo'nalish hozircha faol emas. Batafsil ma'lumot uchun administratorga murojaat qiling.{% endblocktranslate %}</p>
+        <p class="mb-0">{% blocktranslate with y=holat.yonalish.nomi %}Siz «{{ y }}» yo'nalishiga biriktirilgansiz, lekin bu yo'nalish hozircha faol emas. Batafsil ma'lumot uchun administratorga murojaat qiling.{% endblocktranslate %}</p>
 
       {% elif holat.sabab == 'dastur_yoq' %}
         <p class="mb-0">{% blocktranslate with y=holat.yonalish.nomi %}Sizning yo'nalishingiz: «{{ y }}». O'quv dasturi hali hech qaysi yo'nalishga biriktirilmagan, shuning uchun darslar vaqtincha yopiq. Administrator dasturni yo'nalishingizga biriktirgach, darslar ochiladi.{% endblocktranslate %}</p>
 
       {% elif holat.sabab == 'boshqa_yonalish' %}
-        <p class="mb-2">{% blocktranslate with y=holat.yonalish.nomi g=holat.guruh.nomi %}Siz «{{ g }}» guruhi orqali «{{ y }}» yo'nalishiga biriktirilgansiz. Bu saytdagi o'quv dasturi boshqa yo'nalish(lar) uchun mo'ljallangan:{% endblocktranslate %}</p>
+        <p class="mb-2">{% blocktranslate with y=holat.yonalish.nomi %}Siz «{{ y }}» yo'nalishiga biriktirilgansiz. Bu saytdagi o'quv dasturi boshqa yo'nalish(lar) uchun mo'ljallangan:{% endblocktranslate %}</p>
         <ul class="mb-2">{% for y in holat.dastur_yonalishlari %}<li>{{ y }}</li>{% endfor %}</ul>
         <p class="mb-0">{% translate "Talaba faqat o'ziga biriktirilgan yo'nalish dasturini o'qiy oladi. Agar yo'nalishingiz noto'g'ri ko'rsatilgan bo'lsa, administratorga murojaat qiling." %}</p>
       {% endif %}

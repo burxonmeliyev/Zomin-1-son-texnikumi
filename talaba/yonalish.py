@@ -4,12 +4,13 @@ Talaba faqat o'ziga biriktirilgan yo'nalishning o'quv dasturiga kira oladi.
 Bog'lanish zanjiri:
 
     Talaba (Profil) ──oquv_guruhi──> Guruh ──yonalish──> Yo'nalish <──yonalishlar── Modul (o'quv dasturi)
+    Guruhga hali biriktirilmagan talabada: Profil.yonalish (ro'yxatdan o'tishda tanlagani).
 
 Talabaga dastur (mundarija, mavzular, testlar, topshiriqlar, baholar) faqat quyidagi
 shartlarning HAMMASI bajarilganda ochiladi:
 
-    1. talaba biror o'quv guruhiga biriktirilgan;
-    2. shu guruhning yo'nalishi faol;
+    1. talabaning yo'nalishi ma'lum (guruhi orqali yoki o'zi tanlagan);
+    2. shu yo'nalish faol;
     3. o'quv dasturi (Modul) shu yo'nalishga biriktirilgan
        (super admin → «Modul pasporti» → «Yo'nalishlar»).
 
@@ -29,7 +30,7 @@ DASTUR_YOQ = 'dastur_yoq'
 BOSHQA_YONALISH = 'boshqa_yonalish'
 
 SARLAVHALAR = {
-    GURUH_YOQ: _("Siz hali guruhga biriktirilmagansiz"),
+    GURUH_YOQ: _("Yo'nalishingiz belgilanmagan"),
     YONALISH_FAOL_EMAS: _("Yo'nalishingiz vaqtincha yopiq"),
     DASTUR_YOQ: _("O'quv dasturi hali tayyor emas"),
     BOSHQA_YONALISH: _("Bu dastur sizning yo'nalishingiz uchun emas"),
@@ -57,9 +58,9 @@ def talaba_holati(profil):
     from courses.models import Modul
 
     guruh = profil.oquv_guruhi
-    if guruh is None:
+    yonalish = profil.joriy_yonalish
+    if yonalish is None:
         return YonalishHolati(GURUH_YOQ)
-    yonalish = guruh.yonalish
     if not yonalish.faol:
         return YonalishHolati(YONALISH_FAOL_EMAS, yonalish, guruh)
 

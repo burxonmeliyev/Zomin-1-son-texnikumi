@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, UserCreationForm
 
+from akademik.models import MAKS_TALABA, Yonalish, yonalish_talabalari
 from core.models import SaytMalumoti
 
 from .models import Profil
@@ -102,6 +103,10 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
     email = forms.EmailField(label=_("Elektron pochta"), required=False)
     telefon = forms.CharField(label=_("Telefon"), max_length=30, required=False)
 
+    yonalish = forms.ModelChoiceField(
+        label=_("Yo'nalish"), queryset=Yonalish.objects.none(), required=False,
+        empty_label=_("— tanlang —"),
+        help_text=_("Diqqat bilan tanlang: keyin faqat administrator o'zgartira oladi."))
     guruh = forms.CharField(label=_("Guruh"), max_length=50, required=False)
     kurs = forms.TypedChoiceField(label=_("Kurs"), choices=[('', _("— tanlang —"))] + list(Profil.Kurs.choices),
                                   coerce=int, empty_value=None, required=False)
@@ -117,6 +122,7 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['yonalish'].queryset = Yonalish.objects.filter(faol=True)
         placeholders = {
             'last_name': _("Familiyangiz"), 'first_name': _("Ismingiz"), 'otasining_ismi': _("Otangizning ismi"),
             'email': "pochta@example.uz", 'telefon': "+998 90 123 45 67", 'username': _("masalan: aliyev_a"),
@@ -146,6 +152,13 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
                 self.add_error('guruh', _("Talaba uchun guruhni kiriting."))
             if not data.get('kurs'):
                 self.add_error('kurs', _("Talaba uchun kursni tanlang."))
+            yonalish = data.get('yonalish')
+            if yonalish is None:
+                # Faol yo'nalish hali kiritilmagan bo'lsa, ro'yxatdan o'tish to'xtab qolmasin
+                if 'yonalish' not in self.errors and self.fields['yonalish'].queryset.exists():
+                    self.add_error('yonalish', _("Yo'nalishni tanlang."))
+            elif yonalish_talabalari(yonalish).count() >= MAKS_TALABA:
+                self.add_error('yonalish', _("Bu yo'nalishda bo'sh o'rin qolmagan. Administratorga murojaat qiling."))
         return data
 
     def save(self, commit=True):
@@ -161,6 +174,7 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
                 user=user, rol=d['rol'],
                 otasining_ismi=d.get('otasining_ismi', '').strip(),
                 telefon=d.get('telefon', '').strip(),
+                yonalish=d.get('yonalish') if talaba else None,
                 guruh=d.get('guruh', '').strip() if talaba else '',
                 kurs=d.get('kurs') if talaba else None,
                 lavozim='' if talaba else d.get('lavozim', '').strip(),

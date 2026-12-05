@@ -128,7 +128,8 @@ class GuruhForm(BootstrapMixin, forms.ModelForm):
         guruh = super().save(commit=True)
         tanlangan = [p.pk for p in self.cleaned_data.get('talabalar') or []]
         Profil.objects.filter(oquv_guruhi=guruh).exclude(pk__in=tanlangan).update(oquv_guruhi=None)
-        Profil.objects.filter(pk__in=tanlangan).update(oquv_guruhi=guruh, guruh=guruh.nomi, kurs=guruh.kurs)
+        Profil.objects.filter(pk__in=tanlangan).update(
+            oquv_guruhi=guruh, guruh=guruh.nomi, kurs=guruh.kurs, yonalish=guruh.yonalish)
         if guruh.rahbar_id:
             guruh.yonalish.oqituvchilar.add(guruh.rahbar)
         guruh.yonalish.oqituvchilar.add(*self.cleaned_data.get('oqituvchilar', []))

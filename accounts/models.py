@@ -25,6 +25,11 @@ class Profil(models.Model):
     telefon = models.CharField("Telefon", max_length=30, blank=True)
 
     # Talaba uchun
+    yonalish = models.ForeignKey(
+        'akademik.Yonalish', verbose_name=_("Yo'nalish"), on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='tanlagan_talabalar',
+        help_text="Talaba ro'yxatdan o'tishda tanlaydi; keyin faqat administrator o'zgartiradi.",
+    )
     guruh = models.CharField("Guruh", max_length=50, blank=True)
     kurs = models.PositiveSmallIntegerField("Kurs", choices=Kurs.choices, null=True, blank=True)
     oquv_guruhi = models.ForeignKey(
@@ -68,6 +73,11 @@ class Profil(models.Model):
     @property
     def oqituvchimi(self):
         return self.rol == self.Rol.OQITUVCHI
+
+    @property
+    def joriy_yonalish(self):
+        """Guruhga biriktirilgan bo'lsa — guruh yo'nalishi, aks holda tanlangani."""
+        return self.oquv_guruhi.yonalish if self.oquv_guruhi else self.yonalish
 
     @property
     def faol_oqituvchi(self):

@@ -8,7 +8,7 @@ from django.utils import timezone
 
 from accounts.forms import BootstrapMixin
 from accounts.models import Profil
-from akademik.models import Guruh, sigim_xatolari
+from akademik.models import MAKS_TALABA, Guruh, Yonalish, sigim_xatolari, yonalish_talabalari
 from core.models import SaytMalumoti
 
 from .models import AdminRuxsati
@@ -45,6 +45,10 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
     email = forms.EmailField(label="Elektron pochta", required=False)
     telefon = forms.CharField(label="Telefon", max_length=30, required=False)
 
+    yonalish = forms.ModelChoiceField(
+        label="Yo'nalish", queryset=Yonalish.objects.order_by('nomi'), required=False,
+        empty_label="— tanlanmagan —",
+        help_text="Quyida o'quv guruhi kiritilsa, guruhning yo'nalishi qo'llanadi.")
     guruh = forms.CharField(label="Guruh", max_length=50, required=False,
                             widget=forms.TextInput(attrs={'list': 'guruhlar-royxati', 'autocomplete': 'off'}),
                             help_text="Super admin panelida shakllantirilgan guruh nomi kiritilsa, talaba shu "
@@ -84,6 +88,7 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
                 'last_name': user.last_name, 'first_name': user.first_name, 'username': user.username,
                 'email': user.email, 'is_active': user.is_active,
                 'otasining_ismi': p.otasining_ismi if p else '', 'telefon': p.telefon if p else '',
+                'yonalish': p.joriy_yonalish if p else None,
                 'guruh': p.guruh if p else '', 'kurs': p.kurs if p else None,
                 'lavozim': p.lavozim if p else '', 'tasdiqlangan': p.tasdiqlangan if p else True,
                 'ruxsatlar': list(self.admin_yozuvi.ruxsatlar) if self.admin_yozuvi else [],
@@ -158,6 +163,7 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
             if not d.get('kurs'):
                 self.add_error('kurs', "Talaba uchun kursni tanlang.")
             self._oquv_guruhini_tekshirish(d)
+            self._yonalishni_tekshirish(d)
         if rol == ADMIN and not self.fields['rol'].disabled:
             d['ruxsatlar'] = toldirish(d.get('ruxsatlar') or [])
             if not d['ruxsatlar']:
@@ -197,6 +203,17 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         for xato in sigim_xatolari(g, g.yonalish, idlar):
             self.add_error('guruh', xato)
 
+    def _yonalishni_tekshirish(self, d):
+        """Guruhsiz talaba yangi yo'nalishga o'tkazilsa — 35 talik cheklov."""
+        yonalish = d.get('yonalish')
+        if d.get('oquv_guruhi') or yonalish is None:
+            return
+        profil = getattr(self.user, 'profil', None) if self.user is not None else None
+        if profil is not None and profil.joriy_yonalish == yonalish:
+            return
+        if yonalish_talabalari(yonalish).count() >= MAKS_TALABA:
+            self.add_error('yonalish', f"Bu yo'nalishda {MAKS_TALABA} ta talaba bor.")
+
     def save(self):
         d = self.cleaned_data
         rol = d['rol']
@@ -225,6 +242,7 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         profil.telefon = d.get('telefon', '').strip()
         oquv_guruhi = d.get('oquv_guruhi') if talaba else None
         profil.oquv_guruhi = oquv_guruhi
+        profil.yonalish = (oquv_guruhi.yonalish if oquv_guruhi else d.get('yonalish')) if talaba else None
         profil.guruh = (oquv_guruhi.nomi if oquv_guruhi else d.get('guruh', '').strip()) if talaba else ''
         profil.kurs = (oquv_guruhi.kurs if oquv_guruhi else d.get('kurs')) if talaba else None
         profil.lavozim = '' if talaba else d.get('lavozim', '').strip()

@@ -402,6 +402,34 @@ class TopshiriqJarayoniTest(TestCase):
         self.assertFalse(storage.exists(nom))
 
 
+class RoyxatdaYonalishTest(TestCase):
+    """Talaba yo'nalishni ro'yxatdan o'tishda tanlaydi va faqat shu bo'yicha kiradi."""
+
+    def setUp(self):
+        self.y = asosiy_yonalish()
+        self.boshqa = Yonalish.objects.create(nomi="Elektrotexnika")
+
+    def forma(self, **qoshimcha):
+        from accounts.forms import RoyxatForm
+        data = {'rol': 'talaba', 'last_name': 'Aliyev', 'first_name': 'Vali', 'guruh': 'KT-21', 'kurs': 2,
+                'username': 'vali', 'password1': 'Kuchli-parol-71', 'password2': 'Kuchli-parol-71', 'rozilik': 'on'}
+        data.update(qoshimcha)
+        return RoyxatForm(data)
+
+    def test_yonalish_majburiy(self):
+        self.assertIn('yonalish', self.forma().errors)
+
+    def test_tanlangan_yonalish_boyicha_kiradi(self):
+        from talaba.yonalish import talaba_holati
+        Modul.objects.create(modul_nomi="Dastur").yonalishlar.add(self.y)
+        form = self.forma(yonalish=self.y.pk)
+        self.assertTrue(form.is_valid(), form.errors)
+        profil = form.save().profil
+        self.assertTrue(talaba_holati(profil).ruxsat)
+        profil.yonalish = self.boshqa
+        self.assertFalse(talaba_holati(profil).ruxsat)
+
+
 class YonalishCheklovTest(TestCase):
     """Talaba faqat o'ziga biriktirilgan yo'nalish dasturiga kira oladi."""
 

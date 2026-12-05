@@ -38,8 +38,7 @@ class Yonalish(models.Model):
 
     @property
     def talabalar_soni(self):
-        from accounts.models import Profil
-        return Profil.objects.filter(oquv_guruhi__yonalish=self).count()
+        return yonalish_talabalari(self).count()
 
 
 class Fan(models.Model):
@@ -96,7 +95,17 @@ class Guruh(models.Model):
         super().save(*args, **kwargs)
         # Profil.guruh (matn) va kurs — eski kod bilan moslik uchun sinxron saqlanadi
         from accounts.models import Profil
-        Profil.objects.filter(oquv_guruhi=self).update(guruh=self.nomi, kurs=self.kurs)
+        Profil.objects.filter(oquv_guruhi=self).update(
+            guruh=self.nomi, kurs=self.kurs, yonalish=self.yonalish_id)
+
+
+def yonalish_talabalari(yonalish):
+    """Yo'nalish talabalari: guruhi orqali, guruhi bo'lmasa — o'zi tanlagani bo'yicha."""
+    from accounts.models import Profil
+
+    return Profil.objects.filter(
+        models.Q(oquv_guruhi__yonalish=yonalish)
+        | models.Q(oquv_guruhi__isnull=True, yonalish=yonalish, rol=Profil.Rol.TALABA))
 
 
 def sigim_xatolari(guruh, yonalish, profil_idlar):
@@ -104,16 +113,13 @@ def sigim_xatolari(guruh, yonalish, profil_idlar):
     `guruh` (yangi bo'lsa None) tarkibi `profil_idlar` bo'lsa, 35 talik cheklovlar
     buziladimi? Xato matnlari ro'yxati (bo'sh — hammasi joyida).
     """
-    from accounts.models import Profil
-
     idlar = set(profil_idlar)
     xatolar = []
     if len(idlar) > MAKS_TALABA:
         xatolar.append(f"Guruhga ko'pi bilan {MAKS_TALABA} ta talaba kiritiladi (tanlangan: {len(idlar)}).")
     if yonalish is not None:
-        boshqalar = Profil.objects.filter(oquv_guruhi__yonalish=yonalish).exclude(pk__in=idlar)
-        if guruh is not None and guruh.pk:
-            boshqalar = boshqalar.exclude(oquv_guruhi=guruh)
+        # Guruhdan chiqarilgan talaba yo'nalishda qoladi, shuning uchun u ham sanaladi
+        boshqalar = yonalish_talabalari(yonalish).exclude(pk__in=idlar)
         jami = boshqalar.count() + len(idlar)
         if jami > MAKS_TALABA:
             xatolar.append(f"«{yonalish.nomi}» yo'nalishiga ko'pi bilan {MAKS_TALABA} ta talaba kiritiladi "
