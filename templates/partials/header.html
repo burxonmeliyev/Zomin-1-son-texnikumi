@@ -1,127 +1,51 @@
-{% load static i18n %}{% with joriy=request.resolver_match.url_name %}
-{# Yuqori rasmiy qator: muassasa va aloqa #}
-<div class="topbar" role="complementary" aria-label="{% translate "Muassasa ma'lumotlari" %}">
-  <div class="container">
-    <div class="topbar-info">
-      <span><i class="bi bi-bank" aria-hidden="true"></i> {{ sayt.muassasa_nomi }}</span>
-      {% if sayt.joylashuv %}<span class="d-none d-md-inline-flex"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</span>{% endif %}
-    </div>
-    <div class="d-none d-sm-flex gap-3 flex-shrink-0">
-      {% if sayt.telefon %}<a href="tel:{{ sayt.telefon_havola }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ sayt.telefon }}</a>{% endif %}
-      {% if sayt.email %}<a href="mailto:{{ sayt.email }}" class="d-none d-lg-inline-flex"><i class="bi bi-envelope" aria-hidden="true"></i> {{ sayt.email }}</a>{% endif %}
-      {% if sayt.oquv_yili %}<span class="d-inline-flex align-items-center gap-1"><i class="bi bi-calendar3" aria-hidden="true"></i> {% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</span>{% endif %}
-    </div>
-  </div>
-</div>
+{% load static i18n %}
+{# LMS yuqori paneli: menyu tugmasi, qidiruv, til, mavzu va foydalanuvchi #}
+<header class="app-top" id="siteHeader">
+  <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSide" aria-controls="appSide" aria-label="{% translate "Menyuni ochish" %}">
+    <i class="bi bi-list" aria-hidden="true"></i>
+  </button>
+  <button class="icon-btn d-none d-lg-inline-grid" type="button" data-rail-toggle aria-pressed="false" aria-label="{% translate "Menyuni yig'ish" %}" title="{% translate "Menyuni yig'ish" %}">
+    <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+  </button>
 
-<header class="site-header" id="siteHeader">
-  <nav class="navbar navbar-expand-lg" aria-label="{% translate "Asosiy menyu" %}">
-    <div class="container">
+  <form class="top-search" method="get" action="{% url 'courses:qidiruv' %}" role="search">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% translate "Mavzu, atama yoki material..." %}" aria-label="{% translate "Qidiruv so'zi" %}" data-search-input>
+    <kbd class="d-none d-md-inline-block" aria-hidden="true">/</kbd>
+  </form>
 
-      <a class="brand me-lg-4" href="{% url 'core:home' %}" aria-label="{{ sayt.muassasa_qisqa_nomi }} — {% translate "bosh sahifa" %}">
-        {% if sayt.logotip %}
-          <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="46" height="46">
-        {% else %}
-          <img class="brand-logo brand-logo--svg" src="{% static 'img/logo.svg' %}" alt="" width="46" height="46">
-        {% endif %}
-        <span class="brand-text">
-          <span class="brand-name">{{ sayt.muassasa_qisqa_nomi }}</span>
-          <span class="brand-sub">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} {% translate "· Raqamli ta'lim resursi" %}</span>
-        </span>
+  <div class="top-actions">
+    <div class="d-none d-md-block">{% include 'partials/_til_tanlash.html' with variant='menu' %}</div>
+    <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-label-dark="{% translate "Qorong'i rejimga o'tish" %}" data-label-light="{% translate "Yorug' rejimga o'tish" %}" aria-label="{% translate "Qorong'i rejimga o'tish" %}" title="{% translate "Qorong'i rejimga o'tish" %}" aria-pressed="false">
+      <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+      <i class="bi bi-sun-fill" aria-hidden="true"></i>
+    </button>
+    {% if user.is_authenticated %}
+      <div class="dropdown">
+        <button class="user-chip dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="user-chip-avatar" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
+          <span class="user-chip-text d-none d-xl-flex">
+            <span class="user-chip-name">{{ user.first_name|default:user.username }}</span>
+            <span class="user-chip-role">{% if user.profil %}{{ user.profil.get_rol_display }}{% elif user.is_superuser %}{% translate "Administrator" %}{% endif %}{% if sa_admin %} {% translate "· Admin" %}{% endif %}</span>
+          </span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end user-menu">
+          <li><a class="dropdown-item" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> {% translate "Shaxsiy kabinet" %}</a></li>
+          <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> {% translate "Profilni tahrirlash" %}</a></li>
+          <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> {% translate "Parolni almashtirish" %}</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <form method="post" action="{% url 'accounts:chiqish' %}">
+              {% csrf_token %}
+              <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {% translate "Chiqish" %}</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    {% else %}
+      <a class="btn-rtr d-none d-sm-inline-flex" href="{% url 'accounts:kirish' %}">
+        <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> {% translate "Kirish" %}
       </a>
-
-      <div class="offcanvas offcanvas-end" tabindex="-1" id="asosiyMenu" aria-labelledby="asosiyMenuLabel">
-        <div class="offcanvas-header">
-          <h2 class="offcanvas-title" id="asosiyMenuLabel">{% translate "Menyu" %}</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{% translate "Menyuni yopish" %}"></button>
-        </div>
-        <div class="offcanvas-body align-items-lg-center">
-          <ul class="navbar-nav site-nav mx-lg-auto">
-            <li class="nav-item">
-              <a class="nav-link{% if joriy == 'home' %} active{% endif %}" href="{% url 'core:home' %}"{% if joriy == 'home' %} aria-current="page"{% endif %}>
-                <i class="bi bi-house-door" aria-hidden="true"></i> {% translate "Bosh sahifa" %}
-              </a>
-            </li>
-            {% with ns=request.resolver_match.namespace %}
-            <li class="nav-item">
-              <a class="nav-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}"{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} aria-current="page"{% endif %}>
-                <i class="bi bi-list-ol" aria-hidden="true"></i> {% translate "Mundarija" %}
-              </a>
-            </li>
-            {% endwith %}
-            <li class="nav-item">
-              <a class="nav-link{% if joriy == 'blog' or joriy == 'blog_post' %} active{% endif %}" href="{% url 'core:blog' %}"{% if joriy == 'blog' %} aria-current="page"{% endif %}>
-                <i class="bi bi-newspaper" aria-hidden="true"></i> {% translate "Blog" %}
-              </a>
-            </li>
-            <li class="nav-item"><a class="nav-link{% if joriy == 'glossariy' %} active{% endif %}" href="{% url 'courses:glossariy' %}"{% if joriy == 'glossariy' %} aria-current="page"{% endif %}><i class="bi bi-book" aria-hidden="true"></i> {% translate "Glossariy" %}</a></li>
-            <li class="nav-item"><a class="nav-link{% if joriy == 'media' %} active{% endif %}" href="{% url 'courses:media' %}"{% if joriy == 'media' %} aria-current="page"{% endif %}><i class="bi bi-play-btn" aria-hidden="true"></i> {% translate "Media" %}</a></li>
-            <li class="nav-item"><a class="nav-link{% if request.resolver_match.namespace == 'talaba' and joriy == 'testlar' %} active{% endif %}" href="{% if user.profil.talabami %}{% url 'talaba:testlar' %}{% else %}{% url 'accounts:kirish' %}?next={% url 'talaba:testlar' %}{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Testlar" %}</a></li>
-            <li class="nav-item"><a class="nav-link{% if joriy == 'qidiruv' %} active{% endif %}" href="{% url 'courses:qidiruv' %}" aria-label="{% translate "Qidiruv" %}" title="{% translate "Qidiruv" %}"><i class="bi bi-search" aria-hidden="true"></i><span class="d-lg-none"> {% translate "Qidiruv" %}</span></a></li>
-          </ul>
-          {# Telefon menyusi: til va hisob tugmalari #}
-          <div class="d-lg-none mt-4">{% include 'partials/_til_tanlash.html' with variant='segment' %}</div>
-          <div class="d-lg-none mt-4 d-grid gap-2">
-            {% if user.is_authenticated %}
-              <a class="btn-rtr" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> {% translate "Shaxsiy kabinet" %}</a>
-              {% if user.is_superuser or user.profil.faol_oqituvchi %}<a class="btn-rtr-outline" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> {% translate "O'qituvchi paneli" %}</a>{% endif %}
-              <form method="post" action="{% url 'accounts:chiqish' %}" class="d-grid">
-                {% csrf_token %}
-                <button type="submit" class="btn-rtr-outline"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {% translate "Chiqish" %}</button>
-              </form>
-            {% else %}
-              <a class="btn-rtr" href="{% url 'accounts:kirish' %}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> {% translate "Kirish" %}</a>
-              {% if sayt.royxatdan_otish_ochiq %}<a class="btn-rtr-outline" href="{% url 'accounts:royxat' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "Ro'yxatdan o'tish" %}</a>{% endif %}
-            {% endif %}
-          </div>
-        </div>
-      </div>
-
-      <div class="d-flex align-items-center gap-2 ms-auto ms-lg-3">
-        <div class="d-none d-lg-block">{% include 'partials/_til_tanlash.html' with variant='menu' %}</div>
-        <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-label-dark="{% translate "Qorong'i rejimga o'tish" %}" data-label-light="{% translate "Yorug' rejimga o'tish" %}" aria-label="{% translate "Qorong'i rejimga o'tish" %}" title="{% translate "Qorong'i rejimga o'tish" %}" aria-pressed="false">
-          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-          <i class="bi bi-sun-fill" aria-hidden="true"></i>
-        </button>
-        {% if user.is_authenticated %}
-          <div class="dropdown d-none d-lg-block">
-            <button class="user-chip dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <span class="user-chip-avatar" aria-hidden="true">{{ user.profil.bosh_harflar|default:user.username|slice:":2"|upper }}</span>
-              <span class="user-chip-text">
-                <span class="user-chip-name">{{ user.first_name|default:user.username }}</span>
-                <span class="user-chip-role">{% if user.profil %}{{ user.profil.get_rol_display }}{% elif user.is_superuser %}{% translate "Administrator" %}{% endif %}{% if sa_admin %} {% translate "· Admin" %}{% endif %}</span>
-              </span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end user-menu">
-              <li><a class="dropdown-item" href="{% url 'accounts:kabinet' %}"><i class="bi bi-person-circle" aria-hidden="true"></i> {% translate "Shaxsiy kabinet" %}</a></li>
-              <li><a class="dropdown-item" href="{% url 'accounts:profil' %}"><i class="bi bi-pencil-square" aria-hidden="true"></i> {% translate "Profilni tahrirlash" %}</a></li>
-              <li><a class="dropdown-item" href="{% url 'accounts:parol' %}"><i class="bi bi-key" aria-hidden="true"></i> {% translate "Parolni almashtirish" %}</a></li>
-              {% if user.is_superuser or user.profil.faol_oqituvchi %}<li><a class="dropdown-item" href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> {% translate "O'qituvchi paneli" %}</a></li>{% endif %}
-              {% if sa_panel %}<li><a class="dropdown-item" href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> {% if user.is_superuser %}{% translate "Super admin panel" %}{% else %}{% translate "Admin panel" %}{% endif %}</a></li>{% endif %}
-              <li><hr class="dropdown-divider"></li>
-              <li>
-                <form method="post" action="{% url 'accounts:chiqish' %}">
-                  {% csrf_token %}
-                  <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {% translate "Chiqish" %}</button>
-                </form>
-              </li>
-            </ul>
-          </div>
-          <a class="icon-btn d-lg-none" href="{% url 'accounts:kabinet' %}" aria-label="{% translate "Shaxsiy kabinet" %}" title="{% translate "Shaxsiy kabinet" %}">
-            <i class="bi bi-person-circle" aria-hidden="true"></i>
-          </a>
-        {% else %}
-          {% if sayt.royxatdan_otish_ochiq %}<a class="btn-rtr-outline d-none d-xl-inline-flex" href="{% url 'accounts:royxat' %}">{% translate "Ro'yxatdan o'tish" %}</a>{% endif %}
-          <a class="btn-rtr d-none d-sm-inline-flex" href="{% url 'accounts:kirish' %}">
-            <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> {% translate "Kirish" %}
-          </a>
-        {% endif %}
-        <button class="icon-btn burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#asosiyMenu" aria-controls="asosiyMenu" aria-label="{% translate "Menyuni ochish" %}">
-          <i class="bi bi-list" aria-hidden="true"></i>
-        </button>
-      </div>
-
-    </div>
-  </nav>
+    {% endif %}
+  </div>
 </header>
-{% endwith %}
