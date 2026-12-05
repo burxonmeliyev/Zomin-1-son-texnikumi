@@ -490,8 +490,13 @@ foreach($f in 'inter','montserrat'){ foreach($s in 'latin','latin-ext'){ foreach
 
 ## 9. Dizayn tizimi
 
-Ranglar `static/css/style.css` oxiridagi **32-bo'lim (zamonaviy universitet dizayn qatlami)** `:root` ichida CSS o'zgaruvchilari sifatida.
-Uslub: oq va yorug' sahifa, katta Montserrat sarlavhalar, bento panellar, to'q "ink" bloklar va quyosh-sariq urg'u.
+Sayt **LMS platforma** ko'rinishida: chapda yon menyu (`templates/partials/sidebar.html`, katta ekranda
+yig'iladi — tanlov `localStorage` dagi `rtr-rail` kalitida), tepada qidiruvli panel (`partials/header.html`,
+`/` tugmasi qidiruvga o'tkazadi), bosh sahifa — kurs dashboard'i (kurs banneri, KPI kartochkalar,
+o'qitish natijalari ro'yxati, o'ng ustunda vidjetlar).
+
+Ranglar `static/css/style.css` dagi **32-bo'lim** (tokenlar va umumiy komponentlar) `:root` ichida CSS o'zgaruvchilari
+sifatida; karkas va dashboard stillari **33-bo'lim (LMS platforma qatlami)** da.
 
 | Nomi | Yorug' rejim | Qorong'i rejim |
 |---|---|---|
@@ -517,9 +522,8 @@ Uslub: oq va yorug' sahifa, katta Montserrat sarlavhalar, bento panellar, to'q "
 
 | Animatsiya | Qanday ishlatiladi |
 |---|---|
-| Sarlavha so'zlari | `data-split` atributli sarlavha so'zlarga bo'linadi, so'zlar navbat bilan pastdan ko'tariladi |
-| Bento plitkalar | `.tile` lar `--i` tartibida chiqadi; ustun diagramma va halqa (`.ring-fill`) to'ladi |
-| Lenta (marquee) | `.u-marquee` — resurs bo'limlari to'xtovsiz suriladi, sichqoncha ustida to'xtaydi |
+| Kurs banneri | gradient foni sekin harakatlanadi, ikonkalar (`.float-chip`) suzadi, tayyorlik halqasi to'ladi |
+| Sahifa kirishi | `main` yumshoq paydo bo'ladi; banner elementlari `.enter` ichida `--d` tartibida chiqadi |
 | Kursor yorug'ligi | `.spot` klassli kartochkalarda kursor ortidan yumshoq yorug'lik yuradi |
 | Hero ketma-ket paydo bo'lishi | `.hero-anim` ichidagi elementlarga `style="--d:0"`, `--d:1` ... |
 | Skroll animatsiyasi | `data-animate="fade-up"`, `"fade-left"` yoki `"zoom"` atributi; kechikish: `style="--delay:.2s"` |
