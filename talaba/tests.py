@@ -266,12 +266,35 @@ class TestSozlamalariTest(TestCase):
         r = self.client.get(self.url)
         self.assertEqual(r.context['qolgan_soniya'], 60)
         sessiya = self.client.session
-        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 120
+        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 75    # limit 60 s, zaxira 30 s ichida
         sessiya.save()
         self.client.post(self.url, {f'savol-{self.s[0].pk}': '1'})
         u = TestUrinish.objects.get()
         self.assertEqual((u.togri, u.jami), (1, 2))
-        self.assertGreaterEqual(u.sarflangan_vaqt, 120)
+        self.assertGreaterEqual(u.sarflangan_vaqt, 75)
+
+    def test_kechikkan_javoblar_hisoblanmaydi(self):
+        self._sozla(test_vaqti=1)
+        self.client.get(self.url)
+        sessiya = self.client.session
+        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 600
+        sessiya.save()
+        self.client.post(self.url, {f'savol-{self.s[0].pk}': '1', f'savol-{self.s[1].pk}': '2'})
+        u = TestUrinish.objects.get()
+        self.assertEqual((u.togri, u.foiz, u.javoblar), (0, 0, {}))
+
+    def test_muddati_otgan_sessiya_urinish_sifatida_yoziladi(self):
+        self._sozla(test_vaqti=1, test_urinish_limiti=1)
+        self.client.get(self.url)
+        sessiya = self.client.session
+        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 600
+        sessiya.save()
+        r = self.client.get(self.url)
+        u = TestUrinish.objects.get()
+        self.assertEqual(u.foiz, 0)
+        self.assertRedirects(r, reverse('talaba:test_natija', args=[u.pk]))
+        # Urinishlar tugagan — test qayta ochilmaydi
+        self.assertRedirects(self.client.get(self.url), reverse('talaba:test_natija', args=[u.pk]))
 
 
 class TopshiriqJarayoniTest(TestCase):

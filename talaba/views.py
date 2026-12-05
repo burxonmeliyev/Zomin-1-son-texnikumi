@@ -232,9 +232,25 @@ def test(request, slug):
         )
         return redirect('talaba:test_natija', pk=oldingi.order_by('-sana').first().pk)
 
+    # Vaqti o'tib ketgan, lekin topshirilmagan urinish jimgina qayta boshlanmaydi —
+    # u 0 ball bilan yoziladi (aks holda taymerni cheksiz qayta boshlash mumkin bo'lardi).
+    kalit = _test_sessiya_kaliti(mavzu)
+    eski = request.session.get(kalit)
+    if (request.method == 'GET' and eski and vaqt_limiti
+            and timezone.now().timestamp() - eski['boshlangan'] > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI):
+        urinish = TestUrinish.objects.create(
+            user=request.user, mavzu=mavzu, togri=0, jami=len(savollar), foiz=0, javoblar={},
+            sarflangan_vaqt=vaqt_limiti * 60,
+        )
+        request.session.pop(kalit, None)
+        messages.warning(request, _("Oldingi urinish vaqti tugagan va topshirilmagan — u 0 ball bilan hisoblandi."))
+        return redirect('talaba:test_natija', pk=urinish.pk)
+
     sessiya = _test_sessiyasi(request, mavzu, vaqt_limiti, yangilash=request.method == 'GET')
     otgan = int(timezone.now().timestamp() - sessiya['boshlangan'])
     vaqt_tugadi = bool(vaqt_limiti and otgan > vaqt_limiti * 60)
+    # Muddat (tarmoq zaxirasi bilan) serverda tekshiriladi: kechikkan javoblar hisoblanmaydi
+    kechikdi = bool(vaqt_limiti and otgan > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI)
 
     xatolar = False
     tanlangan = {}
@@ -243,6 +259,8 @@ def test(request, slug):
             v = request.POST.get(f'savol-{s.pk}', '')
             if v.isdigit() and 1 <= int(v) <= len(s.variantlar_royxati):
                 tanlangan[str(s.pk)] = int(v)
+        if kechikdi:
+            tanlangan = {}
         if len(tanlangan) < len(savollar) and 'baribir' not in request.POST and not vaqt_tugadi:
             xatolar = True
             messages.warning(
@@ -259,7 +277,9 @@ def test(request, slug):
             )
             request.session.pop(_test_sessiya_kaliti(mavzu), None)
             servis.bolimni_belgilash(request.user, mavzu, 'baholash')
-            if vaqt_tugadi:
+            if kechikdi:
+                messages.warning(request, _("Javoblar ajratilgan vaqtdan keyin yuborildi va hisoblanmadi."))
+            elif vaqt_tugadi:
                 messages.info(request, _("Ajratilgan vaqt tugadi — test avtomatik topshirildi."))
             return redirect('talaba:test_natija', pk=urinish.pk)
 

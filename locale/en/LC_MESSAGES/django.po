@@ -2432,3 +2432,105 @@ msgstr "— select —"
 #: templates/talaba/topshiriq.html
 msgid "— yangi fayl tanlasangiz, almashtiriladi."
 msgstr "— choosing a new file will replace it."
+
+msgid "Atamalar lug'ati"
+msgstr "Dictionary of terms"
+
+msgid "«%(fan)s» moduli bo'yicha asosiy atamalar, ularning izohi va inglizcha / ruscha muqobillari."
+msgstr "Key terms of the «%(fan)s» module with explanations and English / Russian equivalents."
+
+msgid "%(n)s ta atama"
+msgstr "%(n)s terms"
+
+msgid "Harflar"
+msgstr "Letters"
+
+msgid "«%(q)s» bo'yicha atama topilmadi."
+msgstr "No terms found for «%(q)s»."
+
+msgid "Barcha atamalar"
+msgstr "All terms"
+
+msgid "Hozircha glossariyga atamalar kiritilmagan."
+msgstr "No terms have been added to the glossary yet."
+
+msgid "Media kutubxona"
+msgstr "Media library"
+
+msgid "Video, taqdimot, texnologik xarita va plakatlar"
+msgstr "Videos, presentations, lesson plans and posters"
+
+msgid "Barcha mavzulardagi multimedia va o'quv materiallari bitta joyda. Turi bo'yicha saralang yoki qidiring."
+msgstr "Multimedia and learning materials from all topics in one place. Filter by type or search."
+
+msgid "Materiallardan qidirish..."
+msgstr "Search materials..."
+
+msgid "Materiallardan qidirish"
+msgstr "Search materials"
+
+msgid "Material turi"
+msgstr "Material type"
+
+msgid "Tanlangan shart bo'yicha material topilmadi."
+msgstr "No materials match the selected filter."
+
+msgid "Barcha materiallar"
+msgstr "All materials"
+
+msgid "Hozircha media materiallar yuklanmagan."
+msgstr "No media materials have been uploaded yet."
+
+msgid "Qidiruv"
+msgstr "Search"
+
+msgid "Sayt bo'yicha qidiruv"
+msgstr "Site search"
+
+msgid "Mavzu, atama yoki material..."
+msgstr "Topic, term or material..."
+
+msgid "Qidiruv so'zi"
+msgstr "Search query"
+
+msgid "Qidirish uchun kamida 2 ta harf kiriting."
+msgstr "Enter at least 2 letters to search."
+
+msgid "Qidiruv so'zi juda qisqa — kamida 2 ta harf kiriting."
+msgstr "The query is too short — enter at least 2 letters."
+
+msgid "«%(q)s» bo'yicha %(n)s ta natija."
+msgstr "%(n)s results for «%(q)s»."
+
+msgid "Bu sizda qolgan oxirgi urinish."
+msgstr "This is your last attempt."
+
+msgid "Sizda %(n)s ta urinish qoldi."
+msgstr "You have %(n)s attempts left."
+
+msgid "Vaqt tugaganda test avtomatik topshiriladi."
+msgstr "The test is submitted automatically when time runs out."
+
+msgid "To'g'ri javoblar ko'rsatilmaydi — faqat qaysi savolda xato qilganingiz belgilanadi."
+msgstr "Correct answers are not shown — only the questions you got wrong are marked."
+
+msgid "To'g'ri javoblar urinishlar tugagach yoki 100 foiz natija olinganda ko'rsatiladi."
+msgstr "Correct answers are shown once you run out of attempts or score 100 percent."
+
+msgid "Bilimingizni sinab ko'ring"
+msgstr "Test your knowledge"
+
+msgid "Testni topshirish va natijani saqlash uchun talaba sifatida tizimga kiring."
+msgstr "Sign in as a student to take the test and save your result."
+
+msgid "Bu test uchun urinishlar soni tugagan (%(n)s ta)."
+msgstr "You have used all attempts for this test (%(n)s)."
+
+msgid "Oldingi urinish vaqti tugagan va topshirilmagan — u 0 ball bilan hisoblandi."
+msgstr "The previous attempt timed out without being submitted — it was scored 0."
+
+msgid "Javoblar ajratilgan vaqtdan keyin yuborildi va hisoblanmadi."
+msgstr "Answers were submitted after the time limit and were not counted."
+
+msgid "Ajratilgan vaqt tugadi — test avtomatik topshirildi."
+msgstr "Time is up — the test was submitted automatically."

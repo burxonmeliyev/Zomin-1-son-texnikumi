@@ -38,7 +38,7 @@
 
   <h3 class="tl-section-title">{% translate "Javoblar tahlili" %}</h3>
   {% if not javoblar_ochiq %}
-    <p class="text-muted-rtr small"><i class="bi bi-eye-slash" aria-hidden="true"></i> {% if sayt.test_javoblarni_korsatish == 'yoq' %}{% translate "To'g'ri javoblar ko'rsatilmaydi — faqat qaysi savolda xato qilganingiz belgilanadi." %}{% else %}{% translate "To'g'ri javoblar urinishlar tugagach yoki 100% natija olinganda ko'rsatiladi." %}{% endif %}</p>
+    <p class="text-muted-rtr small"><i class="bi bi-eye-slash" aria-hidden="true"></i> {% if sayt.test_javoblarni_korsatish == 'yoq' %}{% translate "To'g'ri javoblar ko'rsatilmaydi — faqat qaysi savolda xato qilganingiz belgilanadi." %}{% else %}{% translate "To'g'ri javoblar urinishlar tugagach yoki 100 foiz natija olinganda ko'rsatiladi." %}{% endif %}</p>
   {% endif %}
   {% for s in savollar %}
     <article class="rtr-card panel tl-q mb-3 {% if s.togrimi %}tl-q--ok{% else %}tl-q--bad{% endif %}">

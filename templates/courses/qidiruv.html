@@ -29,7 +29,7 @@
     {% elif not jami %}
       <p class="empty-note">{% blocktranslate %}«{{ q }}» bo'yicha hech narsa topilmadi.{% endblocktranslate %}</p>
     {% else %}
-      <p class="text-muted-rtr mb-4">{% blocktranslate count n=jami %}«{{ q }}» bo'yicha {{ n }} ta natija.{% plural %}«{{ q }}» bo'yicha {{ n }} ta natija.{% endblocktranslate %}</p>
+      <p class="text-muted-rtr mb-4">{% blocktranslate with n=jami %}«{{ q }}» bo'yicha {{ n }} ta natija.{% endblocktranslate %}</p>
 
       {% if natijalar.mavzular %}
         <div class="rtr-card panel mb-4">

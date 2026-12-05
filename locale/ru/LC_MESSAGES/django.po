@@ -2432,3 +2432,105 @@ msgstr "— выберите —"
 #: templates/talaba/topshiriq.html
 msgid "— yangi fayl tanlasangiz, almashtiriladi."
 msgstr "— при выборе нового файла он будет заменён."
+
+msgid "Atamalar lug'ati"
+msgstr "Словарь терминов"
+
+msgid "«%(fan)s» moduli bo'yicha asosiy atamalar, ularning izohi va inglizcha / ruscha muqobillari."
+msgstr "Основные термины модуля «%(fan)s», их толкование и английские / русские эквиваленты."
+
+msgid "%(n)s ta atama"
+msgstr "Терминов: %(n)s"
+
+msgid "Harflar"
+msgstr "Буквы"
+
+msgid "«%(q)s» bo'yicha atama topilmadi."
+msgstr "По запросу «%(q)s» термины не найдены."
+
+msgid "Barcha atamalar"
+msgstr "Все термины"
+
+msgid "Hozircha glossariyga atamalar kiritilmagan."
+msgstr "В глоссарий пока не добавлены термины."
+
+msgid "Media kutubxona"
+msgstr "Медиатека"
+
+msgid "Video, taqdimot, texnologik xarita va plakatlar"
+msgstr "Видео, презентации, технологические карты и плакаты"
+
+msgid "Barcha mavzulardagi multimedia va o'quv materiallari bitta joyda. Turi bo'yicha saralang yoki qidiring."
+msgstr "Мультимедийные и учебные материалы всех тем в одном месте. Фильтруйте по типу или ищите."
+
+msgid "Materiallardan qidirish..."
+msgstr "Поиск по материалам..."
+
+msgid "Materiallardan qidirish"
+msgstr "Поиск по материалам"
+
+msgid "Material turi"
+msgstr "Тип материала"
+
+msgid "Tanlangan shart bo'yicha material topilmadi."
+msgstr "По выбранным условиям материалы не найдены."
+
+msgid "Barcha materiallar"
+msgstr "Все материалы"
+
+msgid "Hozircha media materiallar yuklanmagan."
+msgstr "Медиаматериалы пока не загружены."
+
+msgid "Qidiruv"
+msgstr "Поиск"
+
+msgid "Sayt bo'yicha qidiruv"
+msgstr "Поиск по сайту"
+
+msgid "Mavzu, atama yoki material..."
+msgstr "Тема, термин или материал..."
+
+msgid "Qidiruv so'zi"
+msgstr "Поисковый запрос"
+
+msgid "Qidirish uchun kamida 2 ta harf kiriting."
+msgstr "Для поиска введите не менее 2 букв."
+
+msgid "Qidiruv so'zi juda qisqa — kamida 2 ta harf kiriting."
+msgstr "Запрос слишком короткий — введите не менее 2 букв."
+
+msgid "«%(q)s» bo'yicha %(n)s ta natija."
+msgstr "По запросу «%(q)s» найдено результатов: %(n)s."
+
+msgid "Bu sizda qolgan oxirgi urinish."
+msgstr "Это ваша последняя попытка."
+
+msgid "Sizda %(n)s ta urinish qoldi."
+msgstr "Осталось попыток: %(n)s."
+
+msgid "Vaqt tugaganda test avtomatik topshiriladi."
+msgstr "По истечении времени тест будет отправлен автоматически."
+
+msgid "To'g'ri javoblar ko'rsatilmaydi — faqat qaysi savolda xato qilganingiz belgilanadi."
+msgstr "Правильные ответы не показываются — отмечается только, в каких вопросах вы ошиблись."
+
+msgid "To'g'ri javoblar urinishlar tugagach yoki 100 foiz natija olinganda ko'rsatiladi."
+msgstr "Правильные ответы будут показаны после исчерпания попыток или при результате 100 процентов."
+
+msgid "Bilimingizni sinab ko'ring"
+msgstr "Проверьте свои знания"
+
+msgid "Testni topshirish va natijani saqlash uchun talaba sifatida tizimga kiring."
+msgstr "Чтобы пройти тест и сохранить результат, войдите как студент."
+
+msgid "Bu test uchun urinishlar soni tugagan (%(n)s ta)."
+msgstr "Попытки для этого теста исчерпаны (%(n)s)."
+
+msgid "Oldingi urinish vaqti tugagan va topshirilmagan — u 0 ball bilan hisoblandi."
+msgstr "Время предыдущей попытки истекло, и она не была отправлена — засчитана с 0 баллов."
+
+msgid "Javoblar ajratilgan vaqtdan keyin yuborildi va hisoblanmadi."
+msgstr "Ответы отправлены после отведённого времени и не засчитаны."
+
+msgid "Ajratilgan vaqt tugadi — test avtomatik topshirildi."
+msgstr "Отведённое время истекло — тест отправлен автоматически."

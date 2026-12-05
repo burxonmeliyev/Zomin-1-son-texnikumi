@@ -25,7 +25,7 @@
         <i class="bi bi-search" aria-hidden="true"></i>
         <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate "Atamani qidirish..." %}" aria-label="{% translate "Atamani qidirish" %}">
       </form>
-      <span class="text-muted-rtr small">{% blocktranslate count n=jami %}{{ n }} ta atama{% plural %}{{ n }} ta atama{% endblocktranslate %}</span>
+      <span class="text-muted-rtr small">{% blocktranslate with n=jami %}{{ n }} ta atama{% endblocktranslate %}</span>
     </div>
 
     {% if harflar %}
