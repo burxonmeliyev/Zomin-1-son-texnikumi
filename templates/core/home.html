@@ -7,10 +7,7 @@
 <section class="bosh-hero" id="bosh" aria-labelledby="heroTitle">
   {% if sayt.hero_rasm %}<img class="bosh-hero-bg" src="{{ sayt.hero_rasm.url }}" alt="">{% endif %}
   <div class="hero-nur" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="hero-ikonlar" aria-hidden="true">
-    <i class="bi bi-cpu"></i><i class="bi bi-lightning-charge"></i><i class="bi bi-gear-wide-connected"></i><i class="bi bi-pc-display"></i><i class="bi bi-tools"></i><i class="bi bi-mortarboard"></i>
-  </div>
-  <div class="container">
+  <div class="container hero-grid">
     <div class="enter">
       <div class="course-chips" style="--d:0">
         <span class="chip"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
@@ -19,7 +16,6 @@
       </div>
       <h1 class="bosh-hero-title" id="heroTitle" style="--d:1">{{ hero_nomi }}</h1>
       <p class="bosh-hero-lead" style="--d:2">{% translate "Bilim, kasb va kelajak shu yerdan boshlanadi." %}</p>
-      <p class="hero-yozuv" style="--d:3" aria-hidden="true"><span data-yozuv></span></p>
       <p class="bosh-hero-modul" style="--d:3"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>
         {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}
         · {% blocktranslate with n=mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}{% if yuklama.jami %} · {% blocktranslate with n=yuklama.jami %}{{ n }} soat{% endblocktranslate %}{% endif %}</p>
@@ -27,6 +23,23 @@
         <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="#yonalishlar"><i class="bi bi-compass" aria-hidden="true"></i> {% translate "Yo'nalishlar" %}</a>
         <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="{% url 'courses:dastur' %}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}</a>
         <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#oqituvchilar">{% translate "O'qituvchilarimiz" %}</a>
+      </div>
+    </div>
+
+    <div class="hero-vitrina" data-vitrina>
+      {% for g in qabul %}{% for y in g.yonalishlar %}
+        <article class="vit-slayd" data-vit-slayd{% if not forloop.first or not forloop.parentloop.first %} hidden{% endif %}>
+          <span class="vit-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
+          <p class="vit-guruh">{{ g.sarlavha }}</p>
+          <h2 class="vit-nom">{{ y.nomi }}</h2>
+          <p class="vit-jami"><b>{{ y.jami }}</b> {% translate "o'rin" %}</p>
+          <a class="btn-rtr btn-rtr--sun" href="{% url 'core:yonalish' y.slug %}">{% translate "Batafsil" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      {% endfor %}{% endfor %}
+      <div class="vit-tugmalar" role="group" aria-label="{% translate "Yo'nalishlar" %}">
+        {% for g in qabul %}{% for y in g.yonalishlar %}
+          <button type="button" data-vit-tugma aria-label="{{ y.nomi }}" title="{{ y.nomi }}"{% if forloop.first and forloop.parentloop.first %} class="active" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}><i class="bi {{ y.ikonka }}" aria-hidden="true"></i></button>
+        {% endfor %}{% endfor %}
       </div>
     </div>
   </div>

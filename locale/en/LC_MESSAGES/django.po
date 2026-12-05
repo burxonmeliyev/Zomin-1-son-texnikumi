@@ -2622,3 +2622,6 @@ msgstr "No matching programme found."
 
 msgid "Yo'nalishni qidiring..."
 msgstr "Search programmes..."
+
+msgid "Qidiruv..."
+msgstr "Search..."

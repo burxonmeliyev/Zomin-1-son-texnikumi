@@ -1,26 +1,25 @@
 {% load static i18n %}
-{# Yuqori navbar: bo'limlar, qidiruv, til, mavzu va foydalanuvchi menyusi #}
-<header class="app-top" id="siteHeader">
+{# Yuqori navbar: brend, bo'limlar, qidiruv, til, mavzu va foydalanuvchi menyusi #}
+<header class="app-top nv" id="siteHeader">
   {% with joriy=request.resolver_match.url_name ns=request.resolver_match.namespace %}
-  <a class="nav-brand" href="{% url 'core:home' %}">
-    <img src="{% if sayt.logotip %}{{ sayt.logotip.url }}{% else %}{% static 'img/logo.svg' %}{% endif %}" alt="" width="40" height="40">
+  <a class="nv-brand" href="{% url 'core:home' %}">
+    <img src="{% if sayt.logotip %}{{ sayt.logotip.url }}{% else %}{% static 'img/logo.svg' %}{% endif %}" alt="" width="48" height="48">
     <span>{{ sayt.muassasa_qisqa_nomi }}</span>
   </a>
+
   <nav class="nav-links" aria-label="{% translate "Yuqori menyu" %}">
-    <a href="{% url 'core:home' %}#bosh" data-bolim="bosh"{% if joriy == 'home' %} class="active"{% endif %}>{% translate "Bosh sahifa" %}</a>
-    <a href="{% url 'core:home' %}#oqituvchilar" data-bolim="oqituvchilar">{% translate "O'qituvchilar" %}</a>
-    <a href="{% url 'core:home' %}#yonalishlar" data-bolim="yonalishlar">{% translate "Yo'nalishlar" %}</a>
-    <a href="{% url 'core:blog' %}"{% if joriy == 'blog' or joriy == 'blog_post' %} class="active"{% endif %}>{% translate "Blog" %}</a>
-    <a href="#aloqa" data-bolim="aloqa">{% translate "Aloqa" %}</a>
+    <a href="{% url 'core:home' %}#bosh" data-bolim="bosh"{% if joriy == 'home' %} class="active"{% endif %}><i class="bi bi-house-door" aria-hidden="true"></i>{% translate "Bosh sahifa" %}</a>
+    <a href="{% url 'core:home' %}#yonalishlar" data-bolim="yonalishlar"><i class="bi bi-grid" aria-hidden="true"></i>{% translate "Yo'nalishlar" %}</a>
+    <a href="{% url 'core:home' %}#oqituvchilar" data-bolim="oqituvchilar"><i class="bi bi-people" aria-hidden="true"></i>{% translate "O'qituvchilar" %}</a>
+    <a href="{% url 'core:blog' %}"{% if joriy == 'blog' or joriy == 'blog_post' %} class="active"{% endif %}><i class="bi bi-newspaper" aria-hidden="true"></i>{% translate "Blog" %}</a>
+    <a href="#aloqa" data-bolim="aloqa"><i class="bi bi-telephone" aria-hidden="true"></i>{% translate "Aloqa" %}</a>
   </nav>
 
-  <form class="top-search" method="get" action="{% url 'courses:qidiruv' %}" role="search">
-    <i class="bi bi-search" aria-hidden="true"></i>
-    <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% translate "Mavzu, atama yoki material..." %}" aria-label="{% translate "Qidiruv so'zi" %}" data-search-input>
-    <kbd class="d-none d-md-inline-block" aria-hidden="true">/</kbd>
-  </form>
-
   <div class="top-actions">
+    <form class="top-search" method="get" action="{% url 'courses:qidiruv' %}" role="search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% translate "Qidiruv..." %}" aria-label="{% translate "Qidiruv so'zi" %}" data-search-input>
+    </form>
     <div class="d-none d-md-block">{% include 'partials/_til_tanlash.html' with variant='menu' %}</div>
     <button type="button" class="icon-btn theme-toggle" data-theme-toggle data-label-dark="{% translate "Qorong'i rejimga o'tish" %}" data-label-light="{% translate "Yorug' rejimga o'tish" %}" aria-label="{% translate "Qorong'i rejimga o'tish" %}" title="{% translate "Qorong'i rejimga o'tish" %}" aria-pressed="false">
       <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>

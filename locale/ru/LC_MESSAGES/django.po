@@ -2622,3 +2622,6 @@ msgstr "Подходящее направление не найдено."
 
 msgid "Yo'nalishni qidiring..."
 msgstr "Поиск направления..."
+
+msgid "Qidiruv..."
+msgstr "Поиск..."

@@ -148,7 +148,7 @@ class OqituvchilarSlaydShouTest(TestCase):
     def test_bosh_bannerda_muassasa_nomi_va_rasm(self):
         r = self.client.get('/')
         self.assertContains(r, 'class="bosh-hero"')
-        self.assertContains(r, 'hero-ikonlar')
+        self.assertContains(r, 'hero-vitrina')
 
     def test_boshqaruvchiga_oqituvchi_qoshish_tugmasi(self):
         self.client.force_login(self.boss)

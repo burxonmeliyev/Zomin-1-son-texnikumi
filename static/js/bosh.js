@@ -64,24 +64,25 @@
     });
   });
 
-  // Banner: yo'nalish nomlari harfma-harf yoziladi
-  var yozuv = document.querySelector('[data-yozuv]');
-  var nomlar = Array.prototype.map.call(document.querySelectorAll('[data-yon] .yon-nom'), function (n) {
-    return n.textContent.trim();
-  });
-  if (yozuv && nomlar.length) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      yozuv.textContent = nomlar[0];
-    } else {
-      var i = 0, uzunlik = 0, ochirish = false;
-      (function qadam() {
-        uzunlik += ochirish ? -1 : 1;
-        yozuv.textContent = nomlar[i].slice(0, uzunlik);
-        var kutish = ochirish ? 25 : 55;
-        if (!ochirish && uzunlik >= nomlar[i].length) { ochirish = true; kutish = 1800; }
-        else if (ochirish && uzunlik <= 0) { ochirish = false; i = (i + 1) % nomlar.length; kutish = 300; }
-        window.setTimeout(qadam, kutish);
-      })();
+  // Banner vitrinasi: ikonka bosilganda yoki har 4 soniyada yo'nalish almashadi
+  var vitrina = document.querySelector('[data-vitrina]');
+  if (vitrina) {
+    var slaydlar = vitrina.querySelectorAll('[data-vit-slayd]');
+    var nuqtalar = vitrina.querySelectorAll('[data-vit-tugma]');
+    var hozir = 0, toxtagan = false;
+    var korsat = function (n) {
+      hozir = (n + slaydlar.length) % slaydlar.length;
+      slaydlar.forEach(function (s, i) { s.hidden = i !== hozir; });
+      nuqtalar.forEach(function (t, i) {
+        t.classList.toggle('active', i === hozir);
+        t.setAttribute('aria-pressed', i === hozir ? 'true' : 'false');
+      });
+    };
+    nuqtalar.forEach(function (t, i) { t.addEventListener('click', function () { korsat(i); }); });
+    ['mouseenter', 'focusin'].forEach(function (h) { vitrina.addEventListener(h, function () { toxtagan = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (h) { vitrina.addEventListener(h, function () { toxtagan = false; }); });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setInterval(function () { if (!toxtagan && !document.hidden) korsat(hozir + 1); }, 4000);
     }
   }
 
