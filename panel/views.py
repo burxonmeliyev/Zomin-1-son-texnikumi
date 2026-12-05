@@ -5,7 +5,7 @@ O'qituvchi paneli: ishchi dasturni sayt ichida to'liq boshqarish
 
 import tempfile
 import uuid
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 
 from django.contrib import messages
@@ -403,7 +403,8 @@ def excel_import(request):
 
 @oqituvchi_kerak
 def shablon_yuklash(request):
-    IMPORT_PAPKA.mkdir(parents=True, exist_ok=True)
-    yol = IMPORT_PAPKA / f"shablon_{uuid.uuid4().hex}.xlsx"
-    call_command('dastur_shablon', str(yol), stdout=StringIO())
-    return FileResponse(open(yol, 'rb'), as_attachment=True, filename='ishchi_dastur_shablon.xlsx')
+    with tempfile.TemporaryDirectory() as papka:
+        yol = Path(papka) / 'shablon.xlsx'
+        call_command('dastur_shablon', str(yol), stdout=StringIO())
+        mazmun = BytesIO(yol.read_bytes())
+    return FileResponse(mazmun, as_attachment=True, filename='ishchi_dastur_shablon.xlsx')

@@ -31,7 +31,7 @@ from courses.models import AmaliyMashq, Mavzu, OqitishNatijasi
 from . import servis
 from .decorators import talaba_kerak
 from .forms import JavobForm
-from .models import MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
+from .models import MavzuHolati, TestBoshlanishi, TestUrinish, TopshiriqJavobi, foizdan_baho
 from django.utils.translation import gettext_lazy as _
 
 M = AmaliyMashq.Turi
@@ -167,24 +167,18 @@ def testlar(request):
     })
 
 
-def _test_sessiya_kaliti(mavzu):
-    return f'test_{mavzu.pk}'
+def _test_boshlanishi(request, mavzu, vaqt_limiti):
+    """Boshlangan urinish: aralashtirish urug'i va boshlangan vaqt.
 
-
-def _test_sessiyasi(request, mavzu, vaqt_limiti, yangilash=False):
-    """Test urinishining sessiyadagi holati: aralashtirish urug'i va boshlangan vaqt.
-
-    Sahifa yangilansa, tartib va taymer saqlanib qoladi. Vaqti o'tib ketgan (topshirilmagan)
-    sessiya yangisi bilan almashtiriladi.
+    Sahifa yangilansa yoki qayta kirilsa ham tartib va taymer saqlanadi.
+    Administrator vaqt limitini o'zgartirgan bo'lsa, taymer qaytadan boshlanadi.
     """
-    kalit = _test_sessiya_kaliti(mavzu)
-    hozir = timezone.now().timestamp()
-    s = request.session.get(kalit)
-    eskirgan = bool(s and vaqt_limiti and hozir - s['boshlangan'] > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI)
-    if not s or (yangilash and eskirgan):
-        s = {'urug': random.randrange(1, 2 ** 31), 'boshlangan': hozir}
-        request.session[kalit] = s
-    return s
+    yangi = {'urug': random.randrange(1, 2 ** 31), 'vaqt_limiti': vaqt_limiti}
+    b, yaratildi = TestBoshlanishi.objects.get_or_create(user=request.user, mavzu=mavzu, defaults=yangi)
+    if not yaratildi and b.vaqt_limiti != vaqt_limiti:
+        b.vaqt_limiti, b.boshlangan = vaqt_limiti, timezone.now()
+        b.save(update_fields=['vaqt_limiti', 'boshlangan'])
+    return b
 
 
 def _savollarni_tayyorlash(savollar, urug, aralashtir):
@@ -234,20 +228,17 @@ def test(request, slug):
 
     # Vaqti o'tib ketgan, lekin topshirilmagan urinish jimgina qayta boshlanmaydi —
     # u 0 ball bilan yoziladi (aks holda taymerni cheksiz qayta boshlash mumkin bo'lardi).
-    kalit = _test_sessiya_kaliti(mavzu)
-    eski = request.session.get(kalit)
-    if (request.method == 'GET' and eski and vaqt_limiti
-            and timezone.now().timestamp() - eski['boshlangan'] > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI):
+    boshlanish = _test_boshlanishi(request, mavzu, vaqt_limiti)
+    otgan = int((timezone.now() - boshlanish.boshlangan).total_seconds())
+    if request.method == 'GET' and vaqt_limiti and otgan > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI:
         urinish = TestUrinish.objects.create(
             user=request.user, mavzu=mavzu, togri=0, jami=len(savollar), foiz=0, javoblar={},
             sarflangan_vaqt=vaqt_limiti * 60,
         )
-        request.session.pop(kalit, None)
+        boshlanish.delete()
         messages.warning(request, _("Oldingi urinish vaqti tugagan va topshirilmagan — u 0 ball bilan hisoblandi."))
         return redirect('talaba:test_natija', pk=urinish.pk)
 
-    sessiya = _test_sessiyasi(request, mavzu, vaqt_limiti, yangilash=request.method == 'GET')
-    otgan = int(timezone.now().timestamp() - sessiya['boshlangan'])
     vaqt_tugadi = bool(vaqt_limiti and otgan > vaqt_limiti * 60)
     # Muddat (tarmoq zaxirasi bilan) serverda tekshiriladi: kechikkan javoblar hisoblanmaydi
     kechikdi = bool(vaqt_limiti and otgan > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI)
@@ -275,7 +266,7 @@ def test(request, slug):
                 foiz=round(togri * 100 / len(savollar)), javoblar=tanlangan,
                 sarflangan_vaqt=max(otgan, 0),
             )
-            request.session.pop(_test_sessiya_kaliti(mavzu), None)
+            boshlanish.delete()
             servis.bolimni_belgilash(request.user, mavzu, 'baholash')
             if kechikdi:
                 messages.warning(request, _("Javoblar ajratilgan vaqtdan keyin yuborildi va hisoblanmadi."))
@@ -283,7 +274,7 @@ def test(request, slug):
                 messages.info(request, _("Ajratilgan vaqt tugadi — test avtomatik topshirildi."))
             return redirect('talaba:test_natija', pk=urinish.pk)
 
-    _savollarni_tayyorlash(savollar, sessiya['urug'], sayt.test_aralashtirish)
+    _savollarni_tayyorlash(savollar, boshlanish.urug, sayt.test_aralashtirish)
     for s in savollar:
         s.tanlangan = tanlangan.get(str(s.pk))
     return render(request, 'talaba/test.html', {

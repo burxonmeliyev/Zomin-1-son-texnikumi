@@ -1,5 +1,6 @@
 import shutil
 import tempfile
+from datetime import timedelta
 
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -10,7 +11,7 @@ from accounts.models import Profil
 from akademik.models import Guruh, Yonalish
 from courses.models import AmaliyMashq, BaholashIndikatori, Modul, Mavzu, OqitishNatijasi
 
-from .models import MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
+from .models import MavzuHolati, TestBoshlanishi, TestUrinish, TopshiriqJavobi, foizdan_baho
 
 PAROL = 'Kuchli-Parol-2026'
 MEDIA = tempfile.mkdtemp()
@@ -255,6 +256,21 @@ class TestSozlamalariTest(TestCase):
         self.client.post(self.url, {f'savol-{self.s[0].pk}': '1', f'savol-{self.s[1].pk}': '2'})
         self.assertEqual(TestUrinish.objects.get().foiz, 100)
 
+    def _orqaga(self, soniya):
+        b = TestBoshlanishi.objects.get(mavzu=self.m1)
+        b.boshlangan -= timedelta(seconds=soniya)
+        b.save()
+
+    def test_qayta_kirish_taymerni_yangilamaydi(self):
+        self._sozla(test_vaqti=1)
+        self.client.get(self.url)
+        user = TestBoshlanishi.objects.get().user
+        self._orqaga(600)
+        self.client.logout()
+        self.client.force_login(user)
+        self.client.get(self.url)
+        self.assertEqual(TestUrinish.objects.get().foiz, 0)
+
     def test_sahifa_yangilansa_tartib_saqlanadi(self):
         self._sozla(test_aralashtirish=True)
         a = [(s.pk, s.variantlar_tartibi) for s in self.client.get(self.url).context['savollar']]
@@ -265,9 +281,7 @@ class TestSozlamalariTest(TestCase):
         self._sozla(test_vaqti=1)
         r = self.client.get(self.url)
         self.assertEqual(r.context['qolgan_soniya'], 60)
-        sessiya = self.client.session
-        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 75    # limit 60 s, zaxira 30 s ichida
-        sessiya.save()
+        self._orqaga(75)
         self.client.post(self.url, {f'savol-{self.s[0].pk}': '1'})
         u = TestUrinish.objects.get()
         self.assertEqual((u.togri, u.jami), (1, 2))
@@ -276,9 +290,7 @@ class TestSozlamalariTest(TestCase):
     def test_kechikkan_javoblar_hisoblanmaydi(self):
         self._sozla(test_vaqti=1)
         self.client.get(self.url)
-        sessiya = self.client.session
-        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 600
-        sessiya.save()
+        self._orqaga(600)
         self.client.post(self.url, {f'savol-{self.s[0].pk}': '1', f'savol-{self.s[1].pk}': '2'})
         u = TestUrinish.objects.get()
         self.assertEqual((u.togri, u.foiz, u.javoblar), (0, 0, {}))
@@ -286,9 +298,7 @@ class TestSozlamalariTest(TestCase):
     def test_muddati_otgan_sessiya_urinish_sifatida_yoziladi(self):
         self._sozla(test_vaqti=1, test_urinish_limiti=1)
         self.client.get(self.url)
-        sessiya = self.client.session
-        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 600
-        sessiya.save()
+        self._orqaga(600)
         r = self.client.get(self.url)
         u = TestUrinish.objects.get()
         self.assertEqual(u.foiz, 0)

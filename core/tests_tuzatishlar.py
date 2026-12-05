@@ -19,7 +19,7 @@ from accounts.models import Profil
 from core import xavfsizlik as xv
 from core.models import SaytMalumoti
 from courses.bolimlar import BOLIMLAR
-from courses.models import Adabiyot, Material, Mavzu, Modul
+from courses.models import Adabiyot, AmaliyMashq, Atama, Material, Mavzu, Modul
 from superadmin.models import AdminRuxsati
 
 
@@ -153,3 +153,26 @@ class BittaTarmoqTest(TestCase):
             for daqiqa, kutilgan in ((0, 1), (50, 2), (61, 1)):
                 vaqt.return_value = 1_000_000 + daqiqa * 60
                 self.assertEqual(xv._sanagich('xvf:sinov', 3600), kutilgan)
+
+
+class MaydaTuzatishlarTest(TestCase):
+    def test_csv_formula_zararsizlantiriladi(self):
+        u = User.objects.create_user('tal', password='x', last_name='=HYPERLINK("x")', first_name='@a')
+        Profil.objects.create(user=u, telefon='+998 90 123-45-67')
+        self.client.force_login(User.objects.create_superuser('su', '', 'x'))
+        matn = self.client.get(reverse('superadmin:foydalanuvchilar_eksport')).content.decode('utf-8-sig')
+        self.assertIn(';"\'=HYPERLINK(""x"")";\'@a;', matn)
+        self.assertIn(';+998 90 123-45-67;', matn)
+
+    def test_bosh_sahifada_test_va_atama_soni(self):
+        mavzu = Mavzu.objects.create(tartib=900, nomi='Sinov')
+        AmaliyMashq.objects.create(mavzu=mavzu, turi='test', sarlavha='T', topshiriq='?',
+                                   variantlar='a\nb', togri_javob=1)
+        Atama.objects.create(mavzu=mavzu, atama='RAM', tarifi='xotira')
+        r = self.client.get('/')
+        self.assertEqual((r.context['test_soni'], r.context['atama_soni']), (1, 1))
+
+    def test_shablon_yuklanadi(self):
+        self.client.force_login(User.objects.create_superuser('su', '', 'x'))
+        r = self.client.get(reverse('panel:shablon'))
+        self.assertTrue(b''.join(r.streaming_content).startswith(b'PK'))

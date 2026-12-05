@@ -3,7 +3,7 @@ from django.db.models import Count, Prefetch
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
-from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
+from courses.models import AmaliyMashq, Atama, BaholashIndikatori, Modul, OqitishNatijasi
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
@@ -69,12 +69,12 @@ def home(request):
         .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
     )
     context = {
-        # Statistika — bazadan (testlar va atamalar keyingi bosqichlarda)
+        # Statistika — bazadan
         'mavzular_soni': hisobot['jami'],
         'video_soni': hisobot['videolar'],
         'natija_soni': hisobot['natijalar'],
-        'test_soni': 0,
-        'atama_soni': 0,
+        'test_soni': AmaliyMashq.objects.filter(turi=AmaliyMashq.Turi.TEST).count(),
+        'atama_soni': Atama.objects.count(),
         'tayyorlik': hisobot,
         'modul': modul,
         'pasport': _pasport(modul, request_sayt(request)),
