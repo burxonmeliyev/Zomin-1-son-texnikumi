@@ -11,22 +11,21 @@ from .models import BlogPost, Oqituvchi
 from django.utils.translation import gettext_lazy as _
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
-# `url` hozircha '#' — keyingi bosqichlarda tegishli sahifalarga ulanadi.
 RESURS_TARKIBI = [
     {'nomi': _("Mavzular to'plami"), 'izoh': _("Modul bo'yicha barcha mavzular o'qitish natijalari asosida."),
      'ikonka': 'bi-journal-bookmark', 'url': '/dastur/'},
     {'nomi': _("Taqdimot materiallari"), 'izoh': _("Har bir mashg'ulot uchun slayd-taqdimotlar."),
-     'ikonka': 'bi-file-earmark-slides', 'url': '#'},
+     'ikonka': 'bi-file-earmark-slides', 'url': '/media-kutubxona/?turi=taqdimot'},
     {'nomi': _("Ta'lim texnologiyalari"), 'izoh': _("Texnologik xaritalar va o'qitish texnologiyasi modellari."),
-     'ikonka': 'bi-diagram-2', 'url': '#'},
+     'ikonka': 'bi-diagram-2', 'url': '/media-kutubxona/?turi=texnologik_xarita'},
     {'nomi': _("Glossariy"), 'izoh': _("Modul atamalari va ularning izohlari."),
-     'ikonka': 'bi-book', 'url': '#'},
+     'ikonka': 'bi-book', 'url': '/glossariy/'},
     {'nomi': _("Media materiallar"), 'izoh': _("Video darslar, audio va animatsiyalar."),
-     'ikonka': 'bi-play-btn', 'url': '#'},
+     'ikonka': 'bi-play-btn', 'url': '/media-kutubxona/'},
     {'nomi': _("Baholash vositalari"), 'izoh': _("Testlar, topshiriqlar va baholash kriteriyalari."),
-     'ikonka': 'bi-clipboard-check', 'url': '#'},
+     'ikonka': 'bi-clipboard-check', 'url': '/talaba/testlar/'},
     {'nomi': _("Vizual-didaktik resurslar"), 'izoh': _("Plakatlar, sxemalar, infografika va jadvallar."),
-     'ikonka': 'bi-easel', 'url': '#'},
+     'ikonka': 'bi-easel', 'url': '/media-kutubxona/?turi=plakat'},
 ]
 
 

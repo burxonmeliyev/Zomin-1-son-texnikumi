@@ -384,11 +384,14 @@ class OmmaviySahifalarTest(TestCase):
         r = self.client.get(reverse('courses:glossariy') + '?q=cpu')
         self.assertEqual(r.context['jami'], 1)
 
-    def test_media_faqat_media_turlari(self):
+    def test_media_kutubxona(self):
         r = self.client.get(reverse('courses:media'))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "CPU qanday ishlaydi")
+        self.assertContains(r, "Texnologik xarita")
+        r = self.client.get(reverse('courses:media') + '?turi=video')
         self.assertNotContains(r, "Texnologik xarita")
+        r = self.client.get(reverse('courses:media'))
         self.assertContains(r, "youtube-nocookie.com/embed/abcdefghijk")
         r = self.client.get(reverse('courses:media') + '?turi=audio')
         self.assertEqual(len(r.context['sahifa'].object_list), 0)

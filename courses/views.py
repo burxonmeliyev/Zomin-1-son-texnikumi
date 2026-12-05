@@ -201,7 +201,8 @@ def mavzu_bolim(request, slug, bolim):
 # ==========================================================================
 # Ommaviy sahifalar: glossariy, media kutubxona, sayt bo'yicha qidiruv
 # ==========================================================================
-MEDIA_TURLARI = [
+# Har doim ko'rinadigan tablar; qolgan turlar materiali bo'lsa qo'shiladi
+ASOSIY_MEDIA_TURLARI = [
     Material.Turi.VIDEO, Material.Turi.AUDIO, Material.Turi.ANIMATSIYA,
     Material.Turi.TAQDIMOT, Material.Turi.PLAKAT, Material.Turi.RASM,
 ]
@@ -227,12 +228,12 @@ def glossariy(request):
 
 
 def media_kutubxona(request):
-    """Barcha mavzulardagi video, audio, taqdimot va rasmlar bitta joyda."""
+    """Barcha mavzulardagi video, taqdimot, texnologik xarita, plakat va boshqa materiallar bitta joyda."""
     turi = request.GET.get('turi', '')
     q = _qidiruv_soz(request)
-    qs = Material.objects.select_related('mavzu').filter(turi__in=MEDIA_TURLARI)
-    soni = dict(qs.values_list('turi').annotate(n=Count('id')))
-    if turi in MEDIA_TURLARI:
+    qs = Material.objects.select_related('mavzu')
+    soni = dict(qs.order_by().values_list('turi').annotate(n=Count('id')))
+    if turi in Material.Turi.values:
         qs = qs.filter(turi=turi)
     else:
         turi = ''
@@ -248,7 +249,8 @@ def media_kutubxona(request):
                       'youtube' if m.youtube_id else 'fayl')
     return render(request, 'courses/media.html', {
         'joriy': 'media', 'sahifa': sahifa, 'turi': turi, 'q': q,
-        'turlar': [(t.value, t.label, soni.get(t.value, 0)) for t in MEDIA_TURLARI],
+        'turlar': [(t.value, t.label, soni.get(t.value, 0)) for t in Material.Turi
+                   if t in ASOSIY_MEDIA_TURLARI or soni.get(t.value) or t.value == turi],
         'jami': sum(soni.values()),
     })
 

@@ -106,6 +106,12 @@ yoki virtual muhitni faollashtirmasdan to'g'ridan-to'g'ri ishlating:
 
 ## 3. Har kuni ishga tushirish
 
+**Eng oson yo'l:** loyiha papkasidagi `ishga_tushirish.bat` fayliga ikki marta bosing.
+U bazani tekshiradi, serverni ishga tushiradi va brauzerda saytni ochadi. Fleshkadan ham ishlaydi.
+Birinchi marta `.venv` bo'lmasa, uni o'zi yaratib paketlarni o'rnatadi (faqat shu safar internet kerak).
+
+Qo'lda ishga tushirish:
+
 ```powershell
 cd "C:\Users\O'rol\Documents\GitHub\Zomin-1-son-texnikumi"
 .\.venv\Scripts\Activate.ps1
@@ -253,6 +259,23 @@ python manage.py test courses
 | `/dastur/` | "O'qishni boshlash" tugmasi shu yerga olib keladi: 5 ta o'qitish natijasi kartochkada (indikator kodlari, mavzular soni, nazariy / amaliy / mustaqil soatlar) |
 | `/dastur/natija/<raqam>/` | Natija: har bir baholash indikatori alohida blokda — nazariy, amaliy va mustaqil ta'lim mavzulari guruhlangan; baholash kriteriyalari (5/4/3/2) ochiladigan jadvalda; chapda natijalar menyusi |
 | `/mavzu/<slug>/` | Mavzu: maqsad, reja, bayon, nazorat savollari, materiallar; oldingi / keyingi mavzu |
+| `/glossariy/` | Barcha mavzular atamalari alifbo bo'yicha; harflar bo'yicha o'tish, qidiruv, atamadan mavzuga havola |
+| `/media-kutubxona/` | Barcha materiallar (video, taqdimot, texnologik xarita, plakat...) bitta joyda; tur bo'yicha tablar, qidiruv |
+| `/qidiruv/?q=...` | Sayt bo'yicha qidiruv: mavzular (nomi, maqsad, reja, bayon), glossariy, materiallar, blog |
+| `/sitemap.xml` | Qidiruv tizimlari uchun sayt xaritasi (`robots.txt` da ko'rsatilgan) |
+
+### Test sozlamalari (Super admin → Sayt sozlamalari → «Testlar»)
+
+| Sozlama | Standart | Izoh |
+|---|---|---|
+| Test urinishlari soni | 3 | Bitta mavzu testini necha marta topshirish mumkin; 0 — cheklanmagan |
+| Test vaqti (daqiqa) | 0 | Taymer; vaqt tugasa test belgilangan javoblar bilan avtomatik topshiriladi; 0 — cheklanmagan |
+| Savol va variantlarni aralashtirish | yoqilgan | Har urinishda tartib boshqacha; sahifa yangilansa tartib va taymer saqlanadi |
+| To'g'ri javoblarni ko'rsatish | urinishlar tugagach | «darhol» / «urinishlar tugagach yoki 100%» / «hech qachon» |
+
+To'g'ri javob sahifa kodiga hech qachon chiqarilmaydi: talaba variantining asl raqami yuboriladi va
+server tomonida baholanadi. Mehmon mavzu sahifasida savollarni ko'radi, lekin javobsiz; o'qituvchi
+va super admin esa to'g'ri variantni belgilangan holda ko'radi. Har urinishga sarflangan vaqt saqlanadi.
 
 Haqiqiy ishchi dastur: `data/kompyuter_tizimlari_dastur.xlsx` (5 natija, 13 indikator, 48 mavzu,
 52 kriteriya; nazariy 26, amaliy 44, mustaqil 25 soat). Qayta import:
@@ -279,7 +302,7 @@ qidiruv (`/` tugmasi), yorug'/qorong'i rejim, telefonga moslashgan.
 | **Amallar jurnali** | Panelda kim, qachon, nimani qo'shgani / o'zgartirgani / o'chirgani |
 | **Qidiruv** | Foydalanuvchilar va butun kontent bo'yicha bitta joydan |
 | **Sayt sozlamalari** | Muassasa, logotip, muallif, resurs, mutaxassislik, tanlov; tizim kalitlari |
-| **Zaxira nusxa** | Bazani bitta fayl qilib yuklab olish |
+| **Zaxira nusxa** | Bazani bitta fayl qilib yoki **to'liq zaxira** (baza + `media` papkasi, ZIP) ko'rinishida yuklab olish |
 
 Yangi kontent bo'limi qo'shish: `superadmin/kontent.py` dagi `BOLIMLAR` ro'yxatiga bitta `Bolim(...)`.
 Himoya: o'z hisobingizni bloklash/o'chirish va oxirgi super adminni olib tashlash mumkin emas.
@@ -464,30 +487,25 @@ foreach($f in 'inter','montserrat'){ foreach($s in 'latin','latin-ext'){ foreach
 
 ## 9. Dizayn tizimi
 
-Ranglar `static/css/style.css` oxiridagi **32-bo'lim (Lojuvard dizayn qatlami)** `:root` ichida CSS o'zgaruvchilari sifatida.
-Uslub Samarqand koshinlaridan olingan: lojuvard ko'k + firuza, girih naqshlari (8 qirrali yulduz).
+Ranglar `static/css/style.css` oxiridagi **32-bo'lim (zamonaviy universitet dizayn qatlami)** `:root` ichida CSS o'zgaruvchilari sifatida.
+Uslub: oq va yorug' sahifa, katta Montserrat sarlavhalar, bento panellar, to'q "ink" bloklar va quyosh-sariq urg'u.
 
 | Nomi | Yorug' rejim | Qorong'i rejim |
 |---|---|---|
-| Asosiy (lojuvard) | `#233D91`, to'q `#182C6E` | `#94AAF2` |
-| Urg'u (firuza) | `#0E8A8A`, to'q fonda `#6FD6CB` | `#4CC9BD` |
-| Tasdiq (yashil) | `#2E7D4F` | `#6CC594` |
-| Hero / footer foni | `#12235E` / `#0B1640` | `#0D1A4A` / `#070C1E` |
-| Fon | `#F4F6FA` | `#0A0F22` |
-| Kartochka | `#FFFFFF` | `#121B37` |
-| Matn | `#121A2E` | `#E5E9F3` |
-| Ikkinchi matn | `#4D5872` | `#9DA8C4` |
+| Asosiy (kobalt) | `#1E4BD2`, to'q `#1739A8` | `#7EA2FF` |
+| Ink bloklar | `#0B1B34` | `#18264A` |
+| Urg'u (quyosh) | `#FFC83D` (faqat to'q fonda va bezakda) | `#FFC83D` |
+| Tasdiq (yashil) | `#1F9D6B` | `#4CC795` |
+| Fon / ikkinchi fon | `#FFFFFF` / `#F3F6FB` | `#0A1120` / `#0F1729` |
+| Kartochka | `#FFFFFF` | `#131D33` |
+| Matn / ikkinchi matn | `#0B1B34` / `#52607A` | `#E8ECF5` / `#9BA7BF` |
 
-- Naqshlar: `--pat-band` (koshin tasmasi — hero pastida, footer tepasida, ichki sarlavhalarda),
-  `--pat-divider` (sarlavha ostidagi yulduzli ajratgich), `--pat-lattice` (to'q fonlardagi nozik girih to'ri),
-  `--pat-star` (yorliq oldidagi yulduzcha). Hammasi `mask` sifatida ishlatiladi — rangi `background-color` dan olinadi
-- Girih rozetkasi: `templates/partials/_girih.html` (bosh sahifa hero'sida, modul pasporti orqasida)
-- Burchaklar: kartochka 14px, tugma 10px, yorliqlar to'liq yumaloq
-- Yorliqlar oddiy yozuvda (katta harflarsiz) — o'qish oson
+- Burchaklar: bento plitka 24px, kartochka 18px, tugmalar to'liq yumaloq (pill)
+- Yorliqlar oddiy yozuvda (katta harflarsiz); bo'lim yorlig'i oldida qisqa sariq chiziq
 - Logotip: `static/img/logo.svg`; favicon: `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, katta nusxa `logo-512.png`
 - Diagramma ranglari (`courses/statistika.py`): nazariy `#2F5D8C`, amaliy `#3E8063`, laboratoriya `#6C7A96`,
   ishlab chiqarish `#9E3B47`, mustaqil `#C29A45`
-- Shriftlar: sarlavhalar **Montserrat 700**, matn **Inter 400–700**, 16–17px, satr oralig'i 1.6 (lokal, `static/vendor/fonts/`)
+- Shriftlar: sarlavhalar **Montserrat 700**, matn **Inter 400–700** (lokal, `static/vendor/fonts/`)
 - Breakpoint'lar: 576 / 768 / 992 / 1200 px (mobile-first)
 - Yorug'/qorong'i rejim: header'dagi 🌙/☀ tugmasi, `[data-theme="dark"]`, tanlov
   `localStorage` (`rtr-theme` kaliti) da saqlanadi; birinchi kirishda tizim sozlamasi olinadi
@@ -496,7 +514,10 @@ Uslub Samarqand koshinlaridan olingan: lojuvard ko'k + firuza, girih naqshlari (
 
 | Animatsiya | Qanday ishlatiladi |
 |---|---|
-| Girih rozetkasi chizilishi | `.girih .g-line` chiziqlari `--o` tartibida chiziladi, tashqi halqa sekin aylanadi |
+| Sarlavha so'zlari | `data-split` atributli sarlavha so'zlarga bo'linadi, so'zlar navbat bilan pastdan ko'tariladi |
+| Bento plitkalar | `.tile` lar `--i` tartibida chiqadi; ustun diagramma va halqa (`.ring-fill`) to'ladi |
+| Lenta (marquee) | `.u-marquee` — resurs bo'limlari to'xtovsiz suriladi, sichqoncha ustida to'xtaydi |
+| Kursor yorug'ligi | `.spot` klassli kartochkalarda kursor ortidan yumshoq yorug'lik yuradi |
 | Hero ketma-ket paydo bo'lishi | `.hero-anim` ichidagi elementlarga `style="--d:0"`, `--d:1` ... |
 | Skroll animatsiyasi | `data-animate="fade-up"`, `"fade-left"` yoki `"zoom"` atributi; kechikish: `style="--delay:.2s"` |
 | Hisoblagich (counter) | `<span data-count="25">25</span>` |
@@ -575,14 +596,15 @@ git push
 |---|---|---|
 | 1 | Loyiha karkasi va bosh sahifa | ✅ Tayyor |
 | 2 | Modulli ishchi dastur bazasi (natijalar, indikatorlar, mavzular, Excel import) | ✅ Tayyor |
-| 3 | Taqdimot materiallari | ⏳ |
-| 4 | Ta'lim texnologiyalari | ⏳ |
-| 5 | Glossariy | ⏳ |
-| 6 | Media materiallar | ⏳ |
-| 7 | Baholash vositalari (testlar) | ⏳ |
-| 8 | Vizual-didaktik resurslar va oflayn yig'ish | ⏳ |
+| 3 | Taqdimot materiallari (yuklash, mavzu sahifasida va media kutubxonada ko'rish) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 4 | Ta'lim texnologiyalari (texnologik xarita, o'qitish modeli) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 5 | Glossariy (mavzu bo'limi + umumiy `/glossariy/` sahifasi) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 6 | Media materiallar (`/media-kutubxona/`) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 7 | Baholash vositalari (testlar: urinish cheklovi, aralashtirish, taymer; topshiriqlar va baholash) | ✅ Tayyor |
+| 8 | Vizual-didaktik resurslar va oflayn yig'ish (`ishga_tushirish.bat`) | ✅ Kod tayyor, kontent to'ldirilmoqda |
 
-Hozircha menyu va kartochkalardagi havolalar `#` — keyingi bosqichlarda ulanadi.
+Menyu, footer va bosh sahifa kartochkalaridagi barcha havolalar tegishli sahifalarga ulangan.
+Asosiy qolgan ish — **kontent**: 48 ta mavzuning bayoni, materiallari, glossariy atamalari va test savollari.
 
 ---
 
