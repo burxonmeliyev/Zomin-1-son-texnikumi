@@ -208,3 +208,10 @@ class YonalishKartochkalariTest(TestCase):
         self.assertContains(self.client.get('/yonalish/elektromontyor/'), 'hali kiritilmagan')
         self.assertEqual(self.client.get('/yonalish/elektromontyor/fan/').status_code, 404)
         self.assertEqual(self.client.get('/yonalish/yoq/').status_code, 404)
+
+    def test_suratlar_mavjud_va_manbasi_korsatilgan(self):
+        for g in QABUL:
+            for y in g['yonalishlar']:
+                self.assertTrue((settings.BASE_DIR / 'static' / y['rasm']).is_file(), y['rasm'])
+        self.assertContains(self.client.get('/rasm-manbalari/'), 'Wikimedia')
+        self.assertContains(self.client.get('/'), 'id="aloqa"')

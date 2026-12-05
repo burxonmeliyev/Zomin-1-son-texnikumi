@@ -2604,3 +2604,15 @@ msgstr "Resources in preparation"
 
 msgid "Bu yo'nalish fanlari hali kiritilmagan."
 msgstr "Subjects for this programme have not been added yet."
+
+msgid "Guruh bo'yicha saralash"
+msgstr "Filter by group"
+
+msgid "Suratlar manbasi"
+msgstr "Photo credits"
+
+msgid "O'qituvchilar"
+msgstr "Teachers"
+
+msgid "Suratlar Wikimedia Commons'dan olingan, qirqilgan va kichraytirilgan."
+msgstr "Photos are from Wikimedia Commons, cropped and resized."

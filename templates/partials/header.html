@@ -10,12 +10,11 @@
     <span>{{ sayt.muassasa_qisqa_nomi }}</span>
   </a>
   <nav class="nav-links" aria-label="{% translate "Yuqori menyu" %}">
-    <a href="{% url 'core:home' %}"{% if joriy == 'home' %} class="active" aria-current="page"{% endif %}>{% translate "Bosh sahifa" %}</a>
-    <a href="{% url 'core:home' %}#yonalishlar">{% translate "Yo'nalishlar" %}</a>
-    <a href="{% url 'courses:dastur' %}"{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} class="active"{% endif %}>{% translate "Mundarija" %}</a>
-    <a href="{% url 'courses:glossariy' %}"{% if joriy == 'glossariy' %} class="active"{% endif %}>{% translate "Glossariy" %}</a>
-    <a href="{% url 'courses:media' %}"{% if joriy == 'media' %} class="active"{% endif %}>{% translate "Media" %}</a>
+    <a href="{% url 'core:home' %}#bosh" data-bolim="bosh"{% if joriy == 'home' %} class="active"{% endif %}>{% translate "Bosh sahifa" %}</a>
+    <a href="{% url 'core:home' %}#oqituvchilar" data-bolim="oqituvchilar">{% translate "O'qituvchilar" %}</a>
+    <a href="{% url 'core:home' %}#yonalishlar" data-bolim="yonalishlar">{% translate "Yo'nalishlar" %}</a>
     <a href="{% url 'core:blog' %}"{% if joriy == 'blog' or joriy == 'blog_post' %} class="active"{% endif %}>{% translate "Blog" %}</a>
+    <a href="#aloqa" data-bolim="aloqa">{% translate "Aloqa" %}</a>
   </nav>
 
   <form class="top-search" method="get" action="{% url 'courses:qidiruv' %}" role="search">

@@ -8,6 +8,7 @@ from courses.models import AmaliyMashq, Atama, BaholashIndikatori, Modul, Oqitis
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
+from .rasm_manbalari import MANBALAR
 from .qabul import QABUL, YONALISH_BY_SLUG
 from .models import BlogPost, Oqituvchi
 from django.utils.translation import gettext_lazy as _
@@ -123,6 +124,11 @@ def yonalish_fani(request, slug):
         .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
     )
     return render(request, 'core/fan.html', {'y': y, 'fan': modul, 'natijalar': natijalar, 'tarkib': RESURS_TARKIBI})
+
+
+def rasm_manbalari(request):
+    """Saytdagi suratlarning mualliflari va litsenziyalari (CC BY talabi)."""
+    return render(request, 'core/rasm_manbalari.html', {'manbalar': MANBALAR})
 
 
 def blog_royxat(request):

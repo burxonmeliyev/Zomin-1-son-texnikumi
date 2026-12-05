@@ -2541,3 +2541,37 @@ body { background: var(--canvas); }
 .yon-bolinish li { padding: .25rem .7rem; border-radius: 999px; background: var(--c-bg-alt); font-size: .8rem; }
 .yon-nom a { color: inherit; }
 .yon-card:has(a:focus-visible) { outline: 3px solid var(--c-primary); }
+
+/* ---------- To'liq kenglikdagi surat bannеri ---------- */
+.bosh-hero { margin: -76px 0 1.5rem; border-radius: 0; width: 100%; display: flex; align-items: center; min-height: min(92vh, 780px); padding: 8rem 0 4rem; background: #0B1B34; }
+.bosh-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: hero-yaqin 18s ease-out both; }
+.bosh-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 18, 40, .88), rgba(8, 18, 40, .6) 55%, rgba(8, 18, 40, .25)); }
+.bosh-hero > .container { position: relative; width: 100%; }
+.bosh-hero > .container > .enter { max-width: 680px; }
+@keyframes hero-yaqin { from { transform: scale(1.08); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .bosh-hero-bg { animation: none; } }
+main#asosiy:has(> .bosh-hero) { animation: none; }
+
+/* ---------- Navbar: havolalar qidiruv yonida ---------- */
+@media (min-width: 1200px) { .nav-links { margin-left: auto; } .app-top .top-search { margin-left: .5rem; flex: 0 1 280px; } .nav-brand span { display: inline; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { .nav-brand span { display: none; } }
+#aloqa, #oqituvchilar, #yonalishlar { scroll-margin-top: 90px; }
+
+/* ---------- Suratli yo'nalish kartochkalari: qatorda 4 ta ---------- */
+.yon-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 576px) { .yon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .yon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .yon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.yon-card--rasm { padding: 0; gap: 0; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.yon-card--rasm::before { display: none; }
+.js .yon-card--rasm.is-visible:hover, .yon-card--rasm:hover { transform: translateY(-6px); }
+.yon-rasm { position: relative; aspect-ratio: 16 / 10; }
+.yon-rasm img { width: 100%; height: 100%; object-fit: cover; border-radius: 21px 21px 0 0; transition: filter .35s var(--ease-out); }
+.yon-card--rasm:hover .yon-rasm img { filter: saturate(1.25) brightness(1.07); }
+.yon-rasm .yon-ikon { position: absolute; left: 1rem; bottom: -22px; width: 46px; height: 46px; font-size: 1.3rem; border: 3px solid var(--c-card); }
+.yon-matn { display: flex; flex-direction: column; flex: 1 0 auto; gap: .6rem; padding: 2rem 1.15rem 1.15rem; }
+.yon-filtr { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
+.yon-filtr[hidden], .yon-guruh[hidden] { display: none; }
+.yon-filtr button { padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--c-border); background: var(--c-card); color: var(--c-text); font-weight: 600; font-size: .9rem; }
+.yon-filtr button.active { background: #1D4ED8; border-color: #1D4ED8; color: #fff; }
+.yon-manba { margin-top: 1rem; text-align: right; font-size: .78rem; }

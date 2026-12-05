@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Suratlar manbasi" %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<div class="dash container">
+  <section class="panel-block">
+    <h1 class="block-title">{% translate "Suratlar manbasi" %}</h1>
+    <p class="block-sub">{% translate "Suratlar Wikimedia Commons'dan olingan, qirqilgan va kichraytirilgan." %}</p>
+    <ul>
+      {% for fayl, nomi, muallif, litsenziya, manba in manbalar %}
+        <li><a href="{{ manba }}" target="_blank" rel="noopener">{{ nomi }}</a> — {{ muallif }}, {{ litsenziya }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

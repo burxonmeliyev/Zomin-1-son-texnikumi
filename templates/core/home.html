@@ -5,7 +5,8 @@
 {% block content %}
 {# ==================== 1. BOSH BANNER ==================== #}
 <section class="bosh-hero" id="bosh" aria-labelledby="heroTitle">
-  <div class="container bosh-hero-grid">
+  <img class="bosh-hero-bg" src="{% if sayt.hero_rasm %}{{ sayt.hero_rasm.url }}{% else %}{% static 'img/foto/hero.jpg' %}{% endif %}" alt="" fetchpriority="high">
+  <div class="container">
     <div class="enter">
       <div class="course-chips" style="--d:0">
         <span class="chip"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
@@ -23,13 +24,6 @@
         <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#oqituvchilar">{% translate "O'qituvchilarimiz" %}</a>
       </div>
     </div>
-    <div class="bosh-hero-art enter" style="--d:2">
-      {% if sayt.hero_rasm %}
-        <img class="bosh-hero-foto" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.muassasa_nomi }}">
-      {% else %}
-        <img src="{% static 'img/hero-talim.svg' %}" alt="" width="600" height="460">
-      {% endif %}
-    </div>
   </div>
 </section>
 
@@ -41,23 +35,33 @@
       <span class="section-kicker">{% translate "Qabul" %}</span>
       <h2 class="section-title" id="yonalishTitle">{% translate "Ta'lim yo'nalishlari" %}</h2>
     </div>
+    <div class="yon-filtr" data-yon-filtr hidden role="group" aria-label="{% translate "Guruh bo'yicha saralash" %}">
+      <button type="button" class="active" aria-pressed="true" data-filtr="">{% translate "Hammasi" %}</button>
+      {% for g in qabul %}<button type="button" aria-pressed="false" data-filtr="{{ forloop.counter }}">{{ g.sarlavha }}</button>{% endfor %}
+    </div>
     {% for g in qabul %}
-      <div class="yon-guruh">
+      <div class="yon-guruh" data-guruh="{{ forloop.counter }}">
         <h3 class="yon-guruh-nom">{{ g.sarlavha }} <span>{% blocktranslate with n=g.jami %}{{ n }} o'rin{% endblocktranslate %}</span></h3>
         <ul class="yon-grid">
           {% for y in g.yonalishlar %}
-            <li class="yon-card" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">
-              <span class="yon-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
-              <h4 class="yon-nom"><a class="stretched-link" href="{% url 'core:yonalish' y.slug %}">{{ y.nomi }}</a></h4>
-              <p class="yon-jami"><b>{{ y.jami }}</b> {% translate "o'rin" %}</p>
-              <ul class="yon-bolinish">
-                {% for yorliq, soni in y.bolinish %}<li>{{ yorliq }} <b>{{ soni }}</b></li>{% endfor %}
-              </ul>
+            <li class="yon-card yon-card--rasm" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">
+              <div class="yon-rasm">
+                <img src="{% static y.rasm %}" alt="" width="720" height="450" loading="lazy">
+                <span class="yon-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
+              </div>
+              <div class="yon-matn">
+                <h4 class="yon-nom"><a class="stretched-link" href="{% url 'core:yonalish' y.slug %}">{{ y.nomi }}</a></h4>
+                <p class="yon-jami"><b data-count="{{ y.jami }}">{{ y.jami }}</b> {% translate "o'rin" %}</p>
+                <ul class="yon-bolinish">
+                  {% for yorliq, soni in y.bolinish %}<li>{{ yorliq }} <b>{{ soni }}</b></li>{% endfor %}
+                </ul>
+              </div>
             </li>
           {% endfor %}
         </ul>
       </div>
     {% endfor %}
+    <p class="yon-manba"><a href="{% url 'core:rasm_manbalari' %}">{% translate "Suratlar manbasi" %}</a></p>
   </section>
 
 {# ==================== PEDAGOGLAR JAMOASI (portfolio karuseli) ==================== #}
@@ -302,4 +306,4 @@
 
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}" defer></script>{% endblock %}

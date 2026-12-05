@@ -22,6 +22,9 @@
       <a class="side-link{% if joriy == 'home' %} active{% endif %}" href="{% url 'core:home' %}"{% if joriy == 'home' %} aria-current="page"{% endif %} title="{% translate "Bosh sahifa" %}">
         <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>{% translate "Bosh sahifa" %}</span>
       </a>
+      <a class="side-link" href="{% url 'core:home' %}#yonalishlar"><i class="bi bi-signpost-split" aria-hidden="true"></i><span>{% translate "Yo'nalishlar" %}</span></a>
+      <a class="side-link" href="{% url 'core:home' %}#oqituvchilar"><i class="bi bi-people" aria-hidden="true"></i><span>{% translate "O'qituvchilar" %}</span></a>
+      <a class="side-link" href="#aloqa" data-bs-dismiss="offcanvas" data-bs-target="#appSide"><i class="bi bi-telephone" aria-hidden="true"></i><span>{% translate "Aloqa" %}</span></a>
       <a class="side-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}" title="{% translate "Mundarija" %}">
         <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span>{% translate "Mundarija" %}</span>
       </a>
