@@ -140,6 +140,14 @@ class SuperadminTest(TestCase):
         self.assertIn('attachment', r['Content-Disposition'])
         self.assertTrue(b''.join(r.streaming_content).startswith(b'SQLite format 3'))
 
+    def test_toliq_zaxira_zip(self):
+        import io
+        import zipfile
+        r = self.client.post('/superadmin/zaxira/', {'tur': 'toliq'})
+        self.assertIn('.zip', r['Content-Disposition'])
+        z = zipfile.ZipFile(io.BytesIO(b''.join(r.streaming_content)))
+        self.assertTrue(z.read('db.sqlite3').startswith(b'SQLite format 3'))
+
 
 class KontentBoshqaruvTest(TestCase):
     """Super admin paneli orqali o'quv kontentini to'liq boshqarish."""

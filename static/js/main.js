@@ -29,7 +29,7 @@
     root.setAttribute('data-theme', theme);
     root.setAttribute('data-bs-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0F22' : '#12235E');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A1120' : '#FFFFFF');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       var label = theme === 'dark'
         ? (btn.getAttribute('data-label-light') || "Yorug' rejimga o'tish")
@@ -134,6 +134,33 @@
       if (!reduceMotion) el.textContent = '0';
       counterObserver.observe(el);
     });
+  }
+
+  /* ---------- 4a. Hero sarlavhasi: so'zlar navbat bilan ko'tariladi ---------- */
+  document.querySelectorAll('[data-split]').forEach(function (el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var outer = document.createElement('span');
+      var inner = document.createElement('span');
+      outer.className = 'w';
+      inner.style.setProperty('--i', i);
+      inner.textContent = w;
+      outer.appendChild(inner);
+      el.appendChild(outer);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  /* ---------- 4b. Kartochkalarda kursor ortidan yorug'lik ---------- */
+  if (!reduceMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.spot');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
   }
 
   /* ---------- 5. Sahifa ichida silliq skroll ---------- */

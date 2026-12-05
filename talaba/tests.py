@@ -127,11 +127,20 @@ class TalabaJarayoniTest(TestCase):
         self.assertContains(r, reverse('talaba:test', args=[self.m1.slug]))
         self.assertContains(r, reverse('talaba:topshiriq', args=[self.amaliy.pk]))
 
-    def test_mehmon_uchun_baholash_bolimi_oldingidek(self):
+    def test_mehmonga_togri_javob_oshkor_emas(self):
         self.client.logout()
         r = self.client.get(reverse('courses:mavzu_bolim', args=[self.m1.slug, 'baholash']))
-        self.assertContains(r, 'data-togri="')
+        self.assertContains(r, "CPU nima?")
+        self.assertNotContains(r, 'data-togri')
+        self.assertNotContains(r, 'is-ok')
+        self.assertContains(r, reverse('accounts:kirish'))
         self.assertNotContains(r, 'tl-learn')
+
+    def test_oqituvchi_togri_javobni_koradi(self):
+        foydalanuvchi('oqit', 'oqituvchi')
+        self.client.login(username='oqit', password=PAROL)
+        r = self.client.get(reverse('courses:mavzu_bolim', args=[self.m1.slug, 'baholash']))
+        self.assertContains(r, 'test-variant is-ok')
 
     def test_test_topshirish(self):
         url = reverse('talaba:test', args=[self.m1.slug])
@@ -174,6 +183,97 @@ class TalabaJarayoniTest(TestCase):
 
 
 @override_settings(MEDIA_ROOT=MEDIA)
+class TestSozlamalariTest(TestCase):
+    """Urinishlar cheklovi, aralashtirish, javoblarni ko'rsatish va vaqt cheklovi."""
+
+    def setUp(self):
+        from core.models import SaytMalumoti
+        self.m1, self.m2, self.amaliy = dastur()
+        self.u = foydalanuvchi('ali', 'talaba')
+        self.client.login(username='ali', password=PAROL)
+        self.url = reverse('talaba:test', args=[self.m1.slug])
+        self.s = list(self.m1.mashqlar.filter(turi='test').order_by('tartib'))
+        self.sayt = SaytMalumoti.load()
+
+    def _sozla(self, **kw):
+        for k, v in kw.items():
+            setattr(self.sayt, k, v)
+        self.sayt.save()
+
+    def _topshir(self, a='2', b='1'):
+        self.client.get(self.url)
+        return self.client.post(self.url, {f'savol-{self.s[0].pk}': a, f'savol-{self.s[1].pk}': b})
+
+    def test_urinishlar_cheklovi(self):
+        self._sozla(test_urinish_limiti=2)
+        self._topshir()
+        self._topshir()
+        self.assertEqual(TestUrinish.objects.count(), 2)
+        oxirgi = TestUrinish.objects.order_by('-sana').first()
+        self.assertRedirects(self.client.get(self.url), reverse('talaba:test_natija', args=[oxirgi.pk]))
+        self._topshir()
+        self.assertEqual(TestUrinish.objects.count(), 2)
+        r = self.client.get(reverse('talaba:test_natija', args=[oxirgi.pk]))
+        self.assertFalse(r.context['qayta_mumkin'])
+
+    def test_cheksiz_urinish(self):
+        self._sozla(test_urinish_limiti=0)
+        for _ in range(5):
+            self._topshir()
+        self.assertEqual(TestUrinish.objects.count(), 5)
+
+    def test_togri_javob_urinishlar_tugagach_korinadi(self):
+        self._sozla(test_urinish_limiti=2, test_javoblarni_korsatish='tugagach')
+        self._topshir()
+        u = TestUrinish.objects.get()
+        r = self.client.get(reverse('talaba:test_natija', args=[u.pk]))
+        self.assertFalse(r.context['javoblar_ochiq'])
+        self.assertNotContains(r, 'test-variant is-ok')
+        self._topshir()
+        r = self.client.get(reverse('talaba:test_natija', args=[u.pk]))
+        self.assertTrue(r.context['javoblar_ochiq'])
+        self.assertContains(r, 'test-variant is-ok')
+
+    def test_100_foizda_javoblar_ochiq(self):
+        self._sozla(test_javoblarni_korsatish='tugagach')
+        self._topshir('1', '2')
+        u = TestUrinish.objects.get()
+        self.assertTrue(self.client.get(reverse('talaba:test_natija', args=[u.pk])).context['javoblar_ochiq'])
+
+    def test_hech_qachon_korsatilmaydi(self):
+        self._sozla(test_urinish_limiti=1, test_javoblarni_korsatish='yoq')
+        self._topshir()
+        u = TestUrinish.objects.get()
+        self.assertFalse(self.client.get(reverse('talaba:test_natija', args=[u.pk])).context['javoblar_ochiq'])
+
+    def test_aralashtirish_baholashni_buzmaydi(self):
+        self._sozla(test_aralashtirish=True, test_urinish_limiti=0)
+        r = self.client.get(self.url)
+        # Variant qiymati — asl raqam: aralashtirilgan bo'lsa ham to'g'ri baholanadi
+        qiymatlar = sorted(n for s in r.context['savollar'] for n, _ in s.variantlar_tartibi)
+        self.assertEqual(qiymatlar, [1, 1, 2, 2, 3])
+        self.client.post(self.url, {f'savol-{self.s[0].pk}': '1', f'savol-{self.s[1].pk}': '2'})
+        self.assertEqual(TestUrinish.objects.get().foiz, 100)
+
+    def test_sahifa_yangilansa_tartib_saqlanadi(self):
+        self._sozla(test_aralashtirish=True)
+        a = [(s.pk, s.variantlar_tartibi) for s in self.client.get(self.url).context['savollar']]
+        b = [(s.pk, s.variantlar_tartibi) for s in self.client.get(self.url).context['savollar']]
+        self.assertEqual(a, b)
+
+    def test_vaqt_tugasa_javobsiz_ham_qabul_qilinadi(self):
+        self._sozla(test_vaqti=1)
+        r = self.client.get(self.url)
+        self.assertEqual(r.context['qolgan_soniya'], 60)
+        sessiya = self.client.session
+        sessiya[f'test_{self.m1.pk}']['boshlangan'] -= 120
+        sessiya.save()
+        self.client.post(self.url, {f'savol-{self.s[0].pk}': '1'})
+        u = TestUrinish.objects.get()
+        self.assertEqual((u.togri, u.jami), (1, 2))
+        self.assertGreaterEqual(u.sarflangan_vaqt, 120)
+
+
 class TopshiriqJarayoniTest(TestCase):
     @classmethod
     def tearDownClass(cls):

@@ -8,6 +8,7 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.urls import reverse
 
 from .models import (
     Adabiyot, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
@@ -356,3 +357,57 @@ class AdminVaBoshSahifaTest(TestCase):
         for qism in ('id="yuklama"', 'id="natijalar"', 'id="tayyorlik"', '30610403', 'UKM.2',
                      "Umumkasbiy modul", "5-natija matni"):
             self.assertIn(qism, html, qism)
+
+
+class OmmaviySahifalarTest(TestCase):
+    """Glossariy, media kutubxona, qidiruv, sitemap."""
+
+    def setUp(self):
+        from .models import Atama, Material
+        modul = Modul.objects.create(modul_nomi="Kompyuter tizimlari")
+        n = OqitishNatijasi.objects.create(modul=modul, raqami=1, matni="Kompyuterni yig'adi")
+        ind = BaholashIndikatori.objects.create(natija=n, kodi='1.1', matni="Qismlar")
+        self.m = Mavzu.objects.create(indikator=ind, tartib=1, nomi="Protsessor qurilmasi",
+                                      bayon="<p>Arifmetik-mantiqiy qurilma haqida</p>")
+        Atama.objects.create(mavzu=self.m, atama="Protsessor", tarifi="Markaziy hisoblash qurilmasi", inglizcha="CPU")
+        Atama.objects.create(mavzu=self.m, atama="BIOS", tarifi="Boshlang'ich kiritish-chiqarish tizimi")
+        Material.objects.create(mavzu=self.m, turi='video', sarlavha="CPU qanday ishlaydi",
+                                havola="https://youtu.be/abcdefghijk")
+        Material.objects.create(mavzu=self.m, turi='texnologik_xarita', sarlavha="Texnologik xarita",
+                                havola="https://example.com/x")
+
+    def test_glossariy(self):
+        r = self.client.get(reverse('courses:glossariy'))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual([h for h, _ in r.context['harflar']], ['B', 'P'])
+        self.assertContains(r, "(CPU)")
+        r = self.client.get(reverse('courses:glossariy') + '?q=cpu')
+        self.assertEqual(r.context['jami'], 1)
+
+    def test_media_faqat_media_turlari(self):
+        r = self.client.get(reverse('courses:media'))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "CPU qanday ishlaydi")
+        self.assertNotContains(r, "Texnologik xarita")
+        self.assertContains(r, "youtube-nocookie.com/embed/abcdefghijk")
+        r = self.client.get(reverse('courses:media') + '?turi=audio')
+        self.assertEqual(len(r.context['sahifa'].object_list), 0)
+
+    def test_qidiruv(self):
+        r = self.client.get(reverse('courses:qidiruv') + '?q=mantiqiy')
+        self.assertEqual([m.pk for m in r.context['natijalar']['mavzular']], [self.m.pk])
+        r = self.client.get(reverse('courses:qidiruv') + '?q=bios')
+        self.assertEqual(len(r.context['natijalar']['atamalar']), 1)
+        r = self.client.get(reverse('courses:qidiruv') + '?q=a')
+        self.assertEqual(r.context['natijalar'], {})
+
+    def test_menyuda_bosh_havola_yoq(self):
+        r = self.client.get(reverse('courses:glossariy'))
+        self.assertContains(r, reverse('courses:media'))
+        self.assertNotContains(r, 'class="nav-link" href="#"')
+
+    def test_sitemap_va_robots(self):
+        r = self.client.get('/sitemap.xml')
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, self.m.get_absolute_url())
+        self.assertContains(self.client.get('/robots.txt'), 'Sitemap: http://testserver/sitemap.xml')
