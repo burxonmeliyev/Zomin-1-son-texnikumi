@@ -6,11 +6,8 @@
 
 {# ==================== 1. HERO ==================== #}
 <section class="hero" id="bosh" aria-labelledby="heroTitle">
-  {# Dekorativ fon: girih rozetkasi (sahifa ochilganda chizilib chiqadi) va koshin naqshli tasma #}
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hero-girih">{% include 'partials/_girih.html' %}</div>
-    <div class="hero-pattern"></div>
-  </div>
+  {# Dekorativ fon: nozik girih to'ri #}
+  <div class="hero-bg" aria-hidden="true"><div class="hero-pattern"></div></div>
   <div class="container">
     <div class="row align-items-center gy-5 gx-lg-5">
       <div class="col-lg-7 hero-anim">
@@ -48,6 +45,8 @@
 
       <div class="col-lg-5">
         <div class="hero-visual">
+          {# Girih rozetkasi — sahifa ochilganda chizilib chiqadi #}
+          <div class="hero-girih" aria-hidden="true">{% include 'partials/_girih.html' %}</div>
           {% if sayt.hero_rasm %}
             <img class="hero-image" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.fan_nomi }} — {% translate "raqamli ta'lim resursi" %}">
           {% else %}

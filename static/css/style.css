@@ -2005,15 +2005,15 @@ h1, h2, h3, h4, h5, h6, .font-head { font-family: var(--font-head); font-weight:
   -webkit-mask: var(--pat-lattice) 0 0 / 80px 80px repeat; mask: var(--pat-lattice) 0 0 / 80px 80px repeat;
 }
 .hero-girih {
-  position: absolute; top: 50%; right: -14%; width: min(760px, 95vw); aspect-ratio: 1;
-  transform: translateY(-50%); opacity: .9;
+  position: absolute; left: 50%; top: 50%; z-index: -1; width: 150%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); pointer-events: none;
 }
-@media (max-width: 991.98px) { .hero-girih { top: 0; right: -38%; width: 120vw; transform: translateY(-18%); opacity: .45; } }
+@media (max-width: 991.98px) { .hero-girih { width: 125%; opacity: .6; } }
 .girih { display: block; width: 100%; height: 100%; overflow: visible; }
 .girih .g-line { fill: none; stroke: rgba(255, 255, 255, .2); stroke-width: .6; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .girih .g-thin { stroke: rgba(255, 255, 255, .12); }
 .girih .g-accent { stroke: var(--accent-on-dark); stroke-opacity: .7; stroke-width: 1.2; }
-.girih .g-ticks { fill: none; stroke: var(--accent-on-dark); stroke-opacity: .35; stroke-width: 3; stroke-dasharray: 1 7.03; }
+.girih .g-ticks { fill: none; stroke: var(--accent-on-dark); stroke-opacity: .35; stroke-width: 2; stroke-dasharray: .6 3.4; }
 .girih .g-dot { fill: var(--accent-on-dark); fill-opacity: .85; transform-box: fill-box; transform-origin: center; }
 .girih-ring { animation: girih-spin 160s linear infinite; }
 @keyframes girih-spin { to { transform: rotate(360deg); } }
