@@ -2,6 +2,8 @@ from django.contrib.auth.models import Group, User
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
+from core.models import SaytMalumoti
+
 from .models import Profil
 from .permissions import OQITUVCHI_GURUHI
 
@@ -66,6 +68,7 @@ class RoyxatdanOtishTest(TestCase):
         self.assertContains(r, "elektron pochta bilan hisob allaqachon mavjud")
 
     def test_oqituvchi_avtomatik_tasdiqlanadi(self):
+        SaytMalumoti.objects.update_or_create(pk=1, defaults={'oqituvchi_avto_tasdiq': True})
         r = self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
         self.assertRedirects(r, reverse('panel:bosh'))
         user = User.objects.get(username='oqituvchi_1')

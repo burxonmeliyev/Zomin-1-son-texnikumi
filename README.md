@@ -344,10 +344,10 @@ kriteriyalar o'chadi, mavzular esa saqlanib indikatorsiz qoladi).
 | `/chiqish/` | Chiqish (faqat POST, header menyusidagi tugma) |
 
 - **Talaba:** familiya, ism, guruh va kurs majburiy; ro'yxatdan o'tgach darhol kabinetga kiradi.
-- **O'qituvchi:** ro'yxatdan o'tishi bilan **avtomatik tasdiqlanadi** va darhol O'qituvchi paneliga
-  o'tadi. O'zgartirish: **Super admin → Sayt sozlamalari → Tizim**. Qo'lda tasdiqlash rejimida
-  o'qituvchilarni **Super admin → Foydalanuvchilar** da tasdiqlaysiz; huquqni istalgan payt
-  "Tasdiqni bekor qilish" bilan yopish mumkin.
+- **O'qituvchi:** ro'yxatdan o'tgach **super admin tasdiqlashini kutadi** (**Super admin →
+  Foydalanuvchilar**); huquqni istalgan payt "Tasdiqni bekor qilish" bilan yopish mumkin. Avtomatik
+  tasdiqlashni **Super admin → Sayt sozlamalari → Tizim** da yoqish mumkin, lekin ro'yxatdan o'tish
+  ochiq bo'lsa, bu istalgan odamga o'qituvchi panelini ochib beradi.
 - Tasdiqlangan o'qituvchi avtomatik **"O'qituvchilar"** guruhiga qo'shiladi: mavzular, materiallar,
   natijalar, indikatorlar, kriteriyalar, imtihon talablari, adabiyotlar va modulni boshqara oladi;
   foydalanuvchilar va sayt sozlamalariga ruxsat yo'q.
