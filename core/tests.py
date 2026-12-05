@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -203,3 +204,20 @@ class TilTest(TestCase):
             self.assertEqual(str(Mavzu.MashgulotTuri.NAZARIY.label), 'Теоретическое')
         with translation.override('en'):
             self.assertEqual(str(Mavzu.MashgulotTuri.NAZARIY.label), 'Theoretical')
+
+
+class BoshlangichMalumotTest(TestCase):
+    """data/boshlangich_malumot.json toza bazaga yuklanadi va shaxsiy ma'lumot saqlamaydi."""
+
+    FAYL = settings.BASE_DIR / 'data' / 'boshlangich_malumot.json'
+
+    def test_yuklanadi(self):
+        from django.core.management import call_command
+        from courses.models import Mavzu
+        call_command('loaddata', str(self.FAYL), verbosity=0)
+        self.assertGreater(Mavzu.objects.count(), 0)
+
+    def test_shaxsiy_malumot_yoq(self):
+        import re
+        matn = self.FAYL.read_text(encoding='utf-8')
+        self.assertIsNone(re.search(r'@gmail|\+998|pbkdf2|"password"', matn))

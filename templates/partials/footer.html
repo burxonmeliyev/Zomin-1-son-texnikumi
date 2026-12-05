@@ -1,17 +1,16 @@
 {% load static i18n %}<footer class="site-footer">
   <div class="container">
-    <div class="row g-4 g-lg-5">
-
-      <div class="col-12 col-lg-5">
+    <div class="foot-grid">
+      <div class="foot-brand">
         <div class="footer-brand">
           {% if sayt.logotip %}
-            <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="52" height="52">
+            <img class="brand-logo" src="{{ sayt.logotip.url }}" alt="{% blocktranslate with n=sayt.muassasa_qisqa_nomi %}{{ n }} logotipi{% endblocktranslate %}" width="44" height="44">
           {% else %}
-            <img class="brand-logo brand-logo--svg" src="{% static 'img/logo.svg' %}" alt="" width="52" height="52">
+            <img class="brand-logo brand-logo--svg" src="{% static 'img/logo.svg' %}" alt="" width="44" height="44">
           {% endif %}
           <div>
-            <h2 class="h6 mb-1">{{ sayt.muassasa_nomi }}</h2>
-            <div class="small">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} {% translate "— raqamli ta'lim resursi" %}</div>
+            <h2 class="foot-name">{{ sayt.muassasa_nomi }}</h2>
+            <div class="foot-sub">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %} {% translate "— raqamli ta'lim resursi" %}</div>
           </div>
         </div>
         {% if sayt.tanlov_nomi %}
@@ -22,21 +21,21 @@
         {% endif %}
       </div>
 
-      <div class="col-6 col-md-4 col-lg-3">
+      <div>
         <h3 class="footer-title">{% translate "Tezkor havolalar" %}</h3>
         <ul class="footer-links">
-          <li><a href="{% url 'core:home' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Bosh sahifa" %}</a></li>
-          <li><a href="{% url 'courses:dastur' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Mundarija" %}</a></li>
-          <li><a href="{% url 'courses:glossariy' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Glossariy" %}</a></li>
-          <li><a href="{% url 'courses:media' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Media" %}</a></li>
-          <li><a href="{% if user.profil.talabami %}{% url 'talaba:testlar' %}{% else %}{% url 'accounts:kirish' %}?next={% url 'talaba:testlar' %}{% endif %}"><i class="bi bi-chevron-right" aria-hidden="true"></i> {% translate "Testlar" %}</a></li>
+          <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+          <li><a href="{% url 'courses:dastur' %}">{% translate "Mundarija" %}</a></li>
+          <li><a href="{% url 'courses:glossariy' %}">{% translate "Glossariy" %}</a></li>
+          <li><a href="{% url 'courses:media' %}">{% translate "Media" %}</a></li>
+          <li><a href="{% url 'core:blog' %}">{% translate "Blog" %}</a></li>
         </ul>
       </div>
 
-      <div class="col-6 col-md-8 col-lg-4">
+      <div>
         <h3 class="footer-title">{% translate "Aloqa" %}</h3>
         <ul class="footer-contact">
-          {% if sayt.joylashuv %}<li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</li>{% endif %}
+          {% if sayt.joylashuv %}<li><i class="bi bi-geo-alt" aria-hidden="true"></i> <span class="footer-contact-text">{{ sayt.joylashuv }}</span></li>{% endif %}
           {% for k in sayt.footer_aloqalari %}
             <li>{% if k.havola %}<a href="{{ k.havola }}"{% if k.yangi_oyna %} target="_blank" rel="noopener"{% endif %}><i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span></a>{% else %}<i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span>{% endif %}</li>
           {% endfor %}
