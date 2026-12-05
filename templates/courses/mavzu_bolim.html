@@ -106,10 +106,19 @@
               <a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% if test_eng_yaxshi is not None %}{% translate "Qayta topshirish" %}{% else %}{% translate "Testni boshlash" %}{% endif %}</a>
             </div>
           {% endif %}
+          {% if not talaba_rejimi and not user.is_superuser and not user.profil.faol_oqituvchi and test_bor %}
+            <div class="rtr-card panel mb-4 mashq mashq--test tl-test-cta">
+              <div class="min-w-0">
+                <h2 class="panel-title"><span class="mashq-tur">{% translate "Test" %}</span> {% translate "Bilimingizni sinab ko'ring" %}</h2>
+                <p class="text-muted-rtr small mb-0">{% translate "Testni topshirish va natijani saqlash uchun talaba sifatida tizimga kiring." %}</p>
+              </div>
+              <a class="btn-rtr" href="{% url 'accounts:kirish' %}?next={{ request.path|urlencode }}"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> {% translate "Kirish" %}</a>
+            </div>
+          {% endif %}
           <span id="topshiriqlar"></span>
           {% for x in mashqlar %}
             {% if talaba_rejimi and x.turi == 'test' %}{# talaba testni alohida sahifada topshiradi #}{% else %}
-            <article class="rtr-card panel mb-4 mashq mashq--{{ x.turi }}"{% if x.turi == 'test' %} data-test data-togri="{{ x.togri_javob }}"{% endif %}>
+            <article class="rtr-card panel mb-4 mashq mashq--{{ x.turi }}">
               <div class="panel-head">
                 <h2 class="panel-title"><span class="mashq-tur">{{ x.get_turi_display }}</span> {{ x.sarlavha }}</h2>
                 {% if x.ball %}<span class="bolim-badge">{% blocktranslate with n=x.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
@@ -117,12 +126,18 @@
               <p class="mb-3">{{ x.topshiriq|linebreaksbr }}</p>
               {% if x.turi == 'test' %}
                 <div class="test-variantlar">
-                  {% for v in x.variantlar_royxati %}
-                    <label class="test-variant"><input type="radio" name="test-{{ x.pk }}" value="{{ forloop.counter }}"> <span>{{ v }}</span></label>
-                  {% endfor %}
+                  {% if user.is_superuser or user.profil.faol_oqituvchi %}
+                    {# O'qituvchi ko'rinishi: to'g'ri variant belgilangan #}
+                    {% for v in x.variantlar_royxati %}
+                      <div class="test-variant{% if forloop.counter == x.togri_javob %} is-ok{% endif %}"><span class="tl-q-icon" aria-hidden="true">{% if forloop.counter == x.togri_javob %}<i class="bi bi-check-circle-fill"></i>{% else %}<i class="bi bi-circle"></i>{% endif %}</span> <span>{{ v }}</span></div>
+                    {% endfor %}
+                  {% else %}
+                    {# Mehmon: savol ko'rinadi, to'g'ri javob sahifaga chiqarilmaydi #}
+                    {% for v in x.variantlar_royxati %}
+                      <div class="test-variant"><span class="tl-q-icon" aria-hidden="true"><i class="bi bi-circle"></i></span> <span>{{ v }}</span></div>
+                    {% endfor %}
+                  {% endif %}
                 </div>
-                <button type="button" class="btn-rtr-outline btn-sm-rtr mt-3" data-test-tekshir>{% translate "Javobni tekshirish" %}</button>
-                <p class="test-natija mb-0 mt-2" data-test-natija aria-live="polite"></p>
               {% endif %}
               {% if x.qadamlar %}
                 <h3 class="mashq-sub">{% translate "Bajarish tartibi" %}</h3>
@@ -209,22 +224,6 @@
 {% endblock %}
 
 {% block extra_js %}
-{% if bolim.slug == 'baholash' and not talaba_rejimi %}
-<script nonce="{{ request.csp_nonce }}">
-document.querySelectorAll('[data-test]').forEach(function (box) {
-  var btn = box.querySelector('[data-test-tekshir]'), out = box.querySelector('[data-test-natija]');
-  btn.addEventListener('click', function () {
-    var tanlangan = box.querySelector('input[type=radio]:checked');
-    box.querySelectorAll('.test-variant').forEach(function (l) { l.classList.remove('is-ok', 'is-bad'); });
-    if (!tanlangan) { out.textContent = "{% filter escapejs %}{% translate "Avval variantni tanlang." %}{% endfilter %}"; out.className = 'test-natija mb-0 mt-2'; return; }
-    var togri = box.getAttribute('data-togri'), ok = tanlangan.value === togri;
-    tanlangan.closest('.test-variant').classList.add(ok ? 'is-ok' : 'is-bad');
-    out.textContent = ok ? "{% filter escapejs %}{% translate "To'g'ri javob!" %}{% endfilter %}" : "{% filter escapejs %}{% translate "Noto'g'ri. Yana urinib ko'ring." %}{% endfilter %}";
-    out.className = 'test-natija mb-0 mt-2 ' + (ok ? 'is-ok' : 'is-bad');
-  });
-});
-</script>
-{% endif %}
 {% if bolim.slug == 'glossariy' %}
 <script nonce="{{ request.csp_nonce }}">
 (function () {

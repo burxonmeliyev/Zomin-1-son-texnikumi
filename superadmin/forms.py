@@ -304,6 +304,8 @@ class SaytForm(BootstrapMixin, forms.ModelForm):
                                              'kvalifikatsiya', 'modul_kodi', 'prerekvizit', 'korekvizit']),
         ("Ko'rik-tanlov", 'bi-award', ['tanlov_nomi', 'tanlov_yili']),
         ("Tizim", 'bi-toggles', ['oqituvchi_avto_tasdiq', 'royxatdan_otish_ochiq']),
+        ("Testlar", 'bi-ui-checks', ['test_urinish_limiti', 'test_vaqti', 'test_aralashtirish',
+                                     'test_javoblarni_korsatish']),
     ]
 
     def __init__(self, *args, **kwargs):

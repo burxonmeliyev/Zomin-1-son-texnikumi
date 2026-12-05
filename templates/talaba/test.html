@@ -18,10 +18,15 @@
     </div>
     <ul class="tl-facts">
       <li><b>{{ savollar|length }}</b> {% translate "savol" %}</li>
-      <li><b>{{ urinishlar_soni }}</b> {% translate "urinish" %}</li>
+      <li><b>{{ urinishlar_soni }}</b> {% translate "urinish" %}{% if urinish_limiti %} / {{ urinish_limiti }}{% endif %}</li>
+      {% if qolgan_soniya is not None %}<li class="tl-timer" data-tl-timer="{{ qolgan_soniya }}" aria-live="off"><i class="bi bi-stopwatch" aria-hidden="true"></i> <b data-tl-timer-out>--:--</b></li>{% endif %}
       {% if eng_yaxshi is not None %}<li>{% translate "Eng yaxshi:" %} <b>{{ eng_yaxshi }}%</b></li>{% endif %}
     </ul>
   </div>
+
+  {% if qolgan_urinish is not None %}
+    <p class="text-muted-rtr small mb-3"><i class="bi bi-info-circle" aria-hidden="true"></i> {% blocktranslate count n=qolgan_urinish %}Bu sizda qolgan oxirgi urinish.{% plural %}Sizda {{ n }} ta urinish qoldi.{% endblocktranslate %}{% if qolgan_soniya is not None %} {% translate "Vaqt tugaganda test avtomatik topshiriladi." %}{% endif %}</p>
+  {% endif %}
 
   <form method="post" class="tl-test" data-tl-test>
     {% csrf_token %}
@@ -34,9 +39,9 @@
         </legend>
         {% if s.topshiriq %}<p class="mb-3">{{ s.topshiriq|linebreaksbr }}</p>{% endif %}
         <div class="test-variantlar">
-          {% for v in s.variantlar_royxati %}
+          {% for n, v in s.variantlar_tartibi %}
             <label class="test-variant">
-              <input type="radio" name="savol-{{ s.pk }}" value="{{ forloop.counter }}"{% if s.tanlangan == forloop.counter %} checked{% endif %}>
+              <input type="radio" name="savol-{{ s.pk }}" value="{{ n }}"{% if s.tanlangan == n %} checked{% endif %}>
               <span><b class="tl-q-letter">{{ forloop.counter }})</b> {{ v }}</span>
             </label>
           {% endfor %}
@@ -70,6 +75,27 @@
     }
     form.addEventListener('change', sana);
     sana();
+    // Taymer: vaqt tugasa — javob berilganlari bilan avtomatik topshiriladi
+    var tm = document.querySelector('[data-tl-timer]');
+    if (tm) {
+      var qoldi = parseInt(tm.getAttribute('data-tl-timer'), 10) || 0;
+      var tugash = Date.now() + qoldi * 1000, tOut = tm.querySelector('[data-tl-timer-out]');
+      var ikki = function (x) { return (x < 10 ? '0' : '') + x; };
+      var tik = function () {
+        var s = Math.max(0, Math.round((tugash - Date.now()) / 1000));
+        tOut.textContent = ikki(Math.floor(s / 60)) + ':' + ikki(s % 60);
+        tm.classList.toggle('is-low', s <= 60);
+        if (s <= 0) {
+          clearInterval(t);
+          var h = document.createElement('input');
+          h.type = 'hidden'; h.name = 'baribir'; h.value = '1';
+          form.appendChild(h);
+          form.submit();
+        }
+      };
+      var t = setInterval(tik, 1000);
+      tik();
+    }
     // Ikki marta bosilib, ikkita urinish saqlanmasligi uchun
     form.addEventListener('submit', function () {
       setTimeout(function () {

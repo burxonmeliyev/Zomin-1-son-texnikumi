@@ -151,6 +151,29 @@ class SaytMalumoti(models.Model):
         help_text="O'chirilsa, saytda yangi hisob ochib bo'lmaydi (faqat super admin qo'sha oladi).",
     )
 
+    # --- Test sozlamalari -----------------------------------------------------
+    class JavobKorsatish(models.TextChoices):
+        DARHOL = 'darhol', "Har urinishdan keyin darhol"
+        TUGAGACH = 'tugagach', "Urinishlar tugagach yoki 100% olinganda"
+        YOQ = 'yoq', "Hech qachon (faqat to'g'ri / noto'g'ri belgisi)"
+
+    test_urinish_limiti = models.PositiveSmallIntegerField(
+        "Test urinishlari soni", default=3,
+        help_text="Talaba bitta mavzu testini necha marta topshira oladi. 0 — cheklanmagan.",
+    )
+    test_vaqti = models.PositiveSmallIntegerField(
+        "Test vaqti (daqiqa)", default=0,
+        help_text="Vaqt tugaganda test avtomatik topshiriladi. 0 — vaqt cheklanmagan.",
+    )
+    test_aralashtirish = models.BooleanField(
+        "Savol va variantlarni aralashtirish", default=True,
+        help_text="Har urinishda savollar va javob variantlari tartibi boshqacha bo'ladi.",
+    )
+    test_javoblarni_korsatish = models.CharField(
+        "To'g'ri javoblarni ko'rsatish", max_length=10,
+        choices=JavobKorsatish.choices, default=JavobKorsatish.TUGAGACH,
+    )
+
     class Meta:
         verbose_name = "Sayt ma'lumoti"
         verbose_name_plural = "Sayt ma'lumotlari"

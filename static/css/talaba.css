@@ -208,3 +208,7 @@ a.tl-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); colo
 @media (prefers-reduced-motion: reduce) {
   .tl-bar > span, .tl-ring-fill, a.tl-kpi { transition: none; }
 }
+
+/* Test taymeri */
+.tl-timer { font-variant-numeric: tabular-nums; }
+.tl-timer.is-low b { color: var(--c-danger, #c0392b); }

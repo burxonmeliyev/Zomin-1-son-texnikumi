@@ -29,7 +29,7 @@
       </h2>
       <p class="text-muted-rtr small mb-3">{{ mavzu.nomi }}{% if eng_yaxshi != urinish.foiz %} · {% blocktranslate with n=eng_yaxshi %}eng yaxshi natijangiz: <b>{{ n }}%</b>{% endblocktranslate %}{% endif %}</p>
       <div class="d-flex flex-wrap gap-2">
-        <a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {% translate "Qayta topshirish" %}</a>
+        {% if qayta_mumkin %}<a class="btn-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {% translate "Qayta topshirish" %}{% if qolgan_urinish is not None %} ({{ qolgan_urinish }}){% endif %}</a>{% endif %}
         <a class="btn-rtr-outline" href="{{ mavzu.get_absolute_url }}"><i class="bi bi-journal-text" aria-hidden="true"></i> {% translate "Mavzuga qaytish" %}</a>
         <a class="btn-rtr-outline" href="{% url 'talaba:testlar' %}">{% translate "Barcha testlar" %}</a>
       </div>
@@ -37,6 +37,9 @@
   </div>
 
   <h3 class="tl-section-title">{% translate "Javoblar tahlili" %}</h3>
+  {% if not javoblar_ochiq %}
+    <p class="text-muted-rtr small"><i class="bi bi-eye-slash" aria-hidden="true"></i> {% if sayt.test_javoblarni_korsatish == 'yoq' %}{% translate "To'g'ri javoblar ko'rsatilmaydi — faqat qaysi savolda xato qilganingiz belgilanadi." %}{% else %}{% translate "To'g'ri javoblar urinishlar tugagach yoki 100% natija olinganda ko'rsatiladi." %}{% endif %}</p>
+  {% endif %}
   {% for s in savollar %}
     <article class="rtr-card panel tl-q mb-3 {% if s.togrimi %}tl-q--ok{% else %}tl-q--bad{% endif %}">
       <div class="tl-q-head">
@@ -53,7 +56,7 @@
           </div>
         {% endfor %}
       </div>
-      {% if s.kutilgan_natija %}<p class="tl-q-explain mb-0"><i class="bi bi-lightbulb" aria-hidden="true"></i> {{ s.kutilgan_natija|linebreaksbr }}</p>{% endif %}
+      {% if javoblar_ochiq and s.kutilgan_natija %}<p class="tl-q-explain mb-0"><i class="bi bi-lightbulb" aria-hidden="true"></i> {{ s.kutilgan_natija|linebreaksbr }}</p>{% endif %}
     </article>
   {% endfor %}
 {% endblock %}

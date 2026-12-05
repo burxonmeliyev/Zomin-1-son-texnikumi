@@ -5,12 +5,16 @@ Talaba uchun o'quv sahifalari:
   /mavzu/<slug>/               — mavzu sahifasi
 """
 
+from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch, Q, Sum
+from django.db.models.functions import Lower
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
 from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
-from .models import BaholashIndikatori, BaholashKriteriyasi, Mavzu, OqitishNatijasi
+from core.models import BlogPost
+
+from .models import Atama, BaholashIndikatori, BaholashKriteriyasi, Material, Mavzu, OqitishNatijasi
 from django.utils.translation import gettext_lazy as _
 
 T = Mavzu.MashgulotTuri
@@ -184,6 +188,7 @@ def mavzu_bolim(request, slug, bolim):
         'atamalar': ctx['mavzu'].atamalar.all() if b['slug'] == 'glossariy' else [],
         'mashqlar': list(ctx['mavzu'].mashqlar.all()) if b['slug'] == 'baholash' else [],
     })
+    ctx['test_bor'] = any(x.turi == 'test' for x in ctx['mashqlar'])
     if ctx.get('talaba_rejimi'):
         for x in ctx['mashqlar']:
             x.javob = ctx['mashq_javoblari'].get(x.pk)
@@ -191,3 +196,84 @@ def mavzu_bolim(request, slug, bolim):
         for x in ctx['bolimlar']:
             x['korilgan'] = x['slug'] in korilgan
     return render(request, 'courses/mavzu_bolim.html', ctx)
+
+
+# ==========================================================================
+# Ommaviy sahifalar: glossariy, media kutubxona, sayt bo'yicha qidiruv
+# ==========================================================================
+MEDIA_TURLARI = [
+    Material.Turi.VIDEO, Material.Turi.AUDIO, Material.Turi.ANIMATSIYA,
+    Material.Turi.TAQDIMOT, Material.Turi.PLAKAT, Material.Turi.RASM,
+]
+
+
+def _qidiruv_soz(request, nom='q'):
+    return (request.GET.get(nom) or '').strip()[:100]
+
+
+def glossariy(request):
+    """Barcha mavzular atamalari — alifbo bo'yicha guruhlangan lug'at."""
+    q = _qidiruv_soz(request)
+    atamalar = Atama.objects.select_related('mavzu').order_by(Lower('atama'))
+    if q:
+        atamalar = atamalar.filter(Q(atama__icontains=q) | Q(tarifi__icontains=q) | Q(inglizcha__icontains=q))
+    harflar = {}
+    for a in atamalar:
+        harflar.setdefault((a.atama[:1] or '#').upper(), []).append(a)
+    return render(request, 'courses/glossariy.html', {
+        'joriy': 'glossariy', 'q': q, 'harflar': sorted(harflar.items()),
+        'jami': sum(len(v) for v in harflar.values()),
+    })
+
+
+def media_kutubxona(request):
+    """Barcha mavzulardagi video, audio, taqdimot va rasmlar bitta joyda."""
+    turi = request.GET.get('turi', '')
+    q = _qidiruv_soz(request)
+    qs = Material.objects.select_related('mavzu').filter(turi__in=MEDIA_TURLARI)
+    soni = dict(qs.values_list('turi').annotate(n=Count('id')))
+    if turi in MEDIA_TURLARI:
+        qs = qs.filter(turi=turi)
+    else:
+        turi = ''
+    if q:
+        qs = qs.filter(Q(sarlavha__icontains=q) | Q(izoh__icontains=q) | Q(mavzu__nomi__icontains=q))
+    sahifa = Paginator(qs, 24).get_page(request.GET.get('sahifa'))
+    for m in sahifa:
+        k = m.kengaytma
+        m.korinish = ('rasm' if k in RASM_KENGAYTMALARI else
+                      'video' if k in VIDEO_KENGAYTMALARI else
+                      'audio' if k in AUDIO_KENGAYTMALARI else
+                      'pdf' if k == 'pdf' else
+                      'youtube' if m.youtube_id else 'fayl')
+    return render(request, 'courses/media.html', {
+        'joriy': 'media', 'sahifa': sahifa, 'turi': turi, 'q': q,
+        'turlar': [(t.value, t.label, soni.get(t.value, 0)) for t in MEDIA_TURLARI],
+        'jami': sum(soni.values()),
+    })
+
+
+def qidiruv(request):
+    """Sayt bo'yicha qidiruv: mavzular, atamalar, materiallar, blog."""
+    q = _qidiruv_soz(request)
+    natijalar = {}
+    if len(q) >= 2:
+        natijalar = {
+            'mavzular': list(Mavzu.objects.filter(
+                Q(nomi__icontains=q) | Q(maqsad__icontains=q) | Q(reja__icontains=q)
+                | Q(bayon__icontains=q) | Q(nazorat_savollari__icontains=q)
+            ).order_by('tartib')[:30]),
+            'atamalar': list(Atama.objects.select_related('mavzu').filter(
+                Q(atama__icontains=q) | Q(tarifi__icontains=q) | Q(inglizcha__icontains=q)
+            ).order_by(Lower('atama'))[:30]),
+            'materiallar': list(Material.objects.select_related('mavzu').filter(
+                Q(sarlavha__icontains=q) | Q(izoh__icontains=q)
+            )[:30]),
+            'postlar': list(BlogPost.objects.chop_etilgan().filter(
+                Q(sarlavha__icontains=q) | Q(qisqacha__icontains=q) | Q(matn__icontains=q)
+            )[:10]),
+        }
+    return render(request, 'courses/qidiruv.html', {
+        'joriy': 'qidiruv', 'q': q, 'natijalar': natijalar,
+        'jami': sum(len(v) for v in natijalar.values()),
+    })

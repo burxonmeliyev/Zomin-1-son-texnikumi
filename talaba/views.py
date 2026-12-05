@@ -13,6 +13,8 @@ Talaba paneli:
   /talaba/baholarim/                 — baholar va test natijalari jurnali
 """
 
+import random
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
@@ -23,6 +25,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from accounts.permissions import profil_olish
+from core.models import SaytMalumoti
 from courses.models import AmaliyMashq, Mavzu, OqitishNatijasi
 
 from . import servis
@@ -33,6 +36,7 @@ from django.utils.translation import gettext_lazy as _
 
 M = AmaliyMashq.Turi
 H = TopshiriqJavobi.Holat
+TEST_VAQT_ZAXIRASI = 30  # soniya: tarmoq kechikishi uchun
 
 
 def _keyingi(request, standart):
@@ -163,6 +167,53 @@ def testlar(request):
     })
 
 
+def _test_sessiya_kaliti(mavzu):
+    return f'test_{mavzu.pk}'
+
+
+def _test_sessiyasi(request, mavzu, vaqt_limiti, yangilash=False):
+    """Test urinishining sessiyadagi holati: aralashtirish urug'i va boshlangan vaqt.
+
+    Sahifa yangilansa, tartib va taymer saqlanib qoladi. Vaqti o'tib ketgan (topshirilmagan)
+    sessiya yangisi bilan almashtiriladi.
+    """
+    kalit = _test_sessiya_kaliti(mavzu)
+    hozir = timezone.now().timestamp()
+    s = request.session.get(kalit)
+    eskirgan = bool(s and vaqt_limiti and hozir - s['boshlangan'] > vaqt_limiti * 60 + TEST_VAQT_ZAXIRASI)
+    if not s or (yangilash and eskirgan):
+        s = {'urug': random.randrange(1, 2 ** 31), 'boshlangan': hozir}
+        request.session[kalit] = s
+    return s
+
+
+def _savollarni_tayyorlash(savollar, urug, aralashtir):
+    """Savollar va variantlar tartibini urug' bo'yicha aralashtiradi.
+
+    Variant qiymati (value) — asl raqami, shuning uchun HTML'da to'g'ri javob ko'rinmaydi va
+    baholash aralashtirishga bog'liq emas.
+    """
+    rnd = random.Random(urug)
+    if aralashtir:
+        rnd.shuffle(savollar)
+    for s in savollar:
+        s.variantlar_tartibi = list(enumerate(s.variantlar_royxati, 1))
+        if aralashtir:
+            rnd.shuffle(s.variantlar_tartibi)
+    return savollar
+
+
+def javoblar_ochiqmi(sayt, urinish, urinishlar_soni):
+    """Natija sahifasida to'g'ri variantlar ko'rsatiladimi (sayt sozlamasiga ko'ra)."""
+    K = sayt.JavobKorsatish
+    if sayt.test_javoblarni_korsatish == K.DARHOL:
+        return True
+    if sayt.test_javoblarni_korsatish == K.YOQ:
+        return False
+    limit = sayt.test_urinish_limiti
+    return urinish.foiz == 100 or bool(limit and urinishlar_soni >= limit)
+
+
 @talaba_kerak
 def test(request, slug):
     mavzu = get_object_or_404(Mavzu, slug=slug)
@@ -171,6 +222,20 @@ def test(request, slug):
         messages.info(request, _("Bu mavzu uchun test savollari hali kiritilmagan."))
         return redirect('talaba:testlar')
 
+    sayt = SaytMalumoti.load()
+    limit, vaqt_limiti = sayt.test_urinish_limiti, sayt.test_vaqti
+    oldingi = TestUrinish.objects.filter(user=request.user, mavzu=mavzu)
+    urinishlar_soni = oldingi.count()
+    if limit and urinishlar_soni >= limit:
+        messages.warning(
+            request, _("Bu test uchun urinishlar soni tugagan (%(n)s ta).") % {'n': limit},
+        )
+        return redirect('talaba:test_natija', pk=oldingi.order_by('-sana').first().pk)
+
+    sessiya = _test_sessiyasi(request, mavzu, vaqt_limiti, yangilash=request.method == 'GET')
+    otgan = int(timezone.now().timestamp() - sessiya['boshlangan'])
+    vaqt_tugadi = bool(vaqt_limiti and otgan > vaqt_limiti * 60)
+
     xatolar = False
     tanlangan = {}
     if request.method == 'POST':
@@ -178,7 +243,7 @@ def test(request, slug):
             v = request.POST.get(f'savol-{s.pk}', '')
             if v.isdigit() and 1 <= int(v) <= len(s.variantlar_royxati):
                 tanlangan[str(s.pk)] = int(v)
-        if len(tanlangan) < len(savollar) and 'baribir' not in request.POST:
+        if len(tanlangan) < len(savollar) and 'baribir' not in request.POST and not vaqt_tugadi:
             xatolar = True
             messages.warning(
                 request,
@@ -190,16 +255,23 @@ def test(request, slug):
             urinish = TestUrinish.objects.create(
                 user=request.user, mavzu=mavzu, togri=togri, jami=len(savollar),
                 foiz=round(togri * 100 / len(savollar)), javoblar=tanlangan,
+                sarflangan_vaqt=max(otgan, 0),
             )
+            request.session.pop(_test_sessiya_kaliti(mavzu), None)
             servis.bolimni_belgilash(request.user, mavzu, 'baholash')
+            if vaqt_tugadi:
+                messages.info(request, _("Ajratilgan vaqt tugadi — test avtomatik topshirildi."))
             return redirect('talaba:test_natija', pk=urinish.pk)
 
+    _savollarni_tayyorlash(savollar, sessiya['urug'], sayt.test_aralashtirish)
     for s in savollar:
         s.tanlangan = tanlangan.get(str(s.pk))
-    oldingi = TestUrinish.objects.filter(user=request.user, mavzu=mavzu)
     return render(request, 'talaba/test.html', {
         'profil': request.profil, 'mavzu': mavzu, 'savollar': savollar, 'xatolar': xatolar,
-        'urinishlar_soni': oldingi.count(),
+        'urinishlar_soni': urinishlar_soni,
+        'urinish_limiti': limit,
+        'qolgan_urinish': limit - urinishlar_soni if limit else None,
+        'qolgan_soniya': max(vaqt_limiti * 60 - otgan, 0) if vaqt_limiti else None,
         'eng_yaxshi': max((u.foiz for u in oldingi), default=None),
     })
 
@@ -207,18 +279,25 @@ def test(request, slug):
 @talaba_kerak
 def test_natija(request, pk):
     urinish = get_object_or_404(TestUrinish.objects.select_related('mavzu'), pk=pk, user=request.user)
+    sayt = SaytMalumoti.load()
+    foizlar = list(TestUrinish.objects.filter(user=request.user, mavzu=urinish.mavzu)
+                   .values_list('foiz', flat=True))
+    ochiq = javoblar_ochiqmi(sayt, urinish, len(foizlar))
     savollar = list(urinish.mavzu.mashqlar.filter(turi=M.TEST).order_by('tartib', 'id'))
     for s in savollar:
         s.tanlangan = urinish.javoblar.get(str(s.pk))
         s.togrimi = s.tanlangan == s.togri_javob
         s.qatorlar = [
-            {'n': i, 'matn': v, 'togri': i == s.togri_javob, 'tanlangan': i == s.tanlangan}
+            {'n': i, 'matn': v, 'togri': ochiq and i == s.togri_javob, 'tanlangan': i == s.tanlangan}
             for i, v in enumerate(s.variantlar_royxati, 1)
         ]
+    limit = sayt.test_urinish_limiti
     return render(request, 'talaba/test_natija.html', {
         'profil': request.profil, 'urinish': urinish, 'mavzu': urinish.mavzu, 'savollar': savollar,
-        'eng_yaxshi': max(TestUrinish.objects.filter(user=request.user, mavzu=urinish.mavzu)
-                          .values_list('foiz', flat=True), default=urinish.foiz),
+        'eng_yaxshi': max(foizlar, default=urinish.foiz),
+        'javoblar_ochiq': ochiq,
+        'qayta_mumkin': not limit or len(foizlar) < limit,
+        'qolgan_urinish': limit - len(foizlar) if limit else None,
     })
 
 

@@ -79,6 +79,7 @@ class TestUrinish(models.Model):
     foiz = models.PositiveSmallIntegerField("Natija (%)", default=0)
     javoblar = models.JSONField("Javoblar", default=dict, blank=True,
                                 help_text="{savol_id: tanlangan variant raqami}")
+    sarflangan_vaqt = models.PositiveIntegerField("Sarflangan vaqt (soniya)", null=True, blank=True)
     sana = models.DateTimeField("Topshirilgan sana", auto_now_add=True)
 
     class Meta:
