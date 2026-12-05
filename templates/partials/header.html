@@ -44,7 +44,7 @@
             </li>
             {% with ns=request.resolver_match.namespace %}
             <li class="nav-item">
-              <a class="nav-link{% if ns == 'courses' %} active{% endif %}" href="{% url 'courses:dastur' %}"{% if ns == 'courses' %} aria-current="page"{% endif %}>
+              <a class="nav-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}"{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} aria-current="page"{% endif %}>
                 <i class="bi bi-list-ol" aria-hidden="true"></i> {% translate "Mundarija" %}
               </a>
             </li>
