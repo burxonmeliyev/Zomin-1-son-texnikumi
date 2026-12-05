@@ -3,68 +3,113 @@
 {% load static %}
 
 {% block content %}
-<div class="dash container">
-
-  {# ==================== 1. KURS BANNERI ==================== #}
-  <section class="course-hero" id="bosh" aria-labelledby="heroTitle">
-    <div class="course-hero-art" aria-hidden="true">
-      <span class="float-chip" style="--x:8%;--y:16%;--t:0s"><i class="bi bi-cpu"></i></span>
-      <span class="float-chip" style="--x:58%;--y:6%;--t:-2s"><i class="bi bi-hdd-network"></i></span>
-      <span class="float-chip" style="--x:72%;--y:58%;--t:-4s"><i class="bi bi-shield-check"></i></span>
-      <span class="float-chip" style="--x:16%;--y:70%;--t:-1s"><i class="bi bi-motherboard"></i></span>
-      <span class="float-chip float-chip--sm" style="--x:40%;--y:38%;--t:-3s"><i class="bi bi-wifi"></i></span>
-    </div>
-
-    <div class="course-hero-body enter">
+{# ==================== 1. BOSH BANNER ==================== #}
+<section class="bosh-hero" id="bosh" aria-labelledby="heroTitle">
+  <div class="container bosh-hero-grid">
+    <div class="enter">
       <div class="course-chips" style="--d:0">
-        {% if modul and modul.modul_kodi %}<span class="chip chip--sun">{{ modul.modul_kodi }}</span>{% endif %}
         <span class="chip"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
+        {% if sayt.joylashuv %}<span class="chip"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</span>{% endif %}
         {% if sayt.oquv_yili %}<span class="chip"><i class="bi bi-calendar3" aria-hidden="true"></i> {% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</span>{% endif %}
       </div>
-      <h1 class="course-title" id="heroTitle" style="--d:1">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</h1>
-      {% if modul and modul.mutaxassislik %}<p class="course-spec" style="--d:2">{{ modul.mutaxassislik }}</p>{% elif sayt.mutaxassislik %}<p class="course-spec" style="--d:2">{{ sayt.mutaxassislik }}</p>{% endif %}
-
-      <ul class="course-meta" style="--d:3">
-        <li><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}</li>
-        {% if yuklama.jami %}<li><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=yuklama.jami %}{{ n }} soat{% endblocktranslate %}</li>{% endif %}
-        <li><i class="bi bi-bullseye" aria-hidden="true"></i> {% blocktranslate with n=natija_soni %}{{ n }} ta natija{% endblocktranslate %}</li>
-      </ul>
-
+      <h1 class="bosh-hero-title" id="heroTitle" style="--d:1">{{ sayt.muassasa_nomi }}</h1>
+      <p class="bosh-hero-lead" style="--d:2">{% translate "Bilim, kasb va kelajak shu yerdan boshlanadi." %}</p>
+      <p class="bosh-hero-modul" style="--d:3"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}
+        · {% blocktranslate with n=mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}{% if yuklama.jami %} · {% blocktranslate with n=yuklama.jami %}{{ n }} soat{% endblocktranslate %}{% endif %}</p>
       <div class="course-actions" style="--d:4">
-        <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="{% url 'courses:dastur' %}">
-          <i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}
-        </a>
-        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#natijalar">{% translate "Resurs tarkibi" %}</a>
-      </div>
-
-      <div class="course-author" style="--d:5">
-        {% if sayt.muallif_rasmi %}
-          <img class="course-author-avatar" src="{{ sayt.muallif_rasmi.url }}" alt="" width="36" height="36">
-        {% else %}
-          <span class="course-author-avatar" aria-hidden="true">{{ sayt.muallif_bosh_harflari }}</span>
-        {% endif %}
-        <span>{% translate "Muallif:" %} <b>{{ sayt.muallif_fish }}</b></span>
+        <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="{% url 'courses:dastur' %}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}</a>
+        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#oqituvchilar">{% translate "O'qituvchilarimiz" %}</a>
       </div>
     </div>
+    <div class="bosh-hero-art enter" style="--d:2">
+      {% if sayt.hero_rasm %}
+        <img class="bosh-hero-foto" src="{{ sayt.hero_rasm.url }}" alt="{{ sayt.muassasa_nomi }}">
+      {% else %}
+        <img src="{% static 'img/hero-talim.svg' %}" alt="" width="600" height="460">
+      {% endif %}
+    </div>
+  </div>
+</section>
 
-    {# Kurs holati: tayyorlik halqasi #}
-    <div class="course-status enter" style="--d:3">
-      <div class="status-ring" style="--v:{{ tayyorlik.tayyorlik_foizi }}">
-        <svg viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="status-ring-track" cx="60" cy="60" r="52" pathLength="100"></circle>
-          <circle class="status-ring-fill" cx="60" cy="60" r="52" pathLength="100"></circle>
-        </svg>
-        <div class="status-ring-center">
-          <b><span data-count="{{ tayyorlik.tayyorlik_foizi }}">{{ tayyorlik.tayyorlik_foizi }}</span>%</b>
-          <small>{% translate "tayyor" %}</small>
+<div class="dash container">
+
+{# ==================== PEDAGOGLAR JAMOASI (portfolio karuseli) ==================== #}
+<section class="section team" id="oqituvchilar" aria-labelledby="teamTitle">
+  <div class="team-glow" aria-hidden="true"></div>
+  <div class="position-relative">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">{% translate "Pedagoglar jamoasi" %}</span>
+      <h2 class="section-title" id="teamTitle">{% translate "O'qituvchilar portfoliosi" %}</h2>
+      <p class="section-lead">{% translate "Modulni o'qitadigan va resursni tayyorlagan tajribali pedagoglar." %}</p>
+    </div>
+
+    {% if oqituvchilar %}
+      <div class="team-slider" data-slider data-animate="fade-up"
+           role="region" aria-roledescription="carousel" aria-label="{% translate "O'qituvchilar slayd-shousi" %}">
+        <div class="team-viewport">
+          <ul class="team-track" data-slider-track>
+            {% for o in oqituvchilar %}
+              <li class="team-slide" data-slide aria-roledescription="slide" aria-label="{{ forloop.counter }} / {{ oqituvchilar|length }}: {{ o.fish }}">
+                <article class="team-card">
+                  <div class="team-photo">
+                    <span class="team-ring" aria-hidden="true"></span>
+                    {% if o.rasm %}
+                      <img src="{{ o.rasm.url }}" alt="{{ o.fish }}" width="180" height="180" loading="lazy" decoding="async">
+                    {% else %}
+                      <span class="team-initials" role="img" aria-label="{{ o.fish }}">{{ o.bosh_harflar }}</span>
+                    {% endif %}
+                    {% if o.tajriba %}<span class="team-badge" title="{% translate "Pedagogik tajriba" %}">{{ o.tajriba }}<small>{% translate "yil" %}</small></span>{% endif %}
+                  </div>
+                  <div class="team-body">
+                    <h3 class="team-name">{{ o.fish }}</h3>
+                    <p class="team-role">{{ o.lavozim }}</p>
+                    {% if o.fan %}<span class="team-chip"><i class="bi bi-journal-bookmark" aria-hidden="true"></i> {{ o.fan }}</span>{% endif %}
+                  </div>
+                </article>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="team-controls" data-slider-controls>
+          <button type="button" class="team-arrow" data-slider-prev aria-label="{% translate "Oldingi o'qituvchi" %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <div class="team-dots" data-slider-dots role="group" aria-label="{% translate "Slaydlar" %}"></div>
+          <button type="button" class="team-arrow" data-slider-next aria-label="{% translate "Keyingi o'qituvchi" %}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         </div>
       </div>
-      <p class="status-title">{% translate "Dastur bo'yicha tayyorlik" %}</p>
-      <p class="status-sub">
-        {% if tayyorlik.jami %}{% blocktranslate with jami=tayyorlik.jami tayyor=tayyorlik.tayyor %}{{ jami }} ta mavzudan {{ tayyor }} tasi tayyor{% endblocktranslate %}{% else %}{% translate "Mavzular hali kiritilmagan" %}{% endif %}
-      </p>
-    </div>
-  </section>
+    {% else %}
+      <div class="team-slider" data-slider role="region" aria-roledescription="carousel" aria-label="{% translate "O'qituvchilar slayd-shousi" %}">
+        <div class="team-viewport">
+          <ul class="team-track" data-slider-track>
+            {% for i in "123456" %}
+              <li class="team-slide" data-slide aria-roledescription="slide" aria-label="{{ forloop.counter }} / 6">
+                <article class="team-card">
+                  <div class="team-photo"><span class="team-ring" aria-hidden="true"></span><span class="team-initials" aria-hidden="true"><i class="bi bi-person"></i></span></div>
+                  <div class="team-body">
+                    <h3 class="team-name">{% translate "O'qituvchi portfoliosi" %}</h3>
+                    <p class="team-role">{% translate "Tez orada to'ldiriladi" %}</p>
+                  </div>
+                </article>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="team-controls" data-slider-controls>
+          <button type="button" class="team-arrow" data-slider-prev aria-label="{% translate "Oldingi o'qituvchi" %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <div class="team-dots" data-slider-dots role="group" aria-label="{% translate "Slaydlar" %}"></div>
+          <button type="button" class="team-arrow" data-slider-next aria-label="{% translate "Keyingi o'qituvchi" %}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if oqituvchi_boshqaruv %}
+      <div class="text-center mt-4">
+        <a class="btn-rtr" href="{% url 'superadmin:kontent_yangi' 'oqituvchilar' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "O'qituvchi qo'shish" %}</a>
+        {% if oqituvchilar %}<a class="btn-rtr-outline" href="{% url 'superadmin:kontent' 'oqituvchilar' %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Boshqarish" %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
 
 
   {# ==================== 2. KO'RSATKICHLAR ==================== #}
@@ -305,67 +350,6 @@
     </aside>
   </div>
 </div>
-
-
-{# ==================== PEDAGOGLAR JAMOASI (slayd-shou) ==================== #}
-{% if oqituvchilar or oqituvchi_boshqaruv %}
-<div class="container">
-<section class="section team" id="oqituvchilar" aria-labelledby="teamTitle">
-  <div class="team-glow" aria-hidden="true"></div>
-  <div class="position-relative">
-    <div class="section-head" data-animate="fade-up">
-      <span class="section-kicker">{% translate "Pedagoglar jamoasi" %}</span>
-      <h2 class="section-title" id="teamTitle">{% translate "Bizning o'qituvchilar" %}</h2>
-      <p class="section-lead">{% translate "Modulni o'qitadigan va resursni tayyorlagan tajribali pedagoglar." %}</p>
-    </div>
-
-    {% if oqituvchilar %}
-      <div class="team-slider" data-slider data-animate="fade-up"
-           role="region" aria-roledescription="carousel" aria-label="{% translate "O'qituvchilar slayd-shousi" %}">
-        <div class="team-viewport">
-          <ul class="team-track" data-slider-track>
-            {% for o in oqituvchilar %}
-              <li class="team-slide" data-slide aria-roledescription="slide" aria-label="{{ forloop.counter }} / {{ oqituvchilar|length }}: {{ o.fish }}">
-                <article class="team-card">
-                  <div class="team-photo">
-                    <span class="team-ring" aria-hidden="true"></span>
-                    {% if o.rasm %}
-                      <img src="{{ o.rasm.url }}" alt="{{ o.fish }}" width="180" height="180" loading="lazy" decoding="async">
-                    {% else %}
-                      <span class="team-initials" role="img" aria-label="{{ o.fish }}">{{ o.bosh_harflar }}</span>
-                    {% endif %}
-                    {% if o.tajriba %}<span class="team-badge" title="{% translate "Pedagogik tajriba" %}">{{ o.tajriba }}<small>{% translate "yil" %}</small></span>{% endif %}
-                  </div>
-                  <div class="team-body">
-                    <h3 class="team-name">{{ o.fish }}</h3>
-                    <p class="team-role">{{ o.lavozim }}</p>
-                    {% if o.fan %}<span class="team-chip"><i class="bi bi-journal-bookmark" aria-hidden="true"></i> {{ o.fan }}</span>{% endif %}
-                  </div>
-                </article>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="team-controls" data-slider-controls>
-          <button type="button" class="team-arrow" data-slider-prev aria-label="{% translate "Oldingi o'qituvchi" %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-          <div class="team-dots" data-slider-dots role="group" aria-label="{% translate "Slaydlar" %}"></div>
-          <button type="button" class="team-arrow" data-slider-next aria-label="{% translate "Keyingi o'qituvchi" %}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-        </div>
-      </div>
-    {% else %}
-      <p class="empty-note" data-animate="fade-up">{% translate "Hozircha o'qituvchilar qo'shilmagan." %}</p>
-    {% endif %}
-
-    {% if oqituvchi_boshqaruv %}
-      <div class="text-center mt-4">
-        <a class="btn-rtr" href="{% url 'superadmin:kontent_yangi' 'oqituvchilar' %}"><i class="bi bi-person-plus" aria-hidden="true"></i> {% translate "O'qituvchi qo'shish" %}</a>
-        {% if oqituvchilar %}<a class="btn-rtr-outline" href="{% url 'superadmin:kontent' 'oqituvchilar' %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Boshqarish" %}</a>{% endif %}
-      </div>
-    {% endif %}
-  </div>
-</section>
-</div>
-{% endif %}
 
 {% endblock %}
 

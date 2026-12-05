@@ -2534,3 +2534,18 @@ msgstr "Ответы отправлены после отведённого вр
 
 msgid "Ajratilgan vaqt tugadi — test avtomatik topshirildi."
 msgstr "Отведённое время истекло — тест отправлен автоматически."
+
+msgid "Bilim, kasb va kelajak shu yerdan boshlanadi."
+msgstr "Знания, профессия и будущее начинаются здесь."
+
+msgid "O'qituvchilarimiz"
+msgstr "Наши преподаватели"
+
+msgid "O'qituvchilar portfoliosi"
+msgstr "Портфолио преподавателей"
+
+msgid "O'qituvchi portfoliosi"
+msgstr "Портфолио преподавателя"
+
+msgid "Tez orada to'ldiriladi"
+msgstr "Скоро будет заполнено"

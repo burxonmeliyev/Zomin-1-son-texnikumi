@@ -2534,3 +2534,18 @@ msgstr "Answers were submitted after the time limit and were not counted."
 
 msgid "Ajratilgan vaqt tugadi — test avtomatik topshirildi."
 msgstr "Time is up — the test was submitted automatically."
+
+msgid "Bilim, kasb va kelajak shu yerdan boshlanadi."
+msgstr "Knowledge, a profession and the future start here."
+
+msgid "O'qituvchilarimiz"
+msgstr "Our teachers"
+
+msgid "O'qituvchilar portfoliosi"
+msgstr "Teacher portfolios"
+
+msgid "O'qituvchi portfoliosi"
+msgstr "Teacher portfolio"
+
+msgid "Tez orada to'ldiriladi"
+msgstr "Coming soon"
