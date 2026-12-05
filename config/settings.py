@@ -239,11 +239,12 @@ FILE_UPLOAD_PERMISSIONS = 0o640
 FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o750
 
 # Kirishni cheklash (brute-force himoyasi): core/xavfsizlik.py
+# IP cheklovlari keng: texnikumdagi barcha kompyuterlar internetga bitta IP orqali chiqishi mumkin.
 XAVFSIZLIK = {
     'LOGIN_URINISH': 5,            # bitta login + IP uchun xato urinishlar
-    'LOGIN_IP_URINISH': 20,        # bitta IP dan barcha loginlar bo'yicha
+    'LOGIN_IP_URINISH': 100,        # bitta IP dan barcha loginlar bo'yicha
     'LOGIN_BLOK_SONIYA': 15 * 60,  # bloklash muddati
-    'ROYXAT_IP_SOAT': 5,           # bitta IP dan soatiga nechta yangi hisob
+    'ROYXAT_IP_SOAT': 120,         # bitta IP dan soatiga nechta yangi hisob
     # Proksi (nginx) ortida haqiqiy IP X-Forwarded-For dan olinadi — faqat ishonchli proksi bo'lsa!
     'PROXY_ISHONCHLI': env_bool('DJANGO_BEHIND_PROXY', False),
 }

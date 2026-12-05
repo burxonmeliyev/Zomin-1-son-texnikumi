@@ -4,16 +4,19 @@ import shutil
 import tempfile
 from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
-from django.test import TestCase, override_settings
+from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from openpyxl import Workbook
 
 from accounts.models import Profil
+from core import xavfsizlik as xv
 from core.models import SaytMalumoti
 from courses.bolimlar import BOLIMLAR
 from courses.models import Adabiyot, Material, Mavzu, Modul
@@ -113,3 +116,40 @@ class ImportRoyxatTest(TestCase):
 
     def test_togri_varaq_import_qilinadi(self):
         self.assertEqual(self._import([('asosiy', 'Yangi')]), ['Yangi'])
+
+
+@override_settings(CACHES={'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+                                      'LOCATION': 'tarmoq-test'}})
+class BittaTarmoqTest(TestCase):
+    """Butun texnikum bitta IP orqali chiqqanda ham ishlay olishi kerak."""
+
+    def setUp(self):
+        cache.clear()
+        self.req = RequestFactory().post('/')
+
+    def test_butun_guruhlar_royxatdan_ota_oladi(self):
+        for _ in range(105):                       # 3 ta to'liq guruh
+            self.assertFalse(xv.royxat_cheklovi_oshdimi(self.req))
+            xv.royxat_hisobla(self.req)
+
+    def test_royxat_cheklovi_baribir_bor(self):
+        for _ in range(settings.XAVFSIZLIK['ROYXAT_IP_SOAT']):
+            xv.royxat_hisobla(self.req)
+        self.assertTrue(xv.royxat_cheklovi_oshdimi(self.req))
+
+    def test_boshqalarning_xatosi_tarmoqni_bloklamaydi(self):
+        for i in range(35):                        # 35 talaba 2 tadan xato qildi
+            xv.login_xato(self.req, f't{i}')
+            xv.login_xato(self.req, f't{i}')
+        self.assertEqual(xv.login_blok_qoldi(self.req, 'yangi'), 0)
+
+    def test_kop_login_sinash_bloklanadi(self):
+        for i in range(settings.XAVFSIZLIK['LOGIN_IP_URINISH']):
+            xv.login_xato(self.req, f't{i}')
+        self.assertGreater(xv.login_blok_qoldi(self.req, 'yangi'), 0)
+
+    def test_sanagich_muddati_chozilmaydi(self):
+        with mock.patch('time.time') as vaqt:
+            for daqiqa, kutilgan in ((0, 1), (50, 2), (61, 1)):
+                vaqt.return_value = 1_000_000 + daqiqa * 60
+                self.assertEqual(xv._sanagich('xvf:sinov', 3600), kutilgan)

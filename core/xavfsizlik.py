@@ -61,9 +61,14 @@ def xavfsiz_yol(request, url, standart):
 # Kirishni cheklash (brute-force)
 # ==========================================================================
 def _sanagich(kalit, muddat):
-    yozuv = cache.get(kalit) or {'n': 0, 't': time.time()}
+    # Muddat birinchi urinishdan hisoblanadi: har yangi urinish uni cho'zsa, bitta IP dagi
+    # sanagich kun davomida to'planib, butun tarmoq bloklanib qolardi.
+    hozir = time.time()
+    yozuv = cache.get(kalit)
+    if not yozuv or hozir - yozuv['t'] >= muddat:
+        yozuv = {'n': 0, 't': hozir}
     yozuv['n'] += 1
-    cache.set(kalit, yozuv, muddat)
+    cache.set(kalit, yozuv, max(1, int(yozuv['t'] + muddat - hozir)))
     return yozuv['n']
 
 
@@ -86,7 +91,7 @@ def login_xato(request, login):
     if n_login >= _sozlama('LOGIN_URINISH', 5):
         cache.set(_kalit('blok-login', login.lower(), ip), time.time() + blok, blok)
         log.warning("Login bloklandi: login=%r ip=%s, %s soniya", login[:150], ip, blok)
-    if n_ip >= _sozlama('LOGIN_IP_URINISH', 20):
+    if n_ip >= _sozlama('LOGIN_IP_URINISH', 100):
         cache.set(_kalit('blok-ip', ip), time.time() + blok, blok)
         log.warning("IP bloklandi: ip=%s, %s soniya", ip, blok)
 
@@ -99,7 +104,7 @@ def login_muvaffaqiyat(request, login):
 def royxat_cheklovi_oshdimi(request):
     """Bitta IP dan soatiga ruxsat etilgandan ko'p hisob ochilmasin."""
     n = (cache.get(_kalit('royxat', mijoz_ip(request))) or {'n': 0})['n']
-    return n >= _sozlama('ROYXAT_IP_SOAT', 5)
+    return n >= _sozlama('ROYXAT_IP_SOAT', 120)
 
 
 def royxat_hisobla(request):

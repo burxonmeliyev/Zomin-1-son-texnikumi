@@ -5,9 +5,10 @@
 # .env:      DJANGO_DEBUG=0, DJANGO_ALLOWED_HOSTS=texnikum.uz, DJANGO_BEHIND_PROXY=1,
 #            DJANGO_CSRF_TRUSTED_ORIGINS=https://texnikum.uz
 
-# Brute-force / DoS uchun qo'shimcha cheklov (Django ichidagi cheklovga qo'shimcha)
-limit_req_zone $binary_remote_addr zone=kirish:10m rate=10r/m;
-limit_req_zone $binary_remote_addr zone=umumiy:10m rate=20r/s;
+# Brute-force / DoS uchun qo'shimcha cheklov (Django ichidagi cheklovga qo'shimcha).
+# Qiymatlar keng: butun texnikum bitta IP orqali chiqishi mumkin.
+limit_req_zone $binary_remote_addr zone=kirish:10m rate=120r/m;
+limit_req_zone $binary_remote_addr zone=umumiy:10m rate=100r/s;
 
 server {
     listen 80;
@@ -58,7 +59,7 @@ server {
     }
 
     location = /kirish/ {
-        limit_req zone=kirish burst=5 nodelay;
+        limit_req zone=kirish burst=80 nodelay;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-For $remote_addr;
@@ -66,7 +67,7 @@ server {
     }
 
     location / {
-        limit_req zone=umumiy burst=40 nodelay;
+        limit_req zone=umumiy burst=300 nodelay;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-For $remote_addr;   # mijoz IP — almashtirib bo'lmaydi
