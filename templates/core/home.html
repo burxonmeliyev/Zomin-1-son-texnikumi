@@ -19,6 +19,7 @@
         · {% blocktranslate with n=mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}{% if yuklama.jami %} · {% blocktranslate with n=yuklama.jami %}{{ n }} soat{% endblocktranslate %}{% endif %}</p>
       <div class="course-actions" style="--d:4">
         <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="{% url 'courses:dastur' %}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}</a>
+        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#yonalishlar">{% translate "Yo'nalishlar" %}</a>
         <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#oqituvchilar">{% translate "O'qituvchilarimiz" %}</a>
       </div>
     </div>
@@ -33,6 +34,31 @@
 </section>
 
 <div class="dash container">
+
+  {# ==================== YO'NALISHLAR ==================== #}
+  <section class="yonalishlar" id="yonalishlar" aria-labelledby="yonalishTitle">
+    <div class="section-head" data-animate="fade-up">
+      <span class="section-kicker">{% translate "Qabul" %}</span>
+      <h2 class="section-title" id="yonalishTitle">{% translate "Ta'lim yo'nalishlari" %}</h2>
+    </div>
+    {% for g in qabul %}
+      <div class="yon-guruh">
+        <h3 class="yon-guruh-nom">{{ g.sarlavha }} <span>{% blocktranslate with n=g.jami %}{{ n }} o'rin{% endblocktranslate %}</span></h3>
+        <ul class="yon-grid">
+          {% for y in g.yonalishlar %}
+            <li class="yon-card" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">
+              <span class="yon-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
+              <h4 class="yon-nom">{{ y.nomi }}</h4>
+              <p class="yon-jami"><b>{{ y.jami }}</b> {% translate "o'rin" %}</p>
+              <ul class="yon-bolinish">
+                {% for yorliq, soni in y.bolinish %}<li>{{ yorliq }} <b>{{ soni }}</b></li>{% endfor %}
+              </ul>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </section>
 
 {# ==================== PEDAGOGLAR JAMOASI (portfolio karuseli) ==================== #}
 <section class="section team" id="oqituvchilar" aria-labelledby="teamTitle">
@@ -112,67 +138,9 @@
 </section>
 
 
-  {# ==================== 2. KO'RSATKICHLAR ==================== #}
-  <section class="kpis" aria-label="{% translate "Resurs statistikasi" %}">
-    <div class="kpi-card" data-animate="fade-up">
-      <span class="kpi-icon" style="--k:var(--c-primary)" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
-      <span><b data-count="{{ mavzular_soni }}">{{ mavzular_soni }}</b><small>{% translate "Mavzular" %}</small></span>
-    </div>
-    <div class="kpi-card" data-animate="fade-up" style="--delay:.05s">
-      <span class="kpi-icon" style="--k:#7C5CFC" aria-hidden="true"><i class="bi bi-bullseye"></i></span>
-      <span><b data-count="{{ natija_soni }}">{{ natija_soni }}</b><small>{% translate "O'qitish natijalari" %}</small></span>
-    </div>
-    <div class="kpi-card" data-animate="fade-up" style="--delay:.1s">
-      <span class="kpi-icon" style="--k:#E5484D" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
-      <span><b data-count="{{ video_soni }}">{{ video_soni }}</b><small>{% translate "Video materiallar" %}</small></span>
-    </div>
-    <div class="kpi-card" data-animate="fade-up" style="--delay:.15s">
-      <span class="kpi-icon" style="--k:var(--c-secondary)" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span>
-      <span><b data-count="{{ test_soni }}">{{ test_soni }}</b><small>{% translate "Testlar" %}</small></span>
-    </div>
-    <div class="kpi-card" data-animate="fade-up" style="--delay:.2s">
-      <span class="kpi-icon" style="--k:#E59A0B" aria-hidden="true"><i class="bi bi-book"></i></span>
-      <span><b data-count="{{ atama_soni }}">{{ atama_soni }}</b><small>{% translate "Atamalar" %}</small></span>
-    </div>
-  </section>
-
-
   <div class="row g-4 dash-cols">
     {# ==================== ASOSIY USTUN ==================== #}
     <div class="col-xl-8">
-
-      {# --- O'qitish natijalari: kurs modullari --- #}
-      <section class="panel-block" id="natijalar" aria-labelledby="natijalarTitle">
-        <div class="block-head">
-          <div>
-            <h2 class="block-title" id="natijalarTitle">{% translate "O'qitish natijalari" %}</h2>
-            <p class="block-sub">{% translate "Learning Outcomes — modul yakunida erishiladigan natijalar." %}</p>
-          </div>
-          <a class="block-link" href="{% url 'courses:dastur' %}">{% translate "Mundarija" %} <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-        </div>
-
-        {% if natijalar %}
-          <ol class="module-list">
-            {% for n in natijalar %}
-              <li data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
-                <a class="module-row" href="{% url 'courses:natija' n.raqami %}">
-                  <span class="module-num">{{ n.raqami|stringformat:"02d" }}</span>
-                  <span class="module-body">
-                    <span class="module-text">{{ n.matni }}</span>
-                    <span class="module-meta">
-                      {% for i in n.indikatorlar.all %}<span class="module-code">{{ i.kodi }}</span>{% empty %}<span>{% translate "Indikatorlar kiritilmagan" %}</span>{% endfor %}
-                      {% if n.mavzular_soni %}<span class="module-count"><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=n.mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}</span>{% endif %}
-                    </span>
-                  </span>
-                  <span class="module-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
-                </a>
-              </li>
-            {% endfor %}
-          </ol>
-        {% else %}
-          <p class="empty-note">{% translate "O'qitish natijalari hali kiritilmagan." %}</p>
-        {% endif %}
-      </section>
 
       {# --- Resurs tarkibi: tezkor bo'limlar --- #}
       <section class="panel-block" id="tarkib" aria-labelledby="tarkibTitle">

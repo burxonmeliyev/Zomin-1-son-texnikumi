@@ -2549,3 +2549,43 @@ msgstr "Портфолио преподавателя"
 
 msgid "Tez orada to'ldiriladi"
 msgstr "Скоро будет заполнено"
+
+msgid "Qabul"
+msgstr "Приём"
+
+msgid "Ta'lim yo'nalishlari"
+msgstr "Направления обучения"
+
+msgid "Yo'nalishlar"
+msgstr "Направления"
+
+msgid "o'rin"
+msgstr "мест"
+
+#, python-format
+msgid "%(n)s o'rin"
+msgstr "%(n)s мест"
+
+msgid "Yuqori menyu"
+msgstr "Верхнее меню"
+
+msgid "Kunduzgi"
+msgstr "Дневная"
+
+msgid "Dual"
+msgstr "Дуальная"
+
+msgid "Davlat granti"
+msgstr "Госгрант"
+
+msgid "To'lov-kontrakt"
+msgstr "Платный контракт"
+
+msgid "Kasb yo'nalishlari"
+msgstr "Профессиональные направления"
+
+msgid "11-sinf bazasida — kunduzgi"
+msgstr "На базе 11 классов — дневная"
+
+msgid "11-sinf bazasida — dual ta'lim"
+msgstr "На базе 11 классов — дуальное обучение"

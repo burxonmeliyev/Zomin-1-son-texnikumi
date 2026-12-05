@@ -7,6 +7,7 @@ from courses.models import AmaliyMashq, Atama, BaholashIndikatori, Modul, Oqitis
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
+from .qabul import QABUL
 from .models import BlogPost, Oqituvchi
 from django.utils.translation import gettext_lazy as _
 
@@ -71,6 +72,7 @@ def home(request):
     sayt = request_sayt(request)
     context = {
         # «1-son» sarlavhada ikki qatorga bo'linmasin (U+2011 — uzilmas chiziqcha)
+        'qabul': QABUL,
         'hero_nomi': sayt.muassasa_nomi.replace('-', '‑'),
         # Statistika — bazadan
         'mavzular_soni': hisobot['jami'],

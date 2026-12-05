@@ -2194,13 +2194,6 @@ body { background: var(--canvas); }
   display: flex; flex-direction: column; background: var(--c-card); color: var(--c-text);
   border-right: 1px solid var(--c-border);
 }
-@media (min-width: 992px) {
-  .app-side {
-    position: sticky; top: 0; height: 100vh; flex: 0 0 var(--side-w); width: var(--side-w);
-    transition: width .35s var(--ease-out), flex-basis .35s var(--ease-out);
-  }
-  .app-rail .app-side { flex-basis: var(--side-rail); width: var(--side-rail); }
-}
 .side-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; height: var(--top-h); padding: 0 1.1rem; border-bottom: 1px solid var(--c-border); flex: 0 0 auto; }
 .side-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; color: var(--c-text); }
 .side-brand:hover { color: var(--c-text); }
@@ -2209,7 +2202,6 @@ body { background: var(--canvas); }
 .side-brand-name { font-family: var(--font-head); font-weight: 700; font-size: 1rem; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .side-brand-sub { font-size: .75rem; color: var(--c-muted); white-space: nowrap; }
 .side-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1rem .85rem; scrollbar-width: thin; }
-@media (min-width: 992px) { .app-side .side-body { display: flex !important; padding: 1rem .85rem !important; } }
 .side-nav { display: flex; flex-direction: column; gap: 2px; }
 .side-label { margin: 1.1rem .75rem .4rem; font-size: .75rem; font-weight: 600; color: var(--c-muted); white-space: nowrap; }
 .side-label:first-child { margin-top: .25rem; }
@@ -2245,18 +2237,6 @@ body { background: var(--canvas); }
 .side-user-go { margin-left: auto; color: var(--c-muted); }
 .side-auth { display: grid; gap: .5rem; }
 .side-auth > a { width: 100%; }
-
-/* Yig'ilgan menyu (faqat ikonkalar) */
-@media (min-width: 992px) {
-  .app-rail .side-brand-text, .app-rail .side-link > span, .app-rail .side-badge, .app-rail .side-course-text,
-  .app-rail .side-user-text, .app-rail .side-user-go, .app-rail .side-auth span { display: none; }
-  .app-rail .side-head { justify-content: center; padding: 0; }
-  .app-rail .side-label { margin: .9rem auto .4rem; width: 24px; height: 1px; overflow: hidden; color: transparent; background: var(--c-border); }
-  .app-rail .side-link { justify-content: center; padding: .55rem; }
-  .app-rail .side-course, .app-rail .side-user { justify-content: center; padding: .55rem; }
-  .app-rail .side-auth .btn-rtr-outline { display: none; }
-  .app-rail .side-auth .btn-rtr { padding: 0; width: 44px; min-height: 44px; margin: 0 auto; }
-}
 
 /* 33.4 Yuqori panel */
 .app-top {
@@ -2522,3 +2502,40 @@ body { background: var(--canvas); }
 .bosh-hero + .dash .team { margin-top: 0; padding-top: 2.5rem; }
 .bosh-hero + .dash { padding-top: 0; }
 .bosh-hero-foto { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+
+/* ---------- Yuqori navbar ---------- */
+.app-top {
+  --top-h: 66px; top: 10px; margin: 10px clamp(.5rem, 1.5vw, 1.25rem) 0; padding: 0 .75rem; border-radius: 20px;
+  border: 1px solid var(--c-border); box-shadow: 0 12px 32px rgba(11, 27, 52, .10);
+}
+.app-top.is-scrolled { box-shadow: 0 16px 40px rgba(11, 27, 52, .18); }
+.nav-brand { display: none; align-items: center; gap: .6rem; color: var(--c-text); font-family: var(--font-head); font-weight: 700; white-space: nowrap; }
+.nav-brand img { border-radius: 12px; object-fit: cover; }
+.nav-links { display: none; gap: .2rem; margin-left: .75rem; }
+.nav-links a { padding: .5rem .8rem; border-radius: 999px; color: var(--c-text); font-weight: 500; font-size: .92rem; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.nav-links a:hover { background: var(--c-primary-soft); color: var(--c-primary-text); }
+.nav-links a.active { background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, .35); }
+@media (min-width: 768px) { .nav-brand { display: inline-flex; } }
+@media (min-width: 1200px) { .nav-links { display: flex; } .app-top .top-search { max-width: 260px; margin-left: auto; } .app-top .top-actions { margin-left: 0; } }
+@media (min-width: 1200px) and (max-width: 1499.98px) { .nav-brand span, .top-search kbd { display: none; } }
+.bosh-hero { margin: .75rem clamp(.5rem, 1.5vw, 1.25rem) 1.5rem; border-radius: 28px; }
+
+/* ---------- Yo'nalish kartochkalari ---------- */
+.yonalishlar { padding: 1.5rem 0 2.5rem; scroll-margin-top: 90px; }
+.yon-guruh + .yon-guruh { margin-top: 2.25rem; }
+.yon-guruh-nom { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-size: 1.2rem; margin-bottom: 1rem; }
+.yon-guruh-nom span { padding: .2rem .75rem; border-radius: 999px; background: var(--c-primary-soft); color: var(--c-primary-text); font-size: .8rem; font-family: var(--font-ui); }
+.yon-grid, .yon-bolinish { list-style: none; padding: 0; margin: 0; }
+.yon-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.yon-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .75rem; padding: 1.35rem;
+  border-radius: 22px; background: var(--c-card); border: 1px solid var(--c-border); box-shadow: 0 8px 24px rgba(11, 27, 52, .06);
+}
+.yon-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #2563EB, #34D399); }
+.yon-card:hover { border-color: var(--c-primary); box-shadow: 0 18px 40px rgba(37, 99, 235, .18); }
+.yon-ikon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #2563EB, #34D399); color: #fff; font-size: 1.5rem; }
+.yon-nom { font-size: 1rem; line-height: 1.4; margin: 0; flex: 1 0 auto; }
+.yon-jami { margin: 0; color: var(--c-muted); }
+.yon-jami b { font-family: var(--font-head); font-size: 2rem; color: var(--c-text); }
+.yon-bolinish { display: flex; flex-wrap: wrap; gap: .4rem; }
+.yon-bolinish li { padding: .25rem .7rem; border-radius: 999px; background: var(--c-bg-alt); font-size: .8rem; }

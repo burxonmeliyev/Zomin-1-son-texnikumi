@@ -136,19 +136,6 @@
     });
   }
 
-  /* ---------- 3a. Yon menyuni yig'ish (katta ekranda) ---------- */
-  function setRail(on) {
-    root.classList.toggle('app-rail', on);
-    document.querySelectorAll('[data-rail-toggle]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    try { localStorage.setItem('rtr-rail', on ? '1' : '0'); } catch (e) { /* e'tiborsiz */ }
-  }
-  document.querySelectorAll('[data-rail-toggle]').forEach(function (btn) {
-    btn.setAttribute('aria-pressed', root.classList.contains('app-rail') ? 'true' : 'false');
-    btn.addEventListener('click', function () { setRail(!root.classList.contains('app-rail')); });
-  });
-
   /* ---------- 3b. "/" tugmasi — qidiruvga o'tish ---------- */
   var searchInput = document.querySelector('[data-search-input]');
   if (searchInput) {

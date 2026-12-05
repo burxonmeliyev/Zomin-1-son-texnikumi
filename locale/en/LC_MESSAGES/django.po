@@ -2549,3 +2549,43 @@ msgstr "Teacher portfolio"
 
 msgid "Tez orada to'ldiriladi"
 msgstr "Coming soon"
+
+msgid "Qabul"
+msgstr "Admission"
+
+msgid "Ta'lim yo'nalishlari"
+msgstr "Study programmes"
+
+msgid "Yo'nalishlar"
+msgstr "Programmes"
+
+msgid "o'rin"
+msgstr "places"
+
+#, python-format
+msgid "%(n)s o'rin"
+msgstr "%(n)s places"
+
+msgid "Yuqori menyu"
+msgstr "Top menu"
+
+msgid "Kunduzgi"
+msgstr "Full-time"
+
+msgid "Dual"
+msgstr "Dual"
+
+msgid "Davlat granti"
+msgstr "State grant"
+
+msgid "To'lov-kontrakt"
+msgstr "Fee contract"
+
+msgid "Kasb yo'nalishlari"
+msgstr "Vocational programmes"
+
+msgid "11-sinf bazasida — kunduzgi"
+msgstr "After grade 11 — full-time"
+
+msgid "11-sinf bazasida — dual ta'lim"
+msgstr "After grade 11 — dual"

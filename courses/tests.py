@@ -354,7 +354,7 @@ class AdminVaBoshSahifaTest(TestCase):
         self.assertEqual(r.context['mavzular_soni'], 48)
         self.assertEqual(r.context['natija_soni'], 5)
         html = r.content.decode()
-        for qism in ('id="yuklama"', 'id="natijalar"', 'id="tayyorlik"', '30610403', 'UKM.2',
+        for qism in ('id="yuklama"', 'id="yonalishlar"', 'id="tayyorlik"', '30610403', 'UKM.2',
                      "Umumkasbiy modul", "5-natija matni"):
             self.assertIn(qism, html, qism)
 

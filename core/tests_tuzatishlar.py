@@ -18,6 +18,7 @@ from openpyxl import Workbook
 from accounts.models import Profil
 from core import xavfsizlik as xv
 from core.models import SaytMalumoti
+from core.qabul import QABUL
 from courses.bolimlar import BOLIMLAR
 from courses.models import Adabiyot, AmaliyMashq, Atama, Material, Mavzu, Modul
 from superadmin.models import AdminRuxsati
@@ -176,3 +177,20 @@ class MaydaTuzatishlarTest(TestCase):
         self.client.force_login(User.objects.create_superuser('su', '', 'x'))
         r = self.client.get(reverse('panel:shablon'))
         self.assertTrue(b''.join(r.streaming_content).startswith(b'PK'))
+
+
+class YonalishKartochkalariTest(TestCase):
+    def test_jami_sonlar_jadvalga_mos(self):
+        self.assertEqual([g['jami'] for g in QABUL], [270, 240, 30])
+        turlar = {}
+        for y in QABUL[0]['yonalishlar']:
+            for yorliq, n in y['bolinish']:
+                turlar[str(yorliq)] = turlar.get(str(yorliq), 0) + n
+        self.assertEqual(turlar, {'Kunduzgi': 180, 'Dual': 90})
+
+    def test_bosh_sahifada_kartochkalar_va_navbar(self):
+        r = self.client.get('/')
+        self.assertContains(r, 'class="yon-card"', count=13)
+        self.assertContains(r, 'class="nav-links"')
+        self.assertNotContains(r, 'id="natijalar"')
+        self.assertNotContains(r, 'class="kpi-card"')

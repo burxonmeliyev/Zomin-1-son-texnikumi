@@ -1,12 +1,22 @@
 {% load static i18n %}
 {# LMS yuqori paneli: menyu tugmasi, qidiruv, til, mavzu va foydalanuvchi #}
 <header class="app-top" id="siteHeader">
-  <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSide" aria-controls="appSide" aria-label="{% translate "Menyuni ochish" %}">
+  {% with joriy=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+  <button class="icon-btn nav-burger" type="button" data-bs-toggle="offcanvas" data-bs-target="#appSide" aria-controls="appSide" aria-label="{% translate "Menyuni ochish" %}">
     <i class="bi bi-list" aria-hidden="true"></i>
   </button>
-  <button class="icon-btn d-none d-lg-inline-grid" type="button" data-rail-toggle aria-pressed="false" aria-label="{% translate "Menyuni yig'ish" %}" title="{% translate "Menyuni yig'ish" %}">
-    <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
-  </button>
+  <a class="nav-brand" href="{% url 'core:home' %}">
+    <img src="{% if sayt.logotip %}{{ sayt.logotip.url }}{% else %}{% static 'img/logo.svg' %}{% endif %}" alt="" width="40" height="40">
+    <span>{{ sayt.muassasa_qisqa_nomi }}</span>
+  </a>
+  <nav class="nav-links" aria-label="{% translate "Yuqori menyu" %}">
+    <a href="{% url 'core:home' %}"{% if joriy == 'home' %} class="active" aria-current="page"{% endif %}>{% translate "Bosh sahifa" %}</a>
+    <a href="{% url 'core:home' %}#yonalishlar">{% translate "Yo'nalishlar" %}</a>
+    <a href="{% url 'courses:dastur' %}"{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} class="active"{% endif %}>{% translate "Mundarija" %}</a>
+    <a href="{% url 'courses:glossariy' %}"{% if joriy == 'glossariy' %} class="active"{% endif %}>{% translate "Glossariy" %}</a>
+    <a href="{% url 'courses:media' %}"{% if joriy == 'media' %} class="active"{% endif %}>{% translate "Media" %}</a>
+    <a href="{% url 'core:blog' %}"{% if joriy == 'blog' or joriy == 'blog_post' %} class="active"{% endif %}>{% translate "Blog" %}</a>
+  </nav>
 
   <form class="top-search" method="get" action="{% url 'courses:qidiruv' %}" role="search">
     <i class="bi bi-search" aria-hidden="true"></i>
@@ -48,4 +58,5 @@
       </a>
     {% endif %}
   </div>
+  {% endwith %}
 </header>
