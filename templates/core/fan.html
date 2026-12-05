@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ fan.modul_nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li><a href="{% url 'core:yonalish' y.slug %}">{{ y.nomi }}</a></li>
+        <li aria-current="page">{{ fan.modul_nomi }}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">{{ y.nomi }}</span>
+    <h1 class="page-title">{{ fan.modul_nomi }}</h1>
+  </div>
+</section>
+
+<div class="dash container">
+  <section class="panel-block" id="natijalar" aria-labelledby="natijalarTitle">
+    <div class="block-head">
+      <div>
+        <h2 class="block-title" id="natijalarTitle">{% translate "O'qitish natijalari" %}</h2>
+        <p class="block-sub">{% translate "Learning Outcomes — modul yakunida erishiladigan natijalar." %}</p>
+      </div>
+      <a class="block-link" href="{% url 'courses:dastur' %}">{% translate "Mundarija" %} <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+    </div>
+    {% if natijalar %}
+      <ol class="module-list">
+        {% for n in natijalar %}
+          <li>
+            <a class="module-row" href="{% url 'courses:natija' n.raqami %}">
+              <span class="module-num">{{ n.raqami|stringformat:"02d" }}</span>
+              <span class="module-body">
+                <span class="module-text">{{ n.matni }}</span>
+                <span class="module-meta">
+                  {% for i in n.indikatorlar.all %}<span class="module-code">{{ i.kodi }}</span>{% empty %}<span>{% translate "Indikatorlar kiritilmagan" %}</span>{% endfor %}
+                  {% if n.mavzular_soni %}<span class="module-count"><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=n.mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}</span>{% endif %}
+                </span>
+              </span>
+              <span class="module-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-note">{% translate "O'qitish natijalari hali kiritilmagan." %}</p>
+    {% endif %}
+  </section>
+
+      {# --- Resurs tarkibi: tezkor bo'limlar --- #}
+      <section class="panel-block" id="tarkib" aria-labelledby="tarkibTitle">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title" id="tarkibTitle">{% translate "Resurs tarkibi" %}</h2>
+            <p class="block-sub">{% translate "Raqamli ta'lim resursi ko'rik-tanlov talablariga muvofiq tuzilgan." %}</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          {% for b in tarkib %}
+            <a class="tool-card" href="{{ b.url }}" style="--delay:{% widthratio forloop.counter0 1 45 %}ms">
+              <span class="tool-icon" aria-hidden="true"><i class="bi {{ b.ikonka }}"></i></span>
+              <span class="tool-name">{{ b.nomi }}</span>
+              <span class="tool-text">{{ b.izoh }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+</div>
+{% endblock %}

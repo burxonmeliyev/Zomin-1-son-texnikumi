@@ -2589,3 +2589,18 @@ msgstr "After grade 11 — full-time"
 
 msgid "11-sinf bazasida — dual ta'lim"
 msgstr "After grade 11 — dual"
+
+msgid "Ta'lim yo'nalishi"
+msgstr "Study programme"
+
+msgid "Fanlar"
+msgstr "Subjects"
+
+msgid "Natijalar va resurslar"
+msgstr "Outcomes and resources"
+
+msgid "Resurslar tayyorlanmoqda"
+msgstr "Resources in preparation"
+
+msgid "Bu yo'nalish fanlari hali kiritilmagan."
+msgstr "Subjects for this programme have not been added yet."

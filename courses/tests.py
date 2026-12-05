@@ -355,8 +355,11 @@ class AdminVaBoshSahifaTest(TestCase):
         self.assertEqual(r.context['natija_soni'], 5)
         html = r.content.decode()
         for qism in ('id="yuklama"', 'id="yonalishlar"', 'id="tayyorlik"', '30610403', 'UKM.2',
-                     "Umumkasbiy modul", "5-natija matni"):
+                     "Umumkasbiy modul"):
             self.assertIn(qism, html, qism)
+        self.assertNotIn("5-natija matni", html)
+        fan = self.client.get('/yonalish/kompyuter-tarmoqlari-va-it-servis/fan/')
+        self.assertContains(fan, "5-natija matni")
 
 
 class OmmaviySahifalarTest(TestCase):

@@ -5,13 +5,16 @@ Yangilash uchun shu ro'yxatni tahrirlang; jami sonlar avtomatik hisoblanadi.
 
 from django.utils.translation import gettext_lazy as _
 
+from courses.utils import uz_slugify
+
 KUNDUZGI, DUAL = _("Kunduzgi"), _("Dual")
 GRANT, KONTRAKT = _("Davlat granti"), _("To'lov-kontrakt")
 
 
-def _yonalish(nomi, ikonka, *bolinish):
-    """bolinish: (yorliq, soni) juftliklari."""
-    return {'nomi': nomi, 'ikonka': ikonka, 'bolinish': bolinish, 'jami': sum(n for _y, n in bolinish)}
+def _yonalish(nomi, ikonka, *bolinish, dastur=False):
+    """bolinish: (yorliq, soni) juftliklari. dastur=True — saytdagi o'quv dasturi (Modul) shu yo'nalishniki."""
+    return {'nomi': nomi, 'slug': uz_slugify(nomi, 80), 'ikonka': ikonka, 'bolinish': bolinish,
+            'jami': sum(n for _y, n in bolinish), 'dastur': dastur}
 
 
 def _guruh(sarlavha, yonalishlar):
@@ -27,7 +30,7 @@ QABUL = [
         _yonalish("Moda va tikuv ishlab chiqarish texnologiyasi", 'bi-scissors', (KUNDUZGI, 30)),
         _yonalish("Yigiruv ishlab chiqarish", 'bi-bullseye', (DUAL, 30)),
         _yonalish("Metallga qayta ishlov berish", 'bi-tools', (KUNDUZGI, 30)),
-        _yonalish("Kompyuter tarmoqlari va IT-servis", 'bi-pc-display', (KUNDUZGI, 30)),
+        _yonalish("Kompyuter tarmoqlari va IT-servis", 'bi-pc-display', (KUNDUZGI, 30), dastur=True),
     ]),
     _guruh(_("11-sinf bazasida — kunduzgi"), [
         _yonalish("Sanoat elektronikasi va tarmoq tizimlari (tarmoqlar bo'yicha)", 'bi-cpu',
@@ -42,3 +45,6 @@ QABUL = [
         _yonalish("Elektr uskunalar va jihozlarga texnik xizmat ko'rsatish", 'bi-wrench-adjustable', (KONTRAKT, 30)),
     ]),
 ]
+
+
+YONALISH_BY_SLUG = {y['slug']: y for g in QABUL for y in g['yonalishlar']}

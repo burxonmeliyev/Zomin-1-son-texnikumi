@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ y.nomi }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li aria-current="page">{{ y.nomi }}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">{% translate "Ta'lim yo'nalishi" %}</span>
+    <h1 class="page-title">{{ y.nomi }}</h1>
+  </div>
+</section>
+
+<div class="dash container">
+  <section class="yonalishlar" aria-labelledby="fanlarTitle">
+    <h2 class="yon-guruh-nom" id="fanlarTitle">{% translate "Fanlar" %}</h2>
+    {% if dastur or fanlar %}
+      <ul class="yon-grid">
+        {% if dastur %}
+          <li class="yon-card">
+            <span class="yon-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
+            <h3 class="yon-nom"><a class="stretched-link" href="{% url 'core:yonalish_fani' y.slug %}">{{ dastur.modul_nomi }}</a></h3>
+            <ul class="yon-bolinish"><li>{% translate "Natijalar va resurslar" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></li></ul>
+          </li>
+        {% endif %}
+        {% for f in fanlar %}
+          <li class="yon-card">
+            <span class="yon-ikon" aria-hidden="true"><i class="bi bi-book-half"></i></span>
+            <h3 class="yon-nom">{{ f.nomi }}</h3>
+            <ul class="yon-bolinish"><li>{% translate "Resurslar tayyorlanmoqda" %}</li></ul>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-note">{% translate "Bu yo'nalish fanlari hali kiritilmagan." %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

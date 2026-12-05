@@ -194,3 +194,17 @@ class YonalishKartochkalariTest(TestCase):
         self.assertContains(r, 'class="nav-links"')
         self.assertNotContains(r, 'id="natijalar"')
         self.assertNotContains(r, 'class="kpi-card"')
+
+    def test_yonalish_fan_natija_zanjiri(self):
+        Modul.objects.create(modul_nomi='Kompyuter tizimlari')
+        it = '/yonalish/kompyuter-tarmoqlari-va-it-servis/'
+        self.assertContains(self.client.get('/'), f'href="{it}"')
+        self.assertContains(self.client.get(it), f'href="{it}fan/"')
+        r = self.client.get(it + 'fan/')
+        self.assertContains(r, 'id="natijalar"')
+        self.assertContains(r, 'id="tarkib"')
+
+    def test_dasturi_yoq_yonalish(self):
+        self.assertContains(self.client.get('/yonalish/elektromontyor/'), 'hali kiritilmagan')
+        self.assertEqual(self.client.get('/yonalish/elektromontyor/fan/').status_code, 404)
+        self.assertEqual(self.client.get('/yonalish/yoq/').status_code, 404)

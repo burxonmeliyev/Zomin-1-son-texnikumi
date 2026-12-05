@@ -3,11 +3,12 @@ from django.db.models import Count, Prefetch
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
+from akademik.models import Fan
 from courses.models import AmaliyMashq, Atama, BaholashIndikatori, Modul, OqitishNatijasi
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
-from .qabul import QABUL
+from .qabul import QABUL, YONALISH_BY_SLUG
 from .models import BlogPost, Oqituvchi
 from django.utils.translation import gettext_lazy as _
 
@@ -64,11 +65,6 @@ def _pasport(modul, sayt):
 def home(request):
     hisobot = tayyorlik_hisoboti()
     modul = Modul.joriy()
-    natijalar = (
-        OqitishNatijasi.objects
-        .annotate(mavzular_soni=Count('indikatorlar__mavzular', distinct=True))
-        .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
-    )
     sayt = request_sayt(request)
     context = {
         # «1-son» sarlavhada ikki qatorga bo'linmasin (U+2011 — uzilmas chiziqcha)
@@ -84,8 +80,6 @@ def home(request):
         'modul': modul,
         'pasport': _pasport(modul, sayt),
         'yuklama': oquv_yuklamasi(modul),
-        'natijalar': natijalar,
-        'tarkib': RESURS_TARKIBI,
         'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
         'blog_boshqaruv': blog_boshqara_oladi(request.user),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
@@ -97,6 +91,38 @@ def home(request):
 def _oqituvchi_boshqara_oladi(user):
     from superadmin.ruxsatlar import foydalanuvchi_ruxsatlari
     return bool(user.is_authenticated and (user.is_superuser or 'oqituvchilar' in foydalanuvchi_ruxsatlari(user)))
+
+
+def _yonalish_yoki_404(slug):
+    y = YONALISH_BY_SLUG.get(slug)
+    if y is None:
+        raise Http404
+    return y
+
+
+def yonalish(request, slug):
+    """Yo'nalish sahifasi: shu yo'nalish fanlari."""
+    y = _yonalish_yoki_404(slug)
+    return render(request, 'core/yonalish.html', {
+        'y': y,
+        'dastur': Modul.joriy() if y['dastur'] else None,
+        # Super admin panelida shu nomli yo'nalishga qo'shilgan fanlar
+        'fanlar': Fan.objects.filter(yonalish__nomi__iexact=y['nomi']),
+    })
+
+
+def yonalish_fani(request, slug):
+    """Fan sahifasi: o'qitish natijalari va resurs tarkibi."""
+    y = _yonalish_yoki_404(slug)
+    modul = Modul.joriy() if y['dastur'] else None
+    if modul is None:
+        raise Http404
+    natijalar = (
+        OqitishNatijasi.objects
+        .annotate(mavzular_soni=Count('indikatorlar__mavzular', distinct=True))
+        .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
+    )
+    return render(request, 'core/fan.html', {'y': y, 'fan': modul, 'natijalar': natijalar, 'tarkib': RESURS_TARKIBI})
 
 
 def blog_royxat(request):

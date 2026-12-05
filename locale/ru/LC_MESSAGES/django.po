@@ -2589,3 +2589,18 @@ msgstr "На базе 11 классов — дневная"
 
 msgid "11-sinf bazasida — dual ta'lim"
 msgstr "На базе 11 классов — дуальное обучение"
+
+msgid "Ta'lim yo'nalishi"
+msgstr "Направление обучения"
+
+msgid "Fanlar"
+msgstr "Предметы"
+
+msgid "Natijalar va resurslar"
+msgstr "Результаты и ресурсы"
+
+msgid "Resurslar tayyorlanmoqda"
+msgstr "Ресурсы готовятся"
+
+msgid "Bu yo'nalish fanlari hali kiritilmagan."
+msgstr "Предметы этого направления пока не добавлены."
