@@ -10,12 +10,8 @@ MALUMOTLAR = {
     'viloyat': "Jizzax viloyati",
     'tuman': "Zomin tumani",
     'manzil': "Zomin tumani Dashtabod shahri O'zbekiston MFY",
-    'telefon': "",
-    'telefon_2': "",
-    'email': "",
-    'email_2': "",
-    'telegram': "",
-    'telegram_2': "",
+    # Telefon, email va Telegram — shaxsiy ma'lumot: git'da saqlanmaydi,
+    # /superadmin/sozlamalar/ da kiritiladi.
 }
 
 
