@@ -8,11 +8,17 @@ __pycache__/
 *.py[cod]
 
 # Django: yuklangan fayllar va collectstatic natijasi
-# (db.sqlite3 ATAYIN saqlanadi — oflayn versiya uchun kerak)
 media/
 staticfiles/
 
 # Maxfiy va server fayllari (HECH QACHON git'ga qo'shmang)
+# Baza: foydalanuvchilar, parol xeshlari, telefon va email shu yerda.
+# Yangi klonda o'quv dasturi data/boshlangich_malumot.json dan yuklanadi.
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+rtr_zaxira_*
+rtr_toliq_zaxira_*
 .env
 .secret_key
 .cache/

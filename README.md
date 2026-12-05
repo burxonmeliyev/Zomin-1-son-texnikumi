@@ -75,6 +75,9 @@ copy .env.example .env
 # 5. Ma'lumotlar bazasini yaratish (boshlang'ich ma'lumotlar avtomatik kiritiladi)
 python manage.py migrate
 
+# 5a. O'quv dasturini yuklash (5 natija, 13 indikator, 48 mavzu, kriteriyalar)
+python manage.py loaddata dataoshlangich_malumot.json
+
 # 6. Admin foydalanuvchi yaratish (login va parolni o'zingiz o'ylab toping)
 python manage.py createsuperuser
 
@@ -430,7 +433,7 @@ Zomin-1-son-texnikumi/
 │   ├── img/favicon.svg
 │   └── vendor/                 # oflayn kutubxonalar (8-bo'limga qarang)
 ├── media/                      # yuklangan rasmlar (git'ga kirmaydi)
-├── db.sqlite3                  # ma'lumotlar bazasi (git'ga KIRADI)
+├── db.sqlite3                  # ma'lumotlar bazasi (git'ga KIRMAYDI — shaxsiy ma'lumotlar)
 ├── manage.py
 ├── requirements.txt
 ├── .gitignore
@@ -567,7 +570,16 @@ git push
 ```
 
 `.gitignore` bo'yicha git'ga **kirmaydi**: `.venv/`, `__pycache__/`, `media/`,
-`staticfiles/`, `.idea/`. `db.sqlite3` esa ataylab **saqlanadi** (oflayn versiya uchun).
+`staticfiles/`, `.idea/`, `.env`, `.secret_key`, `logs/` va **`db.sqlite3`** (unda foydalanuvchilar,
+parol xeshlari, telefon va email bor). O'quv dasturi shaxsiy ma'lumotlarsiz `data/boshlangich_malumot.json`
+faylida saqlanadi; yangi klonda `ishga_tushirish.bat` uni o'zi yuklaydi.
+
+Dastur (mavzular, natijalar) o'zgargandan keyin bu faylni yangilash uchun **Zaxira nusxa** emas, quyidagi
+buyruq ishlatiladi — u telefon, email va rasmlarni avtomatik bo'shatadi:
+
+```powershell
+python manage.py boshlangich_eksport
+```
 
 > Agar `git` buyrug'i topilmasa — Git for Windows'ni o'rnating yoki GitHub Desktop
 > orqali commit qiling.
@@ -641,5 +653,5 @@ Testlar: `python manage.py test core.tests_xavfsizlik`
 5. Fayl huquqlari: `.env`, `.secret_key`, `db.sqlite3` — faqat sayt foydalanuvchisi o'qiy olsin (`chmod 600`).
 6. Bazani muntazam zaxiralang (super admin → Zaxira nusxa) va zaxirani xavfsiz joyda saqlang.
 
-> **Diqqat:** `db.sqlite3` hozir git'da saqlanadi. Unda foydalanuvchilar ma'lumotlari va parol xeshlari bor —
-> repozitoriy **ommaviy (public) bo'lmasin**, serverdagi bazani esa git'ga qaytarib yubormang.
+> **Diqqat:** `db.sqlite3` git'ga kirmaydi (`.gitignore`). Serverdagi bazani git'ga qo'shmang va zaxira
+> nusxalarni (`rtr_zaxira_*.sqlite3`, `rtr_toliq_zaxira_*.zip`) faqat xavfsiz joyda saqlang.

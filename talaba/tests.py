@@ -478,7 +478,7 @@ class YonalishCheklovTest(TestCase):
         u = foydalanuvchi('guruhsiz', 'talaba')
         Profil.objects.filter(user=u).update(oquv_guruhi=None)
         self.client.login(username='guruhsiz', password=PAROL)
-        self.yopiq("guruhga biriktirilmagansiz")
+        self.yopiq("belgilanmagan")
 
     def test_faol_bolmagan_yonalish(self):
         Yonalish.objects.filter(nomi="Kompyuter tizimlari").update(faol=False)

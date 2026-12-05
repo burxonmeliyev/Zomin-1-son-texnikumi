@@ -25,8 +25,20 @@ if not exist "%PY%" (
     "%PY%" -m pip install --disable-pip-version-check -q -r requirements.txt || goto :xato
 )
 
+set "YANGI_BAZA=0"
+if not exist "db.sqlite3" set "YANGI_BAZA=1"
+
 echo Baza tekshirilmoqda...
 "%PY%" manage.py migrate --noinput >nul || goto :xato
+
+rem Yangi klon: baza git'da saqlanmaydi (shaxsiy ma'lumotlar), o'quv dasturi fayldan yuklanadi
+if "%YANGI_BAZA%"=="1" (
+    echo Yangi baza: o'quv dasturi yuklanmoqda...
+    "%PY%" manage.py loaddata data\boshlangich_malumot.json || goto :xato
+    echo.
+    echo Super admin hisobini yarating ^(login va parol so'raladi^):
+    "%PY%" manage.py createsuperuser || goto :xato
+)
 
 echo.
 echo  Sayt ishga tushdi:  http://127.0.0.1:%PORT%/
