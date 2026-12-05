@@ -1,0 +1,1637 @@
+[
+ {
+  "model": "core.saytmalumoti",
+  "pk": 1,
+  "fields": {
+   "muassasa_nomi": "Zomin tumani 1-son texnikumi",
+   "muassasa_qisqa_nomi": "Zomin 1-son texnikumi",
+   "logotip": "",
+   "viloyat": "Jizzax viloyati",
+   "tuman": "Zomin tumani",
+   "manzil": "Zomin tumani Dashtabod shahri O'zbekiston MFY",
+   "telefon": "",
+   "telefon_2": "",
+   "email": "",
+   "email_2": "",
+   "veb_sayt": "",
+   "telegram": "",
+   "telegram_2": "",
+   "ish_vaqti": "Dushanbadan Shanbagacha 8:30 dan 13:00 gacha",
+   "xarita_havolasi": "",
+   "muallif_fish": "Ostonoqulov O'rol Alisher O'g'li",
+   "muallif_lavozimi": "«Kompyuter tizimlari» moduli o'qituvchisi",
+   "muallif_rasmi": "",
+   "muallif_tajribasi": 5,
+   "muallif_haqida": "«Kompyuter tarmoqlari va IT-servis» mutaxassisligi bo'yicha «Kompyuter tizimlari» modulidan dars beradi. Ushbu raqamli ta'lim resursi o'quvchilarga modulni mustaqil va qiziqarli o'rganish imkonini berish maqsadida tayyorlangan.",
+   "fan_nomi": "Kompyuter tizimlari",
+   "talim_darajasi": "orta_maxsus",
+   "fan_turi": "maxsus",
+   "nominatsiya": "",
+   "soat_hajmi": 70,
+   "kredit": null,
+   "oquv_yili": "2026–2027",
+   "tavsif": "Ushbu raqamli ta'lim resursi fanni auditoriyada va mustaqil o'rganish uchun mo'ljallangan. Unda mavzular to'plami, taqdimot materiallari, ta'lim texnologiyalari, glossariy, media materiallar, baholash vositalari hamda vizual-didaktik resurslar bir joyga jamlangan.",
+   "hero_rasm": "",
+   "talim_yonalishi": "",
+   "mutaxassislik_kodi": "30610403",
+   "mutaxassislik_nomi": "Kompyuter tarmoqlari va IT-servis",
+   "kvalifikatsiya": "Kompyuter tarmoqlari va IT-servis",
+   "modul_kodi": "",
+   "prerekvizit": "UKM.2",
+   "korekvizit": "",
+   "tanlov_nomi": "«Eng yaxshi raqamli ta'lim resurslari» respublika ko'rik-tanlovi",
+   "tanlov_yili": 2027,
+   "oqituvchi_avto_tasdiq": true,
+   "royxatdan_otish_ochiq": true,
+   "test_urinish_limiti": 3,
+   "test_vaqti": 0,
+   "test_aralashtirish": true,
+   "test_javoblarni_korsatish": "tugagach"
+  }
+ },
+ {
+  "model": "courses.modul",
+  "pk": 1,
+  "fields": {
+   "mutaxassislik_kodi": "30610403",
+   "mutaxassislik_nomi": "Kompyuter tarmoqlari va IT-servis",
+   "kvalifikatsiya": "Kompyuter tarmoqlari va IT-servis",
+   "modul_turi": "",
+   "modul_kodi": "",
+   "modul_nomi": "Kompyuter tizimlari",
+   "hajmi": 70,
+   "kredit": null,
+   "davomiyligi": 95,
+   "prerekvizit": "UKM.2",
+   "korekvizit": "",
+   "nazariy_soat": 26,
+   "amaliy_soat": 44,
+   "laboratoriya_soat": 0,
+   "ishlab_chiqarish_soat": 0,
+   "mustaqil_soat": 25,
+   "mazmuni": "",
+   "oqitish_shakllari": "",
+   "oqitish_usullari": "",
+   "tuzuvchi": "",
+   "taqrizchi": "",
+   "namunaviy_dastur_asosi": "",
+   "tasdiqlagan": "",
+   "yonalishlar": []
+  }
+ },
+ {
+  "model": "courses.oqitishnatijasi",
+  "pk": 1,
+  "fields": {
+   "modul": 1,
+   "raqami": 1,
+   "matni": "Kompyuter tizimlaridan foydalanishda mehnat muhofazasi, texnika va axborot xavfsizligi talablariga rioya qiladi."
+  }
+ },
+ {
+  "model": "courses.oqitishnatijasi",
+  "pk": 2,
+  "fields": {
+   "modul": 1,
+   "raqami": 2,
+   "matni": "Kompyuter tizimining asosiy qismlari va ularning vazifalarini tushuntiradi hamda apparat va dasturiy ta'minotni farqlaydi."
+  }
+ },
+ {
+  "model": "courses.oqitishnatijasi",
+  "pk": 3,
+  "fields": {
+   "modul": 1,
+   "raqami": 3,
+   "matni": "Kompyuterning asosiy va qo’shimcha qurilmalarini o’rnatadi, ulaydi hamda ularning ishlashini tekshiradi."
+  }
+ },
+ {
+  "model": "courses.oqitishnatijasi",
+  "pk": 4,
+  "fields": {
+   "modul": 1,
+   "raqami": 4,
+   "matni": "Operatsion tizimni o’rnatadi, boshlang’ich sozlamalarni bajaradi hamda asosiy tizim xizmatlaridan foydalanadi."
+  }
+ },
+ {
+  "model": "courses.oqitishnatijasi",
+  "pk": 5,
+  "fields": {
+   "modul": 1,
+   "raqami": 5,
+   "matni": "Kompyuter tizimiga texnik xizmat ko’rsatadi, boshlang’ich darajadagi nosozliklarni aniqlaydi va bartaraf etadi."
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 1,
+  "fields": {
+   "natija": 1,
+   "kodi": "1.1",
+   "matni": "Mehnat muhofazasi va texnika xavfsizligi qoidalarini qo’llash.",
+   "kod_tartibi": 1
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 2,
+  "fields": {
+   "natija": 1,
+   "kodi": "1.2",
+   "matni": "Axborot xavfsizligi talablarini qo’llash",
+   "kod_tartibi": 2
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 3,
+  "fields": {
+   "natija": 2,
+   "kodi": "2.1",
+   "matni": "Kompyuter tizimining asosiy qismlarini aniqlash.",
+   "kod_tartibi": 1
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 4,
+  "fields": {
+   "natija": 2,
+   "kodi": "2.2",
+   "matni": "Apparat va dasturiy ta'minotni farqlash",
+   "kod_tartibi": 2
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 5,
+  "fields": {
+   "natija": 2,
+   "kodi": "2.3",
+   "matni": "Kompyuter tizimi komponentlarining vazifalarini belgilash",
+   "kod_tartibi": 3
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 6,
+  "fields": {
+   "natija": 3,
+   "kodi": "3.1",
+   "matni": "Kompyuterning asosiy va qo’shimcha qurilmalarini o’rnatish va ulash",
+   "kod_tartibi": 1
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 7,
+  "fields": {
+   "natija": 3,
+   "kodi": "3.2",
+   "matni": "Kompyuter qurilmalarining ishlash holatini tekshirish.",
+   "kod_tartibi": 2
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 8,
+  "fields": {
+   "natija": 4,
+   "kodi": "4.1",
+   "matni": "Operatsion tizimni kompyuterga o’rnatish va ishga tayyorlash",
+   "kod_tartibi": 1
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 9,
+  "fields": {
+   "natija": 4,
+   "kodi": "4.2",
+   "matni": "Operatsion tizimning boshlang’ich parametrlarini foydalanuvchi talabiga muvofiq sozlash",
+   "kod_tartibi": 2
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 10,
+  "fields": {
+   "natija": 4,
+   "kodi": "4.3",
+   "matni": "Operatsion tizimning asosiy xizmatlari va boshqaruv vositalaridan foydalanish.",
+   "kod_tartibi": 3
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 11,
+  "fields": {
+   "natija": 5,
+   "kodi": "5.1",
+   "matni": "Kompyuter tizimiga texnik xizmat ko’rsatish ishlarini bajarish",
+   "kod_tartibi": 1
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 12,
+  "fields": {
+   "natija": 5,
+   "kodi": "5.2",
+   "matni": "Kompyuter tizimidagi boshlang’ich darajadagi nosozliklarni aniqlash.",
+   "kod_tartibi": 2
+  }
+ },
+ {
+  "model": "courses.baholashindikatori",
+  "pk": 13,
+  "fields": {
+   "natija": 5,
+   "kodi": "5.3",
+   "matni": "Aniqlangan nosozliklarni belgilangan tartibda bartaraf etish.",
+   "kod_tartibi": 3
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 1,
+  "fields": {
+   "indikator": 1,
+   "baho": 2,
+   "tavsifi": "Mehnat muhofazasi va texnika xavfsizligi qoidalarini bilmaydi yoki ularga amal qilmaydi"
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 2,
+  "fields": {
+   "indikator": 1,
+   "baho": 3,
+   "tavsifi": "Mexnat muhofazasi va texnika xavfsizligining asosiy qoidalarini aytadi hamda ularni o’qituvchi ko’magida qo’llaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 3,
+  "fields": {
+   "indikator": 1,
+   "baho": 4,
+   "tavsifi": "Mehnat muhofazasi va texnika xavfsizligi qoidalarini mustaqil ravishda to’g’ri qo’llaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 4,
+  "fields": {
+   "indikator": 1,
+   "baho": 5,
+   "tavsifi": "Turli ish jarayonlarida mehnat muhofazasi va texnika xavfsizligi qoidalarini to’liq qo’llaydi hamda xavfli vaziyatlarning oldini oladi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 5,
+  "fields": {
+   "indikator": 2,
+   "baho": 2,
+   "tavsifi": "Axborot xavfsizligi talablarini bilmaydi yoki ularga amal qilmaydi"
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 6,
+  "fields": {
+   "indikator": 2,
+   "baho": 3,
+   "tavsifi": "Asosiy axborot xavfsizligi qoidalarini aytadi va ularni qisman qo’llaydi"
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 7,
+  "fields": {
+   "indikator": 2,
+   "baho": 4,
+   "tavsifi": "Axborot xavfsizligi talablarini to’g’ri qo’llaydi hamda shaxsiy ma'lumotlarni himoya qiladi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 8,
+  "fields": {
+   "indikator": 2,
+   "baho": 5,
+   "tavsifi": "Axborot xavfsizligi talablarini turli vaziyatlarda to’liq qo’llaydi, xavfsiz ishlash choralarini mustaqil tanlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 9,
+  "fields": {
+   "indikator": 3,
+   "baho": 2,
+   "tavsifi": "Kompyuter tizimining asosiy qismlarini aniqlay olmaydi yoki noto’g’ri ko’rsatadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 10,
+  "fields": {
+   "indikator": 3,
+   "baho": 3,
+   "tavsifi": "Kompyuter tizimining asosiy qismlarini sanab beradi, ammo ularning vazifalarini to’liq bilmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 11,
+  "fields": {
+   "indikator": 3,
+   "baho": 4,
+   "tavsifi": "Kompyuter tizimining asosiy qismlarini to’g’ri aniqlaydi hamda ularning asosiy vazifalarini tavsiflaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 12,
+  "fields": {
+   "indikator": 3,
+   "baho": 5,
+   "tavsifi": "Kompyuter tizimining asosiy qismlarini to’g’ri aniqlaydi, ularning vazifalari va o’zaro bog’liqligini misollar asosida ko’rsatadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 13,
+  "fields": {
+   "indikator": 4,
+   "baho": 2,
+   "tavsifi": "Apparat va dasturiy ta'minotni farqlay olmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 14,
+  "fields": {
+   "indikator": 4,
+   "baho": 3,
+   "tavsifi": "Apparat va dasturiy ta'minotga oid oddiy misollarni ajratadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 15,
+  "fields": {
+   "indikator": 4,
+   "baho": 4,
+   "tavsifi": "Apparat va dasturiy ta'minotni to’g’ri farqlaydi hamda ularga misollar keltiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 16,
+  "fields": {
+   "indikator": 4,
+   "baho": 5,
+   "tavsifi": "Apparat va dasturiy ta'minotni to’g’ri farqlaydi, ularning o’zaro bog’liqligini sodda misollar bilan asoslaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 17,
+  "fields": {
+   "indikator": 5,
+   "baho": 2,
+   "tavsifi": "Asosiy komponentlarning vazifalarini ayta olmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 18,
+  "fields": {
+   "indikator": 5,
+   "baho": 3,
+   "tavsifi": "Asosiy komponentlarning vazifalarini qisman aytadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 19,
+  "fields": {
+   "indikator": 5,
+   "baho": 4,
+   "tavsifi": "Kompyuter tizimi komponentlarining vazifalarini to’g’ri belgilaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 20,
+  "fields": {
+   "indikator": 5,
+   "baho": 5,
+   "tavsifi": "Kompyuter tizimi komponentlarining vazifalarini to’liq belgilaydi hamda ularning tizimdagi ahamiyatini sodda misollar bilan ko’rsatadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 21,
+  "fields": {
+   "indikator": 6,
+   "baho": 2,
+   "tavsifi": "Qurilmalarni o’rnata olmaydi yoki noto’g’ri ulaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 22,
+  "fields": {
+   "indikator": 6,
+   "baho": 3,
+   "tavsifi": "Qurilmalarni o’qituvchi ko’magida o’rnatadi va ulaydi, ayrim xatolarga yo’l qo’yadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 23,
+  "fields": {
+   "indikator": 6,
+   "baho": 4,
+   "tavsifi": "Qurilmalarni to’g’ri o’rnatadi va ulaydi, ulanish ketma-ketligiga rioya qiladi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 24,
+  "fields": {
+   "indikator": 6,
+   "baho": 5,
+   "tavsifi": "Qurilmalarni mustaqil va to’g’ri o’rnatadi, ulaydi hamda ulanish sifatini tekshiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 25,
+  "fields": {
+   "indikator": 7,
+   "baho": 2,
+   "tavsifi": "Qurilmalarning ishlash holatini tekshira olmaydi yoki nosozlikni aniqlay olmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 26,
+  "fields": {
+   "indikator": 7,
+   "baho": 3,
+   "tavsifi": "Qurilmalarning ishlashini o’qituvchi ko’magida tekshiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 27,
+  "fields": {
+   "indikator": 7,
+   "baho": 4,
+   "tavsifi": "Qurilmalarning ishlash holatini mustaqil tekshiradi va oddiy nosozliklarni aniqlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 28,
+  "fields": {
+   "indikator": 7,
+   "baho": 5,
+   "tavsifi": "Qurilmalarning ishlash holatini to’liq tekshiradi, aniqlangan oddiy nosozliklarni bartaraf etadi va natijani baholaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 29,
+  "fields": {
+   "indikator": 8,
+   "baho": 2,
+   "tavsifi": "Operatsion tizimni o’rnata olmaydi yoki o’rnatish bosqichlarini bajarmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 30,
+  "fields": {
+   "indikator": 8,
+   "baho": 3,
+   "tavsifi": "Operatsion tizimni o’qituvchi ko’magida o’rnatadi, o’rnatish bosqichlarida xatolarga yo’l qo’yadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 31,
+  "fields": {
+   "indikator": 8,
+   "baho": 4,
+   "tavsifi": "Operatsion tizimni belgilangan ketma-ketlikda mustaqil o’rnatadi va ishga tayyorlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 32,
+  "fields": {
+   "indikator": 8,
+   "baho": 5,
+   "tavsifi": "Operatsion tizimni mustaqil o’rnatadi, zarur drayverlarni o’rnatadi hamda tizimning to’g’ri ishlashini tekshiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 33,
+  "fields": {
+   "indikator": 9,
+   "baho": 2,
+   "tavsifi": "Boshlang’ich tizim sozlamalarini bajara olmaydi yoki noto’g’ri sozlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 34,
+  "fields": {
+   "indikator": 9,
+   "baho": 3,
+   "tavsifi": "Til, sana-vaqt, foydalanuvchi va boshqa asosiy sozlamalarni o’qituvchi ko’magida bajaradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 35,
+  "fields": {
+   "indikator": 9,
+   "baho": 4,
+   "tavsifi": "Operatsion tizimning boshlang’ich parametrlarini mustaqil va to’g’ri sozlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 36,
+  "fields": {
+   "indikator": 9,
+   "baho": 5,
+   "tavsifi": "Operatsion tizimning boshlang’ich parametrlarini foydalanuvchi ehtiyojiga mos ravishda to’liq sozlaydi va tekshiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 37,
+  "fields": {
+   "indikator": 10,
+   "baho": 2,
+   "tavsifi": "Operatsion tizimning asosiy xizmatlari va boshqaruv vositalaridan foydalana olmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 38,
+  "fields": {
+   "indikator": 10,
+   "baho": 3,
+   "tavsifi": "Fayl boshqaruvi, sozlamalar va asosiy tizim xizmatlaridan o’qituvchi ko’magida foydalanadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 39,
+  "fields": {
+   "indikator": 10,
+   "baho": 4,
+   "tavsifi": "Fayl boshqaruvi, sozlamalar va asosiy tizim xizmatlaridan o’qituvchi ko’magida foydalanadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 40,
+  "fields": {
+   "indikator": 10,
+   "baho": 5,
+   "tavsifi": "Operatsion tizimning asosiy xizmatlari va boshqaruv vositalaridan samarali foydalanadi, oddiy tizim amallarini mustaqil bajaradi va natijani tekshiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 41,
+  "fields": {
+   "indikator": 11,
+   "baho": 2,
+   "tavsifi": "Kompyuter tizimiga texnik xizmat ko’rsatish ishlarini bajara olmaydi yoki belgilangan ketma-ketlikka rioya qilmaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 42,
+  "fields": {
+   "indikator": 11,
+   "baho": 3,
+   "tavsifi": "Kompyuter tizimiga texnik xizmat ko’rsatish ishlarini o’qituvchi ko’magida bajaradi, ayrim amallarni noto’g’ri bajaradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 43,
+  "fields": {
+   "indikator": 11,
+   "baho": 4,
+   "tavsifi": "Kompyuter tizimiga texnik xizmat ko’rsatish ishlarini belgilangan tartibda mustaqil va to’g’ri bajaradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 44,
+  "fields": {
+   "indikator": 11,
+   "baho": 5,
+   "tavsifi": "Kompyuter tizimiga texnik xizmat ko’rsatish ishlarini mustaqil, sifatli va belgilangan talablar asosida bajaradi hamda bajarilgan ish natijasini tekshiradi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 45,
+  "fields": {
+   "indikator": 12,
+   "baho": 2,
+   "tavsifi": "Nosozlik belgilarini aniqlay olmaydi yoki noto’g’ri aniqlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 46,
+  "fields": {
+   "indikator": 12,
+   "baho": 3,
+   "tavsifi": "Boshlang’ich darajadagi nosozliklarni o’qituvchi ko’magida aniqlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 47,
+  "fields": {
+   "indikator": 12,
+   "baho": 4,
+   "tavsifi": "Boshlang’ich darajadagi nosozliklarni mustaqil va to’g’ri aniqlaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 48,
+  "fields": {
+   "indikator": 12,
+   "baho": 5,
+   "tavsifi": "Boshlang’ich darajadagi nosozliklarni mustaqil aniqlaydi hamda ularning yuzaga kelish sabablarini to’g’ri belgilaydi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 49,
+  "fields": {
+   "indikator": 13,
+   "baho": 2,
+   "tavsifi": "Aniqlangan nosozliklarni bartaraf eta olmaydi yoki noto’g’ri usuldan foydalanadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 50,
+  "fields": {
+   "indikator": 13,
+   "baho": 3,
+   "tavsifi": "Aniqlangan kamchiliklarni o’qituvchi ko’magida bartaraf etadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 51,
+  "fields": {
+   "indikator": 13,
+   "baho": 4,
+   "tavsifi": "Aniqlangan nosozliklarni belgilangan tartibda mustaqil bartaraf etadi."
+  }
+ },
+ {
+  "model": "courses.baholashkriteriyasi",
+  "pk": 52,
+  "fields": {
+   "indikator": 13,
+   "baho": 5,
+   "tavsifi": "Aniqlangan nosozliklarni mustaqil bartaraf etadi, kompyuter tizimining ishlash holatini tekshiradi va natijani baholaydi."
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 1,
+  "fields": {
+   "indikator": 1,
+   "tartib": 1,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Mehnat muhofazasi va kompyuter bilan ishlashda texnika xavfsizligi",
+   "slug": "mehnat-muhofazasi-va-kompyuter-bilan-ishlashda-texnika-xavfsizligi",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.113Z",
+   "yangilangan": "2026-11-28T06:16:26.113Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 2,
+  "fields": {
+   "indikator": 1,
+   "tartib": 2,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuter xonasida xavfsiz ish joyini tashkil etish va xavfsizlik qoidalarini qo’llash",
+   "slug": "kompyuter-xonasida-xavfsiz-ish-joyini-tashkil-etish-va-xavfsizlik-qoidalarini-qollash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.114Z",
+   "yangilangan": "2026-11-28T06:16:26.114Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 3,
+  "fields": {
+   "indikator": 1,
+   "tartib": 3,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter bilan ishlashda xavfsizlik qoidalarini o’rganish",
+   "slug": "kompyuter-bilan-ishlashda-xavfsizlik-qoidalarini-organish",
+   "soat": 1,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.115Z",
+   "yangilangan": "2026-11-28T06:16:26.115Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 4,
+  "fields": {
+   "indikator": 2,
+   "tartib": 4,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter tizimlarida axborot xavfsizligining asosiy talablari",
+   "slug": "kompyuter-tizimlarida-axborot-xavfsizligining-asosiy-talablari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.116Z",
+   "yangilangan": "2026-11-28T06:16:26.116Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 5,
+  "fields": {
+   "indikator": 2,
+   "tartib": 5,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Shaxsiy ma'lumotlar va kompyuter axborotini himoyalash usullarini qo’llash",
+   "slug": "shaxsiy-malumotlar-va-kompyuter-axborotini-himoyalash-usullarini-qollash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.117Z",
+   "yangilangan": "2026-11-28T06:16:26.117Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 6,
+  "fields": {
+   "indikator": 2,
+   "tartib": 6,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Axborot xavfsizligi tahdidlari va ulardan himoyalanish choralarini o’rganish",
+   "slug": "axborot-xavfsizligi-tahdidlari-va-ulardan-himoyalanish-choralarini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.118Z",
+   "yangilangan": "2026-11-28T06:16:26.118Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 7,
+  "fields": {
+   "indikator": 3,
+   "tartib": 7,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter tizimining asosiy qismlari va ularning vazifalari",
+   "slug": "kompyuter-tizimining-asosiy-qismlari-va-ularning-vazifalari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.118Z",
+   "yangilangan": "2026-11-28T06:16:26.118Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 8,
+  "fields": {
+   "indikator": 3,
+   "tartib": 8,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuterning asosiy qismlarini aniqlash va vazifalarini tavsiflash",
+   "slug": "kompyuterning-asosiy-qismlarini-aniqlash-va-vazifalarini-tavsiflash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.119Z",
+   "yangilangan": "2026-11-28T06:16:26.119Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 9,
+  "fields": {
+   "indikator": 3,
+   "tartib": 9,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter tizimi asosiy qismlarining o’zaro bog’liqligini o’rganish",
+   "slug": "kompyuter-tizimi-asosiy-qismlarining-ozaro-bogliqligini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.120Z",
+   "yangilangan": "2026-11-28T06:16:26.120Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 10,
+  "fields": {
+   "indikator": 4,
+   "tartib": 10,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Apparat va dasturiy ta'minot tushunchalari va ularning farqlari",
+   "slug": "apparat-va-dasturiy-taminot-tushunchalari-va-ularning-farqlari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.121Z",
+   "yangilangan": "2026-11-28T06:16:26.121Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 11,
+  "fields": {
+   "indikator": 4,
+   "tartib": 11,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuter qurilmalarini apparat va dasturiy ta'minot bo’yicha ajratish",
+   "slug": "kompyuter-qurilmalarini-apparat-va-dasturiy-taminot-boyicha-ajratish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.121Z",
+   "yangilangan": "2026-11-28T06:16:26.121Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 12,
+  "fields": {
+   "indikator": 4,
+   "tartib": 12,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Apparat va dasturiy ta'minotning o’zaro bog’liqligini misollar asosida aniqlash",
+   "slug": "apparat-va-dasturiy-taminotning-ozaro-bogliqligini-misollar-asosida-aniqlash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.122Z",
+   "yangilangan": "2026-11-28T06:16:26.122Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 13,
+  "fields": {
+   "indikator": 4,
+   "tartib": 13,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Apparat va dasturiy ta'minotga oid misollarni tahlil qilish",
+   "slug": "apparat-va-dasturiy-taminotga-oid-misollarni-tahlil-qilish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.123Z",
+   "yangilangan": "2026-11-28T06:16:26.123Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 14,
+  "fields": {
+   "indikator": 5,
+   "tartib": 14,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter tizimi komponentlarining vazifalari",
+   "slug": "kompyuter-tizimi-komponentlarining-vazifalari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 15,
+  "fields": {
+   "indikator": 5,
+   "tartib": 15,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuter komponentlarining vazifalarini aniqlash va taqqoslash",
+   "slug": "kompyuter-komponentlarining-vazifalarini-aniqlash-va-taqqoslash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 16,
+  "fields": {
+   "indikator": 5,
+   "tartib": 16,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter komponentlari vazifalari va o’zaro ishlashini o’rganish",
+   "slug": "kompyuter-komponentlari-vazifalari-va-ozaro-ishlashini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 17,
+  "fields": {
+   "indikator": 6,
+   "tartib": 17,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuterning asosiy va qo’shimcha qurilmalari: turlari va ulanish prinsiplari",
+   "slug": "kompyuterning-asosiy-va-qoshimcha-qurilmalari-turlari-va-ulanish-prinsiplari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 18,
+  "fields": {
+   "indikator": 6,
+   "tartib": 18,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Asosiy kompyuter qurilmalarini o’rnatish va ulash",
+   "slug": "asosiy-kompyuter-qurilmalarini-ornatish-va-ulash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 19,
+  "fields": {
+   "indikator": 6,
+   "tartib": 19,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Qo’shimcha qurilmalarni ulash va ulanish to’g’riligini tekshirish",
+   "slug": "qoshimcha-qurilmalarni-ulash-va-ulanish-togriligini-tekshirish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 20,
+  "fields": {
+   "indikator": 6,
+   "tartib": 20,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter qurilmalarini o’rnatish va ulash ketma-ketligini o’rganish",
+   "slug": "kompyuter-qurilmalarini-ornatish-va-ulash-ketma-ketligini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 21,
+  "fields": {
+   "indikator": 7,
+   "tartib": 21,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter qurilmalarining ishlash holatini tekshirish usullari",
+   "slug": "kompyuter-qurilmalarining-ishlash-holatini-tekshirish-usullari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 22,
+  "fields": {
+   "indikator": 7,
+   "tartib": 22,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuter qurilmalarining ishlashini diagnostika qilish",
+   "slug": "kompyuter-qurilmalarining-ishlashini-diagnostika-qilish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 23,
+  "fields": {
+   "indikator": 7,
+   "tartib": 23,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Qurilmalar ishlashidagi oddiy nosozliklarni aniqlash va tekshirish",
+   "slug": "qurilmalar-ishlashidagi-oddiy-nosozliklarni-aniqlash-va-tekshirish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 24,
+  "fields": {
+   "indikator": 7,
+   "tartib": 24,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter qurilmalarining texnik holatini tekshirish usullarini o’rganish",
+   "slug": "kompyuter-qurilmalarining-texnik-holatini-tekshirish-usullarini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 25,
+  "fields": {
+   "indikator": 8,
+   "tartib": 25,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Operatsion tizimni o’rnatish bosqichlari va kompyuterni ishga tayyorlash",
+   "slug": "operatsion-tizimni-ornatish-bosqichlari-va-kompyuterni-ishga-tayyorlash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 26,
+  "fields": {
+   "indikator": 8,
+   "tartib": 26,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Operatsion tizim o’rnatish vositasini tayyorlash va o’rnatishni boshlash",
+   "slug": "operatsion-tizim-ornatish-vositasini-tayyorlash-va-ornatishni-boshlash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 27,
+  "fields": {
+   "indikator": 8,
+   "tartib": 27,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Operatsion tizimni o’rnatish va dastlabki ishga tushirish",
+   "slug": "operatsion-tizimni-ornatish-va-dastlabki-ishga-tushirish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 28,
+  "fields": {
+   "indikator": 8,
+   "tartib": 28,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Operatsion tizimni o’rnatish ketma-ketligi va zarur drayverlarni o’rganish",
+   "slug": "operatsion-tizimni-ornatish-ketma-ketligi-va-zarur-drayverlarni-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 29,
+  "fields": {
+   "indikator": 9,
+   "tartib": 29,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Operatsion tizimning boshlang’ich parametrlarini sozlash",
+   "slug": "operatsion-tizimning-boshlangich-parametrlarini-sozlash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 30,
+  "fields": {
+   "indikator": 9,
+   "tartib": 30,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Til, sana-vaqt va foydalanuvchi parametrlarini sozlash",
+   "slug": "til-sana-vaqt-va-foydalanuvchi-parametrlarini-sozlash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 31,
+  "fields": {
+   "indikator": 9,
+   "tartib": 31,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Operatsion tizim parametrlarini foydalanuvchi ehtiyojiga moslashtirish",
+   "slug": "operatsion-tizim-parametrlarini-foydalanuvchi-ehtiyojiga-moslashtirish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.124Z",
+   "yangilangan": "2026-11-28T06:16:26.124Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 32,
+  "fields": {
+   "indikator": 9,
+   "tartib": 32,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Operatsion tizimning boshlang’ich sozlamalarini mustaqil o’rganish",
+   "slug": "operatsion-tizimning-boshlangich-sozlamalarini-mustaqil-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.139Z",
+   "yangilangan": "2026-11-28T06:16:26.139Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 33,
+  "fields": {
+   "indikator": 10,
+   "tartib": 33,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Operatsion tizimning asosiy xizmatlari va boshqaruv vositalari",
+   "slug": "operatsion-tizimning-asosiy-xizmatlari-va-boshqaruv-vositalari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.139Z",
+   "yangilangan": "2026-11-28T06:16:26.139Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 34,
+  "fields": {
+   "indikator": 10,
+   "tartib": 34,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Fayllar va papkalarni boshqarish vositalaridan foydalanish",
+   "slug": "fayllar-va-papkalarni-boshqarish-vositalaridan-foydalanish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 35,
+  "fields": {
+   "indikator": 10,
+   "tartib": 35,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Operatsion tizim xizmatlari va boshqaruv vositalarini qo’llash",
+   "slug": "operatsion-tizim-xizmatlari-va-boshqaruv-vositalarini-qollash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 36,
+  "fields": {
+   "indikator": 10,
+   "tartib": 36,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Operatsion tizim xizmatlari va boshqaruv vositalarini o’rganish",
+   "slug": "operatsion-tizim-xizmatlari-va-boshqaruv-vositalarini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 37,
+  "fields": {
+   "indikator": 11,
+   "tartib": 37,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter tizimiga texnik xizmat ko’rsatishning asosiy usullari",
+   "slug": "kompyuter-tizimiga-texnik-xizmat-korsatishning-asosiy-usullari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 38,
+  "fields": {
+   "indikator": 11,
+   "tartib": 38,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuter tizimini tozalash va texnik xizmat ko’rsatish",
+   "slug": "kompyuter-tizimini-tozalash-va-texnik-xizmat-korsatish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 39,
+  "fields": {
+   "indikator": 11,
+   "tartib": 39,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Texnik xizmat ko’rsatishdan so’ng kompyuter tizimini tekshirish",
+   "slug": "texnik-xizmat-korsatishdan-song-kompyuter-tizimini-tekshirish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 40,
+  "fields": {
+   "indikator": 11,
+   "tartib": 40,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter tizimiga texnik xizmat ko’rsatish ketma-ketligini o’rganish",
+   "slug": "kompyuter-tizimiga-texnik-xizmat-korsatish-ketma-ketligini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.140Z",
+   "yangilangan": "2026-11-28T06:16:26.140Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 41,
+  "fields": {
+   "indikator": 12,
+   "tartib": 41,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter tizimidagi boshlang’ich nosozliklar va ularni aniqlash usullari",
+   "slug": "kompyuter-tizimidagi-boshlangich-nosozliklar-va-ularni-aniqlash-usullari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.148Z",
+   "yangilangan": "2026-11-28T06:16:26.148Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 42,
+  "fields": {
+   "indikator": 12,
+   "tartib": 42,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Kompyuter tizimidagi nosozlik belgilarini aniqlash",
+   "slug": "kompyuter-tizimidagi-nosozlik-belgilarini-aniqlash",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.149Z",
+   "yangilangan": "2026-11-28T06:16:26.149Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 43,
+  "fields": {
+   "indikator": 12,
+   "tartib": 43,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Oddiy apparat va dasturiy nosozliklarni diagnostika qilish",
+   "slug": "oddiy-apparat-va-dasturiy-nosozliklarni-diagnostika-qilish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.149Z",
+   "yangilangan": "2026-11-28T06:16:26.150Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 44,
+  "fields": {
+   "indikator": 12,
+   "tartib": 44,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter tizimidagi boshlang’ich nosozliklarni aniqlash usullarini o’rganish",
+   "slug": "kompyuter-tizimidagi-boshlangich-nosozliklarni-aniqlash-usullarini-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.150Z",
+   "yangilangan": "2026-11-28T06:16:26.150Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 45,
+  "fields": {
+   "indikator": 13,
+   "tartib": 45,
+   "mashgulot_turi": "nazariy",
+   "nomi": "Kompyuter tizimidagi aniqlangan nosozliklarni bartaraf etish usullari",
+   "slug": "kompyuter-tizimidagi-aniqlangan-nosozliklarni-bartaraf-etish-usullari",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.151Z",
+   "yangilangan": "2026-11-28T06:16:26.151Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 46,
+  "fields": {
+   "indikator": 13,
+   "tartib": 46,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Aniqlangan oddiy nosozliklarni belgilangan tartibda bartaraf etish",
+   "slug": "aniqlangan-oddiy-nosozliklarni-belgilangan-tartibda-bartaraf-etish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.152Z",
+   "yangilangan": "2026-11-28T06:16:26.152Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 47,
+  "fields": {
+   "indikator": 13,
+   "tartib": 47,
+   "mashgulot_turi": "amaliy",
+   "nomi": "Nosozlik bartaraf etilgandan so’ng kompyuter tizimini sinovdan o’tkazish",
+   "slug": "nosozlik-bartaraf-etilgandan-song-kompyuter-tizimini-sinovdan-otkazish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.153Z",
+   "yangilangan": "2026-11-28T06:16:26.153Z"
+  }
+ },
+ {
+  "model": "courses.mavzu",
+  "pk": 48,
+  "fields": {
+   "indikator": 13,
+   "tartib": 48,
+   "mashgulot_turi": "mustaqil",
+   "nomi": "Kompyuter tizimidagi nosozliklarni bartaraf etish bo’yicha amaliy usullarni o’rganish",
+   "slug": "kompyuter-tizimidagi-nosozliklarni-bartaraf-etish-boyicha-amaliy-usullarni-organish",
+   "soat": 2,
+   "maqsad": "",
+   "reja": "",
+   "bayon": "",
+   "nazorat_savollari": "",
+   "holati": "qoralama",
+   "yaratilgan": "2026-11-28T06:16:26.154Z",
+   "yangilangan": "2026-11-28T06:16:26.154Z"
+  }
+ }
+]
