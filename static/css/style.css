@@ -1914,9 +1914,14 @@ h1, h2, h3, h4, h5, h6, .font-head { font-family: var(--font-head); font-weight:
 
 /* Katta harfli yorliqlar o'rniga oddiy yozuv — o'qish oson */
 .eyebrow, .section-kicker, .stat-label, .outcome-label, .feature-more, .footer-title, .donut-unit,
-.hero-doc-sub, .load-table thead th, .lang-menu-title {
+.hero-doc-sub, .load-table thead th, .lang-menu-title, .outcome-tile-go, .bolim-tile-go, .user-chip-role,
+.auth-section-title, .kpi-label, .outcome-nav-title, .indicator-label, .topic-group-title, .panel-side-title,
+.sa-section-title, .outcome-stats dt {
   text-transform: none !important; letter-spacing: 0 !important;
 }
+.outcome-tile-go, .bolim-tile-go { font-size: .9rem; }
+.auth-section-title, .sa-section-title, .topic-group-title, .panel-side-title, .outcome-nav-title { font-size: .9rem; }
+.kpi-label, .indicator-label, .outcome-stats dt, .user-chip-role { font-size: .8rem; }
 
 /* 32.3 O'qilish chizig'i */
 .scroll-progress span { background: linear-gradient(90deg, var(--c-primary), var(--c-accent)); }

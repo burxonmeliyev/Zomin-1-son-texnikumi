@@ -464,27 +464,30 @@ foreach($f in 'inter','montserrat'){ foreach($s in 'latin','latin-ext'){ foreach
 
 ## 9. Dizayn tizimi
 
-Ranglar `static/css/style.css` oxiridagi **32-bo'lim (akademik dizayn qatlami)** `:root` ichida CSS o'zgaruvchilari sifatida:
+Ranglar `static/css/style.css` oxiridagi **32-bo'lim (Lojuvard dizayn qatlami)** `:root` ichida CSS o'zgaruvchilari sifatida.
+Uslub Samarqand koshinlaridan olingan: lojuvard ko'k + firuza, girih naqshlari (8 qirrali yulduz).
 
 | Nomi | Yorug' rejim | Qorong'i rejim |
 |---|---|---|
-| Asosiy (akademik to'q ko'k) | `#12355B`, to'q `#0B2545` | `#8DB3E2` |
-| Urg'u (oltin) | `#B8892F`, to'q fonda `#D9B56C` | `#D9B56C` |
-| Tasdiq (yashil) | `#2E6B4F` | `#6FBF97` |
-| Fon | `#FAF9F6` | `#0D1520` |
-| Kartochka | `#FFFFFF` | `#142131` |
-| Matn | `#1A1F2B` | `#E6E8EC` |
-| Ikkinchi matn | `#4F5866` | `#A0AAB8` |
+| Asosiy (lojuvard) | `#233D91`, to'q `#182C6E` | `#94AAF2` |
+| Urg'u (firuza) | `#0E8A8A`, to'q fonda `#6FD6CB` | `#4CC9BD` |
+| Tasdiq (yashil) | `#2E7D4F` | `#6CC594` |
+| Hero / footer foni | `#12235E` / `#0B1640` | `#0D1A4A` / `#070C1E` |
+| Fon | `#F4F6FA` | `#0A0F22` |
+| Kartochka | `#FFFFFF` | `#121B37` |
+| Matn | `#121A2E` | `#E5E9F3` |
+| Ikkinchi matn | `#4D5872` | `#9DA8C4` |
 
-- Uslub: rasmiy akademik (universitet) — yuqori rasmiy qator, to'q ko'k hero, oltin chiziqlar,
-  jadval ko'rinishidagi pasport, yumshoq animatsiyalar
-- Burchaklar: kartochka 8px, tugma 6px; soyalar yengil, chegaralar aniq; gradient va "suzuvchi" effektlar ishlatilmaydi
-- Logotip: `static/img/logo.svg` (protsessor + bitiruvchi qalpoqchasi, to'q ko'k va oltin); favicon: `favicon.svg`,
-  `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, katta nusxa `logo-512.png`
+- Naqshlar: `--pat-band` (koshin tasmasi — hero pastida, footer tepasida, ichki sarlavhalarda),
+  `--pat-divider` (sarlavha ostidagi yulduzli ajratgich), `--pat-lattice` (to'q fonlardagi nozik girih to'ri),
+  `--pat-star` (yorliq oldidagi yulduzcha). Hammasi `mask` sifatida ishlatiladi — rangi `background-color` dan olinadi
+- Girih rozetkasi: `templates/partials/_girih.html` (bosh sahifa hero'sida, modul pasporti orqasida)
+- Burchaklar: kartochka 14px, tugma 10px, yorliqlar to'liq yumaloq
+- Yorliqlar oddiy yozuvda (katta harflarsiz) — o'qish oson
+- Logotip: `static/img/logo.svg`; favicon: `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, katta nusxa `logo-512.png`
 - Diagramma ranglari (`courses/statistika.py`): nazariy `#2F5D8C`, amaliy `#3E8063`, laboratoriya `#6C7A96`,
   ishlab chiqarish `#9E3B47`, mustaqil `#C29A45`
-- Shriftlar: sarlavhalar **Source Serif 4 (600/700)**, matn **Inter 400–700**, 16–17px, satr oralig'i 1.6
-  (`static/vendor/fonts/source-serif/`, @fontsource/source-serif-4@5.1.0, latin + latin-ext)
+- Shriftlar: sarlavhalar **Montserrat 700**, matn **Inter 400–700**, 16–17px, satr oralig'i 1.6 (lokal, `static/vendor/fonts/`)
 - Breakpoint'lar: 576 / 768 / 992 / 1200 px (mobile-first)
 - Yorug'/qorong'i rejim: header'dagi 🌙/☀ tugmasi, `[data-theme="dark"]`, tanlov
   `localStorage` (`rtr-theme` kaliti) da saqlanadi; birinchi kirishda tizim sozlamasi olinadi
@@ -493,6 +496,7 @@ Ranglar `static/css/style.css` oxiridagi **32-bo'lim (akademik dizayn qatlami)**
 
 | Animatsiya | Qanday ishlatiladi |
 |---|---|
+| Girih rozetkasi chizilishi | `.girih .g-line` chiziqlari `--o` tartibida chiziladi, tashqi halqa sekin aylanadi |
 | Hero ketma-ket paydo bo'lishi | `.hero-anim` ichidagi elementlarga `style="--d:0"`, `--d:1` ... |
 | Skroll animatsiyasi | `data-animate="fade-up"`, `"fade-left"` yoki `"zoom"` atributi; kechikish: `style="--delay:.2s"` |
 | Hisoblagich (counter) | `<span data-count="25">25</span>` |
