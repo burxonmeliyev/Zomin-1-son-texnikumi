@@ -6,10 +6,10 @@
 
 {# ==================== 1. HERO ==================== #}
 <section class="hero" id="bosh" aria-labelledby="heroTitle">
-  {# Dekorativ fon: to'r va sekin suzuvchi rangli nurlar #}
+  {# Dekorativ fon: girih rozetkasi (sahifa ochilganda chizilib chiqadi) va koshin naqshli tasma #}
   <div class="hero-bg" aria-hidden="true">
-    <span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span>
-    <div class="hero-grid"></div>
+    <div class="hero-girih">{% include 'partials/_girih.html' %}</div>
+    <div class="hero-pattern"></div>
   </div>
   <div class="container">
     <div class="row align-items-center gy-5 gx-lg-5">
@@ -219,7 +219,7 @@
           <li><i class="bi bi-check2-square" aria-hidden="true"></i><span>{% translate "Internetsiz ishlaydi — kompyuter yoki fleshkadan ochiladi." %}</span></li>
         </ul>
         {% if modul and modul.usullar_royxati %}
-          <h3 class="h6 mt-4 mb-2 text-uppercase" style="letter-spacing:.1em;font-family:var(--font-body)">{% translate "O'qitish usullari" %}</h3>
+          <h3 class="methods-title">{% translate "O'qitish usullari" %}</h3>
           <div class="d-flex flex-wrap gap-2">
             {% for u in modul.usullar_royxati %}<span class="tag">{{ u }}</span>{% endfor %}
           </div>
