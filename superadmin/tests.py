@@ -332,3 +332,19 @@ class AdminRuxsatlariTest(TestCase):
         j = User.objects.get(username='jasur')
         self.assertFalse(j.profil.tasdiqlangan or j.is_staff)
         self.assertTrue(j.is_active)
+
+
+class NotogriParametrTest(TestCase):
+    """Noto'g'ri GET/POST qiymatlari 500 emas, oddiy javob berishi kerak."""
+
+    def setUp(self):
+        self.client.force_login(User.objects.create_superuser('boss2', 'b2@e.uz', PAROL))
+
+    def test_filtr_qiymati_notogri(self):
+        for url in ('/superadmin/kontent/indikatorlar/?natija=abc', '/superadmin/kontent/yonalishlar/?faol=abc',
+                    '/superadmin/kontent/guruhlar/?kurs=x', '/oqituvchi/indikator/yangi/?natija=abc'):
+            self.assertIn(self.client.get(url).status_code, (200, 302), url)
+
+    def test_keyingi_nisbiy_qiymat(self):
+        r = self.client.post('/superadmin/foydalanuvchilar/', {'amal': 'bloklash', 'keyingi': 'abc'})
+        self.assertRedirects(r, '/superadmin/foydalanuvchilar/', fetch_redirect_response=False)
