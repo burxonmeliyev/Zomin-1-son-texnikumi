@@ -2616,3 +2616,9 @@ msgstr "Преподаватели"
 
 msgid "Suratlar Wikimedia Commons'dan olingan, qirqilgan va kichraytirilgan."
 msgstr "Фотографии взяты из Wikimedia Commons, обрезаны и уменьшены."
+
+msgid "Mos yo'nalish topilmadi."
+msgstr "Подходящее направление не найдено."
+
+msgid "Yo'nalishni qidiring..."
+msgstr "Поиск направления..."

@@ -190,7 +190,7 @@ class YonalishKartochkalariTest(TestCase):
 
     def test_bosh_sahifada_kartochkalar_va_navbar(self):
         r = self.client.get('/')
-        self.assertContains(r, 'class="yon-card yon-card--rasm"', count=13)
+        self.assertContains(r, 'class="yon-card"', count=13)
         self.assertContains(r, 'class="nav-links"')
         self.assertNotContains(r, 'id="natijalar"')
         self.assertNotContains(r, 'class="kpi-card"')
@@ -209,9 +209,8 @@ class YonalishKartochkalariTest(TestCase):
         self.assertEqual(self.client.get('/yonalish/elektromontyor/fan/').status_code, 404)
         self.assertEqual(self.client.get('/yonalish/yoq/').status_code, 404)
 
-    def test_suratlar_mavjud_va_manbasi_korsatilgan(self):
-        for g in QABUL:
-            for y in g['yonalishlar']:
-                self.assertTrue((settings.BASE_DIR / 'static' / y['rasm']).is_file(), y['rasm'])
-        self.assertContains(self.client.get('/rasm-manbalari/'), 'Wikimedia')
-        self.assertContains(self.client.get('/'), 'id="aloqa"')
+    def test_aloqa_va_yonalish_qidiruvi(self):
+        r = self.client.get('/')
+        self.assertContains(r, 'id="aloqa"')
+        self.assertContains(r, 'data-yon-qidiruv')
+        self.assertContains(r, 'data-yon ', count=13)

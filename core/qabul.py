@@ -11,13 +11,9 @@ KUNDUZGI, DUAL = _("Kunduzgi"), _("Dual")
 GRANT, KONTRAKT = _("Davlat granti"), _("To'lov-kontrakt")
 
 
-# Kartochka suratlari (manbalari: core/rasm_manbalari.py)
-RASMLAR = {'bi-house-gear': 'smart', 'bi-lightning-charge': 'elektr', 'bi-box-seam': 'plast', 'bi-car-front': 'avto', 'bi-scissors': 'tikuv', 'bi-bullseye': 'yigiruv', 'bi-tools': 'metall', 'bi-pc-display': 'it', 'bi-cpu': 'elektron', 'bi-plug': 'elmex', 'bi-diagram-3': 'avtomat', 'bi-gear-wide-connected': 'mexanik', 'bi-wrench-adjustable': 'xizmat'}
-
-
 def _yonalish(nomi, ikonka, *bolinish, dastur=False):
     """bolinish: (yorliq, soni) juftliklari. dastur=True — saytdagi o'quv dasturi (Modul) shu yo'nalishniki."""
-    return {'nomi': nomi, 'slug': uz_slugify(nomi, 80), 'ikonka': ikonka, 'rasm': f'img/foto/{RASMLAR[ikonka]}.jpg', 'bolinish': bolinish,
+    return {'nomi': nomi, 'slug': uz_slugify(nomi, 80), 'ikonka': ikonka, 'bolinish': bolinish,
             'jami': sum(n for _y, n in bolinish), 'dastur': dastur}
 
 

@@ -2616,3 +2616,9 @@ msgstr "Teachers"
 
 msgid "Suratlar Wikimedia Commons'dan olingan, qirqilgan va kichraytirilgan."
 msgstr "Photos are from Wikimedia Commons, cropped and resized."
+
+msgid "Mos yo'nalish topilmadi."
+msgstr "No matching programme found."
+
+msgid "Yo'nalishni qidiring..."
+msgstr "Search programmes..."

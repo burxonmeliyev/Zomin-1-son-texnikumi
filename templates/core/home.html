@@ -5,7 +5,11 @@
 {% block content %}
 {# ==================== 1. BOSH BANNER ==================== #}
 <section class="bosh-hero" id="bosh" aria-labelledby="heroTitle">
-  <img class="bosh-hero-bg" src="{% if sayt.hero_rasm %}{{ sayt.hero_rasm.url }}{% else %}{% static 'img/foto/hero.jpg' %}{% endif %}" alt="" fetchpriority="high">
+  {% if sayt.hero_rasm %}<img class="bosh-hero-bg" src="{{ sayt.hero_rasm.url }}" alt="">{% endif %}
+  <div class="hero-nur" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="hero-ikonlar" aria-hidden="true">
+    <i class="bi bi-cpu"></i><i class="bi bi-lightning-charge"></i><i class="bi bi-gear-wide-connected"></i><i class="bi bi-pc-display"></i><i class="bi bi-tools"></i><i class="bi bi-mortarboard"></i>
+  </div>
   <div class="container">
     <div class="enter">
       <div class="course-chips" style="--d:0">
@@ -15,12 +19,13 @@
       </div>
       <h1 class="bosh-hero-title" id="heroTitle" style="--d:1">{{ hero_nomi }}</h1>
       <p class="bosh-hero-lead" style="--d:2">{% translate "Bilim, kasb va kelajak shu yerdan boshlanadi." %}</p>
+      <p class="hero-yozuv" style="--d:3" aria-hidden="true"><span data-yozuv></span></p>
       <p class="bosh-hero-modul" style="--d:3"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>
         {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}
         · {% blocktranslate with n=mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}{% if yuklama.jami %} · {% blocktranslate with n=yuklama.jami %}{{ n }} soat{% endblocktranslate %}{% endif %}</p>
       <div class="course-actions" style="--d:4">
-        <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="{% url 'courses:dastur' %}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}</a>
-        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#yonalishlar">{% translate "Yo'nalishlar" %}</a>
+        <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="#yonalishlar"><i class="bi bi-compass" aria-hidden="true"></i> {% translate "Yo'nalishlar" %}</a>
+        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="{% url 'courses:dastur' %}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}</a>
         <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#oqituvchilar">{% translate "O'qituvchilarimiz" %}</a>
       </div>
     </div>
@@ -35,6 +40,10 @@
       <span class="section-kicker">{% translate "Qabul" %}</span>
       <h2 class="section-title" id="yonalishTitle">{% translate "Ta'lim yo'nalishlari" %}</h2>
     </div>
+    <div class="input-group yon-qidiruv" data-yon-qidiruv hidden>
+      <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+      <input type="search" class="form-control" placeholder="{% translate "Yo'nalishni qidiring..." %}" aria-label="{% translate "Yo'nalishni qidiring..." %}">
+    </div>
     <div class="yon-filtr" data-yon-filtr hidden role="group" aria-label="{% translate "Guruh bo'yicha saralash" %}">
       <button type="button" class="active" aria-pressed="true" data-filtr="">{% translate "Hammasi" %}</button>
       {% for g in qabul %}<button type="button" aria-pressed="false" data-filtr="{{ forloop.counter }}">{{ g.sarlavha }}</button>{% endfor %}
@@ -44,11 +53,9 @@
         <h3 class="yon-guruh-nom">{{ g.sarlavha }} <span>{% blocktranslate with n=g.jami %}{{ n }} o'rin{% endblocktranslate %}</span></h3>
         <ul class="yon-grid">
           {% for y in g.yonalishlar %}
-            <li class="yon-card yon-card--rasm" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">
-              <div class="yon-rasm">
-                <img src="{% static y.rasm %}" alt="" width="720" height="450" loading="lazy">
-                <span class="yon-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
-              </div>
+            <li class="yon-card" data-yon data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 50 %}ms">
+              <span class="yon-ikon" aria-hidden="true"><i class="bi {{ y.ikonka }}"></i></span>
+              <i class="bi bi-arrow-up-right yon-ok" aria-hidden="true"></i>
               <div class="yon-matn">
                 <h4 class="yon-nom"><a class="stretched-link" href="{% url 'core:yonalish' y.slug %}">{{ y.nomi }}</a></h4>
                 <p class="yon-jami"><b data-count="{{ y.jami }}">{{ y.jami }}</b> {% translate "o'rin" %}</p>
@@ -61,7 +68,7 @@
         </ul>
       </div>
     {% endfor %}
-    <p class="yon-manba"><a href="{% url 'core:rasm_manbalari' %}">{% translate "Suratlar manbasi" %}</a></p>
+    <p class="empty-note" data-yon-bosh hidden role="status">{% translate "Mos yo'nalish topilmadi." %}</p>
   </section>
 
 {# ==================== PEDAGOGLAR JAMOASI (portfolio karuseli) ==================== #}
