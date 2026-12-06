@@ -3,14 +3,23 @@
 
 {% block title %}{% block sahifa_nomi %}O'qituvchi paneli{% endblock %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
-{% block extra_css %}{{ block.super }}{% block panel_css %}{% endblock %}{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/panel-fan.css' %}?v=1">{% block panel_css %}{% endblock %}{% endblock %}
 
 {% block content %}
 {% with j=request.resolver_match.url_name %}
+{% panel_fan as fan %}
+<div class="panel-fan" data-theme="dark" data-bs-theme="dark">
+<span class="pf-blob pf-blob--1" aria-hidden="true"></span><span class="pf-blob pf-blob--2" aria-hidden="true"></span>
 <section data-pane-head class="panel-top">
   <div class="container">
-    <div class="panel-top-row">
+    <div class="pf-bar">
       <div class="min-w-0">
+        <a class="pf-back" href="{% url 'core:home' %}#fanlar"><i class="bi bi-arrow-left" aria-hidden="true"></i> Fanlarga qaytish</a>
+        <h1 class="pf-title">
+          {% if fan %}<span class="pf-num">{{ fan.tartib|stringformat:"02d" }}</span> {{ fan.nom }} <small>· {{ fan.soat }} soat</small>
+          {% else %}{% block sarlavha_zaxira %}O'qituvchi paneli{% endblock %}{% endif %}
+        </h1>
+        <p class="pf-sub">{% block sarlavha %}O'qituvchi paneli{% endblock %}</p>
         <nav aria-label="Joylashuv" class="crumbs crumbs--light">
           <ol>
             <li><a href="{% url 'accounts:kabinet' %}">Kabinet</a></li>
@@ -18,9 +27,18 @@
             {% block crumbs %}{% endblock %}
           </ol>
         </nav>
-        <h1 class="panel-top-title">{% block sarlavha %}O'qituvchi paneli{% endblock %}</h1>
       </div>
-      <div class="panel-top-actions">{% block tepa_tugmalar %}{% endblock %}</div>
+      <div class="pf-actions">
+        {% block tepa_tugmalar %}{% endblock %}
+        <div class="dropdown">
+          <button class="pf-add dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-lg" aria-hidden="true"></i> Qo'shish</button>
+          <ul class="dropdown-menu dropdown-menu-end pf-menu">
+            <li><a class="dropdown-item" href="{% url 'panel:natija_yangi' %}">O'qitish natijasi</a></li>
+            <li><a class="dropdown-item" href="{% url 'panel:indikator_yangi' %}">Baholash indikatori</a></li>
+            <li><a class="dropdown-item" href="{% url 'panel:mavzu_yangi' %}">Mavzu</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -57,6 +75,7 @@
     </div>
   </div>
 </section>
+</div>{# /panel-fan #}
 {% endwith %}
 {% endblock %}
 

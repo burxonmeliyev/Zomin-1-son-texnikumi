@@ -39,3 +39,10 @@ def dastur_daraxti(context):
             if i.ochiq:
                 n.ochiq = True
     return {'natijalar': natijalar, 'yol': yol}
+
+
+@register.simple_tag
+def panel_fan():
+    """Panel qaysi fanni boshqaradi: to'liq modul ulangan fan (Kompyuter tizimlari). Yo'q bo'lsa — None."""
+    from core.models import KasbFani
+    return KasbFani.objects.filter(modul_ulangan=True).first()
