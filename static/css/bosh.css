@@ -99,3 +99,10 @@
 .plan-stat-qator { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 .4rem; font-size: 1rem; color: var(--pl-muted); }
 .plan-stat-qator b { color: var(--pl-text); font-weight: 700; }
 .plan-stat-qator i { color: var(--pl-cyan); }
+
+/* Modal sarlavhasidagi fan tayyorligi */
+.fan-tafsilot-bosh { display: grid; gap: .5rem; }
+.fan-tayyor-matn { font-size: 1.1rem; }
+.fan-tayyor-matn b { font-size: 1.5rem; }
+.fan-tayyor-bar { height: 10px; max-width: 420px; border-radius: 999px; background: rgba(120, 130, 170, .25); overflow: hidden; }
+.fan-tayyor-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--bs-grad); transition: width .8s ease; }

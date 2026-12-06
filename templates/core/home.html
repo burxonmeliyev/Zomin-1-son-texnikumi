@@ -26,9 +26,8 @@
 
       {# Ko'rsatkichlar fanlardan yig'iladi (har fanning o'zinikini kartada ko'ring) #}
       <ul class="course-meta" style="--d:3">
-        <li><i class="bi bi-journal-text" aria-hidden="true"></i> <b data-count="{{ fan_mavzu_jami }}">{{ fan_mavzu_jami }}</b> {% translate "mavzu" %}</li>
+        <li><i class="bi bi-diagram-3" aria-hidden="true"></i> <b data-count="{{ kasb_fanlari|length }}">{{ kasb_fanlari|length }}</b> {% translate "fan" %}</li>
         <li><i class="bi bi-clock" aria-hidden="true"></i> <b data-count="{{ fan_soat_jami }}">{{ fan_soat_jami }}</b> {% translate "soat" %}</li>
-        <li><i class="bi bi-bullseye" aria-hidden="true"></i> <b data-count="{{ fan_natija_jami }}">{{ fan_natija_jami }}</b> {% translate "ta natija" %}</li>
       </ul>
 
       <div class="course-actions" style="--d:4">
@@ -50,19 +49,19 @@
 
     {# Kurs holati: tayyorlik halqasi #}
     <div class="course-status enter" style="--d:3">
-      <div class="status-ring" style="--v:{{ tayyorlik.tayyorlik_foizi }}">
+      <div class="status-ring" style="--v:{{ fan_foiz }}">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle class="status-ring-track" cx="60" cy="60" r="52" pathLength="100"></circle>
           <circle class="status-ring-fill" cx="60" cy="60" r="52" pathLength="100"></circle>
         </svg>
         <div class="status-ring-center">
-          <b><span data-count="{{ tayyorlik.tayyorlik_foizi }}">{{ tayyorlik.tayyorlik_foizi }}</span>%</b>
+          <b><span data-count="{{ fan_foiz }}">{{ fan_foiz }}</span>%</b>
           <small>{% translate "tayyor" %}</small>
         </div>
       </div>
       <p class="status-title">{% translate "Dastur bo'yicha tayyorlik" %}</p>
       <p class="status-sub">
-        {% if tayyorlik.jami %}{% blocktranslate with jami=tayyorlik.jami tayyor=tayyorlik.tayyor %}{{ jami }} ta mavzudan {{ tayyor }} tasi tayyor{% endblocktranslate %}{% else %}{% translate "Mavzular hali kiritilmagan" %}{% endif %}
+        {% if fan_mavzu_jami %}{% blocktranslate with jami=fan_mavzu_jami tayyor=fan_tayyor_jami %}{{ jami }} ta mavzudan {{ tayyor }} tasi tayyor{% endblocktranslate %}{% else %}{% translate "Mavzular hali kiritilmagan" %}{% endif %}
       </p>
     </div>
   </section>
@@ -114,7 +113,13 @@
   {# Fan bosilganda ochiladigan batafsil qism #}
   <div class="fan-tafsilot" id="fanTafsilot" role="dialog" aria-modal="true" aria-labelledby="fanTafsilotNom" hidden>
     <div class="fan-tafsilot-bar">
-      <h2 class="fan-tafsilot-title" id="fanTafsilotNom"></h2>
+      <div class="fan-tafsilot-bosh">
+        <h2 class="fan-tafsilot-title" id="fanTafsilotNom"></h2>
+        <div class="fan-tayyor" id="fanTayyor" aria-live="polite">
+          <div class="fan-tayyor-matn"><b id="fanTayyorFoiz">0%</b> <span>{% translate "tayyor" %}</span> · <span id="fanTayyorSon"></span></div>
+          <div class="fan-tayyor-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="{% translate "Dastur bo'yicha tayyorlik" %}" id="fanTayyorBar"><span></span></div>
+        </div>
+      </div>
       <button type="button" class="btn-rtr-outline" id="fanYopish"><i class="bi bi-x-lg" aria-hidden="true"></i> {% translate "Yopish" %}</button>
     </div>
     <div class="fan-qism" data-fan="modul" hidden>
@@ -450,6 +455,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=13"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=15"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=13" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=1" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=15" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=2" defer></script>{% endif %}{% endblock %}

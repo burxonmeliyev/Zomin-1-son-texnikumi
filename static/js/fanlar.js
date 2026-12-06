@@ -5,7 +5,7 @@
   // Ma'lumot — admin panelda kiritilgan fanlar (sahifaga json sifatida beriladi)
   var xom = document.getElementById('planGrid');
   var fanlar = JSON.parse((xom && xom.dataset.fanlar) || '[]').map(function (f, i) {
-    return { id: f.id, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor, mavzu: f.mavzu || 0, natija: f.natija || 0 };
+    return { id: f.id, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor, mavzu: f.mavzu || 0, natija: f.natija || 0, tayyor: f.tayyor || 0 };
   });
   var ASOSIY_CHEGARA = 150;   // shundan ko'p soatli fanlar "asosiy" hisoblanadi
 
@@ -183,6 +183,12 @@
     }
     eslatma.hidden = true;
     document.getElementById('fanTafsilotNom').textContent = f.nom;
+    // Tanlangan fanning o'z tayyorligi
+    var foiz = f.mavzu ? Math.round(f.tayyor * 100 / f.mavzu) : 0;
+    document.getElementById('fanTayyorFoiz').textContent = foiz + '%';
+    document.getElementById('fanTayyorSon').textContent = f.mavzu ? f.mavzu + ' ta mavzudan ' + f.tayyor + ' tasi tayyor' : 'Mavzular hali kiritilmagan';
+    var tb = document.getElementById('fanTayyorBar');
+    tb.setAttribute('aria-valuenow', foiz); tb.firstElementChild.style.width = foiz + '%';
     var kalit = f.modul ? 'modul' : String(f.id);
     panel.querySelectorAll('.fan-qism').forEach(function (q) { q.hidden = q.dataset.fan !== kalit; });
     oldingi = document.activeElement;

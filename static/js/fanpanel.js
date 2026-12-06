@@ -127,8 +127,9 @@
   function mavzuForma(m) {
     forma(m ? 'Mavzuni tahrirlash' : 'Mavzu qo‘shish', [
       { n: 'nom', l: 'Mavzu nomi', req: true }, { n: 'soat', l: 'Soat', t: 'number' },
-      { n: 'natija', l: 'Qaysi natijaga tegishli', t: 'select', opt: [['', '— bog‘lanmagan —']].concat(natijaOpt()) }],
-      m || { soat: 2, natija: '' }, function (v) { if (m) Object.assign(m, v); else { v.id = uid(); D.mavzular.push(v); } yangila(); });
+      { n: 'natija', l: 'Qaysi natijaga tegishli', t: 'select', opt: [['', '— bog‘lanmagan —']].concat(natijaOpt()) },
+      { n: 'holat', l: 'Holati', t: 'select', opt: [['qoralama', 'Qoralama'], ['tayyor', 'Tayyor']] }],
+      m || { soat: 2, natija: '', holat: 'qoralama' }, function (v) { if (m) Object.assign(m, v); else { v.id = uid(); D.mavzular.push(v); } yangila(); });
   }
   function resursForma(r) {
     forma(r ? 'Resursni tahrirlash' : 'Resurs qo‘shish', [
@@ -149,6 +150,11 @@
       h('button', { class: 'fp-btn fp-btn--sm fp-btn--bad', type: 'button', text: 'O‘chirish', onclick: ochirish })]);
   }
   function bosh(t) { return h('p', { class: 'fp-empty', text: t }); }
+
+  function tayyorFoiz() {
+    var j = D.mavzular.length;
+    return j ? Math.round(D.mavzular.filter(function (m) { return m.holat === 'tayyor'; }).length * 100 / j) : 0;
+  }
 
   // ---------- Bo'limlar ----------
   var BOLIMLAR = [['dastur', 'Dastur'], ['pasport', 'Modul pasporti'], ['mavzular', 'Mavzular'], ['resurslar', 'Resurslar markazi'], ['talabalar', 'Talabalar']];
@@ -209,7 +215,7 @@
       if (!l.length) ro.appendChild(bosh('Mavzu topilmadi.'));
       l.forEach(function (m) {
         ro.appendChild(h('div', { class: 'fp-card fp-row' }, [h('div', {}, [h('b', { text: m.nom }),
-          h('div', { class: 'fp-muted', text: m.soat + ' soat · ' + natijaNomi(m.natija) })]),
+          h('div', { class: 'fp-muted', text: m.soat + ' soat · ' + natijaNomi(m.natija) + ' · ' + (m.holat === 'tayyor' ? 'tayyor' : 'qoralama') })]),
           amallar(function () { mavzuForma(m); }, function () { ochir('mavzular', m, m.nom); })]));
       });
     }
@@ -279,7 +285,7 @@
     root.appendChild(h('div', { class: 'fp-wrap' }, [
       h('div', { class: 'fp-top' }, [
         h('div', {}, [h('button', { class: 'fp-btn fp-btn--sm', type: 'button', text: '← Fanlarga qaytish', onclick: yop }),
-          h('h1', { class: 'fp-title' }, [String(fan.tartib).padStart(2, '0') + ' · ' + fan.nom + ' ', h('small', { text: '· ' + fan.soat + ' soat' })])]),
+          h('h1', { class: 'fp-title' }, [String(fan.tartib).padStart(2, '0') + ' · ' + fan.nom + ' ', h('small', { text: '· ' + fan.soat + ' soat · tayyorlik ' + tayyorFoiz() + '%' })])]),
         h('div', { class: 'fp-top-right' }, [qosh, menu])]),
       h('div', { class: 'fp-body' }, [nav, main])]));
   }

@@ -71,13 +71,14 @@ def _fanlar_hisobi(hisobot):
     chiqish = []
     for f in KasbFani.objects.filter(faol=True):
         if f.modul_ulangan:
-            mavzu, natija = hisobot['jami'], hisobot['natijalar']
+            mavzu, natija, tayyor = hisobot['jami'], hisobot['natijalar'], hisobot['tayyor']
         else:
             p = f.panel if isinstance(f.panel, dict) else {}
             mavzu = len(p['mavzular']) if isinstance(p.get('mavzular'), list) and p.get('natijalar') else len(f.mavzular_royxati)
             natija = len(p['natijalar']) if isinstance(p.get('natijalar'), list) and p.get('natijalar') else len(f.natijalar_royxati)
+            tayyor = sum(1 for m in p.get('mavzular') or [] if isinstance(m, dict) and m.get('holat') == 'tayyor')
         chiqish.append({'id': f.pk, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul_ulangan,
-                        'mavzu': mavzu, 'natija': natija,
+                        'mavzu': mavzu, 'natija': natija, 'tayyor': min(tayyor, mavzu),
                         'bor': bool(f.modul_ulangan or f.tavsif or f.natijalar or f.mavzular or f.havolalar)})
     return chiqish
 
@@ -111,6 +112,8 @@ def home(request):
         'fan_mavzu_jami': sum(f['mavzu'] for f in fanlar_hisobi),
         'fan_soat_jami': sum(f['soat'] for f in fanlar_hisobi),
         'fan_natija_jami': sum(f['natija'] for f in fanlar_hisobi),
+        'fan_tayyor_jami': sum(f['tayyor'] for f in fanlar_hisobi),
+        'fan_foiz': round(sum(f['tayyor'] for f in fanlar_hisobi) * 100 / (sum(f['mavzu'] for f in fanlar_hisobi) or 1)),
         'kasb_boshqaruv': _fan_boshqara_oladi(request.user),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
         'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),
