@@ -450,10 +450,10 @@
 </div>
 {% endif %}
 
-{% if kasb_boshqaruv %}<div class="fp" id="fanPanel" data-api="{% url 'core:fan_panel' 0 %}" role="dialog" aria-modal="true" aria-label="{% translate "Fan admin paneli" %}" hidden></div>{% endif %}
+{% if kasb_boshqaruv %}<div class="fp" id="fanPanel" data-api="{% url 'core:fan_panel' 0 %}" data-modul-url="{% url 'panel:bosh' %}" role="dialog" aria-modal="true" aria-label="{% translate "Fan admin paneli" %}" hidden></div>{% endif %}
 
 {% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=19"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=19" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=2" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=19" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=3" defer></script>{% endif %}{% endblock %}

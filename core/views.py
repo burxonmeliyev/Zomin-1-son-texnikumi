@@ -149,7 +149,8 @@ def fan_panel_api(request, pk):
         fan.panel = {k: v for k, v in data.items() if k in PANEL_KALITLAR and isinstance(v, (list, dict))}
         fan.save(update_fields=['panel'])
         return JsonResponse({'ok': True})
-    return JsonResponse({'id': fan.pk, 'nom': fan.nom, 'soat': fan.soat, 'tartib': fan.tartib, 'panel': fan.panel})
+    return JsonResponse({'id': fan.pk, 'nom': fan.nom, 'soat': fan.soat, 'tartib': fan.tartib,
+                         'modul': fan.modul_ulangan, 'panel': fan.panel})
 
 
 def _fan_boshqara_oladi(user):

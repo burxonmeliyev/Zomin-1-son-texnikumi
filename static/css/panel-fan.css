@@ -1,0 +1,75 @@
+/* ==========================================================================
+   O'qituvchi paneli — fan paneli ko'rinishi: qorong'i, glassmorphism, gradient aksent.
+   Ichki sahifalar uchun data-theme="dark" o'zgaruvchilari ishlatiladi.
+   ========================================================================== */
+.panel-fan {
+  --pf-bg: #0a0e1f; --pf-glass: rgba(255, 255, 255, .06); --pf-line: rgba(255, 255, 255, .14);
+  --pf-text: #eef1ff; --pf-muted: #aab3d6;
+  --pf-blue: #4f7cff; --pf-violet: #8a5cff; --pf-cyan: #22d3ee;
+  --pf-grad: linear-gradient(135deg, var(--pf-blue), var(--pf-violet) 55%, var(--pf-cyan));
+  --pf-r: 16px;
+  position: relative; isolation: isolate; overflow: hidden; color: var(--pf-text);
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(900px 500px at 8% -10%, rgba(79, 124, 255, .3), transparent 60%),
+              radial-gradient(800px 500px at 100% 0, rgba(138, 92, 255, .26), transparent 60%), var(--pf-bg);
+  min-height: 70vh;
+}
+.pf-blob { position: absolute; z-index: -1; width: 380px; height: 380px; border-radius: 50%; filter: blur(80px); opacity: .3; pointer-events: none; animation: pf-float 28s ease-in-out infinite alternate; }
+.pf-blob--1 { left: -120px; bottom: 5%; background: var(--pf-cyan); }
+.pf-blob--2 { right: -120px; top: 30%; background: var(--pf-violet); animation-delay: -12s; }
+@keyframes pf-float { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(50px, 30px, 0) scale(1.12); } }
+
+/* Yuqori qism */
+.panel-fan .panel-top { background: transparent; border: 0; padding: 1.6rem 0 .4rem; }
+.pf-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between; }
+.pf-back {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1rem; margin-bottom: .6rem;
+  color: var(--pf-text); text-decoration: none; background: var(--pf-glass); border: 1px solid var(--pf-line); border-radius: 12px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .2s;
+}
+.pf-back:hover { transform: translateX(-3px); color: #fff; }
+.pf-title { margin: 0; font-family: "Space Grotesk", Inter, system-ui, sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.2; color: var(--pf-text); }
+.pf-num { background: var(--pf-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pf-title small { font-size: .55em; color: var(--pf-muted); font-weight: 500; }
+.pf-sub { margin: .25rem 0 .2rem; font-size: 1.1rem; color: var(--pf-cyan); font-weight: 600; }
+.pf-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.pf-add {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.4rem; border: 0; border-radius: 12px; cursor: pointer;
+  font: inherit; font-weight: 700; color: #fff; background: var(--pf-grad); box-shadow: 0 10px 24px -8px rgba(79, 124, 255, .7); transition: transform .2s;
+}
+.pf-add:hover { transform: translateY(-2px); }
+.pf-add:focus-visible, .pf-back:focus-visible { outline: 3px solid var(--pf-cyan); outline-offset: 3px; }
+.pf-menu { background: rgba(18, 24, 52, .97); border: 1px solid var(--pf-line); border-radius: 12px; padding: .35rem; }
+.pf-menu .dropdown-item { color: var(--pf-text); border-radius: 8px; padding: .6rem .9rem; }
+.pf-menu .dropdown-item:hover { background: rgba(255, 255, 255, .1); }
+
+/* Yon menyu va mazmun: shisha */
+.panel-fan .panel-section { background: transparent; padding-top: 1rem; }
+.panel-fan .rtr-card, .panel-fan .cabinet-nav, .panel-fan .panel {
+  background: var(--pf-glass); border: 1px solid var(--pf-line); border-radius: var(--pf-r); color: var(--pf-text);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: none;
+}
+.panel-fan .cabinet-nav a { color: var(--pf-text); border-radius: 10px; }
+.panel-fan .cabinet-nav a:hover { background: rgba(255, 255, 255, .1); }
+.panel-fan .cabinet-nav a.active { background: var(--pf-grad); color: #fff; font-weight: 700; }
+.panel-fan .panel-side-title { color: var(--pf-cyan); }
+.panel-fan .text-muted-rtr, .panel-fan .kpi-label, .panel-fan .kpi-note { color: var(--pf-muted); }
+.panel-fan .kpi-value { background: var(--pf-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.panel-fan a:not(.btn-rtr):not(.btn-rtr-outline):not(.active):not(.dropdown-item):not(.pf-back) { color: #8fb0ff; }
+
+/* Bo'limlar almashganda mazmun silliq paydo bo'ladi */
+.panel-fan [data-pane] > * { animation: pf-in .35s ease both; }
+@keyframes pf-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Telefonda menyu: tepada gorizontal aylantiriladigan tablar */
+@media (max-width: 767.98px) {
+  .panel-fan .side-col { margin-bottom: .5rem; }
+  .panel-fan .panel-side { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; position: static; padding: .5rem; -webkit-overflow-scrolling: touch; }
+  .panel-fan .panel-side a { flex: 0 0 auto; width: auto; white-space: nowrap; min-height: 44px; }
+  .panel-fan .panel-side-title { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-blob, .panel-fan [data-pane] > * { animation: none !important; }
+  .pf-back, .pf-add { transition: none; }
+}

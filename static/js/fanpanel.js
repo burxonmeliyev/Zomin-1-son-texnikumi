@@ -294,6 +294,8 @@
     oldingiFokus = document.activeElement;
     fetch(API.replace('/0/', '/' + id + '/'), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
       .then(function (j) {
+        // To'liq modulli fan (Kompyuter tizimlari) — haqiqiy o'qituvchi paneli
+        if (j.modul && root.dataset.modulUrl) { window.location.href = root.dataset.modulUrl; return; }
         fan = j; D = j.panel && j.panel.natijalar ? j.panel : namuna();
         ['natijalar', 'indikatorlar', 'mavzular', 'resurslar', 'talabalar', 'javoblar'].forEach(function (k) { D[k] = D[k] || []; });
         bolim = 'dastur'; tab = 'javoblar'; mQ = mS = '';
