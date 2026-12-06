@@ -5,7 +5,7 @@
   // Ma'lumot — admin panelda kiritilgan fanlar (sahifaga json sifatida beriladi)
   var xom = document.getElementById('planGrid');
   var fanlar = JSON.parse((xom && xom.dataset.fanlar) || '[]').map(function (f, i) {
-    return { id: f.id, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor };
+    return { id: f.id, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor, mavzu: f.mavzu || 0, natija: f.natija || 0 };
   });
   var ASOSIY_CHEGARA = 150;   // shundan ko'p soatli fanlar "asosiy" hisoblanadi
 
@@ -68,6 +68,8 @@
       '<span class="plan-ikon">' + ikon(f.nom) + '</span>' +
       '<h3 class="plan-nom"></h3>' +
       '<p class="plan-soat"><b>' + f.soat + '</b> soat</p>' +
+      '<p class="plan-stat-qator"><span><i class="bi bi-journal-text" aria-hidden="true"></i> <b>' + f.mavzu + '</b> mavzu</span>' +
+      '<span><i class="bi bi-bullseye" aria-hidden="true"></i> <b>' + f.natija + '</b> natija</span></p>' +
       '<div class="plan-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + foiz + '"' +
       ' aria-label="' + f.soat + ' soat, eng katta fanga nisbatan ' + foiz + '%">' +
       '<span class="plan-bar-fill" data-w="' + foiz + '"></span></div>';

@@ -62,6 +62,26 @@ def _pasport(modul, sayt):
     ]
 
 
+def _fanlar_hisobi(hisobot):
+    """Har bir fan uchun o'z ko'rsatkichlari: mavzu, soat, natija soni.
+
+    To'liq modul ulangan fan (Kompyuter tizimlari) — bazadagi modul ma'lumotidan,
+    boshqalar — admin paneldagi fan paneli (yoki matn maydonlari) dan hisoblanadi.
+    """
+    chiqish = []
+    for f in KasbFani.objects.filter(faol=True):
+        if f.modul_ulangan:
+            mavzu, natija = hisobot['jami'], hisobot['natijalar']
+        else:
+            p = f.panel if isinstance(f.panel, dict) else {}
+            mavzu = len(p['mavzular']) if isinstance(p.get('mavzular'), list) and p.get('natijalar') else len(f.mavzular_royxati)
+            natija = len(p['natijalar']) if isinstance(p.get('natijalar'), list) and p.get('natijalar') else len(f.natijalar_royxati)
+        chiqish.append({'id': f.pk, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul_ulangan,
+                        'mavzu': mavzu, 'natija': natija,
+                        'bor': bool(f.modul_ulangan or f.tavsif or f.natijalar or f.mavzular or f.havolalar)})
+    return chiqish
+
+
 def home(request):
     hisobot = tayyorlik_hisoboti()
     modul = Modul.joriy()
@@ -70,6 +90,7 @@ def home(request):
         .annotate(mavzular_soni=Count('indikatorlar__mavzular', distinct=True))
         .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
     )
+    fanlar_hisobi = _fanlar_hisobi(hisobot)
     context = {
         # Statistika — bazadan (testlar va atamalar keyingi bosqichlarda)
         'mavzular_soni': hisobot['jami'],
@@ -86,9 +107,10 @@ def home(request):
         'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
         'blog_boshqaruv': blog_boshqara_oladi(request.user),
         'kasb_fanlari': list(KasbFani.objects.filter(faol=True)),
-        'kasb_json': json.dumps([{'id': f.pk, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul_ulangan,
-                      'bor': bool(f.modul_ulangan or f.tavsif or f.natijalar or f.mavzular or f.havolalar)}
-                     for f in KasbFani.objects.filter(faol=True)], ensure_ascii=False),
+        'kasb_json': json.dumps(fanlar_hisobi, ensure_ascii=False),
+        'fan_mavzu_jami': sum(f['mavzu'] for f in fanlar_hisobi),
+        'fan_soat_jami': sum(f['soat'] for f in fanlar_hisobi),
+        'fan_natija_jami': sum(f['natija'] for f in fanlar_hisobi),
         'kasb_boshqaruv': _fan_boshqara_oladi(request.user),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
         'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),

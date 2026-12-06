@@ -24,10 +24,11 @@
       <h1 class="course-title" id="heroTitle" style="--d:1">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</h1>
       {% if modul and modul.mutaxassislik %}<p class="course-spec" style="--d:2">{{ modul.mutaxassislik }}</p>{% elif sayt.mutaxassislik %}<p class="course-spec" style="--d:2">{{ sayt.mutaxassislik }}</p>{% endif %}
 
+      {# Ko'rsatkichlar fanlardan yig'iladi (har fanning o'zinikini kartada ko'ring) #}
       <ul class="course-meta" style="--d:3">
-        <li><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=mavzular_soni %}{{ n }} mavzu{% endblocktranslate %}</li>
-        {% if yuklama.jami %}<li><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=yuklama.jami %}{{ n }} soat{% endblocktranslate %}</li>{% endif %}
-        <li><i class="bi bi-bullseye" aria-hidden="true"></i> {% blocktranslate with n=natija_soni %}{{ n }} ta natija{% endblocktranslate %}</li>
+        <li><i class="bi bi-journal-text" aria-hidden="true"></i> <b data-count="{{ fan_mavzu_jami }}">{{ fan_mavzu_jami }}</b> {% translate "mavzu" %}</li>
+        <li><i class="bi bi-clock" aria-hidden="true"></i> <b data-count="{{ fan_soat_jami }}">{{ fan_soat_jami }}</b> {% translate "soat" %}</li>
+        <li><i class="bi bi-bullseye" aria-hidden="true"></i> <b data-count="{{ fan_natija_jami }}">{{ fan_natija_jami }}</b> {% translate "ta natija" %}</li>
       </ul>
 
       <div class="course-actions" style="--d:4">
@@ -449,6 +450,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=12"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=13"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=12" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=1" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=13" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=1" defer></script>{% endif %}{% endblock %}

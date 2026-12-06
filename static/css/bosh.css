@@ -94,3 +94,8 @@
   .ripple, .nusxa-toast { animation: none !important; }
   .js .plan-card.korindi:hover { transform: none; }
 }
+
+/* Fan kartasidagi o'z ko'rsatkichlari */
+.plan-stat-qator { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0 0 .4rem; font-size: 1rem; color: var(--pl-muted); }
+.plan-stat-qator b { color: var(--pl-text); font-weight: 700; }
+.plan-stat-qator i { color: var(--pl-cyan); }
