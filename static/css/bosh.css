@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Bosh sahifa: KATTA SHRIFT, interaktiv effektlar (faqat transform/opacity animatsiya)
+   Barcha o'lchamlar :root o'zgaruvchilarida.
+   ========================================================================== */
+:root {
+  --bs-matn: 1.125rem;                              /* asosiy matn: 18px */
+  --bs-qator: 1.65;
+  --bs-min: .9375rem;                               /* hech narsa 15px dan kichik emas */
+  --bs-hero: clamp(2.5rem, 6vw, 4.75rem);
+  --bs-bolim: clamp(2rem, 4vw, 3.25rem);
+  --bs-fan-nom: clamp(1.35rem, 2vw, 1.5rem);
+  --bs-soat: 1.15rem;
+  --bs-raqam: clamp(3.5rem, 6vw, 4.5rem);
+  --bs-stat: clamp(3rem, 7vw, 5.5rem);
+  --bs-tugma: 1.1rem;
+  --bs-tugma-h: 52px;
+  --bs-grad: linear-gradient(135deg, #4f7cff, #8a5cff 55%, #22d3ee);
+}
+
+/* ---- Umumiy matn va tugmalar (bosh sahifa) ---- */
+.dash { font-size: var(--bs-matn); line-height: var(--bs-qator); }
+.dash small, .dash .chip, .dash .tag, .dash .module-count, .dash .block-sub, .dash .kpi-card small,
+.dash .path-text, .dash .status-sub, .dash .side-course-sub { font-size: max(var(--bs-min), 1rem); }
+.dash .btn-rtr, .dash .btn-rtr-outline, .dash .btn-rtr-lg, .plan .plan-sort, .plan .plan-chip {
+  min-height: var(--bs-tugma-h); font-size: var(--bs-tugma); position: relative; overflow: hidden;
+}
+.dash .btn-rtr, .dash .btn-rtr-outline, .plan .plan-sort { padding-left: 1.6rem; padding-right: 1.6rem; }
+
+/* ---- Hero ---- */
+.course-title {
+  font-size: var(--bs-hero); font-weight: 800; line-height: 1.08; letter-spacing: -.02em;
+  background: var(--bs-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.course-spec { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.course-meta li { font-size: 1.2rem; font-weight: 600; }
+.course-author { font-size: 1.1rem; }
+.kpi-card b { font-size: clamp(2rem, 4vw, 2.75rem); }
+.block-title { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+
+/* ---- Ripple va magnit ---- */
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none; background: rgba(255, 255, 255, .45);
+  transform: scale(0); animation: bs-ripple .6s ease-out forwards;
+}
+@keyframes bs-ripple { to { transform: scale(1); opacity: 0; } }
+.btn-rtr-lg, .plan-sort { transition: transform .18s ease-out, box-shadow .2s; will-change: transform; }
+
+/* ---- Fanlar bo'limi: katta shriftlar ---- */
+.plan { font-size: var(--bs-matn); line-height: var(--bs-qator); }
+.plan-kicker { font-size: 1.05rem; padding: .4rem 1.1rem; }
+.plan-title { font-size: var(--bs-bolim); }
+.plan-sub { font-size: 1.25rem; }
+.plan-search input { min-height: var(--bs-tugma-h); font-size: var(--bs-tugma); }
+.plan-nom { font-size: var(--bs-fan-nom); line-height: 1.3; }
+.plan-soat { font-size: var(--bs-soat); }
+.plan-soat b { font-size: 1.5rem; }
+.plan-raqam { font-size: var(--bs-raqam); }
+.plan-badge { font-size: var(--bs-min); margin-left: 0; right: auto; left: 1.3rem; top: .9rem; }
+.plan-ikon { margin-top: 1.5rem; }
+.plan-stat dd { font-size: var(--bs-stat); }
+.plan-stat dt { font-size: 1.3rem; }
+.plan-empty { font-size: 1.2rem; }
+.plan-note { font-size: 1.1rem; }
+
+/* Filtr chiplari */
+.plan-chips { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: -.6rem 0 1.6rem; }
+.plan-chip {
+  display: inline-flex; align-items: center; padding: 0 1.3rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--pl-text); background: var(--pl-glass); border: 1px solid var(--pl-line); border-radius: 999px;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: transform .2s, background .2s;
+}
+.plan-chip:hover { transform: translateY(-2px); }
+.plan-chip:focus-visible { outline: 3px solid var(--pl-cyan); outline-offset: 3px; }
+.plan-chip.is-on { background: var(--pl-grad); border-color: transparent; color: #fff; }
+
+/* Qidiruvda topilgan matn */
+.plan-nom mark { background: rgba(34, 211, 238, .28); color: #fff; padding: 0 .12em; border-radius: 4px; box-shadow: 0 0 0 1px rgba(34, 211, 238, .5); }
+
+/* 3D tilt (faqat transform) */
+.js .plan-card.korindi:hover {
+  transform: translateY(-7px) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .12s ease-out, box-shadow .3s ease, border-color .3s ease;
+}
+
+/* ---- Footer: katta shrift, nusxalash, havola chizig'i ---- */
+.nusxa-toast {
+  position: fixed; left: 50%; bottom: 5rem; z-index: 1400; transform: translateX(-50%); padding: .8rem 1.4rem;
+  border-radius: 999px; font-size: 1.05rem; font-weight: 700; color: #fff; background: var(--bs-grad);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45); animation: bs-toast .3s ease-out;
+}
+@keyframes bs-toast { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple, .nusxa-toast { animation: none !important; }
+  .js .plan-card.korindi:hover { transform: none; }
+}

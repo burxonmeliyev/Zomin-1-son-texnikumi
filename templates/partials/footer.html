@@ -37,7 +37,7 @@
         <ul class="footer-contact">
           {% if sayt.joylashuv %}<li><i class="bi bi-geo-alt" aria-hidden="true"></i> <span class="footer-contact-text">{{ sayt.joylashuv }}</span></li>{% endif %}
           {% for k in sayt.footer_aloqalari %}
-            <li>{% if k.havola %}<a href="{{ k.havola }}"{% if k.yangi_oyna %} target="_blank" rel="noopener"{% endif %}><i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span></a>{% else %}<i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span>{% endif %}</li>
+            <li>{% if k.havola %}<a href="{{ k.havola }}"{% if k.havola|slice:":4" == "tel:" or k.havola|slice:":7" == "mailto:" %} data-nusxa="{{ k.qiymat }}" title="{% translate "Bosib nusxalang" %}"{% endif %}{% if k.yangi_oyna %} target="_blank" rel="noopener"{% endif %}><i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span></a>{% else %}<i class="bi {{ k.ikonka }}" aria-hidden="true"></i> <span class="footer-contact-text">{{ k.qiymat }}</span>{% endif %}</li>
           {% endfor %}
         </ul>
       </div>

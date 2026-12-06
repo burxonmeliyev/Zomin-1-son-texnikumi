@@ -2504,3 +2504,19 @@ body { background: var(--canvas); }
   .app-side { transition: none; }
 }
 @media print { .app-side, .app-top, .course-hero-art { display: none !important; } }
+
+/* ===== Footer: katta shrift (16–17px dan kichik emas), havola chizig'i animatsiyasi ===== */
+.site-footer { font-size: 1.0625rem; line-height: 1.65; }
+.foot-name { font-size: 1.3rem; }
+.foot-sub { font-size: 1.0625rem; }
+.footer-title { font-size: 1rem; }
+.footer-contest { font-size: 1.0625rem; }
+.footer-links a, .footer-contact a { font-size: 1.0625rem; min-height: 48px; position: relative; }
+.footer-contact li { font-size: 1.0625rem; }
+.footer-bottom { font-size: 1rem; }
+.footer-links a::after, .footer-contact a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; transform: scaleX(0); transform-origin: left;
+  background: currentColor; transition: transform .3s ease;
+}
+.footer-links a:hover::after, .footer-contact a:hover::after, .footer-links a:focus-visible::after, .footer-contact a:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .footer-links a::after, .footer-contact a::after { transition: none; } }

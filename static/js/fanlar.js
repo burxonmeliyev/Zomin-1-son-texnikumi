@@ -18,7 +18,8 @@
 
   var jami = fanlar.reduce(function (a, f) { return a + f.soat; }, 0);
   var eng = Math.max.apply(null, fanlar.map(function (f) { return f.soat; }).concat([1]));
-  var holat = '';   // '' | 'osish' | 'kamayish'
+  var holat = '';
+  var filtr = '';   // '' | 'asosiy' | 'qisqa'   // '' | 'osish' | 'kamayish'
 
   document.getElementById('planSub').textContent = fanlar.length + ' ta fan · jami ' + jami + ' soat';
   document.getElementById('statSoat').dataset.count = jami;
@@ -94,11 +95,25 @@
     });
   }, { threshold: 0.2 }) : null;
 
+  // Topilgan matnni <mark> bilan belgilash (faqat textContent / createElement — xavfsiz)
+  function belgila(el, matn, q) {
+    el.textContent = '';
+    var i = q ? matn.toLowerCase().indexOf(q) : -1;
+    if (i < 0) { el.textContent = matn; return; }
+    el.appendChild(document.createTextNode(matn.slice(0, i)));
+    var m = document.createElement('mark'); m.textContent = matn.slice(i, i + q.length); el.appendChild(m);
+    el.appendChild(document.createTextNode(matn.slice(i + q.length)));
+  }
+
   // Ro'yxatni qidiruv va saralashga qarab qayta chizish (FLIP: kartalar silliq o'rin almashadi)
   var kesh = {};
   function chiz() {
     var q = qidiruv.value.trim().toLowerCase();
-    var royxat = fanlar.filter(function (f) { return f.nom.toLowerCase().indexOf(q) !== -1; });
+    var royxat = fanlar.filter(function (f) {
+      if (filtr === 'asosiy' && f.soat <= ASOSIY_CHEGARA) return false;
+      if (filtr === 'qisqa' && f.soat > 70) return false;
+      return f.nom.toLowerCase().indexOf(q) !== -1;
+    });
     if (holat === 'osish') royxat.sort(function (a, b) { return a.soat - b.soat || a.n - b.n; });
     if (holat === 'kamayish') royxat.sort(function (a, b) { return b.soat - a.soat || a.n - b.n; });
 
@@ -111,6 +126,7 @@
     royxat.forEach(function (f, i) {
       var el = kesh[f.id] || (kesh[f.id] = karta(f));
       el._tartib = i % 3;
+      belgila(el.querySelector('.plan-nom'), f.nom, q);
       grid.appendChild(el);
       if (!el.classList.contains('korindi')) {
         if (kuzatuvchi && !reduced) kuzatuvchi.observe(el);
@@ -139,6 +155,15 @@
     var r = k.getBoundingClientRect();
     k.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     k.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    // 3D tilt: kursorga qarab biroz egilish
+    if (!reduced) {
+      k.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -7).toFixed(2) + 'deg');
+      k.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 9).toFixed(2) + 'deg');
+    }
+  });
+  grid.addEventListener('mouseout', function (e) {
+    var k = e.target.closest('.plan-card');
+    if (k && !k.contains(e.relatedTarget)) { k.style.setProperty('--rx', '0deg'); k.style.setProperty('--ry', '0deg'); }
   });
 
   // Fan bosilganda batafsil qism ochiladi (hozircha faqat tafsiloti bor fanlar uchun)
@@ -177,6 +202,14 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) yopish(); });
 
   qidiruv.addEventListener('input', chiz);
+  qidiruv.addEventListener('keydown', function (e) { if (e.key === 'Escape' && qidiruv.value) { qidiruv.value = ''; chiz(); e.stopPropagation(); } });
+  document.querySelectorAll('.plan-chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      filtr = c.dataset.filtr;
+      document.querySelectorAll('.plan-chip').forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+      chiz();
+    });
+  });
   saralash.addEventListener('click', function () {
     holat = holat === 'kamayish' ? 'osish' : holat === 'osish' ? 'kamayish' : 'osish';
     saralash.dataset.holat = holat;
