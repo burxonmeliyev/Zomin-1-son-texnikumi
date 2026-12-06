@@ -29,7 +29,7 @@ RUXSAT_GURUHLARI = [
     ]),
     ("Sayt", 'bi-sliders', [
         ('blog', "Blog postlarini boshqarish", "Yangilik va maqolalarni qo'shish, tahrirlash va o'chirish"),
-        ('kasb_fanlari', "Kasb fanlari (bosh sahifa)", "Fan qo'shish, tahrirlash, o'chirish: nom, soat, tavsif, mavzular"),
+        ('kasb_fanlari', "Fanlar", "Fan qo'shish, tahrirlash, o'chirish: nom, soat, tavsif, mavzular"),
         ('oqituvchilar', "Bosh sahifa o'qituvchilari", "Slayd-shoudagi o'qituvchilar: rasm, lavozim, tartib"),
         ('sozlamalar', "Sayt sozlamalari", "Muassasa, muallif, ro'yxatdan o'tish va boshqa sozlamalar"),
         ('zaxira', "Zaxira nusxa yuklab olish", "Butun bazani yuklab olish (barcha ma'lumotlar!)"),

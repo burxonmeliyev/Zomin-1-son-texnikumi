@@ -303,7 +303,7 @@ BOLIMLAR = [
         ruxsat='oqituvchilar', ochirish_ruxsati='oqituvchilar', guruh="Sayt",
     ),
     Bolim(
-        'kasb_fanlari', "Kasb fanlari (bosh sahifa)", "kasb fani", 'bi-diagram-3', KasbFani, KasbFaniForm,
+        'kasb_fanlari', "Fanlar", "fan", 'bi-diagram-3', KasbFani, KasbFaniForm,
         ustunlar=[
             Ustun("№", lambda o: format_html('<b class="sa-num">{}</b>', o.tartib)),
             Ustun("Fan nomi", lambda o: o.nom, keng=True),

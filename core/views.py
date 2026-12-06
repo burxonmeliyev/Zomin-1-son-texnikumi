@@ -95,6 +95,31 @@ def home(request):
     return render(request, 'core/home.html', context)
 
 
+PANEL_KALITLAR = {'natijalar', 'indikatorlar', 'mavzular', 'resurslar', 'javoblar', 'talabalar', 'pasport'}
+
+
+def fan_panel_api(request, pk):
+    """Fan admin paneli ma'lumotlari: GET — o'qish, POST — saqlash (JSON). Faqat ruxsati bor adminlar."""
+    from django.http import JsonResponse
+    from django.shortcuts import get_object_or_404
+    if not _fan_boshqara_oladi(request.user):
+        return JsonResponse({'xato': "Ruxsat yo'q"}, status=403)
+    fan = get_object_or_404(KasbFani, pk=pk)
+    if request.method == 'POST':
+        if len(request.body) > 300_000:
+            return JsonResponse({'xato': "Ma'lumot juda katta"}, status=413)
+        try:
+            data = json.loads(request.body)
+        except ValueError:
+            return JsonResponse({'xato': "Noto'g'ri JSON"}, status=400)
+        if not isinstance(data, dict):
+            return JsonResponse({'xato': "Noto'g'ri format"}, status=400)
+        fan.panel = {k: v for k, v in data.items() if k in PANEL_KALITLAR and isinstance(v, (list, dict))}
+        fan.save(update_fields=['panel'])
+        return JsonResponse({'ok': True})
+    return JsonResponse({'id': fan.pk, 'nom': fan.nom, 'soat': fan.soat, 'tartib': fan.tartib, 'panel': fan.panel})
+
+
 def _fan_boshqara_oladi(user):
     from superadmin.ruxsatlar import foydalanuvchi_ruxsatlari
     return bool(user.is_authenticated and (user.is_superuser or 'kasb_fanlari' in foydalanuvchi_ruxsatlari(user)))

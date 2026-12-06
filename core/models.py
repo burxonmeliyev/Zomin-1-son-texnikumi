@@ -462,6 +462,7 @@ class KasbFani(models.Model):
         "Materiallar / havolalar", blank=True,
         help_text="Har bir qatorga: Nomi | https://havola  (yoki faqat havola).",
     )
+    panel = models.JSONField("Fan paneli ma'lumotlari", default=dict, blank=True)
     yaratilgan = models.DateTimeField("Qo'shilgan", auto_now_add=True)
 
     class Meta:
