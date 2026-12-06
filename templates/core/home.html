@@ -18,8 +18,6 @@
     <div class="course-hero-body enter">
       <div class="course-chips" style="--d:0">
         {% if modul and modul.modul_kodi %}<span class="chip chip--sun">{{ modul.modul_kodi }}</span>{% endif %}
-        <span class="chip"><i class="bi bi-mortarboard" aria-hidden="true"></i> {{ sayt.get_talim_darajasi_display }}</span>
-        {% if sayt.oquv_yili %}<span class="chip"><i class="bi bi-calendar3" aria-hidden="true"></i> {% blocktranslate with n=sayt.oquv_yili %}{{ n }} o'quv yili{% endblocktranslate %}</span>{% endif %}
       </div>
       <h1 class="course-title" id="heroTitle" style="--d:1">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</h1>
       {% if modul and modul.mutaxassislik %}<p class="course-spec" style="--d:2">{{ modul.mutaxassislik }}</p>{% elif sayt.mutaxassislik %}<p class="course-spec" style="--d:2">{{ sayt.mutaxassislik }}</p>{% endif %}
@@ -455,6 +453,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=15"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=16"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=15" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=2" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=16" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=2" defer></script>{% endif %}{% endblock %}
