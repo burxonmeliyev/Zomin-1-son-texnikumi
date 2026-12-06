@@ -78,10 +78,12 @@ AC: Kompyuterning asosiy va qo'shimcha qurilmalarini farqlash
 N|Kompyuterning asosiy va qo'shimcha qurilmalari: vazifasi va turlari|2
 N|Qurilmalarni ulash, aniqlash va ulardan foydalanish asoslari|2
 A|Kompyuterning asosiy va qo'shimcha qurilmalarini aniqlash|2
+M|Kompyuter qurilmalarining texnik tavsiflarini o'rganish|1
 AC: Operatsion tizimning asosiy imkoniyatlaridan foydalanish
 N|Operatsion tizim tushunchasi, turlari va asosiy imkoniyatlari|2
 A|Operatsion tizim interfeysi va asosiy elementlaridan foydalanish|2
 A|Fayl tizimi va sozlamalarni boshqarish|2
+M|Zamonaviy operatsion tizimlarni qiyosiy tahlil qilish|2
 LO: Amaliy dasturlar yordamida elektron hujjatlar va raqamli materiallarni yaratadi, tahrir qiladi hamda saqlaydi
 AC: Elektron hujjatlar va raqamli materiallarni yaratish
 N|Amaliy dasturlar va elektron hujjatlar bilan ishlash asoslari|2
@@ -95,6 +97,9 @@ AC: Elektron hujjatlar va raqamli materiallarni saqlash
 N|Elektron hujjat va raqamli materiallarni saqlash formatlari|2
 A|Hujjatlarni turli formatlarda saqlash va qayta ochish|2
 A|Raqamli materiallarni tartiblash va saqlash|2
+M|Amaliy dasturlar yordamida namunaviy hujjat tayyorlash|2
+M|Elektron hujjatni tahrirlash bo'yicha amaliy topshiriq|2
+M|Fayl formatlari va saqlash usullarini o'rganish|2
 LO: Fayl va papkalarni yaratadi, nusxalaydi, ko'chiradi, saqlaydi hamda ma'lumotlarni saqlash vositalaridan foydalanadi
 AC: Fayl va papkalarni yaratish, nusxalash va ko'chirish
 N|Fayl va papkalar bilan ishlash: yaratish, nusxalash va ko'chirish|2
@@ -102,6 +107,8 @@ A|Fayl va papkalarni yaratish, nusxalash va ko'chirish|2
 AC: Fayllarni saqlash hamda ma'lumotlarni saqlash vositalaridan foydalanish
 N|Ma'lumotlarni saqlash vositalari va ulardan foydalanish|2
 A|Tashqi va ichki saqlash vositalari bilan ishlash|2
+M|Fayl va papkalarni tartibli boshqarish usullarini o'rganish|2
+M|Ma'lumotlarni saqlash vositalarini qiyosiy tahlil qilish|2
 LO: Internet va tarmoq xizmatlaridan foydalanadi hamda elektron axborot almashinuvini amalga oshiradi
 AC: Internet va tarmoq xizmatlaridan foydalanish
 N|Internet va tarmoq xizmatlari: asosiy tushunchalar va imkoniyatlar|2
@@ -111,6 +118,8 @@ AC: Elektron axborot almashinuvini amalga oshirish
 N|Elektron axborot almashinuvi va uning asosiy vositalari|2
 A|Elektron pochta orqali xabar va fayllarni yuborish|2
 A|Bulutli xizmatlar orqali fayllarni almashish|2
+M|Internet xizmatlaridan samarali foydalanish bo'yicha topshiriq|2
+M|Elektron axborot almashinuvi vositalarini o'rganish|2
 LO: Axborot xavfsizligining asosiy qoidalariga rioya qiladi hamda shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullarini qo'llaydi
 AC: Axborot xavfsizligining asosiy qoidalariga rioya qilish
 N|Axborot xavfsizligining asosiy qoidalari va tahdidlar|2
@@ -119,10 +128,43 @@ AC: Shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullarini qo'llash
 N|Shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullari|2
 A|Kuchli parol va hisob qaydlarini himoyalash usullarini qo'llash|2
 A|Ma'lumotlarni zaxiralash va xavfsiz saqlash|2
+M|Axborot xavfsizligiga oid asosiy tahdidlarni tahlil qilish|2
+M|Shaxsiy ma'lumotlarni himoya qilish bo'yicha tavsiyalar tayyorlash|2
 URL: Microsoft Learn | https://learn.microsoft.com
 URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
 URL: Ziyonet (ta'lim portali) | https://www.ziyonet.uz
 URL: IT Park Uzbekistan | https://it-park.uz
+URL: IETF (internet standartlari) | https://www.ietf.org
+URL: Microsoft | https://www.microsoft.com
+URL: ICT.uz | https://ict.uz
+URL: Coursera (Google IT Support) | https://www.coursera.org
+IMT: Nazariy tayyorgarlik: Kompyuterning asosiy va qo'shimcha qurilmalarini hamda ularning vazifalarini tushuntira olishi.
+IMT: Nazariy tayyorgarlik: Operatsion tizimning asosiy funksiyalari va undan foydalanish tartibini bilishi.
+IMT: Nazariy tayyorgarlik: Amaliy dasturlar (matn muharriri, elektron jadval, taqdimot)ning vazifalari va imkoniyatlarini tushuntira olishi.
+IMT: Nazariy tayyorgarlik: Fayl va papkalarni tashkil etish, saqlash hamda ma'lumotlarni tashqi va bulutli saqlash vositalarida saqlash usullarini bilishi.
+IMT: Nazariy tayyorgarlik: Internet, elektron pochta va onlayn xizmatlardan foydalanish qoidalarini tushuntira olishi.
+IMT: Nazariy tayyorgarlik: Axborot xavfsizligining asosiy tushunchalari, kuchli parol, antivirus dasturlari va shaxsiy ma'lumotlarni himoya qilish qoidalarini bilishi.
+IMT: Amaliy ko'nikmalar: Kompyuterni ishga tayyorlash va operatsion tizim bilan ishlash.
+IMT: Amaliy ko'nikmalar: Matnli hujjat, elektron jadval va taqdimot yaratish, tahrirlash hamda saqlash.
+IMT: Amaliy ko'nikmalar: Fayl va papkalarni yaratish, nusxalash, ko'chirish, nomini o'zgartirish va o'chirish.
+IMT: Amaliy ko'nikmalar: Tashqi xotira qurilmalari va bulutli saqlash xizmatlaridan foydalanish.
+IMT: Amaliy ko'nikmalar: Internetda axborot izlash, elektron pochta orqali fayllarni yuborish va qabul qilish.
+IMT: Amaliy ko'nikmalar: Antivirus dasturidan foydalanish, kuchli parol yaratish hamda oddiy axborot xavfsizligi choralarini qo'llash.
+IMT: Texnika xavfsizligi va gigiyena: Kompyuter va elektr jihozlaridan xavfsiz foydalanish qoidalariga amal qilish.
+IMT: Texnika xavfsizligi va gigiyena: Qurilmalarni to'g'ri ulash va o'chirish tartibiga rioya qilish.
+IMT: Texnika xavfsizligi va gigiyena: Begona yoki noma'lum dasturlarni ishga tushirmaslik.
+IMT: Texnika xavfsizligi va gigiyena: Shaxsiy va xizmat ma'lumotlarining maxfiyligini saqlash.
+IMT: Texnika xavfsizligi va gigiyena: Ish joyini toza va tartibli saqlash, ergonomika qoidalariga rioya qilish hamda belgilangan tanaffuslarga amal qilish.
+ADAB: Zaynutdinova M.B., Ergashev G'.O. Axborot texnologiyalari: darslik. — Toshkent: Iqtisod-Moliya, 2021. — 312 b.
+ADAB: Alimov R.H. Raqamli iqtisodiyot va axborot texnologiyalari: o'quv qo'llanma. — Toshkent: Fan va texnologiyalar nashriyoti, 2022. — 280 b.
+ADAB: Xolmanova Z.T. Kompyuter lingvistikasi: darslik. — Toshkent: Mehr-nuri nashriyoti, 2024. — 196 b.
+ADAB: Sattorov A. Ma'lumotlar bazasini boshqarish tizimlari (SQL): o'quv qo'llanma. — Toshkent: Innovatsion rivojlanish nashriyoti, 2024. — 210 b.
+ADAB: Shayusupova N. Bulutli texnologiyalar va kiberxavfsizlik asoslari: monografiya. — Toshkent: Aloqachi, 2023. — 156 b.
+ADAB: Tanenbaum A.S., Feamster N., Wetherall D.J. Computer Networks. 6th ed. — London: Pearson Education, 2021. — 944 p.
+ADAB: Gaskin S., Vargas A., Geoghan D. GO! Microsoft 365: Introductory 2025. — New York: Pearson, 2025. — 720 p.
+ADAB: Rocha A., Ferrás C., Loo L. Information Technology & Systems: ICITS 2026, Volume 1. — Springer Nature, 2026. — 850 p.
+ADAB: Simonovich S.V. Informatika. Bazovyy kurs: uchebnik dlya vuzov. — Sankt-Peterburg: Piter, 2022. — 640 s.
+ADAB: Evans A., Martin K., Poatsy M. Technology in Action: complete edition. 18th ed. — New Jersey: Prentice Hall, 2024. — 580 p.
 
 FAN: Kompyuter apparat ta'minoti va IT-servis
 TURI: Kasbiy modul
