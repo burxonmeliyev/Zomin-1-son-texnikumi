@@ -26,6 +26,31 @@
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
+  // Fanga mos oddiy inline SVG ikonkalar (nom bo'yicha tanlanadi)
+  var S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var IKON = {
+    qalqon: S + '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    kompyuter: S + '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+    chip: S + '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
+    media: S + '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>',
+    elektr: S + '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>',
+    kod: S + '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>',
+    qulf: S + '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+    server: S + '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>'
+  };
+  function ikon(nom) {
+    var n = nom.toLowerCase();
+    if (/mehnat|xavfsizlik texnika|muhofaza/.test(n)) return IKON.qalqon;
+    if (/axborot xavfsizligi/.test(n)) return IKON.qulf;
+    if (/media/.test(n)) return IKON.media;
+    if (/elektr/.test(n)) return IKON.elektr;
+    if (/dastur/.test(n)) return IKON.kod;
+    if (/apparat|chip|servis/.test(n)) return IKON.chip;
+    if (/operatsion|server/.test(n)) return IKON.server;
+    return IKON.kompyuter;
+  }
+  var adminPanel = !!document.getElementById('fanPanel');   // faqat ruxsati bor adminga
+
   // Bitta karta yaratish
   function karta(f) {
     var foiz = Math.round(f.soat / eng * 100);          // eng katta soat = 100%
@@ -39,12 +64,21 @@
     a.innerHTML =
       (f.soat > ASOSIY_CHEGARA ? '<span class="plan-badge">Asosiy fan</span>' : '') +
       '<span class="plan-raqam" aria-hidden="true">' + pad(f.n) + '</span>' +
+      '<span class="plan-ikon">' + ikon(f.nom) + '</span>' +
       '<h3 class="plan-nom"></h3>' +
       '<p class="plan-soat"><b>' + f.soat + '</b> soat</p>' +
       '<div class="plan-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + foiz + '"' +
       ' aria-label="' + f.soat + ' soat, eng katta fanga nisbatan ' + foiz + '%">' +
       '<span class="plan-bar-fill" data-w="' + foiz + '"></span></div>';
     a.querySelector('.plan-nom').textContent = f.nom;     // xavfsiz matn
+    if (adminPanel) {
+      var g = document.createElement('button');
+      g.type = 'button'; g.className = 'plan-sozlama'; g.setAttribute('aria-label', 'Fan admin paneli: ' + f.nom);
+      g.innerHTML = '<i class="bi bi-gear" aria-hidden="true"></i>';
+      g.addEventListener('click', function (e) { e.stopPropagation(); if (window.openFan) window.openFan(f.id); });
+      g.addEventListener('keydown', function (e) { e.stopPropagation(); });
+      a.appendChild(g);
+    }
     return a;
   }
 
@@ -60,23 +94,52 @@
     });
   }, { threshold: 0.2 }) : null;
 
-  // Ro'yxatni qidiruv va saralashga qarab qayta chizish
+  // Ro'yxatni qidiruv va saralashga qarab qayta chizish (FLIP: kartalar silliq o'rin almashadi)
+  var kesh = {};
   function chiz() {
     var q = qidiruv.value.trim().toLowerCase();
     var royxat = fanlar.filter(function (f) { return f.nom.toLowerCase().indexOf(q) !== -1; });
     if (holat === 'osish') royxat.sort(function (a, b) { return a.soat - b.soat || a.n - b.n; });
     if (holat === 'kamayish') royxat.sort(function (a, b) { return b.soat - a.soat || a.n - b.n; });
 
-    grid.innerHTML = '';
+    // F — avvalgi o'rinlar
+    var eski = {};
+    Array.prototype.forEach.call(grid.children, function (el) { eski[el.dataset.id] = el.getBoundingClientRect(); });
+
+    grid.textContent = '';
     bosh.hidden = royxat.length > 0;
     royxat.forEach(function (f, i) {
-      var el = karta(f);
+      var el = kesh[f.id] || (kesh[f.id] = karta(f));
       el._tartib = i % 3;
       grid.appendChild(el);
-      if (kuzatuvchi && !reduced) kuzatuvchi.observe(el);
-      else { el.classList.add('korindi'); el.querySelector('.plan-bar-fill').style.width = (f.soat / eng * 100) + '%'; }
+      if (!el.classList.contains('korindi')) {
+        if (kuzatuvchi && !reduced) kuzatuvchi.observe(el);
+        else { el.classList.add('korindi'); el.querySelector('.plan-bar-fill').style.width = (f.soat / eng * 100) + '%'; }
+      }
+    });
+
+    // L, I, P — yangi o'rinlardan eskisiga qaytib, transform bilan joyiga siljish
+    if (reduced || !grid.animate) return;
+    royxat.forEach(function (f) {
+      var el = kesh[f.id];
+      if (!el.classList.contains('korindi')) return;
+      var r0 = eski[f.id], r1 = el.getBoundingClientRect();
+      if (r0) {
+        var dx = r0.left - r1.left, dy = r0.top - r1.top;
+        if (dx || dy) el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,.8,.3,1)' });
+      } else {
+        el.animate([{ opacity: 0, transform: 'translateY(20px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
+      }
     });
   }
+
+  // Kursor atrofida yorug'lik dog'i
+  grid.addEventListener('mousemove', function (e) {
+    var k = e.target.closest('.plan-card'); if (!k) return;
+    var r = k.getBoundingClientRect();
+    k.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    k.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
 
   // Fan bosilganda batafsil qism ochiladi (hozircha faqat tafsiloti bor fanlar uchun)
   var panel = document.getElementById('fanTafsilot');
@@ -117,7 +180,7 @@
   saralash.addEventListener('click', function () {
     holat = holat === 'kamayish' ? 'osish' : holat === 'osish' ? 'kamayish' : 'osish';
     saralash.dataset.holat = holat;
-    saralash.querySelector('span').textContent = holat === 'osish' ? "Soat: o'sish ↑" : 'Soat: kamayish ↓';
+    document.getElementById('planSaralashMatn').textContent = holat === 'osish' ? "Soat: o'sish" : 'Soat: kamayish';
     chiz();
   });
 
