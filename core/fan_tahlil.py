@@ -8,6 +8,7 @@ Matn formati (har fan uchun):
     N|A|I | mavzu | soat         (N — nazariy, A — amaliy, I — ishlab chiqarish amaliyoti)
     URL: nomi | havola
 """
+import re
 from pathlib import Path
 
 from django.utils.html import escape
@@ -46,6 +47,15 @@ def tahlil():
     return fanlar
 
 
+def soat_bolinishi(d):
+    """SOAT qatoridan {'nazariy': 24, ...}; asosiy soat = nazariy + amaliy + ishlab chiqarish."""
+    kalit = {'nazariy': 'nazariy', 'amaliy': 'amaliy', 'ishlab': 'ishlab', "mustaqil": 'mustaqil'}
+    t = {}
+    for k, v in re.findall(r'(nazariy|amaliy|ishlab|mustaqil)\D*?(\d+)', dict(d['pasport']).get('SOAT', '')):
+        t[kalit[k]] = int(v)
+    return t
+
+
 def fan_yozuvi(d):
     pasport = ''.join(f'<li><b>{escape(PASPORT_NOM[k])}:</b> {escape(v)}</li>' for k, v in d['pasport'])
     tavsif = f'<h3>Modul pasporti</h3><ul>{pasport}</ul><h3>Modul mazmuni</h3><p>{escape(d["mazmun"])}</p>'
@@ -59,7 +69,7 @@ def fan_yozuvi(d):
         'natijalar': '\n'.join(d['lo']),
         'mavzular': '\n'.join(f'{m["nom"]} ({m["soat"]} soat)' for m in mavzular),
         'havolalar': '\n'.join(f'{n} | {u}' for n, u in d['url']),
-        'panel': {'natijalar': natijalar, 'indikatorlar': indikatorlar, 'mavzular': mavzular,
+        'panel': {'soat': soat_bolinishi(d), 'natijalar': natijalar, 'indikatorlar': indikatorlar, 'mavzular': mavzular,
                   'resurslar': resurslar, 'talabalar': [], 'javoblar': [],
                   'pasport': {'bosqich': dict(d['pasport']).get('TURI', ''), 'tavsif': d['mazmun']}},
     }

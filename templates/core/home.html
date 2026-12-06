@@ -366,6 +366,7 @@
     <div class="fan-qism" data-fan="{{ f.pk }}" hidden>
       <div class="fan-sahifa">
         <p class="fan-sahifa-soat"><i class="bi bi-clock" aria-hidden="true"></i> <b>{{ f.soat }}</b> {% translate "soat" %}</p>
+        {% if f.soat_bolinishi %}<ul class="fan-soat-bolinish">{% for n, h in f.soat_bolinishi %}<li><b>{{ h }}</b> {% translate "soat" %} <span>{{ n }}</span></li>{% endfor %}</ul>{% endif %}
         {% if f.tavsif %}<div class="prose">{{ f.tavsif|safe }}</div>{% endif %}
         <div class="row g-4">
           {% if f.natijalar_royxati %}

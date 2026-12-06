@@ -483,6 +483,13 @@ class KasbFani(models.Model):
         return [q.strip() for q in (matn or '').splitlines() if q.strip()]
 
     @property
+    def soat_bolinishi(self):
+        """[(nom, soat)] — nazariy/amaliy/ishlab chiqarish/mustaqil ta'lim."""
+        d = (self.panel or {}).get('soat') or {}
+        nomlar = (('nazariy', 'Nazariy'), ('amaliy', 'Amaliy'), ('ishlab', 'Ishlab chiqarish amaliyoti'), ('mustaqil', "Mustaqil ta'lim"))
+        return [(n, d[k]) for k, n in nomlar if d.get(k)]
+
+    @property
     def natijalar_royxati(self):
         return self._qatorlar(self.natijalar)
 
