@@ -93,14 +93,17 @@
     if (!f.tafsilot) {
       eslatma.textContent = '«' + f.nom + '» fani materiallari tez orada qo'shiladi.';
       eslatma.hidden = false;
-      panel.hidden = true;
+      yopish();
       return;
     }
     eslatma.hidden = true;
     document.getElementById('fanTafsilotNom').textContent = f.nom;
     panel.hidden = false;
-    panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    panel.scrollTop = 0;
+    document.body.classList.add('fan-ochiq');
+    document.getElementById('fanYopish').focus();
   }
+  function yopish() { panel.hidden = true; document.body.classList.remove('fan-ochiq'); }
   grid.addEventListener('click', function (e) {
     var k = e.target.closest('.plan-card'); if (k) ochish(+k.dataset.n);
   });
@@ -110,9 +113,9 @@
     e.preventDefault(); ochish(+k.dataset.n);
   });
   document.getElementById('fanYopish').addEventListener('click', function () {
-    panel.hidden = true;
-    document.getElementById('fanlar').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    yopish();
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) yopish(); });
 
   qidiruv.addEventListener('input', chiz);
   saralash.addEventListener('click', function () {
