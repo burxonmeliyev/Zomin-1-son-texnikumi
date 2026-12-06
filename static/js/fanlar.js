@@ -91,7 +91,7 @@
     var f = fanlar.filter(function (x) { return x.n === n; })[0];
     if (!f) return;
     if (!f.tafsilot) {
-      eslatma.textContent = '«' + f.nom + '» fani materiallari tez orada qo'shiladi.';
+      eslatma.textContent = '«' + f.nom + '» fani materiallari tez orada qo‘shiladi.';
       eslatma.hidden = false;
       yopish();
       return;
