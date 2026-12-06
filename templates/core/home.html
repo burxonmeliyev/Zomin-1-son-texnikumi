@@ -72,6 +72,7 @@
 {# ==================== KASB FANLARI (o'quv rejasi) — kartalar static/js/fanlar.js orqali yaratiladi ==================== #}
 <div class="container">
 <section class="plan" id="fanlar" aria-labelledby="planTitle">
+  <span class="plan-blob plan-blob--1" aria-hidden="true"></span><span class="plan-blob plan-blob--2" aria-hidden="true"></span><span class="plan-blob plan-blob--3" aria-hidden="true"></span>
   <header class="plan-head">
     <span class="plan-kicker">30610403</span>
     <h2 class="plan-title" id="planTitle">{% translate "Kompyuter tarmoqlari va IT-servis" %}</h2>
@@ -85,7 +86,7 @@
       <input type="search" id="planQidiruv" placeholder="{% translate "Fan nomi bo'yicha qidirish..." %}" autocomplete="off">
     </label>
     <button type="button" class="plan-sort" id="planSaralash" data-holat="" aria-label="{% translate "Soat bo'yicha saralash" %}">
-      <i class="bi bi-arrow-down-up" aria-hidden="true"></i> <span>{% translate "Soat bo'yicha saralash" %}</span>
+      <i class="bi bi-arrow-down-up" aria-hidden="true"></i> <span id="planSaralashMatn">{% translate "Soat bo'yicha saralash" %}</span>
     </button>
   </div>
 
@@ -93,11 +94,11 @@
   {% if kasb_boshqaruv %}<p class="plan-admin"><a class="btn-rtr btn-rtr--sm" href="{% url 'superadmin:kontent_yangi' 'kasb_fanlari' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> {% translate "Fan qo'shish" %}</a>
     <a class="btn-rtr-outline" href="{% url 'superadmin:kontent' 'kasb_fanlari' %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Boshqarish" %}</a></p>{% endif %}
   <p class="plan-note" id="planEslatma" role="status" hidden></p>
-  <p class="plan-empty" id="planBosh" hidden>{% translate "Hech narsa topilmadi." %}</p>
+  <div class="plan-empty" id="planBosh" hidden><span class="plan-empty-ikon" aria-hidden="true"><i class="bi bi-search"></i></span><p><b>{% translate "Fan topilmadi" %}</b><br>{% translate "Boshqa so'z bilan qidirib ko'ring." %}</p></div>
 
   <dl class="plan-stats">
-    <div class="plan-stat"><dd><span id="statSoat" data-count="0">0</span></dd><dt>{% translate "jami soat" %}</dt></div>
-    <div class="plan-stat"><dd><span id="statFan" data-count="0">0</span></dd><dt>{% translate "ta fan" %}</dt></div>
+    <div class="plan-stat"><span class="plan-stat-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><dd><span id="statSoat" data-count="0">0</span></dd><dt>{% translate "jami soat" %}</dt></div>
+    <div class="plan-stat"><span class="plan-stat-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 10h16M10 10v9"/></svg></span><dd><span id="statFan" data-count="0">0</span></dd><dt>{% translate "ta fan" %}</dt></div>
   </dl>
 </section>
 </div>
@@ -438,8 +439,10 @@
 </div>
 {% endif %}
 
+{% if kasb_boshqaruv %}<div class="fp" id="fanPanel" data-api="{% url 'core:fan_panel' 0 %}" role="dialog" aria-modal="true" aria-label="{% translate "Fan admin paneli" %}" hidden></div>{% endif %}
+
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=8">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=10">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/fanlar.js' %}?v=8" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/fanlar.js' %}?v=10" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=1" defer></script>{% endif %}{% endblock %}
