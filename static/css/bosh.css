@@ -106,3 +106,5 @@
 .fan-tayyor-matn b { font-size: 1.5rem; }
 .fan-tayyor-bar { height: 10px; max-width: 420px; border-radius: 999px; background: rgba(120, 130, 170, .25); overflow: hidden; }
 .fan-tayyor-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--bs-grad); transition: width .8s ease; }
+
+.fan-tayyor-fan { margin: .5rem 0 0; font-size: 1.05rem; opacity: .85; }

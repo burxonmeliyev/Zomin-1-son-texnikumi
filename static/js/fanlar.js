@@ -183,12 +183,19 @@
     }
     eslatma.hidden = true;
     document.getElementById('fanTafsilotNom').textContent = f.nom;
-    // Tanlangan fanning o'z tayyorligi
-    var foiz = f.mavzu ? Math.round(f.tayyor * 100 / f.mavzu) : 0;
+    // Tayyorlik barcha fanlarga nisbatan; ostida tanlangan fanning o'z holati
+    var tayyorFan = function (x) { return x.mavzu > 0 && x.tayyor >= x.mavzu; };
+    var jamiFan = fanlar.length, tayyorSoni = fanlar.filter(tayyorFan).length;
+    var foiz = jamiFan ? Math.round(tayyorSoni * 100 / jamiFan) : 0;
+    var jamiSoat = fanlar.reduce(function (a, x) { return a + x.soat; }, 0);
     document.getElementById('fanTayyorFoiz').textContent = foiz + '%';
-    document.getElementById('fanTayyorSon').textContent = f.mavzu ? f.mavzu + ' ta mavzudan ' + f.tayyor + ' tasi tayyor' : 'Mavzular hali kiritilmagan';
+    document.getElementById('fanTayyorSon').textContent = jamiFan + ' ta fandan ' + tayyorSoni + ' tasi tayyor';
     var tb = document.getElementById('fanTayyorBar');
     tb.setAttribute('aria-valuenow', foiz); tb.firstElementChild.style.width = foiz + '%';
+    document.getElementById('fanTayyorFan').textContent = '«' + f.nom + '»: ' +
+      (f.mavzu ? f.mavzu + ' ta mavzudan ' + f.tayyor + ' tasi tayyor' : 'mavzular hali kiritilmagan') +
+      ' · ' + (tayyorFan(f) ? 'tayyor' : 'qoralama') +
+      ' · umumiy hajmning ' + (jamiSoat ? Math.round(f.soat * 100 / jamiSoat) : 0) + '% (' + f.soat + ' / ' + jamiSoat + ' soat)';
     var kalit = f.modul ? 'modul' : String(f.id);
     panel.querySelectorAll('.fan-qism').forEach(function (q) { q.hidden = q.dataset.fan !== kalit; });
     oldingi = document.activeElement;
