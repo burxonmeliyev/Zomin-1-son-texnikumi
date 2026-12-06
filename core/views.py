@@ -146,7 +146,10 @@ def fan_panel_api(request, pk):
             url = str(r.get('url', '')).strip() if isinstance(r, dict) else None
             if url is None or (url and urlparse(url).scheme.lower() not in ('http', 'https')):
                 return JsonResponse({'xato': "Havola faqat http:// yoki https:// bo'lishi kerak"}, status=400)
-        fan.panel = {k: v for k, v in data.items() if k in PANEL_KALITLAR and isinstance(v, (list, dict))}
+        yangi = {k: v for k, v in data.items() if k in PANEL_KALITLAR and isinstance(v, (list, dict))}
+        if (fan.panel or {}).get('soat'):
+            yangi['soat'] = fan.panel['soat']      # soat bo'linishi panel orqali o'zgarmaydi
+        fan.panel = yangi
         fan.save(update_fields=['panel'])
         return JsonResponse({'ok': True})
     return JsonResponse({'id': fan.pk, 'nom': fan.nom, 'soat': fan.soat, 'tartib': fan.tartib,
