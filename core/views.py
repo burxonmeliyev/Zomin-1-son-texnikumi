@@ -151,6 +151,8 @@ def fan_panel_api(request, pk):
             yangi['soat'] = fan.panel['soat']      # soat bo'linishi panel orqali o'zgarmaydi
         fan.panel = yangi
         fan.save(update_fields=['panel'])
+        from superadmin.models import jurnalga_yoz
+        jurnalga_yoz(request, 'Fan paneli saqlandi', 'Fanlar', fan.nom)
         return JsonResponse({'ok': True})
     return JsonResponse({'id': fan.pk, 'nom': fan.nom, 'soat': fan.soat, 'tartib': fan.tartib,
                          'modul': fan.modul_ulangan, 'panel': fan.panel})
