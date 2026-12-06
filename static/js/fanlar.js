@@ -6,7 +6,7 @@
   var fanlar = [
     { n: 1, nom: "Mehnat muhofazasi va texnika xavfsizligi", soat: 40 },
     { n: 2, nom: "Axborot texnologiyalari", soat: 60 },
-    { n: 3, nom: "Kompyuter tizimlari", soat: 70 },
+    { n: 3, nom: "Kompyuter tizimlari", soat: 70, tafsilot: true },
     { n: 4, nom: "Media va axborot savodxonligi", soat: 40 },
     { n: 5, nom: "Elektrotexnika va elektronika", soat: 40 },
     { n: 6, nom: "Elementar dasturlash", soat: 60 },
@@ -39,6 +39,9 @@
     var a = document.createElement('article');
     a.className = 'plan-card' + (f.soat > ASOSIY_CHEGARA ? ' plan-card--asosiy' : '');
     a.setAttribute('role', 'listitem');
+    a.tabIndex = 0;
+    a.dataset.n = f.n;
+    a.title = f.tafsilot ? 'Batafsil ochish' : '';
     a.innerHTML =
       (f.soat > ASOSIY_CHEGARA ? '<span class="plan-badge">Asosiy fan</span>' : '') +
       '<span class="plan-raqam" aria-hidden="true">' + pad(f.n) + '</span>' +
@@ -80,6 +83,36 @@
       else { el.classList.add('korindi'); el.querySelector('.plan-bar-fill').style.width = (f.soat / eng * 100) + '%'; }
     });
   }
+
+  // Fan bosilganda batafsil qism ochiladi (hozircha faqat tafsiloti bor fanlar uchun)
+  var panel = document.getElementById('fanTafsilot');
+  var eslatma = document.getElementById('planEslatma');
+  function ochish(n) {
+    var f = fanlar.filter(function (x) { return x.n === n; })[0];
+    if (!f) return;
+    if (!f.tafsilot) {
+      eslatma.textContent = '«' + f.nom + '» fani materiallari tez orada qo'shiladi.';
+      eslatma.hidden = false;
+      panel.hidden = true;
+      return;
+    }
+    eslatma.hidden = true;
+    document.getElementById('fanTafsilotNom').textContent = f.nom;
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  grid.addEventListener('click', function (e) {
+    var k = e.target.closest('.plan-card'); if (k) ochish(+k.dataset.n);
+  });
+  grid.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var k = e.target.closest('.plan-card'); if (!k) return;
+    e.preventDefault(); ochish(+k.dataset.n);
+  });
+  document.getElementById('fanYopish').addEventListener('click', function () {
+    panel.hidden = true;
+    document.getElementById('fanlar').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
 
   qidiruv.addEventListener('input', chiz);
   saralash.addEventListener('click', function () {

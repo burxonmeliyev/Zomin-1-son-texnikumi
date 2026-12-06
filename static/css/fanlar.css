@@ -116,3 +116,12 @@
   .js .plan-card { opacity: 1; transform: none; }
   .plan-bar-fill { transition: none; }
 }
+
+/* Bosiladigan kartalar va batafsil qism */
+.plan-card { cursor: pointer; }
+.plan-card:focus-visible { outline: 3px solid var(--pl-a2); outline-offset: 3px; }
+.plan-note { text-align: center; margin: 1.2rem 0 0; padding: .8rem 1rem; border-radius: var(--pl-r-sm); color: var(--pl-text); background: var(--pl-card); border: 1px dashed var(--pl-a1); }
+.fan-tafsilot { scroll-margin-top: 1rem; }
+.fan-tafsilot[hidden] { display: none; }
+.fan-tafsilot-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin: 1.5rem 0 1rem; padding-bottom: .8rem; border-bottom: 2px solid rgba(138, 63, 252, .35); }
+.fan-tafsilot-title { margin: 0; font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 800; }

@@ -34,7 +34,7 @@
         <a class="btn-rtr btn-rtr--sun btn-rtr-lg" href="{% url 'courses:dastur' %}">
           <i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "O'qishni boshlash" %}
         </a>
-        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#natijalar">{% translate "Resurs tarkibi" %}</a>
+        <a class="btn-rtr btn-rtr--ghost btn-rtr-lg" href="#fanlar">{% translate "Resurs tarkibi" %}</a>
       </div>
 
       <div class="course-author" style="--d:5">
@@ -67,6 +67,46 @@
   </section>
 
 
+</div>
+
+{# ==================== KASB FANLARI (o'quv rejasi) — kartalar static/js/fanlar.js orqali yaratiladi ==================== #}
+<div class="container">
+<section class="plan" id="fanlar" aria-labelledby="planTitle">
+  <header class="plan-head">
+    <span class="plan-kicker">30610403</span>
+    <h2 class="plan-title" id="planTitle">{% translate "Kompyuter tarmoqlari va IT-servis" %}</h2>
+    <p class="plan-sub" id="planSub">9 ta fan · jami 1000 soat</p>
+  </header>
+
+  <div class="plan-tools">
+    <label class="plan-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <span class="visually-hidden">{% translate "Fan nomi bo'yicha qidirish" %}</span>
+      <input type="search" id="planQidiruv" placeholder="{% translate "Fan nomi bo'yicha qidirish..." %}" autocomplete="off">
+    </label>
+    <button type="button" class="plan-sort" id="planSaralash" data-holat="" aria-label="{% translate "Soat bo'yicha saralash" %}">
+      <i class="bi bi-arrow-down-up" aria-hidden="true"></i> <span>{% translate "Soat bo'yicha saralash" %}</span>
+    </button>
+  </div>
+
+  <div class="plan-grid" id="planGrid" role="list"></div>
+  <p class="plan-note" id="planEslatma" role="status" hidden></p>
+  <p class="plan-empty" id="planBosh" hidden>{% translate "Hech narsa topilmadi." %}</p>
+
+  <dl class="plan-stats">
+    <div class="plan-stat"><dd><span id="statSoat" data-count="1000">1000</span></dd><dt>{% translate "jami soat" %}</dt></div>
+    <div class="plan-stat"><dd><span id="statFan" data-count="9">9</span></dd><dt>{% translate "ta fan" %}</dt></div>
+  </dl>
+</section>
+</div>
+
+<div class="dash container">
+  {# Fan bosilganda ochiladigan batafsil qism #}
+  <div class="fan-tafsilot" id="fanTafsilot" hidden>
+    <div class="fan-tafsilot-bar">
+      <h2 class="fan-tafsilot-title" id="fanTafsilotNom"></h2>
+      <button type="button" class="btn-rtr-outline" id="fanYopish"><i class="bi bi-x-lg" aria-hidden="true"></i> {% translate "Yopish" %}</button>
+    </div>
   {# ==================== 2. KO'RSATKICHLAR ==================== #}
   <section class="kpis" aria-label="{% translate "Resurs statistikasi" %}">
     <div class="kpi-card" data-animate="fade-up">
@@ -304,6 +344,7 @@
       </section>
     </aside>
   </div>
+  </div>{# /fanTafsilot #}
 </div>
 
 
@@ -366,36 +407,6 @@
 </section>
 </div>
 {% endif %}
-
-{# ==================== KASB FANLARI (o'quv rejasi) — kartalar static/js/fanlar.js orqali yaratiladi ==================== #}
-<div class="container">
-<section class="plan" id="fanlar" aria-labelledby="planTitle">
-  <header class="plan-head">
-    <span class="plan-kicker">30610403</span>
-    <h2 class="plan-title" id="planTitle">{% translate "Kompyuter tarmoqlari va IT-servis" %}</h2>
-    <p class="plan-sub" id="planSub">9 ta fan · jami 1000 soat</p>
-  </header>
-
-  <div class="plan-tools">
-    <label class="plan-search">
-      <i class="bi bi-search" aria-hidden="true"></i>
-      <span class="visually-hidden">{% translate "Fan nomi bo'yicha qidirish" %}</span>
-      <input type="search" id="planQidiruv" placeholder="{% translate "Fan nomi bo'yicha qidirish..." %}" autocomplete="off">
-    </label>
-    <button type="button" class="plan-sort" id="planSaralash" data-holat="" aria-label="{% translate "Soat bo'yicha saralash" %}">
-      <i class="bi bi-arrow-down-up" aria-hidden="true"></i> <span>{% translate "Soat bo'yicha saralash" %}</span>
-    </button>
-  </div>
-
-  <div class="plan-grid" id="planGrid" role="list"></div>
-  <p class="plan-empty" id="planBosh" hidden>{% translate "Hech narsa topilmadi." %}</p>
-
-  <dl class="plan-stats">
-    <div class="plan-stat"><dd><span id="statSoat" data-count="1000">1000</span></dd><dt>{% translate "jami soat" %}</dt></div>
-    <div class="plan-stat"><dd><span id="statFan" data-count="9">9</span></dd><dt>{% translate "ta fan" %}</dt></div>
-  </dl>
-</section>
-</div>
 
 {% endblock %}
 
