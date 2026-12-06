@@ -112,8 +112,9 @@ def home(request):
         'fan_mavzu_jami': sum(f['mavzu'] for f in fanlar_hisobi),
         'fan_soat_jami': sum(f['soat'] for f in fanlar_hisobi),
         'fan_natija_jami': sum(f['natija'] for f in fanlar_hisobi),
-        'fan_tayyor_jami': sum(f['tayyor'] for f in fanlar_hisobi),
-        'fan_foiz': round(sum(f['tayyor'] for f in fanlar_hisobi) * 100 / (sum(f['mavzu'] for f in fanlar_hisobi) or 1)),
+        # Fan «tayyor» — uning barcha mavzulari tayyor bo'lsa
+        'fan_tayyor_jami': sum(1 for f in fanlar_hisobi if f['mavzu'] and f['tayyor'] >= f['mavzu']),
+        'fan_foiz': round(sum(1 for f in fanlar_hisobi if f['mavzu'] and f['tayyor'] >= f['mavzu']) * 100 / (len(fanlar_hisobi) or 1)),
         'kasb_boshqaruv': _fan_boshqara_oladi(request.user),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
         'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),
