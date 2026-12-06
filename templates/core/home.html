@@ -367,6 +367,27 @@
 </div>
 {% endif %}
 
+{# ==================== KASB FANLARI ==================== #}
+<div class="container">
+<section class="section fanlar" id="fanlar" aria-labelledby="fanlarTitle">
+  <div class="section-head" data-animate="fade-up">
+    <span class="section-kicker">30610403</span>
+    <h2 class="section-title" id="fanlarTitle">{% translate "Kompyuter tarmoqlari va IT-servis" %}</h2>
+    <p class="section-lead">{% blocktranslate with n=kasb_fanlari|length h=kasb_soati %}{{ n }} ta fan · jami {{ h }} soat{% endblocktranslate %}</p>
+  </div>
+  <div class="fan-grid">
+    {% for f in kasb_fanlari %}
+      <article class="fan-card" data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
+        <span class="fan-num" aria-hidden="true">{{ f.raqam|stringformat:"02d" }}</span>
+        <span class="fan-icon" aria-hidden="true"><i class="bi {{ f.ikonka }}"></i></span>
+        <h3 class="fan-name">{{ f.nomi }}</h3>
+        <p class="fan-hours"><i class="bi bi-clock" aria-hidden="true"></i> <b>{{ f.soat }}</b> {% translate "soat" %}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+</div>
+
 {% endblock %}
 
 {% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script>{% endblock %}

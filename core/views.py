@@ -60,6 +60,19 @@ def _pasport(modul, sayt):
     ]
 
 
+KASB_FANLARI = [
+    ("Mehnat muhofazasi va texnika xavfsizligi", 40, "bi-shield-exclamation"),
+    ("Axborot texnologiyalari", 60, "bi-pc-display"),
+    ("Kompyuter tizimlari", 70, "bi-cpu"),
+    ("Media va axborot savodxonligi", 40, "bi-newspaper"),
+    ("Elektrotexnika va elektronika", 40, "bi-lightning-charge"),
+    ("Elementar dasturlash", 60, "bi-code-slash"),
+    ("Axborot xavfsizligi", 160, "bi-shield-lock"),
+    ("Kompyuter apparat ta'minoti va IT-servis", 270, "bi-motherboard"),
+    ("Operatsion tizimlar va server xizmatlari", 260, "bi-hdd-rack"),
+]
+
+
 def home(request):
     hisobot = tayyorlik_hisoboti()
     modul = Modul.joriy()
@@ -83,6 +96,8 @@ def home(request):
         'tarkib': RESURS_TARKIBI,
         'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
         'blog_boshqaruv': blog_boshqara_oladi(request.user),
+        'kasb_fanlari': [{'raqam': i, 'nomi': n, 'soat': h, 'ikonka': ik} for i, (n, h, ik) in enumerate(KASB_FANLARI, 1)],
+        'kasb_soati': sum(h for _, h, _ in KASB_FANLARI),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
         'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),
     }
