@@ -169,6 +169,7 @@
   // Fan bosilganda batafsil qism ochiladi (hozircha faqat tafsiloti bor fanlar uchun)
   var panel = document.getElementById('fanTafsilot');
   var eslatma = document.getElementById('planEslatma');
+  var oldingi = null;   // yopilganda fokus qaytariladigan element
   function ochish(n) {
     var f = fanlar.filter(function (x) { return x.n === n; })[0];
     if (!f) return;
@@ -182,12 +183,13 @@
     document.getElementById('fanTafsilotNom').textContent = f.nom;
     var kalit = f.modul ? 'modul' : String(f.id);
     panel.querySelectorAll('.fan-qism').forEach(function (q) { q.hidden = q.dataset.fan !== kalit; });
+    oldingi = document.activeElement;
     panel.hidden = false;
     panel.scrollTop = 0;
     document.body.classList.add('fan-ochiq');
     document.getElementById('fanYopish').focus();
   }
-  function yopish() { panel.hidden = true; document.body.classList.remove('fan-ochiq'); }
+  function yopish() { var och = !panel.hidden; panel.hidden = true; document.body.classList.remove('fan-ochiq'); if (och && oldingi && oldingi.focus) oldingi.focus(); }
   grid.addEventListener('click', function (e) {
     var k = e.target.closest('.plan-card'); if (k) ochish(+k.dataset.n);
   });

@@ -39,7 +39,7 @@ class SaytMalumoti(models.Model):
     class TalimDarajasi(models.TextChoices):
         BOSHLANGICH = 'boshlangich', _("Boshlang'ich ta'lim")
         ORTA = 'orta', _("O'rta ta'lim")
-        ORTA_MAXSUS = 'orta_maxsus', _("O'rta maxsus, professional ta'lim")
+        ORTA_MAXSUS = 'orta_maxsus', _("Oliy ta'lim, fan va innovatsiyalar vazirligi")
 
     class FanTuri(models.TextChoices):
         UMUMTALIM = 'umumtalim', _("Umumta'lim fani")

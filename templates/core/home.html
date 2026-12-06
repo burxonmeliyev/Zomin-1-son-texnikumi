@@ -111,7 +111,7 @@
 
 <div class="dash container">
   {# Fan bosilganda ochiladigan batafsil qism #}
-  <div class="fan-tafsilot" id="fanTafsilot" hidden>
+  <div class="fan-tafsilot" id="fanTafsilot" role="dialog" aria-modal="true" aria-labelledby="fanTafsilotNom" hidden>
     <div class="fan-tafsilot-bar">
       <h2 class="fan-tafsilot-title" id="fanTafsilotNom"></h2>
       <button type="button" class="btn-rtr-outline" id="fanYopish"><i class="bi bi-x-lg" aria-hidden="true"></i> {% translate "Yopish" %}</button>
@@ -449,6 +449,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=11"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=12"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=11" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=1" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=12" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=1" defer></script>{% endif %}{% endblock %}
