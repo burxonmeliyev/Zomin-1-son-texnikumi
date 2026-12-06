@@ -222,7 +222,7 @@
     var g = h('div', { class: 'fp-grid' });
     if (!D.resurslar.length) g.appendChild(bosh('Resurs yo‘q.'));
     D.resurslar.forEach(function (r) {
-      var a = r.url ? h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.url }) : h('span', { class: 'fp-muted', text: 'havola kiritilmagan' });
+      var a = /^https?:\/\//i.test(r.url || '') ? h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.url }) : h('span', { class: 'fp-muted', text: r.url ? 'havola yaroqsiz' : 'havola kiritilmagan' });
       g.appendChild(h('div', { class: 'fp-card' }, [h('div', { class: 'fp-res' }, [h('i', { class: 'bi ' + (IKON[r.tur] || IKON.havola), 'aria-hidden': 'true' }),
         h('div', {}, [h('b', { text: r.nom }), h('div', {}, [a])])]), h('div', { style: 'margin-top:.6rem' }, [amallar(function () { resursForma(r); }, function () { ochir('resurslar', r, r.nom); })])]));
     });

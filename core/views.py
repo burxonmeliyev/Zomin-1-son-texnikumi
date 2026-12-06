@@ -1,4 +1,5 @@
 import json
+from urllib.parse import urlparse
 from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch
 from django.http import Http404
@@ -114,6 +115,11 @@ def fan_panel_api(request, pk):
             return JsonResponse({'xato': "Noto'g'ri JSON"}, status=400)
         if not isinstance(data, dict):
             return JsonResponse({'xato': "Noto'g'ri format"}, status=400)
+        # Resurs havolalari: bo'sh yoki faqat http(s) (javascript: kabi sxemalar rad etiladi)
+        for r in data.get('resurslar') or []:
+            url = str(r.get('url', '')).strip() if isinstance(r, dict) else None
+            if url is None or (url and urlparse(url).scheme.lower() not in ('http', 'https')):
+                return JsonResponse({'xato': "Havola faqat http:// yoki https:// bo'lishi kerak"}, status=400)
         fan.panel = {k: v for k, v in data.items() if k in PANEL_KALITLAR and isinstance(v, (list, dict))}
         fan.save(update_fields=['panel'])
         return JsonResponse({'ok': True})
