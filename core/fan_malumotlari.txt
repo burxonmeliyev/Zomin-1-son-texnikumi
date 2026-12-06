@@ -1,0 +1,399 @@
+FAN: Elementar dasturlash
+TURI: Umumkasbiy modul
+KOD: Elementar dasturlash
+HAJM: 40 akademik soat
+PRE: UKM.1
+SOAT: nazariy 24 · amaliy 36 · mustaqil ta'lim 21
+MAZMUN: Mazkur modul o'quvchilarda dasturlashning boshlang'ich bilim va ko'nikmalarini shakllantirishga qaratilgan. Modul doirasida dasturlash asoslari, algoritmlash va masalalarni yechish bosqichlari haqida tushunchalar beriladi. Shuningdek, dasturlash tilining asosiy elementlari — o'zgaruvchilar, ma'lumot turlari, arifmetik va mantiqiy operatorlar, kiritish-chiqarish operatorlari o'rgatiladi. Shart va takrorlash operatorlari yordamida turli masalalarni yechish, algoritmik fikrlashni rivojlantirishga alohida e'tibor qaratiladi. Dasturdagi xatoliklarni aniqlash va tuzatish usullari o'rgatiladi, o'quvchilar kichik amaliy loyihalar orqali ko'nikmalarini mustahkamlaydi.
+LO: Dasturlashning asosiy tushunchalarini anglaydi va oddiy algoritmlar tuza oladi
+AC: Dasturlash va algoritm tushunchalarini izohlash
+N|Dasturlash va algoritm tushunchalari|2
+AC: Oddiy masalalar uchun algoritm tuzish
+N|Oddiy masalalarni algoritmlash|2
+A|Oddiy masalalar uchun algoritm va blok-sxemalar tuzish|2
+AC: Algoritm bosqichlarini mantiqiy ketma-ketlikda ifodalash
+N|Algoritm bosqichlari va ularning mantiqiy ketma-ketligi|2
+LO: Python dasturlash tilida asosiy operatorlardan foydalanadi
+AC: Python sintaksisini to'g'ri qo'llash
+N|Python dasturlash tili sintaksisi va kod yozish qoidalari|2
+A|Python dasturining sodda kodlarini yozish va ishga tushirish|2
+AC: O'zgaruvchilar va ma'lumot turlaridan foydalanish
+N|O'zgaruvchilar va ma'lumot turlari|2
+A|O'zgaruvchilar bilan ishlash va ma'lumot turlarini qo'llash|2
+AC: Kiritish-chiqarish operatorlarini ishlatish
+N|Python dasturida kiritish va chiqarish operatorlari|2
+A|input() va print() funksiyalari bilan ishlash|2
+AC: Arifmetik va mantiqiy operatorlardan foydalanish
+N|Arifmetik va mantiqiy operatorlar|2
+A|Arifmetik va mantiqiy ifodalarni dasturlash|2
+LO: Turli operatorlardan foydalangan holda dasturlar tuzadi
+AC: Shart operatorlarini qo'llash
+A|if, elif va else shart operatorlari yordamida dasturlar tuzish|2
+AC: Takrorlash operatorlari (for, while)dan foydalanish
+A|for va while takrorlash operatorlari bilan ishlash|2
+AC: Operatorlarni birgalikda qo'llab dastur tuzish
+A|Shart va takrorlash operatorlarini birgalikda qo'llash|2
+AC: Oddiy masalalarni operatorlar yordamida yechish
+A|Operatorlar yordamida oddiy matematik va mantiqiy masalalarni yechish|2
+LO: Dasturdagi xatoliklarni aniqlaydi va tuzatadi
+AC: Sintaktik xatolarni aniqlash
+N|Python dasturlarida sintaktik xatolar va ularni aniqlash|2
+A|Sintaktik xatolarni aniqlash va tuzatish|2
+AC: Mantiqiy xatolarni topish va tahlil qilish
+N|Dasturlarda mantiqiy xatolar va ularni tahlil qilish|2
+A|Mantiqiy xatolarni aniqlash va dastur natijasini tekshirish|2
+AC: Xatolarni tuzatish va dastur ishlashini tekshirish
+N|Xatolarni tuzatish va dastur ishlashini tekshirish|2
+A|Dastur kodidagi xatolarni tuzatish va testdan o'tkazish|2
+LO: Oddiy amaliy masalalarni dasturlash orqali yechadi
+AC: Masalaga mos algoritm tuzish
+N|Masalaga mos algoritm tanlash va tuzish|2
+A|Berilgan masalalar uchun samarali algoritmlar ishlab chiqish|2
+AC: Masalani dastur ko'rinishida yechish
+N|Masalani Python dasturi ko'rinishida yechish bosqichlari|2
+A|Masalalarni Python dasturi yordamida yechish|2
+AC: Natijani to'g'ri chiqarish va tekshirish
+A|Dastur natijasini to'g'ri chiqarish va tekshirish|2
+A|Dastur natijalarini tahlil qilish va xatolarni bartaraf etish|2
+AC: Mustaqil ravishda oddiy masalalarni bajarish
+A|Oddiy masalalarni mustaqil dasturlash|2
+A|Mustaqil dastur tuzish va uni sinovdan o'tkazish|2
+URL: Python.org (rasmiy hujjatlar) | https://www.python.org
+URL: W3Schools | https://www.w3schools.com
+URL: Mohirdev | https://mohirdev.uz
+URL: Codecademy | https://www.codecademy.com
+URL: LeetCode | https://leetcode.com
+URL: HackerRank | https://www.hackerrank.com
+URL: Python Tutor | https://pythontutor.com
+
+FAN: Axborot texnologiyalari
+TURI: Kasbiy modul
+KOD: Axborot texnologiyalari
+HAJM: 60 akademik soat / 3 kredit
+PRE: UKM.1
+SOAT: nazariy 26 · amaliy 34 · mustaqil ta'lim 21
+MAZMUN: Mazkur modulda axborot texnologiyalarining asosiy tushunchalari, kompyuterning asosiy va qo'shimcha qurilmalari, ularning vazifalari hamda operatsion tizimning asosiy imkoniyatlari o'rganiladi. Matn muharriri, elektron jadval va taqdimot dasturlari yordamida elektron hujjatlar va raqamli materiallarni yaratish, tahrirlash, formatlash, saqlash hamda chop etish ko'nikmalari shakllantiriladi. Fayl va papkalarni tartiblash, nusxalash, ko'chirish, arxivlash, ma'lumotlarni tashqi xotira va bulutli xizmatlarda saqlash o'rgatiladi. Internet va lokal tarmoq xizmatlari, elektron pochta, qidiruv tizimlari, onlayn hamkorlik vositalaridan foydalanish hamda axborot xavfsizligining asosiy qoidalari, kuchli parol yaratish, antivirus dasturlaridan foydalanish ko'nikmalari hosil qilinadi.
+LO: Kompyuterning asosiy va qo'shimcha qurilmalarini farqlaydi hamda operatsion tizimning asosiy imkoniyatlaridan foydalanadi
+AC: Kompyuterning asosiy va qo'shimcha qurilmalarini farqlash
+N|Kompyuterning asosiy va qo'shimcha qurilmalari: vazifasi va turlari|2
+N|Qurilmalarni ulash, aniqlash va ulardan foydalanish asoslari|2
+A|Kompyuterning asosiy va qo'shimcha qurilmalarini aniqlash|2
+AC: Operatsion tizimning asosiy imkoniyatlaridan foydalanish
+N|Operatsion tizim tushunchasi, turlari va asosiy imkoniyatlari|2
+A|Operatsion tizim interfeysi va asosiy elementlaridan foydalanish|2
+A|Fayl tizimi va sozlamalarni boshqarish|2
+LO: Amaliy dasturlar yordamida elektron hujjatlar va raqamli materiallarni yaratadi, tahrir qiladi hamda saqlaydi
+AC: Elektron hujjatlar va raqamli materiallarni yaratish
+N|Amaliy dasturlar va elektron hujjatlar bilan ishlash asoslari|2
+A|Matnli elektron hujjat yaratish va dastlabki formatlash|2
+A|Jadval va grafik materiallarni elektron hujjatga kiritish|2
+AC: Elektron hujjatlar va raqamli materiallarni tahrir qilish
+N|Elektron hujjat va raqamli materiallarni tahrirlash usullari|2
+A|Matnni tahrirlash va formatlash amallarini bajarish|2
+A|Raqamli materiallarni tahrirlash va qayta ishlash|2
+AC: Elektron hujjatlar va raqamli materiallarni saqlash
+N|Elektron hujjat va raqamli materiallarni saqlash formatlari|2
+A|Hujjatlarni turli formatlarda saqlash va qayta ochish|2
+A|Raqamli materiallarni tartiblash va saqlash|2
+LO: Fayl va papkalarni yaratadi, nusxalaydi, ko'chiradi, saqlaydi hamda ma'lumotlarni saqlash vositalaridan foydalanadi
+AC: Fayl va papkalarni yaratish, nusxalash va ko'chirish
+N|Fayl va papkalar bilan ishlash: yaratish, nusxalash va ko'chirish|2
+A|Fayl va papkalarni yaratish, nusxalash va ko'chirish|2
+AC: Fayllarni saqlash hamda ma'lumotlarni saqlash vositalaridan foydalanish
+N|Ma'lumotlarni saqlash vositalari va ulardan foydalanish|2
+A|Tashqi va ichki saqlash vositalari bilan ishlash|2
+LO: Internet va tarmoq xizmatlaridan foydalanadi hamda elektron axborot almashinuvini amalga oshiradi
+AC: Internet va tarmoq xizmatlaridan foydalanish
+N|Internet va tarmoq xizmatlari: asosiy tushunchalar va imkoniyatlar|2
+A|Veb-brauzer va internet qidiruv xizmatlaridan foydalanish|2
+A|Internet xizmatlari orqali axborot izlash va almashish|2
+AC: Elektron axborot almashinuvini amalga oshirish
+N|Elektron axborot almashinuvi va uning asosiy vositalari|2
+A|Elektron pochta orqali xabar va fayllarni yuborish|2
+A|Bulutli xizmatlar orqali fayllarni almashish|2
+LO: Axborot xavfsizligining asosiy qoidalariga rioya qiladi hamda shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullarini qo'llaydi
+AC: Axborot xavfsizligining asosiy qoidalariga rioya qilish
+N|Axborot xavfsizligining asosiy qoidalari va tahdidlar|2
+A|Axborot xavfsizligi qoidalariga rioya qilish bo'yicha amaliy mashqlar|2
+AC: Shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullarini qo'llash
+N|Shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullari|2
+A|Kuchli parol va hisob qaydlarini himoyalash usullarini qo'llash|2
+A|Ma'lumotlarni zaxiralash va xavfsiz saqlash|2
+URL: Microsoft Learn | https://learn.microsoft.com
+URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
+URL: Ziyonet (ta'lim portali) | https://www.ziyonet.uz
+URL: IT Park Uzbekistan | https://it-park.uz
+
+FAN: Kompyuter apparat ta'minoti va IT-servis
+TURI: Kasbiy modul
+KOD: KM-2. Kompyuter apparat ta'minoti va IT-servis
+HAJM: 270 akademik soat / 9 kredit
+PRE: UKM.4
+SOAT: nazariy 60 · amaliy 90 · ishlab chiqarish amaliyoti 120 · mustaqil ta'lim 95
+MAZMUN: Mazkur modul kompyuter apparat ta'minoti va IT-servis bo'yicha nazariy bilimlarni shakllantirish hamda amaliy ko'nikmalarni rivojlantirishga yo'naltirilgan. Kompyuterning asosiy va qo'shimcha qurilmalari, ularning vazifalari, ishlash prinsiplari o'rganiladi. Tizim blokini yig'ish, apparat qismlarini o'rnatish, ulash, almashtirish va sozlash, periferik qurilmalarni ulash hamda ishlashini tekshirish bo'yicha amaliy mashg'ulotlar bajariladi. Nosozliklarni diagnostika qilish, bartaraf etish, profilaktik texnik xizmat ko'rsatish o'rgatiladi. Foydalanuvchilarga IT-servis xizmatlarini ko'rsatish, mehnat muhofazasi, texnika va elektr xavfsizligi talablariga rioya qilish ko'nikmalari shakllantiriladi.
+LO: Kompyuter apparat ta'minoti tarkibi va asosiy qurilmalarini farqlaydi
+AC: Asosiy qurilmalar va ularning vazifalarini tavsiflash
+N|Kompyuter apparat ta'minotining tarkibi va asosiy qurilmalari|2
+N|Tizim bloki va uning asosiy ichki komponentlari|2
+N|Kiritish, chiqarish va saqlash qurilmalarining vazifalari|2
+A|Kompyuterning asosiy apparat qurilmalarini aniqlash va vazifalarini belgilash|2
+I|Kompyuter apparat qurilmalarini ish joyida aniqlash va ularning vazifalarini tekshirish|6
+AC: Qurilmalarning ishlash prinsiplari va texnik xususiyatlarini taqqoslash
+N|Protsessor, operativ xotira va ona plataning ishlash prinsiplari|2
+A|Protsessor va operativ xotiraning texnik xususiyatlarini aniqlash|2
+A|Saqlash qurilmalarining sig'imi, tezligi va interfeyslarini taqqoslash|2
+I|Kompyuter qurilmalarining texnik parametrlarini amaliy tekshirish va taqqoslash|6
+LO: Kompyuterning asosiy qurilmalarini yig'adi, o'rnatadi va ulaydi
+AC: Asosiy apparat qurilmalarini texnologik ketma-ketlikda yig'ish
+N|Kompyuter apparat qurilmalarini yig'ishning texnologik ketma-ketligi|2
+N|Tizim blokini yig'ishga tayyorlash va xavfsizlik talablariga rioya qilish|2
+A|Ona plata, protsessor, sovutish tizimi va operativ xotirani o'rnatish|2
+I|Kompyuterni texnologik ketma-ketlikda yig'ish|6
+AC: Ichki va tashqi qurilmalarni to'g'ri o'rnatish va ulash
+N|Kompyuterning ichki va tashqi qurilmalarini o'rnatish talablari|2
+A|Monitor, klaviatura, sichqoncha va boshqa tashqi qurilmalarni ulash|2
+I|Kompyuterning ichki va tashqi qurilmalarini o'rnatish va ulash|6
+AC: Yig'ilgan kompyuterning ishga tayyor holatini tekshirish
+N|Yig'ilgan kompyuterni ishga tushirish va dastlabki tekshirish tartibi|2
+A|BIOS/UEFI orqali apparat qurilmalarini aniqlash|2
+I|Yig'ilgan kompyuterning ishga tayyor holatini kompleks tekshirish|6
+LO: Periferik qurilmalarni o'rnatadi, sozlaydi va ishlashini tekshiradi
+AC: Periferik qurilmalarni texnik talablarga muvofiq o'rnatish
+N|Periferik qurilmalar turlari va ularni o'rnatishning texnik talablari|2
+A|Printer, skaner va boshqa USB qurilmalarni o'rnatish|2
+I|Periferik qurilmalarni texnik talablarga muvofiq o'rnatish|6
+AC: Periferik qurilmalarning ishlash parametrlarini sozlash
+N|Periferik qurilmalarning asosiy ishlash parametrlari va sozlash usullari|2
+A|Printer va skaner parametrlarini operatsion tizim orqali sozlash|2
+I|Periferik qurilmalarni belgilangan talablarga muvofiq sozlash|6
+AC: O'rnatilgan periferik qurilmalarning ishlash holatini tekshirish
+N|Periferik qurilmalarning ishlash holatini tekshirish usullari|2
+A|Printer va skanerning ishlashini sinovdan o'tkazish|2
+I|O'rnatilgan periferik qurilmalarning to'g'ri ishlashini tekshirish|6
+LO: Kompyuter apparat ta'minotidagi oddiy nosozliklarni aniqlaydi va bartaraf etadi
+AC: Oddiy nosozliklarning belgilari va sabablarini aniqlash
+N|Kompyuter apparat ta'minotidagi oddiy nosozliklar va ularning belgilari|2
+A|Kompyuter yoqilmasligi va quvvat bilan bog'liq nosozliklarni aniqlash|2
+I|Kompyuter apparat qurilmalaridagi oddiy nosozliklarni diagnostika qilish|6
+AC: Nosozliklarni bartaraf etish usullaridan foydalanish
+N|Kompyuter apparat nosozliklarini bartaraf etishning asosiy usullari|2
+A|Qurilmalarni qayta ulash, tozalash va kontaktlarni tekshirish|2
+I|Kompyuter apparat nosozliklarini amaliy usulda bartaraf etish|6
+AC: Nosozlik bartaraf etilgandan so'ng ishlash holatini tekshirish
+N|Nosozlik bartaraf etilgandan keyin kompyuterni nazorat qilish tartibi|2
+A|Qurilmalar ishlashini diagnostika dasturlari yordamida sinash|2
+I|Ta'mirdan keyingi kompyuter apparat qurilmalarining ishlash holatini tekshirish|6
+LO: Kompyuterlarga texnik xizmat ko'rsatadi hamda profilaktik ishlarni bajaradi
+LO: IT-servis xizmatlarini ko'rsatishda foydalanuvchilarga texnik yordam beradi
+LO: Kompyuterning tarmoq ulanishini tekshiradi, sozlaydi va internetga ulanishini ta'minlaydi
+AC: Kompyuter ulanishi uchun asosiy tarmoq parametrlarini sozlash
+N|Kompyuter tarmoq ulanishining asosiy parametrlari va tushunchalari|2
+A|IP-manzil, niqob, shlyuz va DNS parametrlarini aniqlash|2
+I|Kompyuterning asosiy tarmoq parametrlarini amaliy sozlash|6
+AC: Mahalliy tarmoq va internet ulanishi ishlash holatini tekshirish
+N|Mahalliy tarmoq va internet ulanishining ishlash tamoyillari|2
+A|Tarmoq ulanish holatini ping va boshqa buyruqlar yordamida tekshirish|2
+I|Kompyuterning mahalliy tarmoq va internet ulanishini tekshirish|6
+AC: Tarmoq va internet ulanishidan xavfsiz hamda to'g'ri foydalanishni ta'minlash
+N|Tarmoq va internetdan xavfsiz foydalanishning asosiy qoidalari|2
+A|Antivirus va xavfsizlik vositalari yordamida kompyuterni himoyalash|4
+I|Kompyuterning tarmoq va internet ulanishini xavfsiz sozlash|6
+URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
+URL: Ziyonet (ta'lim portali) | https://www.ziyonet.uz
+URL: Cisco Networking Academy | https://www.netacad.com
+URL: Microsoft Learn | https://learn.microsoft.com
+URL: CompTIA | https://www.comptia.org
+
+FAN: Axborot xavfsizligi
+TURI: Kasbiy modul
+KOD: KM.1 Axborot xavfsizligi
+HAJM: 216 akademik soat
+PRE: UKM.2, UKM.3
+SOAT: nazariy 44 · amaliy 56 · ishlab chiqarish amaliyoti 60 · mustaqil ta'lim 56
+MAZMUN: Ushbu modul axborot xavfsizligi sohasini o'rganish va amaliy ko'nikmalarni shakllantirishga yo'naltirilgan. Unda axborot xavfsizligining asosiy tushunchalari, tamoyillari hamda zamonaviy axborot muhitida uchraydigan tahdidlar va ularning turlari yoritiladi. O'quvchilar axborot tizimlariga nisbatan amalga oshiriladigan hujumlar va ularning oldini olish usullarini o'rganadilar. Parollarni yaratish va boshqarish, autentifikatsiya tizimlaridan foydalanish, tarmoq va internetda xavfsiz ishlash, axborotni himoyalashning dasturiy va texnik vositalaridan foydalanish ko'nikmalari shakllantiriladi. Axborot xavfsizligi sohasidagi huquqiy va axloqiy me'yorlarga rioya qilish madaniyati rivojlantiriladi.
+LO: Axborot xavfsizligining asosiy tushunchalari va tamoyillarini izohlaydi
+AC: AC1.1 Axborot xavfsizligining asosiy tushunchalarini farqlash
+N|Axborot xavfsizligining asosiy tushunchalari (axborot, tahdid, xavf, himoya)|2
+A|Axborot xavfsizligi tushunchalarini amaliy misollarda tahlil qilish mashqi|2
+AC: AC1.2 Axborot xavfsizligining asosiy tamoyillarini tavsiflash
+N|Axborot xavfsizligining asosiy tamoyillari (maxfiylik, yaxlitlik, mavjudlik)|2
+A|Tamoyillarning vazifalarini amaliy misollarda tushuntirish mashqi|2
+AC: AC1.3 Axborot xavfsizligi tamoyillarining qo'llanilishini izohlash
+N|Axborot xavfsizligi tamoyillarining amaliy qo'llanilish sohalari|2
+A|Turli amaliy vaziyatlarda tamoyillarning qo'llanilishini tahlil qilish mashqi|2
+LO: Axborot xavfsizligiga tahdidlar va hujum turlarini aniqlaydi
+AC: AC2.1 Kiberhujumlarning ishlash mexanizmlarini tushunish
+N|Kiberhujumlarning amalga oshirilish bosqichlari va tizimga kirish yo'llari|2
+A|Ma'lumotlarni o'g'irlash yoki tizimni ishdan chiqarish mexanizmlarini tahlil qilish mashqi|2
+AC: AC2.2 Tahdidlarni aniqlash va baholash usullari rejasini tuzish
+N|Tahdidlarni aniqlash metodikasi va vositalari|2
+A|Ma'lum bir tizim misolida mavjud tahdidlarni tahlil qilish va baholash|2
+AC: AC2.3 Real holatlar asosida xavflarni tahlil qilish
+N|Mashhur kiberhujumlar va ularning oqibatlari|2
+A|Real kiberhodisalarning kelib chiqish sabablarini tahlil qilish mashqi|2
+LO: Parol va autentifikatsiya tizimlaridan xavfsiz foydalanadi
+AC: AC3.1 Kuchli parol yaratish
+N|Kuchli va kuchsiz parollar, xavfsiz parol yaratish mezonlari|2
+A|Xavfsiz parol yaratish va uni saqlash amaliyoti|4
+I|Ishlab chiqarish sharoitida kuchli parollar tizimini amalda qo'llash|6
+AC: AC3.2 Autentifikatsiya va avtorizatsiya tushunchalarini bilish
+N|Autentifikatsiya va avtorizatsiya tushunchalari, identifikatsiya usullari|2
+A|Turli identifikatsiya usullarini taqqoslash va tahlil qilish|4
+I|Ishlab chiqarish sharoitida tizimga kirishni boshqarish usullarini qo'llash|6
+AC: AC3.3 Ikki bosqichli autentifikatsiya (2FA) usullaridan foydalanish
+N|Ikki bosqichli autentifikatsiya (2FA) turlari (SMS, ilova, token)|2
+A|2FA usullarini amalda sozlash mashqi|2
+I|Shaxsiy va ishchi akkauntlarda 2FA tizimini o'rnatish|6
+LO: Tarmoq va internetda xavfsiz ishlash qoidalariga amal qiladi
+AC: AC4.1 Internetda xavfsiz ishlash qoidalariga amal qilish
+N|Internetda xavfsiz ishlashning asosiy talablari, ochiq Wi-Fi va ijtimoiy tarmoq xavfsizligi|2
+A|Internetda xavfsiz harakatlanish usullarini tahlil qilish mashqi|4
+I|Shaxsiy yo'riqnoma asosida xavfsiz ishlash amaliyoti|6
+AC: AC4.2 Shubhali havola va fayllarni aniqlash
+N|Shubhali email va havolalarning asosiy belgilari|2
+A|Havola va fayllarni tekshirish (URL tahlili, skanerlash) amaliyoti|4
+I|Fishing hujumlarini aniqlash va bartaraf etish amaliyoti|6
+AC: AC4.3 Tarmoqda ma'lumotlarni himoya qilish
+N|VPN va HTTPS protokollarining vazifasi|2
+A|Ma'lumotlarni ochiq tarmoqlarda uzatish xavflarini tahlil qilish mashqi|2
+I|Tarmoq trafigini himoyalash bo'yicha texnik choralarni qo'llash amaliyoti|6
+AC: AC4.4 Shaxsiy ma'lumotlarni himoya qilish
+N|Raqamli iz va shaxsiy ma'lumotlar daxlsizligini saqlash qoidalari|2
+A|Ijtimoiy tarmoqlarda maxfiylik sozlamalarini to'g'ri o'rnatish amaliyoti|2
+I|Shaxsiy ma'lumotlar xavfsizligini ta'minlash amaliyoti|6
+LO: Axborotni himoya qilish vositalari va dasturlaridan foydalanadi
+AC: AC5.1 Antivirus va xavfsizlik dasturlarining vazifalarini tahlil qilish
+N|Antivirus va fayrvollarning (firewall) asosiy vazifalari|2
+A|Zararli dasturlarni aniqlash va karantinga olish jarayonini tahlil qilish mashqi|4
+I|Tizimga mos antivirusni tanlash, o'rnatish va monitoring qilish amaliyoti|6
+AC: AC5.2 Ma'lumotlarni shifrlash va zaxiralash
+N|Shifrlash va zaxira nusxa olish usullari (bulutli, lokal)|2
+A|Ma'lumotlarni shifrlangan holda saqlash va zaxiralash amaliyoti|2
+I|Zaxiralash jadvalini tuzish va amalga oshirish amaliyoti|6
+AC: AC5.3 Himoya vositalarini o'rnatish va sozlash
+N|Operatsion tizimning ichki himoya vositalari|2
+A|Xavfsizlik dasturlarini o'rnatish va sozlash amaliyoti|2
+I|Kompyuter tizimini kompleks himoya vositalari bilan jihozlash amaliyoti|6
+LO: Axborot xavfsizligi bo'yicha huquqiy va axloqiy me'yorlarga amal qiladi
+AC: AC6.1 Axborot xavfsizligiga oid qonunchilik asoslarini bilish
+N|Axborot xavfsizligiga oid milliy va xalqaro qonunlar|2
+A|Huquqiy me'yorlarning buzilishi oqibatlarini tahlil qilish mashqi|2
+AC: AC6.2 Mualliflik huquqi va ma'lumotlardan foydalanish
+N|Intellektual mulk va mualliflik huquqi qoidalari, iqtibos keltirish tartibi|2
+A|Plagiatning huquqiy va axloqiy oqibatlarini tahlil qilish mashqi|2
+AC: AC6.3 Axborotdan ma'suliyatli foydalanish
+N|Axborotdan foydalanish madaniyati va mas'uliyati|2
+A|Noto'g'ri ma'lumot tarqatishning ijtimoiy xavfini tahlil qilish mashqi|2
+AC: AC6.4 Kiberetikaga rioya qilish
+N|Internetda muloqot va axloq qoidalari (netiket)|2
+A|Kiberbulling va axloqsiz xatti-harakatlarning oqibatlarini tahlil qilish mashqi|2
+LO: Axborot xavfsizligini ta'minlash bo'yicha asosiy himoya choralarini amalga oshiradi
+AC: AC7.1 Himoya choralarini tanlash
+N|Himoya choralari turlari (kuchli parol, antivirus, yangilash, zaxiralash)|2
+A|Vaziyatga mos himoya choralarini tanlash amaliyoti|2
+AC: AC7.2 Asosiy himoya choralarini amalda qo'llash
+N|Himoya choralarini amalga oshirish tartibi|2
+A|Asosiy himoya choralarini amalda bajarish mashqi|2
+AC: AC7.3 Amalga oshirilgan himoya choralarining natijasini baholash
+A|Amalga oshirilgan himoya choralarining samaradorligini baholash amaliyoti|2
+URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
+URL: Ziyonet (ta'lim portali) | https://www.ziyonet.uz
+URL: Sert.uz (kiberxavfsizlik hodisalariga chora ko'rish xizmati) | https://sert.uz
+URL: Cybrary (kiberxavfsizlik o'quv platformasi) | https://www.cybrary.it
+
+FAN: Media va axborot savodxonligi
+TURI: Kasbiy modul
+KOD: Media va axborot savodxonligi
+HAJM: 40 akademik soat
+PRE: UKM.1, UKM.2
+SOAT: nazariy 20 · amaliy 20 · mustaqil ta'lim 14
+MAZMUN: Modul media va axborot savodxonligining asosiy tushunchalari, media turlari hamda ularning jamiyatdagi o'rni bilan tanishtiradi. Turli media manbalardan axborotni izlash, saralash, tahlil qilish va ishonchliligini baholash usullari o'rgatiladi. Ishonchli va ishonchsiz axborotni farqlash, media kontentni yaratish va taqdim etishda zamonaviy media vositalaridan foydalanish bo'yicha amaliy ko'nikmalar shakllantiriladi. Media va axborotdan foydalanishda axloqiy va huquqiy me'yorlarga rioya qilish, mualliflik huquqi, shaxsiy ma'lumotlarni himoya qilish hamda mas'uliyatli raqamli muloqot tamoyillari o'rgatiladi.
+LO: Media va axborot savodxonligining asosiy tushunchalarini biladi hamda media turlarini farqlaydi
+AC: Media va axborot savodxonligi tushunchalari va ularning mazmunini bilish
+N|Media va axborot savodxonligining asosiy tushunchalari va mazmuni|2
+AC: Media turlarini farqlash va ularning vazifalarini bilish
+N|Media turlari va ularning asosiy vazifalari|2
+A|An'anaviy va raqamli media turlarini farqlash|2
+AC: Media va axborot savodxonligining amaliy ahamiyatini tushunish
+N|Media va axborot savodxonligining amaliy ahamiyati|2
+LO: Turli media manbalardan axborotni izlaydi, saralaydi va baholaydi
+AC: Axborot izlash usullari va vositalaridan foydalanish
+A|Axborotni izlash usullari va qidiruv vositalaridan foydalanish|2
+LO: Media kontentning ishonchliligini aniqlaydi hamda ishonchli va ishonchsiz axborotni farqlaydi
+AC: Media kontentning ishonchliligini aniqlash
+N|Media kontentning ishonchliligini aniqlash mezonlari|2
+AC: Ishonchli va ishonchsiz axborotni farqlash
+N|Ishonchli va ishonchsiz axborotning belgilari|2
+A|Ishonchli va ishonchsiz axborotni amaliy misollar asosida farqlash|2
+AC: Ishonchli axborotni tanlash va undan foydalanish
+N|Vazifaga mos ishonchli axborotni tanlash va undan foydalanish|2
+A|Turli manbalardan olingan axborotni solishtirish va tanlash|2
+LO: Axborotni yaratish va taqdim etishda media vositalardan foydalanadi
+AC: Media kontent yaratish
+N|Media kontent yaratishning asosiy bosqichlari|2
+AC: Matn, rasm va video kontentlarni yaratish
+A|Matn, rasm va video formatlarida media kontent yaratish|2
+AC: Axborotni aniq va samarali taqdim etish
+N|Axborotni auditoriyaga mos va samarali taqdim etish|2
+LO: Media va axborotdan foydalanishda axloqiy va huquqiy me'yorlarga amal qiladi
+AC: Axborotdan foydalanishning axloqiy va huquqiy qoidalarini bilish
+N|Axborotdan foydalanishning axloqiy va huquqiy me'yorlari|2
+AC: Mualliflik huquqi va plagiat tushunchalarini bilish va qoidalarga amal qilish
+N|Mualliflik huquqi va plagiatning mazmuni|2
+A|Mualliflik huquqi va plagiatni aniqlash hamda ulardan saqlanish|2
+AC: Media va axborotdan mas'uliyatli va xavfsiz foydalanish qoidalarini bilish
+A|Shaxsiy ma'lumotlar va raqamli xavfsizlikni ta'minlash|2
+LO: Media kontentni tanqidiy fikrlash asosida tahlil qiladi
+AC: Media xabarlarning maqsadini aniqlash
+A|Media xabarlarning maqsadi va auditoriyasini aniqlash|2
+AC: Manipulyatsiya va noto'g'ri ma'lumotni tahlil qilish va ularning zararini aniqlash
+N|Media manipulyatsiyasi va noto'g'ri ma'lumotlarning asosiy ko'rinishlari|2
+AC: Media kontentni tanqidiy tahlil qilish
+A|Media kontentni tanqidiy tahlil qilish usullari|2
+URL: Ziyonet (ta'lim portali) | https://www.ziyonet.uz
+URL: Media.uz (media savodxonlik portali) | https://media.uz
+URL: Factcheck.uz (axborot haqiqiyligini tekshirish) | https://factcheck.uz
+URL: Lurt.uz (ochiq ta'lim resursi) | https://lurt.uz
+
+FAN: Mehnat muhofazasi va texnika xavfsizligi
+TURI: Umumkasbiy modul
+KOD: UKM.1 Mehnat muhofazasi va texnika xavfsizligi
+HAJM: 54 akademik soat
+PRE: yo'q
+SOAT: nazariy 28 · amaliy 12 · mustaqil ta'lim 14
+MAZMUN: Modul mehnat muhofazasi va texnika xavfsizligi bo'yicha asosiy tushunchalarni o'rganish hamda ularni kasbiy faoliyatda qo'llash ko'nikmalarini shakllantiradi. Ish joyida sanitariya-gigiyena, mehnat, elektr va yong'in xavfsizligi qoidalariga rioya qilish, xavfli va zararli omillarni aniqlash hamda ularning oldini olish choralari yoritiladi. Shaxsiy himoya vositalaridan to'g'ri foydalanish, kompyuter, server, tarmoq va boshqa raqamli qurilmalar bilan ishlashda xavfsizlik talablariga amal qilish, ish joyini ergonomik tashkil etish o'rgatiladi. Favqulodda vaziyatlarda xavfsiz harakat qilish, evakuatsiya qoidalari, elektr toki urishidan himoyalanish hamda birinchi yordam ko'rsatish usullari ham o'rgatiladi.
+LO: Ish joyida sanitariya-gigiyena, elektr va yong'in xavfsizligi qoidalariga rioya qiladi
+AC: AC1.1 Sanitariya-gigiyena, elektr va yong'in xavfsizligi qoidalarini tushuntirish
+N|Sanitariya-gigiyena talablari va ish joyidagi sog'liqni saqlash asoslari|2
+N|Elektr xavfsizligi qoidalari|2
+N|Yong'in xavfsizligi talablari|2
+AC: AC1.2 Xavfsiz mehnat usullarini amaliy faoliyatda qo'llash
+N|Xavfsiz mehnat usullari va ularni qo'llash tartibi|2
+A|Xavfsiz mehnat usullarini amalda qo'llash mashqi|2
+LO: Favqulodda vaziyatlarda xavfsiz harakat qiladi hamda jabrlanuvchiga birinchi yordam ko'rsatadi
+AC: AC2.1 Favqulodda vaziyatlarda xavfsiz harakatlanish va evakuatsiya qoidalariga amal qilish
+N|Favqulodda vaziyatlar turlari|2
+N|Evakuatsiya qoidalari va tartibi|2
+A|Evakuatsiya qoidalarini amalda qo'llash mashqi|2
+AC: AC2.2 Jabrlanuvchiga birinchi yordam ko'rsatish
+N|Birinchi yordam ko'rsatishning umumiy qoidalari|2
+A|Birinchi yordam ko'rsatish ko'nikmalarini amalda qo'llash mashqi|2
+LO: Shaxsiy himoya vositalaridan to'g'ri foydalanadi hamda mehnat xavfsizligi qoidalariga amal qiladi
+AC: AC3.1 Shaxsiy himoya vositalarini tanlash va ulardan to'g'ri foydalanish
+N|Shaxsiy himoya vositalari turlari va vazifalari|2
+N|Shaxsiy himoya vositalarini tanlash va foydalanish qoidalari|2
+AC: AC3.2 Mehnat xavfsizligi talablariga amal qilish
+N|Mehnat xavfsizligi talablari va ularga rioya qilish tartibi|2
+N|Mehnat xavfsizligi talablari buzilishining oqibatlari|2
+A|Mehnat xavfsizligi talablarini amalda qo'llash mashqi|2
+LO: Kompyuter, server, tarmoq va boshqa raqamli qurilmalardan xavfsiz foydalanadi hamda elektr xavfsizligi talablariga rioya qiladi
+AC: AC4.1 Kompyuter, server, tarmoq va boshqa raqamli qurilmalardan xavfsiz foydalanish
+N|Kompyuter va server qurilmalaridan foydalanishda xavfsizlik talablari|2
+N|Tarmoq va raqamli qurilmalar bilan ishlash qoidalari|2
+A|Qurilmalardan xavfsizlik qoidalariga rioya qilgan holda foydalanish mashqi|2
+AC: AC4.2 Elektr xavfsizligi talablariga rioya qilish
+N|Elektr xavfsizligi talablari va elektr toki urishidan himoyalanish|2
+A|Elektr jihozlaridan xavfsiz foydalanish mashqi|2
+URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
+URL: Mehnat vazirligi | https://www.mehnat.uz
+URL: Xalqaro mehnat tashkiloti (ILO) | https://www.ilo.org
