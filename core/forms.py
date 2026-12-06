@@ -3,7 +3,7 @@ from django import forms
 from accounts.forms import BootstrapMixin
 from courses.widgets import BoyMatnWidget
 
-from .models import BlogPost, Oqituvchi
+from .models import BlogPost, KasbFani, Oqituvchi
 
 
 class BlogPostForm(BootstrapMixin, forms.ModelForm):
@@ -32,4 +32,21 @@ class OqituvchiForm(BootstrapMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['fish'].widget.attrs['placeholder'] = "Masalan: Karimov Jasur Anvarovich"
+        self._bootstrap()
+
+
+class KasbFaniForm(BootstrapMixin, forms.ModelForm):
+    class Meta:
+        model = KasbFani
+        fields = ['nom', 'soat', 'tartib', 'faol', 'modul_ulangan', 'tavsif', 'natijalar', 'mavzular', 'havolalar']
+        widgets = {
+            'tavsif': BoyMatnWidget(),
+            'natijalar': forms.Textarea(attrs={'rows': 5}),
+            'mavzular': forms.Textarea(attrs={'rows': 6}),
+            'havolalar': forms.Textarea(attrs={'rows': 4, 'placeholder': "Taqdimot | https://example.com/fayl.pdf"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['nom'].widget.attrs['placeholder'] = "Masalan: Axborot texnologiyalari"
         self._bootstrap()

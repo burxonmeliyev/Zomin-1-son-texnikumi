@@ -438,3 +438,64 @@ class Oqituvchi(models.Model):
         if rasm:
             self.rasm.storage.delete(rasm)
         return natija
+
+
+# ==========================================================================
+# Bosh sahifadagi «Kompyuter tarmoqlari va IT-servis» fanlari (admin panelda boshqariladi)
+# ==========================================================================
+class KasbFani(models.Model):
+    nom = models.CharField("Fan nomi", max_length=200)
+    soat = models.PositiveSmallIntegerField("Soat", default=0)
+    tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1,
+                                              help_text="Kichik raqam oldinroq chiqadi.")
+    faol = models.BooleanField("Bosh sahifada ko'rinsin", default=True)
+    modul_ulangan = models.BooleanField(
+        "To'liq o'quv dasturi (modul) ochilsin", default=False,
+        help_text="Faqat «Kompyuter tizimlari» uchun: bosilganda mavzular, natijalar, pasport va boshqa "
+                  "modul ma'lumotlari ochiladi (ular «O'quv dasturi» bo'limlarida tahrirlanadi).",
+    )
+    tavsif = models.TextField("Fan haqida", blank=True,
+                              help_text="Karta bosilganda ochiladigan oynadagi asosiy matn.")
+    natijalar = models.TextField("O'qitish natijalari", blank=True, help_text="Har birini yangi qatordan yozing.")
+    mavzular = models.TextField("Mavzular", blank=True, help_text="Har birini yangi qatordan yozing.")
+    havolalar = models.TextField(
+        "Materiallar / havolalar", blank=True,
+        help_text="Har bir qatorga: Nomi | https://havola  (yoki faqat havola).",
+    )
+    yaratilgan = models.DateTimeField("Qo'shilgan", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Kasb fani (bosh sahifa)"
+        verbose_name_plural = "Kasb fanlari (bosh sahifa)"
+        ordering = ['tartib', 'id']
+
+    def __str__(self):
+        return self.nom
+
+    def save(self, *args, **kwargs):
+        from courses.sanitize import html_tozalash
+        self.tavsif = html_tozalash(self.tavsif)          # XSS himoyasi
+        super().save(*args, **kwargs)
+
+    @staticmethod
+    def _qatorlar(matn):
+        return [q.strip() for q in (matn or '').splitlines() if q.strip()]
+
+    @property
+    def natijalar_royxati(self):
+        return self._qatorlar(self.natijalar)
+
+    @property
+    def mavzular_royxati(self):
+        return self._qatorlar(self.mavzular)
+
+    @property
+    def havolalar_royxati(self):
+        """[(nomi, url)] — faqat http(s) havolalar."""
+        chiqish = []
+        for q in self._qatorlar(self.havolalar):
+            nom, _, url = q.rpartition('|')
+            url = url.strip()
+            if url.lower().startswith(('http://', 'https://')):
+                chiqish.append((nom.strip() or url, url))
+        return chiqish

@@ -1,3 +1,4 @@
+import json
 from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch
 from django.http import Http404
@@ -7,7 +8,7 @@ from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
-from .models import BlogPost, Oqituvchi
+from .models import BlogPost, KasbFani, Oqituvchi
 from django.utils.translation import gettext_lazy as _
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
@@ -83,10 +84,20 @@ def home(request):
         'tarkib': RESURS_TARKIBI,
         'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
         'blog_boshqaruv': blog_boshqara_oladi(request.user),
+        'kasb_fanlari': list(KasbFani.objects.filter(faol=True)),
+        'kasb_json': json.dumps([{'id': f.pk, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul_ulangan,
+                      'bor': bool(f.modul_ulangan or f.tavsif or f.natijalar or f.mavzular or f.havolalar)}
+                     for f in KasbFani.objects.filter(faol=True)], ensure_ascii=False),
+        'kasb_boshqaruv': _fan_boshqara_oladi(request.user),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
         'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),
     }
     return render(request, 'core/home.html', context)
+
+
+def _fan_boshqara_oladi(user):
+    from superadmin.ruxsatlar import foydalanuvchi_ruxsatlari
+    return bool(user.is_authenticated and (user.is_superuser or 'kasb_fanlari' in foydalanuvchi_ruxsatlari(user)))
 
 
 def _oqituvchi_boshqara_oladi(user):

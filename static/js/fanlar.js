@@ -2,18 +2,11 @@
 (function () {
   'use strict';
 
-  // Ma'lumot — kartalar shu massivdan dinamik yaratiladi
-  var fanlar = [
-    { n: 1, nom: "Mehnat muhofazasi va texnika xavfsizligi", soat: 40 },
-    { n: 2, nom: "Axborot texnologiyalari", soat: 60 },
-    { n: 3, nom: "Kompyuter tizimlari", soat: 70, tafsilot: true },
-    { n: 4, nom: "Media va axborot savodxonligi", soat: 40 },
-    { n: 5, nom: "Elektrotexnika va elektronika", soat: 40 },
-    { n: 6, nom: "Elementar dasturlash", soat: 60 },
-    { n: 7, nom: "Axborot xavfsizligi", soat: 160 },
-    { n: 8, nom: "Kompyuter apparat ta'minoti va IT-servis", soat: 270 },
-    { n: 9, nom: "Operatsion tizimlar va server xizmatlari", soat: 260 }
-  ];
+  // Ma'lumot — admin panelda kiritilgan fanlar (sahifaga json sifatida beriladi)
+  var xom = document.getElementById('planGrid');
+  var fanlar = JSON.parse((xom && xom.dataset.fanlar) || '[]').map(function (f, i) {
+    return { id: f.id, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor };
+  });
   var ASOSIY_CHEGARA = 150;   // shundan ko'p soatli fanlar "asosiy" hisoblanadi
 
   var grid = document.getElementById('planGrid');
@@ -24,7 +17,7 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var jami = fanlar.reduce(function (a, f) { return a + f.soat; }, 0);
-  var eng = Math.max.apply(null, fanlar.map(function (f) { return f.soat; }));
+  var eng = Math.max.apply(null, fanlar.map(function (f) { return f.soat; }).concat([1]));
   var holat = '';   // '' | 'osish' | 'kamayish'
 
   document.getElementById('planSub').textContent = fanlar.length + ' ta fan · jami ' + jami + ' soat';
@@ -41,6 +34,7 @@
     a.setAttribute('role', 'listitem');
     a.tabIndex = 0;
     a.dataset.n = f.n;
+    a.dataset.id = f.id;
     a.title = f.tafsilot ? 'Batafsil ochish' : '';
     a.innerHTML =
       (f.soat > ASOSIY_CHEGARA ? '<span class="plan-badge">Asosiy fan</span>' : '') +
@@ -98,6 +92,8 @@
     }
     eslatma.hidden = true;
     document.getElementById('fanTafsilotNom').textContent = f.nom;
+    var kalit = f.modul ? 'modul' : String(f.id);
+    panel.querySelectorAll('.fan-qism').forEach(function (q) { q.hidden = q.dataset.fan !== kalit; });
     panel.hidden = false;
     panel.scrollTop = 0;
     document.body.classList.add('fan-ochiq');

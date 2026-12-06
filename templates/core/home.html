@@ -75,7 +75,7 @@
   <header class="plan-head">
     <span class="plan-kicker">30610403</span>
     <h2 class="plan-title" id="planTitle">{% translate "Kompyuter tarmoqlari va IT-servis" %}</h2>
-    <p class="plan-sub" id="planSub">9 ta fan · jami 1000 soat</p>
+    <p class="plan-sub" id="planSub"></p>
   </header>
 
   <div class="plan-tools">
@@ -89,13 +89,15 @@
     </button>
   </div>
 
-  <div class="plan-grid" id="planGrid" role="list"></div>
+  <div class="plan-grid" id="planGrid" role="list" data-fanlar="{{ kasb_json }}"></div>
+  {% if kasb_boshqaruv %}<p class="plan-admin"><a class="btn-rtr btn-rtr--sm" href="{% url 'superadmin:kontent_yangi' 'kasb_fanlari' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> {% translate "Fan qo'shish" %}</a>
+    <a class="btn-rtr-outline" href="{% url 'superadmin:kontent' 'kasb_fanlari' %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Boshqarish" %}</a></p>{% endif %}
   <p class="plan-note" id="planEslatma" role="status" hidden></p>
   <p class="plan-empty" id="planBosh" hidden>{% translate "Hech narsa topilmadi." %}</p>
 
   <dl class="plan-stats">
-    <div class="plan-stat"><dd><span id="statSoat" data-count="1000">1000</span></dd><dt>{% translate "jami soat" %}</dt></div>
-    <div class="plan-stat"><dd><span id="statFan" data-count="9">9</span></dd><dt>{% translate "ta fan" %}</dt></div>
+    <div class="plan-stat"><dd><span id="statSoat" data-count="0">0</span></dd><dt>{% translate "jami soat" %}</dt></div>
+    <div class="plan-stat"><dd><span id="statFan" data-count="0">0</span></dd><dt>{% translate "ta fan" %}</dt></div>
   </dl>
 </section>
 </div>
@@ -107,6 +109,7 @@
       <h2 class="fan-tafsilot-title" id="fanTafsilotNom"></h2>
       <button type="button" class="btn-rtr-outline" id="fanYopish"><i class="bi bi-x-lg" aria-hidden="true"></i> {% translate "Yopish" %}</button>
     </div>
+    <div class="fan-qism" data-fan="modul" hidden>
   {# ==================== 2. KO'RSATKICHLAR ==================== #}
   <section class="kpis" aria-label="{% translate "Resurs statistikasi" %}">
     <div class="kpi-card" data-animate="fade-up">
@@ -344,6 +347,33 @@
       </section>
     </aside>
   </div>
+    </div>{# /modul qismi #}
+
+    {# --- Boshqa fanlarning o'z sahifalari (admin panelda tahrirlanadi) --- #}
+    {% for f in kasb_fanlari %}{% if not f.modul_ulangan %}
+    <div class="fan-qism" data-fan="{{ f.pk }}" hidden>
+      <div class="fan-sahifa">
+        <p class="fan-sahifa-soat"><i class="bi bi-clock" aria-hidden="true"></i> <b>{{ f.soat }}</b> {% translate "soat" %}</p>
+        {% if f.tavsif %}<div class="prose">{{ f.tavsif|safe }}</div>{% endif %}
+        <div class="row g-4">
+          {% if f.natijalar_royxati %}
+          <div class="col-lg-6"><section class="panel-block"><h3 class="block-title">{% translate "O'qitish natijalari" %}</h3>
+            <ol class="fan-royxat">{% for q in f.natijalar_royxati %}<li>{{ q }}</li>{% endfor %}</ol></section></div>
+          {% endif %}
+          {% if f.mavzular_royxati %}
+          <div class="col-lg-6"><section class="panel-block"><h3 class="block-title">{% translate "Mavzular" %}</h3>
+            <ol class="fan-royxat">{% for q in f.mavzular_royxati %}<li>{{ q }}</li>{% endfor %}</ol></section></div>
+          {% endif %}
+        </div>
+        {% if f.havolalar_royxati %}
+        <section class="panel-block mt-4"><h3 class="block-title">{% translate "Materiallar" %}</h3>
+          <ul class="fan-havolalar">{% for nom, url in f.havolalar_royxati %}
+            <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-link-45deg" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul></section>
+        {% endif %}
+        {% if kasb_boshqaruv %}<a class="btn-rtr mt-4" href="{% url 'superadmin:kontent_tahrir' 'kasb_fanlari' f.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Tahrirlash" %}</a>{% endif %}
+      </div>
+    </div>
+    {% endif %}{% endfor %}
   </div>{# /fanTafsilot #}
 </div>
 
@@ -410,6 +440,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=6">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=8">{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/fanlar.js' %}?v=6" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/fanlar.js' %}?v=8" defer></script>{% endblock %}

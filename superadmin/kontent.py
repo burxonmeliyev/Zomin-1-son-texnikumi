@@ -15,8 +15,8 @@ from courses.models import (
 )
 from akademik.forms import FanForm, GuruhForm, YonalishForm
 from akademik.models import MAKS_TALABA, Fan, Guruh, Yonalish
-from core.forms import BlogPostForm, OqituvchiForm
-from core.models import BlogPost, Oqituvchi
+from core.forms import BlogPostForm, KasbFaniForm, OqituvchiForm
+from core.models import BlogPost, KasbFani, Oqituvchi
 from panel.forms import (
     AdabiyotForm, AtamaForm, ImtihonForm, IndikatorForm, MashqForm, MaterialForm, MavzuForm,
     NatijaForm,
@@ -301,6 +301,27 @@ BOLIMLAR = [
             ("Qo'shimcha", 'bi-sliders', ['fan', 'tajriba', 'tartib', 'faol']),
         ],
         ruxsat='oqituvchilar', ochirish_ruxsati='oqituvchilar', guruh="Sayt",
+    ),
+    Bolim(
+        'kasb_fanlari', "Kasb fanlari (bosh sahifa)", "kasb fani", 'bi-diagram-3', KasbFani, KasbFaniForm,
+        ustunlar=[
+            Ustun("№", lambda o: format_html('<b class="sa-num">{}</b>', o.tartib)),
+            Ustun("Fan nomi", lambda o: o.nom, keng=True),
+            Ustun("Soat", lambda o: o.soat, sinf='text-center'),
+            Ustun("Ochilganda", lambda o: belgi("To'liq modul", 'info') if o.modul_ulangan
+                  else belgi("Fan sahifasi", 'ok') if (o.tavsif or o.natijalar or o.mavzular or o.havolalar)
+                  else belgi("Bo'sh", 'warn')),
+            Ustun("Holati", lambda o: belgi("Ko'rinadi", 'ok') if o.faol else belgi("Yashirin", 'warn')),
+        ],
+        qidiruv=['nom', 'tavsif'],
+        filtrlar=[Filtr('faol', "Holati", [('1', "Ko'rinadi"), ('0', "Yashirin")], 'faol')],
+        sayt_url=lambda o: '/#fanlar',
+        tavsif="Bosh sahifadagi fan kartalari. Karta bosilganda shu yerda yozilgan ma'lumot ochiladi.",
+        maydon_guruhlari=[
+            ("Karta", 'bi-card-heading', ['nom', 'soat', 'tartib', 'faol']),
+            ("Ochiladigan oyna", 'bi-window-fullscreen', ['modul_ulangan', 'tavsif', 'natijalar', 'mavzular', 'havolalar']),
+        ],
+        ruxsat='kasb_fanlari', ochirish_ruxsati='kasb_fanlari', guruh="Sayt",
     ),
     Bolim(
         'yonalishlar', "Yo'nalishlar", "yo'nalish", 'bi-signpost-split', Yonalish, YonalishForm,

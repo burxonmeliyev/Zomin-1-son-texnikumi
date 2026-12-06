@@ -132,3 +132,9 @@ body.fan-ochiq { overflow: hidden; }
 .fan-tafsilot[hidden] { display: none; }
 .fan-tafsilot-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin: 0 auto 1rem; padding: .8rem 0; border-bottom: 2px solid rgba(138, 63, 252, .35); }
 .fan-tafsilot-title { margin: 0; font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 800; }
+
+.plan-admin { display: flex; gap: .6rem; justify-content: center; margin: 1.2rem 0 0; }
+.fan-sahifa { padding-bottom: 2rem; }
+.fan-sahifa-soat { font-size: 1.1rem; margin: 0 0 1rem; }
+.fan-royxat { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
+.fan-havolalar { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
