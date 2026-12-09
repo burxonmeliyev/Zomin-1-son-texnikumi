@@ -24,4 +24,11 @@ if command -v systemctl >/dev/null && systemctl is-active --quiet texnikum; then
     sudo systemctl restart texnikum
     echo "Xizmat qayta ishga tushirildi."
 fi
+
+# Telegram bot (ixtiyoriy): token bo'lsa webhook holatini ko'rsatadi
+if grep -qE '^TELEGRAM_BOT_TOKEN=.+' .env; then
+    echo "--- Telegram webhook holati ---"
+    .venv/bin/python manage.py telegram_webhook holat || echo "OGOHLANTIRISH: webhook holatini olib bo'lmadi (token/tarmoqni tekshiring)."
+    echo "(Birinchi marta yoki manzil o'zgargan bo'lsa:  .venv/bin/python manage.py telegram_webhook o'rnat)"
+fi
 echo "Tayyor."

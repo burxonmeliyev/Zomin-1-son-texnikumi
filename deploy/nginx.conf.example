@@ -9,6 +9,19 @@
 limit_req_zone $binary_remote_addr zone=kirish:10m rate=10r/m;
 limit_req_zone $binary_remote_addr zone=umumiy:10m rate=20r/s;
 
+# Telegram webhook: Telegram IP diapazonlaridan kelgan so'rovlarga cheklov qo'llanmaydi (bo'sh kalit = hisoblanmaydi),
+# boshqa manzillar esa qattiq cheklanadi. Diapazonlar: https://core.telegram.org/bots/webhooks (149.154.160.0/20, 91.108.4.0/22)
+geo $telegram_ip {
+    default          0;
+    149.154.160.0/20 1;
+    91.108.4.0/22    1;
+}
+map $telegram_ip $telegram_limit_kalit {
+    0 $binary_remote_addr;
+    1 "";
+}
+limit_req_zone $telegram_limit_kalit zone=telegram:1m rate=30r/m;
+
 server {
     listen 80;
     server_name texnikum.uz www.texnikum.uz;
@@ -62,6 +75,18 @@ server {
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    # Telegram webhook: umumiy prefiks (maxfiy qism Django ichida tekshiriladi). Telegram IP'laridan kelganlar
+    # cheklanmaydi, boshqa manzillardan — 30 so'rov/daqiqa. Maxfiy sarlavha (X-Telegram-Bot-Api-Secret-Token) o'tkaziladi.
+    location /telegram/webhook/ {
+        limit_req zone=telegram burst=5 nodelay;
+        client_max_body_size 64k;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_read_timeout 10s;
         proxy_pass http://127.0.0.1:8000;
     }
 
