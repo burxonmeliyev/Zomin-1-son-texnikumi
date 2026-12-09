@@ -217,7 +217,9 @@ body.fan-ochiq { overflow: hidden; }
 .fan-amallar { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.75rem 0 0; }
 .fan-bosh-holat { max-width: 560px; margin: 2rem auto; padding: 2rem 1.25rem; text-align: center; }
 .fan-kpis { margin-bottom: 1.5rem; }
-.fan-tafsilot-bar > .btn-rtr-outline + .btn-rtr-outline { margin-left: .5rem; }
+.fan-tafsilot-amallar { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* Oyna foni — saytning o'z foni (yorug' va qorong'i rejimda bir xil uslub) */
+.fan-tafsilot, .fan-tafsilot-bar { background: var(--c-bg, var(--bs-body-bg, #fff)); }
 .fan-tafsilot { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 /* Natija sahifasi: chap ro'yxat o'zi scroll bo'ladi; mobilda ro'yxat tepada, balandligi cheklangan */

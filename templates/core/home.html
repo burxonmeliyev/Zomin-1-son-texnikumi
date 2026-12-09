@@ -120,8 +120,10 @@
           <p class="fan-tayyor-fan" id="fanTayyorFan"></p>
         </div>
       </div>
+<div class="fan-tafsilot-amallar">
       <a class="btn-rtr-outline" id="fanTolaSahifa" href="#"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Alohida sahifa" %}</a>
       <button type="button" class="btn-rtr-outline" id="fanYopish"><i class="bi bi-x-lg" aria-hidden="true"></i> {% translate "Yopish" %}</button>
+      </div>
     </div>
     <div class="fan-qism" data-fan="modul" hidden>
   {# ==================== 2. KO'RSATKICHLAR ==================== #}
@@ -437,6 +439,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=20"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=21"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
 {% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=20" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=3" defer></script>{% endif %}{% endblock %}
