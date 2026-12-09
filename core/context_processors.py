@@ -4,6 +4,18 @@ from django.db import DatabaseError
 from .models import SaytMalumoti
 
 
+def _statik_versiya():
+    """Saytning o'z CSS/JS fayllari eng oxirgi o'zgargan vaqti — brauzer eski nusxani keshdan olmasligi uchun."""
+    ildizlar = [settings.BASE_DIR / 'static' / 'css', settings.BASE_DIR / 'static' / 'js']
+    vaqt = 0
+    for papka in ildizlar:
+        try:
+            vaqt = max([vaqt] + [int(f.stat().st_mtime) for f in papka.glob('*.*')])
+        except OSError:
+            pass
+    return vaqt or 1
+
+
 def sayt_malumoti(request):
     """
     Sayt ma'lumotlari (`sayt`) va ishchi dastur moduli (`modul`)
@@ -24,6 +36,7 @@ def sayt_malumoti(request):
     except DatabaseError:
         modul = None
     return {
+        'static_ver': _statik_versiya(),
         'sayt': sayt,
         'modul': modul,
         'oqituvchi_avto_tasdiq': sayt.oqituvchi_avto_tasdiq,

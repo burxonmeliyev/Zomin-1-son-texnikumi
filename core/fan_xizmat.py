@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 from django.urls import reverse
 from django.utils.text import slugify
 
-from courses.statistika import yuklama_segmentlari
+from courses.statistika import tayyorlik_hisoboti, yuklama_segmentlari
 from .models import KasbFani
 
 # Soat turlari: (kalit, nomi, rangi). Ranglar courses.statistika.YUKLAMA_TURLARI bilan bir xil.
@@ -39,6 +39,14 @@ PREFIKS_TURI = {
 }
 # Panel `soat` lug'atidagi kalitlar
 PANEL_SOAT_KALITI = {'nazariy': 'nazariy', 'amaliy': 'amaliy', 'ishlab': 'ishlab_chiqarish', 'mustaqil': 'mustaqil'}
+
+
+_APOSTROF = str.maketrans({'’': "'", '‘': "'", 'ʼ': "'", 'ʻ': "'", '`': "'", '´': "'"})
+
+
+def apostrof(matn):
+    """Turli apostroflarni (’ ‘ ʼ ʻ ` ´) saytdagi yagona «'» ga keltiradi. Faqat ko'rsatish uchun, bazaga yozilmaydi."""
+    return str(matn or '').translate(_APOSTROF)
 
 
 def _int(x):
@@ -119,6 +127,7 @@ class FanMalumot:
     video_soni: int = 0
     test_soni: int = 0
     atama_soni: int = 0
+    toliqlik_foizi: int = 0         # materiallar to'liqligi (faqat modulli fanda hisoblanadi)
 
     # ---- tuzilma ----
     @property
@@ -147,6 +156,10 @@ class FanMalumot:
     @property
     def tayyor_soni(self):
         return sum(1 for m in self.mavzular if m.tayyor)
+
+    @property
+    def qoralama_soni(self):
+        return self.mavzu_soni - self.tayyor_soni
 
     @property
     def tayyor_foiz(self):
@@ -287,12 +300,12 @@ def _panel_fan(fan, slug):
     if xom_natijalar:
         for i, n in enumerate(xom_natijalar, 1):
             raqami = _int(n.get('raqam')) or i
-            nat = NatijaM(raqami=raqami, matni=str(n.get('nom') or '').strip(), tavsif=str(n.get('tavsif') or ''))
+            nat = NatijaM(raqami=raqami, matni=apostrof(n.get('nom')).strip(), tavsif=apostrof(n.get('tavsif')))
             natijalar.append(nat)
             id_xarita[n.get('id')] = nat
     else:   # eski usul: matn maydoni (har qatori — bitta natija)
         for i, q in enumerate(fan.natijalar_royxati, 1):
-            natijalar.append(NatijaM(raqami=i, matni=q))
+            natijalar.append(NatijaM(raqami=i, matni=apostrof(q)))
 
     # indikatorlar: kodi «<natija>.<n>» ko'rinishida avtomatik beriladi
     sanoq = {}
@@ -304,7 +317,7 @@ def _panel_fan(fan, slug):
             continue
         sanoq[nat.raqami] = sanoq.get(nat.raqami, 0) + 1
         nat.indikatorlar.append(IndikatorM(
-            kodi=f"{nat.raqami}.{sanoq[nat.raqami]}", matni=str(ind.get('matn') or '').strip(),
+            kodi=f"{nat.raqami}.{sanoq[nat.raqami]}", matni=apostrof(ind.get('matn')).strip(),
             ball=_int(ind.get('ball')) or None,
         ))
 
@@ -313,7 +326,7 @@ def _panel_fan(fan, slug):
     if not xom_mavzular:
         xom_mavzular = [{'nom': q} for q in fan.mavzular_royxati]
     for i, m in enumerate(xom_mavzular, 1):
-        nom = str(m.get('nom') or '').strip()
+        nom = apostrof(m.get('nom')).strip()
         turi = 'nazariy'
         bosh, ajratgich, qolgan = nom.partition(':')
         if ajratgich and bosh.strip().lower() in PREFIKS_TURI:
@@ -356,13 +369,13 @@ def _modul_fan(fan, slug):
 
     natijalar, mavzular, korilgan = [], [], {}
     for n in qs:
-        nat = NatijaM(raqami=n.raqami, matni=n.matni)
+        nat = NatijaM(raqami=n.raqami, matni=apostrof(n.matni))
         for ind in n.indikatorlar.all():
-            im = IndikatorM(kodi=ind.kodi, matni=ind.matni, kriteriyalar=[
+            im = IndikatorM(kodi=ind.kodi, matni=apostrof(ind.matni), kriteriyalar=[
                 (k.get_baho_display(), k.baho, k.tavsifi) for k in ind.kriteriyalar.all()])
             for m in ind.mavzular.all():
                 mv = MavzuM(
-                    tartib=m.tartib, nomi=m.nomi, soat=m.soat, turi=tur_xaritasi.get(m.mashgulot_turi, 'nazariy'),
+                    tartib=m.tartib, nomi=apostrof(m.nomi), soat=m.soat, turi=tur_xaritasi.get(m.mashgulot_turi, 'nazariy'),
                     holat='tayyor' if m.holati == Mavzu.Holat.TAYYOR else 'qoralama', url=m.get_absolute_url(),
                     materiallar_soni=len(m.materiallar.all()), natija_raqami=n.raqami, indikator_kodi=ind.kodi,
                 )
@@ -386,6 +399,7 @@ def _modul_fan(fan, slug):
         video_soni=Material.objects.filter(turi=Material.Turi.VIDEO).count(),
         test_soni=AmaliyMashq.objects.filter(turi='test').count(),
         atama_soni=Atama.objects.count(),
+        toliqlik_foizi=tayyorlik_hisoboti()['umumiy_toliqlik'],
     )
 
 
@@ -403,3 +417,35 @@ def barcha_fanlar(faqat_faol=True):
             continue
         chiqish.append(fan_malumoti(f, slug))
     return chiqish
+
+
+def pasport_qatorlari(fm, sayt, modul):
+    """
+    Fan pasporti: [{'nomi', 'qiymat'}]. Qiymatlar faqat bazadan; «Modul» qatorida har doim FAN nomi
+    (Modul.modul_nomi eski ma'lumotda mutaxassislik nomi bo'lib qolgan bo'lishi mumkin).
+    """
+    def q(nomi, qiymat, majburiy=True):
+        return {'nomi': nomi, 'qiymat': qiymat or '—'} if qiymat or majburiy else None
+
+    turi = ''
+    if fm.modul:
+        turi = (modul.modul_turi if modul else '') or sayt.get_fan_turi_display()
+    else:
+        turi = fm.pasport.get('bosqich', '')
+    if fm.reja_soat:
+        hajm = (f"{fm.jami_soat} akademik soat" +
+                (f" (auditoriya {fm.auditoriya_soat} + mustaqil ta'lim {fm.mustaqil_soat})" if fm.mustaqil_soat else ''))
+    else:
+        hajm = f"{fm.soat} akademik soat"
+    if fm.modul and modul and modul.kredit is not None:
+        hajm += f" / {modul.kredit.normalize():f} kredit"
+    qatorlar = [
+        q("Kasb / mutaxassislik", sayt.mutaxassislik),
+        q("Kvalifikatsiya", sayt.kvalifikatsiya),
+        q("Fan / modul", fm.nom),
+        q("Modul turi", turi),
+        q("Modul hajmi", hajm),
+        q("Prerekvizit", modul.prerekvizit if (fm.modul and modul) else '', majburiy=False),
+        q("O'quv yili", sayt.oquv_yili),
+    ]
+    return [x for x in qatorlar if x]

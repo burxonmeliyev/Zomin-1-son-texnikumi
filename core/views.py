@@ -1,14 +1,10 @@
 import json
 from urllib.parse import urlparse
 from django.core.paginator import Paginator
-from django.db.models import Count, Prefetch
 from django.http import Http404
 from django.urls import reverse_lazy
 from django.utils.text import format_lazy
 from django.shortcuts import get_object_or_404, render
-
-from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
-from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
 from .fan_xizmat import barcha_fanlar
@@ -34,37 +30,6 @@ RESURS_TARKIBI = [
 ]
 
 
-def _pasport(modul, sayt):
-    """Modul pasporti qatorlari (Modul bo'lmasa — SaytMalumoti'dagi qiymatlar)."""
-    def q(nomi, qiymat):
-        return {'nomi': nomi, 'qiymat': qiymat or '—'}
-
-    if modul:
-        hajm = _("%(n)s akademik soat") % {'n': modul.hajmi} if modul.hajmi else ''
-        if modul.kredit is not None:
-            kredit = _("%(n)s kredit") % {'n': f"{modul.kredit.normalize():f}"}
-            hajm = f"{hajm} / {kredit}".strip(' /')
-        return [
-            q(_("Kasb / mutaxassislik"), modul.mutaxassislik),
-            q(_("Kvalifikatsiya"), modul.kvalifikatsiya),
-            q(_("Modul"), ' — '.join(x for x in (modul.modul_kodi, modul.modul_nomi) if x)),
-            q(_("Modul turi"), modul.modul_turi),
-            q(_("Modul hajmi"), hajm),
-            q(_("Prerekvizit"), modul.prerekvizit),
-            q(_("O'quv yili"), sayt.oquv_yili),
-        ]
-    hajm = _("%(n)s akademik soat") % {'n': sayt.soat_hajmi} if sayt.soat_hajmi else ''
-    return [
-        q(_("Kasb / mutaxassislik"), sayt.mutaxassislik),
-        q(_("Kvalifikatsiya"), sayt.kvalifikatsiya),
-        q(_("Modul"), sayt.modul),
-        q(_("Modul turi"), sayt.get_fan_turi_display()),
-        q(_("Modul hajmi"), hajm),
-        q(_("Prerekvizit"), sayt.prerekvizit),
-        q(_("O'quv yili"), sayt.oquv_yili),
-    ]
-
-
 def _fanlar_hisobi(fanlar):
     """Bosh sahifadagi kartalar uchun: har bir fanning o'z ko'rsatkichlari (hammasi ma'lumotdan hisoblanadi)."""
     return [{'id': f.pk, 'slug': f.slug, 'url': f.url, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul,
@@ -73,33 +38,10 @@ def _fanlar_hisobi(fanlar):
 
 
 def home(request):
-    hisobot = tayyorlik_hisoboti()
-    modul = Modul.joriy()
-    natijalar = (
-        OqitishNatijasi.objects
-        .annotate(mavzular_soni=Count('indikatorlar__mavzular', distinct=True))
-        .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
-    )
     fanlar = barcha_fanlar()
     fanlar_hisobi = _fanlar_hisobi(fanlar)
     context = {
-        # Statistika — bazadan (testlar va atamalar keyingi bosqichlarda)
-        'mavzular_soni': hisobot['jami'],
-        'video_soni': hisobot['videolar'],
-        'natija_soni': hisobot['natijalar'],
-        'test_soni': sum(f.test_soni for f in fanlar),
-        'atama_soni': sum(f.atama_soni for f in fanlar),
-        'tayyorlik': hisobot,
-        'modul': modul,
-        'pasport': _pasport(modul, request_sayt(request)),
-        'yuklama': oquv_yuklamasi(modul),
-        'natijalar': natijalar,
-        'tarkib': RESURS_TARKIBI,
-        'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
-        'blog_boshqaruv': blog_boshqara_oladi(request.user),
         'kasb_fanlari': list(KasbFani.objects.filter(faol=True)),
-        'fan_modallar': [f for f in fanlar if not f.modul],      # fan oynasi (yagona shablon)
-        'modul_fani': next((f for f in fanlar if f.modul), None),
         'kasb_json': json.dumps(fanlar_hisobi, ensure_ascii=False),
         'fan_mavzu_jami': sum(f['mavzu'] for f in fanlar_hisobi),
         'fan_soat_jami': sum(f['soat'] for f in fanlar_hisobi),
@@ -108,6 +50,8 @@ def home(request):
         'fan_tayyor_jami': sum(1 for f in fanlar_hisobi if f['mavzu'] and f['tayyor'] >= f['mavzu']),
         'fan_foiz': round(sum(1 for f in fanlar_hisobi if f['mavzu'] and f['tayyor'] >= f['mavzu']) * 100 / (len(fanlar_hisobi) or 1)),
         'kasb_boshqaruv': _fan_boshqara_oladi(request.user),
+        'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
+        'blog_boshqaruv': blog_boshqara_oladi(request.user),
         'oqituvchilar': list(Oqituvchi.objects.korinadigan()),
         'oqituvchi_boshqaruv': _oqituvchi_boshqara_oladi(request.user),
     }

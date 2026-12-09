@@ -205,6 +205,11 @@ body.fan-ochiq { overflow: hidden; }
 .fan-soat-bolinish b{font-size:1.25rem;margin-right:.25rem}
 .fan-soat-bolinish span{opacity:.75;margin-left:.35rem}
 
+/* ===== v22: fan paneli (oyna va sahifa bir xil) ===== */
+.fan-yuklanmoqda { padding: 3rem 1rem; text-align: center; color: var(--c-muted, #94a3b8); }
+.fan-ichki { min-height: 40vh; }
+.fan-dashboard .fan-soat-bolinish { margin-top: 0; }
+
 /* ===== v20: yagona fan shabloni (fan sahifasi va fan oynasi bir xil) ===== */
 /* Kartalar bir xil balandlikda: sarlavha uzun bo'lsa ham statistika va progress chizig'i pastda bir qatorda turadi */
 .plan-card .plan-nom { flex: 1 0 auto; }
@@ -232,3 +237,7 @@ body.fan-ochiq { overflow: hidden; }
 }
 .topic-row:hover, .topic-row:focus-visible { background: var(--c-primary-soft, rgba(79, 124, 255, .12)); }
 .topic-row:focus-visible { outline: 2px solid var(--c-primary, #4f7cff); outline-offset: -2px; }
+
+/* Himoya: eski (keshdagi) style.css da «fill-mode: both» bo'lsa ham main'da transform QOLMASIN */
+.js main#asosiy { animation-fill-mode: backwards !important; }
+body.fan-ochiq .fan-tafsilot { overflow-y: auto; height: 100%; }

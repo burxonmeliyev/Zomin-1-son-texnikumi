@@ -64,12 +64,35 @@ class FanSahifalariTests(TestCase):
                     r = self.client.get(m.url, follow=True)
                     self.assertEqual(r.status_code, 200)
 
-    def test_bosh_sahifa_200_va_barcha_fan_oynalari_bor(self):
+    def test_bosh_sahifa_200_va_barcha_fan_oynalari_bir_xil(self):
         r = self.client.get(reverse('core:home'))
         self.assertEqual(r.status_code, 200)
-        for f in self.fanlar:
-            if not f.modul_ulangan:
-                self.assertContains(r, f'data-fan="{f.pk}"')
+        self.assertContains(r, 'id="fanIchki"')
+        qismlar = None
+        for f in barcha_fanlar():
+            with self.subTest(fan=f.nom):
+                o = self.client.get(f.url + '?oyna=1')
+                self.assertEqual(o.status_code, 200)
+                self.assertNotContains(o, '<html')
+                # barcha fanlarda bir xil bo'limlar
+                belgilar = [x for x in ('class="kpis', 'id="natijalar"', 'id="tarkib"', 'id="yuklama"',
+                                        'id="tayyorlik"', 'id="haqida"', 'id="muassasa"') if x in o.content.decode()]
+                qismlar = qismlar or belgilar
+                self.assertEqual(belgilar, qismlar)
+        self.assertEqual(len(qismlar), 7)
+
+    def test_pasportda_modul_qatorida_fan_nomi(self):
+        for f in barcha_fanlar():
+            with self.subTest(fan=f.nom):
+                html = self.client.get(f.url + '?oyna=1').content.decode()
+                self.assertRegex(html, r'<dt>Fan / modul</dt><dd>' + __import__('re').escape(f.nom.replace("'", '&#x27;')) + '</dd>')
+                self.assertIn('akademik soat', html)
+
+    def test_apostroflar_yagona(self):
+        fan = self.json_fan
+        fan.panel = {**fan.panel, 'natijalar': [{'id': 'n1', 'raqam': 1, 'nom': 'Qo’shimcha o’rnatadi'}]}
+        fan.save()
+        self.assertEqual(fan_malumoti(fan).natijalar[0].matni, "Qo'shimcha o'rnatadi")
 
     def test_bosh_fanlar_bor_bolsin_bosh_holat(self):
         bosh = next(f for f in barcha_fanlar() if not f.bosh)

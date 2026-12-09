@@ -1,0 +1,22 @@
+{% load i18n %}{# Yangiliklar bo'limi: bosh sahifada va fan panelida bir xil. Kerak: blog_postlar, blog_boshqaruv #}
+      <section class="panel-block" id="blog" aria-labelledby="blogTitle">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title" id="blogTitle">{% translate "Yangiliklar va maqolalar" %}</h2>
+            <p class="block-sub">{% translate "Muassasa hayoti va o'quv jarayonidagi so'nggi voqealar." %}</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            {% if blog_postlar %}<a class="block-link" href="{% url 'core:blog' %}">{% translate "Barcha postlar" %} <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
+            {% if blog_boshqaruv %}<a class="btn-rtr btn-rtr--sm" href="{% url 'superadmin:kontent_yangi' 'blog' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> {% translate "Yangi post" %}</a>{% endif %}
+          </div>
+        </div>
+        {% if blog_postlar %}
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-3">
+            {% for post in blog_postlar %}
+              <div class="col">{% include 'core/_blog_karta.html' %}</div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-note">{% translate "Hozircha blog postlari yo'q." %}</p>
+        {% endif %}
+      </section>

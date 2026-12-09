@@ -3,7 +3,7 @@
 from django.http import Http404
 from django.shortcuts import redirect, render
 
-from .fan_xizmat import fan_malumoti, fan_topish
+from .fan_xizmat import fan_malumoti, fan_topish, pasport_qatorlari
 
 
 def _fan_yoki_404(request, slug):
@@ -20,9 +20,32 @@ def _umumiy(request, fm, fan):
     return {'fan': fm, 'fan_obj': fan, 'kasb_boshqaruv': _fan_boshqara_oladi(request.user)}
 
 
+def _panel_konteksti(request, fm, fan):
+    """Fan paneli (barcha fanlar uchun bir xil): pasport, resurs tarkibi, yangiliklar."""
+    from .blog import blog_boshqara_oladi
+    from .context_processors import sayt_malumoti
+    from .models import BlogPost
+    from .views import RESURS_TARKIBI
+    ctx = _umumiy(request, fm, fan)
+    ctx.update(sayt_malumoti(request))
+    tarkib = [dict(b) for b in RESURS_TARKIBI]
+    tarkib[0]['url'] = fm.url                    # «Mavzular to'plami» — shu fanning o'z sahifasi
+    ctx.update({
+        'pasport': pasport_qatorlari(fm, ctx['sayt'], ctx['modul']),
+        'tarkib': tarkib,
+        'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
+        'blog_boshqaruv': blog_boshqara_oladi(request.user),
+    })
+    return ctx
+
+
 def fan_sahifa(request, slug):
     fm, fan = _fan_yoki_404(request, slug)
-    return render(request, 'core/fan_sahifa.html', _umumiy(request, fm, fan))
+    ctx = _panel_konteksti(request, fm, fan)
+    if request.GET.get('oyna'):          # bosh sahifadagi oyna faqat panelni so'raydi
+        return render(request, 'core/_fan_dashboard.html', ctx)
+    ctx['sahifada'] = True
+    return render(request, 'core/fan_sahifa.html', ctx)
 
 
 def fan_natija(request, slug, raqam):

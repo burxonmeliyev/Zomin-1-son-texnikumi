@@ -1,0 +1,253 @@
+{% load i18n %}{# Fan paneli: BARCHA fanlar uchun bir xil (fan sahifasi va bosh sahifadagi oyna). Kerak: fan, pasport, tarkib, blog_postlar #}
+<div class="fan-dashboard">
+  {% if not fan.bosh %}
+    <div class="plan-empty fan-bosh-holat">
+      <span class="plan-empty-ikon" aria-hidden="true"><i class="bi bi-journal-plus"></i></span>
+      <p><b>{% translate "Hozircha mavzular qo'shilmagan" %}</b><br>
+        {% blocktranslate with n=fan.nom %}«{{ n }}» fanining o'qitish natijalari va mavzulari tez orada qo'shiladi.{% endblocktranslate %}</p>
+    </div>
+  {% endif %}
+  <ul class="fan-soat-bolinish">
+    <li><b>{{ fan.soat }}</b> {% translate "soat" %} <span>{% translate "auditoriya (nazariy + amaliy)" %}</span></li>
+    {% if fan.mustaqil_soat %}<li><b>{{ fan.mustaqil_soat }}</b> {% translate "soat" %} <span>{% translate "mustaqil ta'lim" %}</span></li>
+    <li><b>{{ fan.jami_soat }}</b> {% translate "soat" %} <span>{% translate "jami yuklama" %}</span></li>{% endif %}
+  </ul>
+  {# ==================== 2. KO'RSATKICHLAR ==================== #}
+  <section class="kpis" aria-label="{% translate "Resurs statistikasi" %}">
+    <div class="kpi-card">
+      <span class="kpi-icon" style="--k:var(--c-primary)" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+      <span><b>{{ fan.mavzu_soni }}</b><small>{% translate "Mavzular" %}</small></span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon" style="--k:#7C5CFC" aria-hidden="true"><i class="bi bi-bullseye"></i></span>
+      <span><b>{{ fan.natija_soni }}</b><small>{% translate "O'qitish natijalari" %}</small></span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon" style="--k:#E5484D" aria-hidden="true"><i class="bi bi-camera-video"></i></span>
+      <span><b>{{ fan.video_soni }}</b><small>{% translate "Video materiallar" %}</small></span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon" style="--k:var(--c-secondary)" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span>
+      <span><b>{{ fan.test_soni }}</b><small>{% translate "Testlar" %}</small></span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon" style="--k:#E59A0B" aria-hidden="true"><i class="bi bi-book"></i></span>
+      <span><b>{{ fan.atama_soni }}</b><small>{% translate "Atamalar" %}</small></span>
+    </div>
+  </section>
+
+
+  <div class="row g-4 dash-cols">
+    {# ==================== ASOSIY USTUN ==================== #}
+    <div class="col-xl-8">
+
+      {% if fan.tavsif %}<section class="panel-block"><h2 class="block-title">{% translate "Fan haqida" %}</h2><div class="prose">{{ fan.tavsif|safe }}</div></section>{% endif %}
+
+      {# --- O'qitish natijalari: kurs modullari --- #}
+      <section class="panel-block" id="natijalar" aria-labelledby="natijalarTitle">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title" id="natijalarTitle">{% translate "O'qitish natijalari" %}</h2>
+            <p class="block-sub">{% translate "Learning Outcomes — modul yakunida erishiladigan natijalar." %}</p>
+          </div>
+        </div>
+
+        {% if fan.natijalar %}
+          <ol class="module-list">
+            {% for n in fan.natijalar %}
+              <li>
+                <a class="module-row" href="{% url 'core:fan_natija' fan.slug n.raqami %}">
+                  <span class="module-num">{{ n.raqami|stringformat:"02d" }}</span>
+                  <span class="module-body">
+                    <span class="module-text">{{ n.matni }}</span>
+                    <span class="module-meta">
+                      {% for i in n.indikatorlar %}<span class="module-code">{{ i.kodi }}</span>{% empty %}<span>{% translate "Indikatorlar kiritilmagan" %}</span>{% endfor %}
+                      {% if n.mavzular %}<span class="module-count"><i class="bi bi-journal-text" aria-hidden="true"></i> {% blocktranslate with n=n.mavzular|length %}{{ n }} mavzu{% endblocktranslate %}</span>{% endif %}
+                      {% if n.soatlar.jami %}<span class="module-count"><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=n.soatlar.jami %}{{ n }} soat{% endblocktranslate %}</span>{% endif %}
+                    </span>
+                  </span>
+                  <span class="module-go" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="empty-note">{% translate "O'qitish natijalari hali kiritilmagan." %}</p>
+        {% endif %}
+      </section>
+
+      {# --- Resurs tarkibi: tezkor bo'limlar --- #}
+      <section class="panel-block" id="tarkib" aria-labelledby="tarkibTitle">
+        <div class="block-head">
+          <div>
+            <h2 class="block-title" id="tarkibTitle">{% translate "Resurs tarkibi" %}</h2>
+            <p class="block-sub">{% translate "Raqamli ta'lim resursi ko'rik-tanlov talablariga muvofiq tuzilgan." %}</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          {% for b in tarkib %}
+            <a class="tool-card" href="{{ b.url }}">
+              <span class="tool-icon" aria-hidden="true"><i class="bi {{ b.ikonka }}"></i></span>
+              <span class="tool-name">{{ b.nomi }}</span>
+              <span class="tool-text">{{ b.izoh }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      {# --- Fan materiallari (havolalar) --- #}
+      {% if fan.resurslar %}
+      <section class="panel-block" id="fan-materiallar" aria-labelledby="fanMatTitle">
+        <div class="block-head"><h2 class="block-title" id="fanMatTitle">{% translate "Fan materiallari" %}</h2></div>
+        <ul class="fan-havolalar">{% for nom, url in fan.resurslar %}
+          <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-link-45deg" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+
+      {# --- Foydalanish tartibi --- #}
+      <section class="panel-block" id="foydalanish" aria-labelledby="foydalanishTitle">
+        <div class="block-head">
+          <h2 class="block-title" id="foydalanishTitle">{% translate "Uch bosqichda o'qish" %}</h2>
+        </div>
+        <ol class="path">
+          <li class="path-step">
+            <span class="path-num" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <div><h3 class="path-title">{% translate "Mavzuni tanlang" %}</h3><p class="path-text">{% translate "Mundarijadan o'qitish natijasi bo'yicha kerakli mavzuni toping." %}</p></div>
+          </li>
+          <li class="path-step">
+            <span class="path-num" aria-hidden="true"><i class="bi bi-book-half"></i></span>
+            <div><h3 class="path-title">{% translate "Materialni o'rganing" %}</h3><p class="path-text">{% translate "Bayon, taqdimot, video va ko'rgazmali materiallar bilan tanishing." %}</p></div>
+          </li>
+          <li class="path-step">
+            <span class="path-num" aria-hidden="true"><i class="bi bi-patch-check"></i></span>
+            <div><h3 class="path-title">{% translate "Bilimingizni tekshiring" %}</h3><p class="path-text">{% translate "Test va topshiriqlarni baholash kriteriyalari asosida bajaring." %}</p></div>
+          </li>
+        </ol>
+      </section>
+
+      {% include 'core/_blog_bolim.html' %}
+    </div>
+
+    {# ==================== O'NG USTUN: VIDJETLAR ==================== #}
+    <aside class="col-xl-4 dash-aside" aria-label="{% translate "Modul ma'lumotlari" %}">
+
+      {# --- O'quv yuklamasi --- #}
+      <section class="widget" id="yuklama" aria-labelledby="yuklamaTitle">
+        <h2 class="widget-title" id="yuklamaTitle">{% translate "O'quv yuklamasi" %}</h2>
+        {% if fan.yuklama.qismlar %}
+          <div class="load-mini">
+            <div class="donut donut--sm">
+              <svg viewBox="0 0 120 120" role="img" aria-label="{% blocktranslate with n=fan.yuklama.jami %}O'quv yuklamasi: jami {{ n }} soat{% endblocktranslate %}">
+                <circle class="donut-track" cx="60" cy="60" r="48" pathLength="100"></circle>
+                {% for q in fan.yuklama.qismlar %}
+                  <circle class="donut-seg" cx="60" cy="60" r="48" pathLength="100" stroke="{{ q.rang }}" stroke-dashoffset="{{ q.offset }}" style="--dash:{{ q.dash }}"></circle>
+                {% endfor %}
+              </svg>
+              <div class="donut-center">
+                <div class="donut-total">{{ fan.yuklama.jami }}</div>
+                <div class="donut-unit">{% translate "akademik soat" %}</div>
+              </div>
+            </div>
+            <ul class="load-legend">
+              {% for q in fan.yuklama.qismlar %}
+                <li>
+                  <span class="load-swatch" style="--sw:{{ q.rang }}"></span>
+                  <span class="load-legend-name">{{ q.nomi }}</span>
+                  <b>{{ q.soat }}</b>
+                  <div class="load-bar"><span style="--w:{{ q.foiz }}%;--sw:{{ q.rang }}"></span></div>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% else %}
+          <p class="empty-note">{% translate "O'quv yuklamasi hali kiritilmagan. Ishchi dasturni import qiling:" %} <code>{% translate "python manage.py import_dastur" %}</code></p>
+        {% endif %}
+      </section>
+
+      {# --- Tayyorlik tafsiloti --- #}
+      <section class="widget" id="tayyorlik" aria-labelledby="tayyorlikTitle">
+        <h2 class="widget-title" id="tayyorlikTitle">{% translate "Dastur bo'yicha tayyorlik" %}</h2>
+        <div class="progress-rtr" role="progressbar" aria-label="{% translate "Tayyor mavzular ulushi" %}"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ fan.tayyor_foiz }}">
+          <div class="progress-rtr-fill" style="--value:{{ fan.tayyor_foiz }}%"></div>
+        </div>
+        <ul class="readiness-stats">
+          <li><span class="readiness-dot" style="--ic:var(--c-secondary)"></span> {% translate "Tayyor:" %} <b>{{ fan.tayyor_soni }}</b></li>
+          <li><span class="readiness-dot" style="--ic:var(--c-accent)"></span> {% translate "Qoralama:" %} <b>{{ fan.qoralama_soni }}</b></li>
+          <li><span class="readiness-dot" style="--ic:var(--c-primary)"></span> {% translate "Materiallar to'liqligi:" %} <b>{{ fan.toliqlik_foizi }}%</b></li>
+          {% if fan.mavzu_soatlari.jami %}<li><span class="readiness-dot" style="--ic:var(--c-muted)"></span> {% translate "Mavzular hajmi:" %} <b>{% blocktranslate with n=fan.mavzu_soatlari.jami %}{{ n }} soat{% endblocktranslate %}</b></li>{% endif %}
+        </ul>
+      </section>
+
+      {# --- Modul pasporti --- #}
+      <section class="widget" id="haqida" aria-labelledby="haqidaTitle">
+        <h2 class="widget-title" id="haqidaTitle">{% translate "Modul pasporti" %}</h2>
+        <dl class="info-list">
+          {% for q in pasport %}
+            <div><dt>{{ q.nomi }}</dt><dd>{{ q.qiymat }}</dd></div>
+          {% endfor %}
+        </dl>
+        {% if fan.modul and modul and modul.usullar_royxati %}
+          <h3 class="methods-title">{% translate "O'qitish usullari" %}</h3>
+          <div class="d-flex flex-wrap gap-2">
+            {% for u in modul.usullar_royxati %}<span class="tag">{{ u }}</span>{% endfor %}
+          </div>
+        {% endif %}
+      </section>
+
+      {# --- Muallif --- #}
+      <section class="widget widget--author" id="muallif" aria-labelledby="muallifTitle">
+        <h2 class="widget-title">{% translate "Resurs muallifi" %}</h2>
+        <div class="author-row">
+          {% if sayt.muallif_rasmi %}
+            <img class="author-avatar" src="{{ sayt.muallif_rasmi.url }}" alt="{{ sayt.muallif_fish }}" width="64" height="64">
+          {% else %}
+            <span class="author-avatar" role="img" aria-label="{{ sayt.muallif_fish }}">{{ sayt.muallif_bosh_harflari }}</span>
+          {% endif %}
+          <div>
+            <h3 class="author-name" id="muallifTitle">{{ sayt.muallif_fish }}</h3>
+            {% if fan.modul and sayt.muallif_lavozimi %}<p class="author-role">{{ sayt.muallif_lavozimi }}</p>{% endif %}
+          </div>
+        </div>
+        {% if sayt.muallif_tajribasi %}<span class="tag tag--gold"><i class="bi bi-briefcase" aria-hidden="true"></i> {% blocktranslate with n=sayt.muallif_tajribasi %}{{ n }} yillik tajriba{% endblocktranslate %}</span>{% endif %}
+        {% if fan.modul and sayt.muallif_haqida %}<div class="author-bio">{{ sayt.muallif_haqida|linebreaksbr }}</div>{% endif %}
+      </section>
+
+      {# --- Muassasa --- #}
+      <section class="widget" id="muassasa" aria-labelledby="muassasaTitle">
+        <h2 class="widget-title" id="muassasaTitle">{% translate "Ta'lim muassasasi" %}</h2>
+        <p class="inst-line"><i class="bi bi-bank" aria-hidden="true"></i> <b>{{ sayt.muassasa_nomi }}</b></p>
+        {% if sayt.joylashuv %}<p class="inst-line"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ sayt.joylashuv }}</p>{% endif %}
+        <ul class="contact-list">
+          {% for k in sayt.aloqa_kartochkalari %}
+            {% if k.qiymat %}
+              <li>
+                {% if k.havola %}<a href="{{ k.havola }}"{% if k.yangi_oyna %} target="_blank" rel="noopener"{% endif %}>{% endif %}
+                  <span class="contact-ico" aria-hidden="true"><i class="bi {{ k.ikonka }}"></i></span>
+                  <span><small>{{ k.yorliq }}</small>{{ k.qiymat }}</span>
+                {% if k.havola %}</a>{% endif %}
+              </li>
+            {% endif %}
+          {% endfor %}
+          {% if sayt.veb_sayt %}
+            <li><a href="{{ sayt.veb_sayt }}" target="_blank" rel="noopener"><span class="contact-ico" aria-hidden="true"><i class="bi bi-globe2"></i></span><span><small>{% translate "Veb-sayt" %}</small>{{ sayt.veb_sayt }}</span></a></li>
+          {% endif %}
+        </ul>
+        {% if sayt.xarita_havolasi %}
+          <a class="btn-rtr-outline w-100 mt-2" href="{{ sayt.xarita_havolasi }}" target="_blank" rel="noopener"><i class="bi bi-map" aria-hidden="true"></i> {% translate "Xaritada ko'rish" %}</a>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
+
+  {% if kasb_boshqaruv and fan.ogohlantirishlar %}
+    <aside class="fan-ogoh" role="note">
+      <b><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {% translate "Soatlar farqi (faqat boshqaruvchilarga ko'rinadi)" %}</b>
+      <ul>{% for o in fan.ogohlantirishlar %}<li>{{ o }}</li>{% endfor %}</ul>
+    </aside>
+  {% endif %}
+  <p class="fan-amallar">
+    {% if not sahifada %}<a class="btn-rtr-outline" href="{{ fan.url }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Alohida sahifada ochish" %}</a>{% endif %}
+    {% if kasb_boshqaruv %}<a class="btn-rtr" href="{% url 'superadmin:kontent_tahrir' 'kasb_fanlari' fan.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Tahrirlash" %}</a>{% endif %}
+  </p>
+</div>

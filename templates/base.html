@@ -71,8 +71,8 @@
   <link rel="stylesheet" href="{% static 'vendor/fonts/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  <link rel="stylesheet" href="{% static 'css/talaba.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v={{ static_ver }}">
+  <link rel="stylesheet" href="{% static 'css/talaba.css' %}?v={{ static_ver }}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -99,8 +99,8 @@
   </button>
 
   <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
-  <script src="{% static 'js/main.js' %}"></script>
-  <script src="{% static 'js/amallar.js' %}"></script>
+  <script src="{% static 'js/main.js' %}?v={{ static_ver }}"></script>
+  <script src="{% static 'js/amallar.js' %}?v={{ static_ver }}"></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

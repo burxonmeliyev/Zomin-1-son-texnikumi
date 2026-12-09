@@ -170,9 +170,40 @@
 
   // Fan bosilganda batafsil qism ochiladi (hozircha faqat tafsiloti bor fanlar uchun)
   var panel = document.getElementById('fanTafsilot');
+  // Oyna va admin paneli <body> ning to'g'ridan-to'g'ri farzandi bo'ladi: ota-elementdagi transform/filter
+  // (masalan sahifa animatsiyasi) position:fixed ni buzmasin va scroll doim ishlasin.
+  [panel, document.getElementById('fanPanel')].forEach(function (el) {
+    if (el && el.parentNode !== document.body) document.body.appendChild(el);
+  });
   var eslatma = document.getElementById('planEslatma');
   var oldingi = null;   // yopilganda fokus qaytariladigan element
   var ochiqFan = null;   // hozir ochiq fan (brauzer tarixi uchun)
+
+  // Fan paneli BARCHA fanlar uchun bir xil: /fan/<slug>/?oyna=1 dan yuklanadi (bir marta, keyin xotiradan)
+  var ichki = document.getElementById('fanIchki');
+  var keshHtml = {};
+  var soralgan = null;   // eskirgan javob oynani buzmasligi uchun
+  function xatoHolati(f) {
+    ichki.textContent = '';
+    var p = document.createElement('p'); p.className = 'empty-note';
+    p.textContent = 'Fan ma’lumotlarini yuklab bo‘lmadi. ';
+    var a = document.createElement('a'); a.href = f.url || '#'; a.textContent = 'Alohida sahifada ochish';
+    p.appendChild(a); ichki.appendChild(p); ichki.setAttribute('aria-busy', 'false');
+  }
+  function yukla(f) {
+    if (!ichki) return;
+    soralgan = f.id;
+    if (keshHtml[f.id]) { ichki.innerHTML = keshHtml[f.id]; ichki.setAttribute('aria-busy', 'false'); return; }
+    ichki.setAttribute('aria-busy', 'true');
+    ichki.innerHTML = '<div class="fan-yuklanmoqda" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Yuklanmoqda…</div>';
+    fetch(f.url + '?oyna=1', { credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        keshHtml[f.id] = html;
+        if (soralgan === f.id && !panel.hidden) { ichki.innerHTML = html; ichki.setAttribute('aria-busy', 'false'); panel.scrollTop = 0; }
+      })
+      .catch(function () { if (soralgan === f.id) xatoHolati(f); });
+  }
   function ochish(n, tarixsiz) {
     var f = fanlar.filter(function (x) { return x.n === n; })[0];
     if (!f || !panel) return;
@@ -191,8 +222,7 @@
       (f.mavzu ? f.mavzu + ' ta mavzudan ' + f.tayyor + ' tasi tayyor' : 'mavzular hali kiritilmagan') +
       ' · ' + (tayyorFan(f) ? 'tayyor' : 'qoralama') +
       ' · umumiy hajmning ' + (jamiSoat ? Math.round(f.soat * 100 / jamiSoat) : 0) + '% (' + f.soat + ' / ' + jamiSoat + ' soat)';
-    var kalit = f.modul ? 'modul' : String(f.id);
-    panel.querySelectorAll('.fan-qism').forEach(function (q) { q.hidden = q.dataset.fan !== kalit; });
+    yukla(f);
     var tolaSahifa = document.getElementById('fanTolaSahifa');
     if (tolaSahifa && f.url) tolaSahifa.href = f.url;
     if (!ochiqFan) oldingi = document.activeElement;

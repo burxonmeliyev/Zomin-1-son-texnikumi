@@ -358,9 +358,14 @@ class AdminVaBoshSahifaTest(TestCase):
     def test_bosh_sahifa(self):
         r = self.client.get('/')
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.context['mavzular_soni'], 48)
-        self.assertEqual(r.context['natija_soni'], 5)
+        self.assertContains(r, 'id="fanIchki"')            # fan paneli oynada yuklanadi
+        # fan paneli (oyna ichida yuklanadigan qism) — bazadagi modul ma'lumotidan
+        r = self.client.get('/fan/kompyuter-tizimlari/?oyna=1')
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, '<html')
         html = r.content.decode()
+        self.assertEqual(r.context['fan'].mavzu_soni, 48)
+        self.assertEqual(r.context['fan'].natija_soni, 5)
         for qism in ('id="yuklama"', 'id="natijalar"', 'id="tayyorlik"', '30610403', 'UKM.2',
                      "Umumkasbiy modul", "5-natija matni"):
             self.assertIn(qism, html, qism)
