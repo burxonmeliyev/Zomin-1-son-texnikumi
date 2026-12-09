@@ -29,7 +29,6 @@ from . import api, handlers
 from .models import BildirishnomaJurnali, BoglashKodi, TelegramHisob, kod_hashi
 
 User = get_user_model()
-PAROL = 'Kuchli-Parol-2026'
 TOKEN = '123456:TEST-TOKEN-ABCdef'
 SECRET = 'maxfiy_secret_qiymat-1234567890abcdef'
 YOL = 'tasodifiy-maxfiy-yol-abcdef123456'
@@ -118,7 +117,7 @@ class Asos(TestCase):
         self.boshqa_oqituvchi = self.foydalanuvchi('ustoz2', None, rol='oqituvchi')   # biriktirilmagan
 
     def foydalanuvchi(self, login, guruh, rol='talaba'):
-        u = User.objects.create_user(login, password=PAROL, first_name=login.title(), last_name='Testov')
+        u = User.objects.create_user(login, first_name=login.title(), last_name='Testov')   # parolsiz: tez (force_login)
         Profil.objects.create(user=u, rol=rol, tasdiqlangan=True, oquv_guruhi=guruh,
                               guruh=guruh.nomi if guruh else '', kurs=guruh.kurs if guruh else None)
         return u
@@ -210,6 +209,7 @@ class BuyruqlarTest(Asos):
         self.assertIn('/fanlar', self.javob('/yordam@texnikum_test_bot'))
 
     def test_fanlar_va_tugma(self):
+        KasbFani.objects.all().delete()                    # migratsiyadagi boshlang'ich fanlar xalaqit bermasin
         fan = KasbFani.objects.create(nom="Kompyuter tizimlari", soat=120, tartib=1, tavsif='<p>Fan <b>haqida</b></p>',
                                       panel={'soat': {'nazariy': 40, 'amaliy': 80}})
         KasbFani.objects.create(nom="Yashirin fan", soat=10, tartib=2, faol=False)
@@ -237,6 +237,7 @@ class BuyruqlarTest(Asos):
         self.assertEqual(handlers._callback("fan:1' OR 1=1"), [])
 
     def test_oqituvchilar_faqat_ochiq_maydonlar(self):
+        Oqituvchi.objects.all().delete()
         Oqituvchi.objects.create(fish="Aliyev Vali", lavozim="Fan o'qituvchisi", fan="Dasturlash", tajriba=7)
         Oqituvchi.objects.create(fish="Yashirin Odam", lavozim="x", faol=False)
         t = self.javob('/oqituvchilar')
@@ -248,6 +249,7 @@ class BuyruqlarTest(Asos):
         self.assertNotIn('998901234567', self.javob('/oqituvchilar'))
 
     def test_matn_ekranlanadi_html_inyeksiyasi_yoq(self):
+        Oqituvchi.objects.all().delete()
         Oqituvchi.objects.create(fish='<b>Hack</b> & <a href="x">q</a>', lavozim='<script>alert(1)</script>')
         t = self.javob('/oqituvchilar')
         self.assertNotIn('<script>', t)
@@ -255,6 +257,7 @@ class BuyruqlarTest(Asos):
         self.assertIn('&lt;b&gt;Hack&lt;/b&gt; &amp;', t)
 
     def test_uzun_royxat_4096_chegarasida_bolinadi(self):
+        Oqituvchi.objects.all().delete()
         for i in range(300):
             Oqituvchi.objects.create(fish=f"O'qituvchi {i} " + 'F' * 40, lavozim='L' * 60, fan='Fan ' * 10, tajriba=5)
         self.javob('/oqituvchilar')
@@ -280,7 +283,7 @@ class BuyruqlarTest(Asos):
         self.ulash(self.s1, 1001)
         Profil.objects.filter(user=self.s1).update(telefon='+998901112233')
         t = self.javob('/holat')
-        self.assertIn('S1 Testov', t)
+        self.assertIn('Testov S1', t)
         self.assertIn('Kompyuter tizimlari', t)
         self.assertIn('KT-21', t)
         self.assertNotIn('901112233', t)                   # telefon chiqmaydi
@@ -474,7 +477,7 @@ class BildirishnomaTest(Asos):
             TopshiriqJavobi.objects.create(user=self.s1, mashq=mashq, matn='Javob')
         self.assertEqual(self.chatlar(), [33])                          # faqat yo'nalishga biriktirilgan o'qituvchi
         t = self.soxta.matnlar(33)[0]
-        self.assertIn('S1 Testov', t)
+        self.assertIn('Testov S1', t)
         self.assertIn('Tarmoq &lt;kabeli&gt;', t)                      # ekranlangan
         self.assertIn('/oqituvchi/', t)
 
@@ -684,7 +687,7 @@ class KabinetTest(Asos):
 class SuperadminPanelTest(Asos):
     def setUp(self):
         super().setUp()
-        self.admin = User.objects.create_superuser('boss', 'b@example.com', PAROL)
+        self.admin = User.objects.create_superuser('boss', 'b@example.com', None)
         Profil.objects.create(user=self.admin, rol='oqituvchi', tasdiqlangan=True)
         self.ulash(self.s1, 11987)
         self.ulash(self.oqituvchi, 33987)
