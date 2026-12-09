@@ -299,9 +299,6 @@ if len(sys.argv) > 1 and sys.argv[1] == 'test':
     LOGGING['loggers']['telegram_bot']['handlers'] = []
     LOGGING['loggers']['django.security']['handlers'] = []
     LOGGING['loggers']['django.request']['handlers'] = []
-    # Haqiqiy .env dagi bot tokeni testlarda tarmoqqa chiqmasligi uchun majburan o'chiriladi
-    TELEGRAM_BOT_TOKEN = TELEGRAM_WEBHOOK_SECRET = TELEGRAM_WEBHOOK_PATH = ''
-    TELEGRAM_FON_REJIM = False
 
 # ==========================================================================
 # Telegram bot (telegram_bot ilovasi) — hammasi .env da; TOKEN bo'lmasa bot butunlay o'chiq
@@ -314,6 +311,11 @@ TELEGRAM_BOT_USERNAME = env('TELEGRAM_BOT_USERNAME').strip().lstrip('@')
 SAYT_URL = env('SAYT_URL', 'http://127.0.0.1:8000' if DEBUG else '').strip().rstrip('/')
 # Xabarlar alohida oqimda (so'rovni kutdirmasdan) yuboriladi; testlarda o'chiriladi
 TELEGRAM_FON_REJIM = True
+
+# Testlarda bot HAR DOIM o'chiq (haqiqiy .env tokeni tarmoqqa chiqmasin); testlar kerakli qiymatni override_settings bilan beradi
+if len(sys.argv) > 1 and sys.argv[1] == 'test':
+    TELEGRAM_BOT_TOKEN = TELEGRAM_WEBHOOK_SECRET = TELEGRAM_WEBHOOK_PATH = ''
+    TELEGRAM_FON_REJIM = False
 
 # Xabarlar (messages) uchun Bootstrap klasslari
 from django.contrib.messages import constants as message_constants  # noqa: E402

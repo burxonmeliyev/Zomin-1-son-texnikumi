@@ -231,7 +231,7 @@ def bildirishnoma(hisob, arg):
     arg = (arg or '').strip().lower()
     if arg in ('yoq', 'yoqish', 'on', 'ha'):
         hisob.bildirishnoma_yoqilgan = True
-    elif arg in ('och', 'ochir', 'ochirish', 'off', "o'chir", "o'chirish", 'yoq emas'):
+    elif arg in ('och', 'ochir', 'ochirish', 'off', "o'chir", "o'chirish"):
         hisob.bildirishnoma_yoqilgan = False
     else:
         hisob.bildirishnoma_yoqilgan = not hisob.bildirishnoma_yoqilgan

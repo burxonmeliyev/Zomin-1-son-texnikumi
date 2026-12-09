@@ -8,7 +8,12 @@
     <div class="panel-head"><h2 class="panel-title"><i class="bi bi-telegram text-gold" aria-hidden="true"></i> {% translate "Telegram bildirishnomalari" %}</h2></div>
 
     {% if not yoqilgan %}
-      <p class="mb-0">{% translate "Telegram bot hozircha ishga tushirilmagan. Administrator yoqqach, shu yerdan ulashingiz mumkin." %}</p>
+      <p class="mb-2">{% translate "Telegram bot hozircha ishga tushirilmagan. Administrator yoqqach, shu yerdan ulashingiz mumkin." %}</p>
+      {% if hisob %}
+        <form method="post">{% csrf_token %}<input type="hidden" name="amal" value="uzish">
+          <button type="submit" class="btn-rtr-outline"><i class="bi bi-x-circle" aria-hidden="true"></i> {% translate "Uzish" %}</button>
+        </form>
+      {% endif %}
 
     {% elif hisob %}
       <p><span class="tag tag--ok"><i class="bi bi-check-circle" aria-hidden="true"></i> {% translate "Telegram ulangan" %}</span>

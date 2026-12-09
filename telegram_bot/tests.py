@@ -434,6 +434,19 @@ class BildirishnomaTest(Asos):
             m.save()
         self.assertEqual(self.chatlar(), [11])
 
+    def test_mavzu_qayta_tayyor_qilinsa_takror_xabar_ketmaydi(self):
+        with mock.patch('telegram_bot.bildirish.cache') as k:
+            k.add.side_effect = [True, False]
+            with self.captureOnCommitCallbacks(execute=True):
+                m = self.mavzu(1)
+            self.assertEqual(self.chatlar(), [11])
+            with self.captureOnCommitCallbacks(execute=True):
+                m.holati = 'qoralama'
+                m.save()
+                m.holati = 'tayyor'
+                m.save()
+        self.assertEqual(self.chatlar(), [11])                          # ikkinchi marta yuborilmadi
+
     def test_bildirishnomasi_ochirilgan_talaba_olmaydi(self):
         TelegramHisob.objects.filter(pk=self.h1.pk).update(bildirishnoma_yoqilgan=False)
         with self.captureOnCommitCallbacks(execute=True):
@@ -611,6 +624,13 @@ class BotOchiqTest(Asos):
         for url in ('/', reverse('accounts:kabinet'), reverse('telegram_bot:ulash')):
             self.assertEqual(self.client.get(url).status_code, 200, url)
         self.assertNotContains(self.client.get(reverse('accounts:kabinet')), 'Telegramni ulash')
+
+    def test_chat_id_ni_bot_ochiqda_ham_ochirish_mumkin(self):
+        self.ulash(self.s1, 11)
+        self.client.force_login(self.s1)
+        self.assertContains(self.client.get(reverse('telegram_bot:ulash')), 'Uzish')
+        self.client.post(reverse('telegram_bot:ulash'), {'amal': 'uzish'})
+        self.assertFalse(TelegramHisob.objects.exists())
 
     def test_kod_olish_bot_ochiqda_ishlamaydi(self):
         self.client.force_login(self.s1)

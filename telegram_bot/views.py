@@ -86,11 +86,11 @@ def ulash(request):
     kod = deep_link = None
 
     if request.method == 'POST':
-        if not yoqilgan:
+        amal = request.POST.get('amal', '')
+        if not yoqilgan and amal != 'uzish':
             messages.info(request, _("Telegram bot hozircha o'chiq."))
             return redirect('telegram_bot:ulash')
-        amal = request.POST.get('amal', '')
-        if amal == 'uzish':
+        if amal == 'uzish':           # chat_id ni o'chirish bot o'chiq bo'lsa ham mumkin (shaxsiy ma'lumot)
             if hisob:
                 hisob.delete()
             messages.success(request, _("Telegram hisobingiz uzildi. Chat ma'lumoti o'chirildi."))

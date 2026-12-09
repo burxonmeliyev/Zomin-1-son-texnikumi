@@ -68,6 +68,9 @@ def yangi_mavzu(mavzu_id):
     mavzu = Mavzu.objects.filter(pk=mavzu_id, holati=Mavzu.Holat.TAYYOR).first()
     if not mavzu:
         return
+    # Mavzu qoralama <-> tayyor qilib o'zgartirilsa, talabalar 6 soat ichida takror xabar olmaydi
+    if not cache.add(f'tg:mavzu-xabar:{mavzu.pk}', 1, 6 * 3600):
+        return
     cache.set(f'tg:mavzu:{mavzu.pk}', 1, 600)          # shu mavzuga darrov qo'shilgan materiallar takror yozmasin
     matn = (f"📚 <b>Yangi mavzu</b>\n{mavzu.tartib}-mavzu. {e(mavzu.nomi)}\n"
             f"{e(mavzu.get_mashgulot_turi_display())} · {mavzu.soat} soat"
