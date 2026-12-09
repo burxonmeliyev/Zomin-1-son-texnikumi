@@ -3,7 +3,7 @@
 from django.http import Http404
 from django.shortcuts import redirect, render
 
-from .fan_xizmat import fan_malumoti, fan_topish, pasport_qatorlari
+from .fan_xizmat import fan_malumoti, fan_topish, mavzu_bolimlari, pasport_qatorlari
 
 
 def _fan_yoki_404(request, slug):
@@ -67,23 +67,51 @@ def fan_natija(request, slug, raqam):
     return render(request, 'core/fan_natija.html', ctx)
 
 
-def fan_mavzu(request, slug, tartib):
+def _mavzu_konteksti(request, slug, tartib):
+    """JSON fan mavzusi uchun umumiy kontekst. To'liq modulli fanda (None, redirect) qaytariladi."""
     fm, fan = _fan_yoki_404(request, slug)
     if fm.modul:       # to'liq modulli fanda mavzu sahifalari courses ilovasida
         from courses.models import Mavzu
         m = Mavzu.objects.filter(tartib=tartib).first()
         if m is None:
             raise Http404("Bunday mavzu yo'q")
-        return redirect(m.get_absolute_url())
+        return None, m
     mavzu = next((m for m in fm.mavzular if m.tartib == tartib), None)
     if mavzu is None:
         raise Http404("Bunday mavzu yo'q")
+    natija = fm.natija(mavzu.natija_raqami) if mavzu.natija_raqami else None
+    indikator = next((i for i in natija.indikatorlar if i.kodi == mavzu.indikator_kodi), None) if natija else None
     i = fm.mavzular.index(mavzu)
     ctx = _umumiy(request, fm, fan)
     ctx.update({
-        'mavzu': mavzu,
-        'natija': fm.natija(mavzu.natija_raqami) if mavzu.natija_raqami else None,
+        'mavzu': mavzu, 'natija': natija, 'indikator': indikator,
+        'bolimlar': mavzu_bolimlari(fm, indikator),
         'oldingi': fm.mavzular[i - 1] if i > 0 else None,
         'keyingi': fm.mavzular[i + 1] if i + 1 < len(fm.mavzular) else None,
     })
+    return ctx, None
+
+
+def fan_mavzu(request, slug, tartib):
+    ctx, modulli = _mavzu_konteksti(request, slug, tartib)
+    if ctx is None:
+        return redirect(modulli.get_absolute_url())
     return render(request, 'core/fan_mavzu.html', ctx)
+
+
+def fan_mavzu_bolim(request, slug, tartib, bolim):
+    from courses.bolimlar import BOLIMLAR
+    ctx, modulli = _mavzu_konteksti(request, slug, tartib)
+    if ctx is None:
+        from django.urls import reverse
+        return redirect(reverse('courses:mavzu_bolim', args=[modulli.slug, bolim]))
+    tanlangan = next((b for b in ctx['bolimlar'] if b['slug'] == bolim), None)
+    if tanlangan is None:
+        raise Http404("Bunday bo'lim yo'q")
+    i = [b['slug'] for b in BOLIMLAR].index(bolim)
+    ctx.update({
+        'bolim': tanlangan,
+        'oldingi_bolim': ctx['bolimlar'][i - 1] if i > 0 else None,
+        'keyingi_bolim': ctx['bolimlar'][i + 1] if i + 1 < len(ctx['bolimlar']) else None,
+    })
+    return render(request, 'core/fan_mavzu_bolim.html', ctx)

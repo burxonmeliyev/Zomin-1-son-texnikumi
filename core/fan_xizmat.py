@@ -382,6 +382,12 @@ def _panel_fan(fan, slug):
         if isinstance(r, dict) and _xavfsiz_url(r.get('url')):
             resurslar.append((str(r.get('nom') or r['url']).strip(), r['url'].strip()))
     resurslar += fan.havolalar_royxati
+    korilgan, noyob = set(), []
+    for nom, url in resurslar:          # panel va matn maydonida bir xil havola ikki marta bo'lmasin
+        if url.rstrip('/').lower() not in korilgan:
+            korilgan.add(url.rstrip('/').lower())
+            noyob.append((nom, url))
+    resurslar = noyob
 
     return FanMalumot(
         pk=fan.pk, slug=slug, nom=fan.nom, soat=fan.soat, modul=False, tavsif=fan.tavsif,
@@ -486,3 +492,14 @@ def pasport_qatorlari(fm, sayt, modul):
         q("O'quv yili", sayt.oquv_yili),
     ]
     return [x for x in qatorlar if x]
+
+
+def mavzu_bolimlari(fm, indikator=None):
+    """
+    Mavzu sahifasining 7 ta bo'limi (courses.bolimlar.BOLIMLAR bilan bir xil) + har bir bo'limda nechta element borligi.
+    JSON fanlarda bo'lim materiallari (video, bayon, atamalar) hali bazada yo'q — soni faqat haqiqiy ma'lumotdan:
+    «Mavzular to'plami» — fan bo'yicha havolalar, «Baholash vositalari» — indikator va uning balli.
+    """
+    from courses.bolimlar import BOLIMLAR
+    soni = {'mavzular-toplami': len(fm.resurslar), 'baholash': 1 if (indikator and indikator.ball) else 0}
+    return [{**b, 'soni': soni.get(b['slug'], 0)} for b in BOLIMLAR]

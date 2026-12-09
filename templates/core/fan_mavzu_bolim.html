@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{{ bolim.nomi }} · {{ mavzu.nomi }} — {{ fan.nom }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+{% include 'core/_fan_mavzu_head.html' %}
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    <div class="row g-4">
+      {# Chap: 7 bo'lim navigatsiyasi (mobilda yuqorida) #}
+      <div class="col-md-4 col-lg-3 order-1 side-col">
+        <nav class="outcome-nav rtr-card" aria-label="{% translate "Mavzu bo'limlari" %}">
+          <div class="outcome-nav-title"><a href="{{ mavzu.url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu bo'limlari{% endblocktranslate %}</a></div>
+          {% for b in bolimlar %}
+            <a href="{% url 'core:fan_mavzu_bolim' fan.slug mavzu.tartib b.slug %}" class="{% if b.slug == bolim.slug %}active{% endif %}"{% if b.slug == bolim.slug %} aria-current="page"{% endif %}>
+              <span class="outcome-nav-num"><i class="bi {{ b.ikonka }}" aria-hidden="true"></i></span>
+              <span class="outcome-nav-text">{{ b.nomi }}{% if b.soni %} <small class="text-muted-rtr">({{ b.soni }})</small>{% endif %}</span>
+            </a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      <div class="col-md-8 col-lg-9 order-2">
+        {# Mavzu haqida — bazadagi haqiqiy ma'lumot #}
+        {% if bolim.slug == 'mavzular-toplami' %}
+          <div class="rtr-card panel mb-4">
+            <h2 class="panel-title mb-3"><i class="bi bi-journal-text text-gold" aria-hidden="true"></i> {% translate "Mavzu" %}</h2>
+            <dl class="info-list mb-0">
+              <div><dt>{% translate "Mavzu nomi" %}</dt><dd>{{ mavzu.nomi }}</dd></div>
+              <div><dt>{% translate "Mashg'ulot turi" %}</dt><dd>{{ mavzu.turi_nomi }} · {{ mavzu.soat }} {% translate "soat" %}</dd></div>
+              {% if natija %}<div><dt>{% translate "O'qitish natijasi" %}</dt><dd><a href="{% url 'core:fan_natija' fan.slug natija.raqami %}">{{ natija.raqami }}. {{ natija.matni }}</a></dd></div>{% endif %}
+              {% if indikator %}<div><dt>{% translate "Baholash indikatori" %}</dt><dd>{{ indikator.kodi }} — {{ indikator.matni }}</dd></div>{% endif %}
+            </dl>
+          </div>
+          {% if fan.resurslar %}
+            <div class="rtr-card panel mb-4">
+              <h2 class="panel-title mb-3"><i class="bi bi-link-45deg text-gold" aria-hidden="true"></i> {% translate "Fan bo'yicha qo'shimcha materiallar" %}</h2>
+              <ul class="fan-havolalar">{% for nom, url in fan.resurslar %}
+                <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
+            </div>
+          {% endif %}
+          <p class="empty-note">{% translate "Mashg'ulot maqsadi, reja va mavzu bayoni hali tayyorlanmoqda." %}</p>
+
+        {% elif bolim.slug == 'baholash' %}
+          {% if indikator %}
+            <div class="rtr-card panel mb-4">
+              <h2 class="panel-title mb-3"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "Baholash indikatori" %} {{ indikator.kodi }}</h2>
+              <p>{{ indikator.matni }}</p>
+              {% if indikator.ball %}<p class="mb-0"><span class="grade grade--5">{% blocktranslate with n=indikator.ball %}Maksimal ball: {{ n }}{% endblocktranslate %}</span></p>{% endif %}
+            </div>
+          {% endif %}
+          <p class="empty-note">{% translate "Nazorat savollari, test va baholash kriteriyalari hali kiritilmagan." %}</p>
+
+        {% else %}
+          <p class="empty-note">{% blocktranslate with n=bolim.nomi %}«{{ n }}» bo'limi uchun resurslar hali tayyorlanmoqda.{% endblocktranslate %}</p>
+        {% endif %}
+
+        <nav class="pager" aria-label="{% translate "Bo'limlar bo'yicha o'tish" %}">
+          {% if oldingi_bolim %}
+            <a class="btn-rtr-outline" href="{% url 'core:fan_mavzu_bolim' fan.slug mavzu.tartib oldingi_bolim.slug %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ oldingi_bolim.nomi }}</a>
+          {% else %}
+            <a class="btn-rtr-outline" href="{{ mavzu.url }}"><i class="bi bi-grid" aria-hidden="true"></i> {% translate "Barcha bo'limlar" %}</a>
+          {% endif %}
+          {% if keyingi_bolim %}
+            <a class="btn-rtr" href="{% url 'core:fan_mavzu_bolim' fan.slug mavzu.tartib keyingi_bolim.slug %}">{{ keyingi_bolim.nomi }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          {% endif %}
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v={{ static_ver }}">{% endblock %}

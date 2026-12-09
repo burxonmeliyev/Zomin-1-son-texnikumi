@@ -1,0 +1,27 @@
+{% load i18n %}{# Mavzu sarlavhasi — «Kompyuter tizimlari» mavzu sahifasi bilan bir xil. Kerak: fan, mavzu, natija, indikator; ixtiyoriy: bolim #}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        <li><a href="{% url 'core:home' %}#fanlar">{% translate "Fanlar" %}</a></li>
+        <li><a href="{{ fan.url }}">{{ fan.nom }}</a></li>
+        {% if natija %}<li><a href="{% url 'core:fan_natija' fan.slug natija.raqami %}{% if indikator %}#ind-{{ indikator.kodi|slugify }}{% endif %}">{% blocktranslate with n=natija.raqami %}{{ n }}-natija{% endblocktranslate %}{% if indikator %} · {{ indikator.kodi }}{% endif %}</a></li>{% endif %}
+        {% if bolim %}
+          <li><a href="{{ mavzu.url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a></li>
+          <li aria-current="page">{{ bolim.nomi }}</li>
+        {% else %}
+          <li aria-current="page">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</li>
+        {% endif %}
+      </ol>
+    </nav>
+    <span class="eyebrow">{{ fan.nom }} · {% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %} · {{ mavzu.turi_nomi }}{% if bolim %} · {% blocktranslate with n=bolim.raqam %}{{ n }}-bo'lim{% endblocktranslate %}{% endif %}</span>
+    <h1 class="page-title page-title--md">{% if bolim %}{{ bolim.nomi }}{% else %}{{ mavzu.nomi }}{% endif %}</h1>
+    {% if bolim %}<p class="page-lead mb-0">{{ mavzu.nomi }}</p>{% endif %}
+    <ul class="page-facts">
+      <li><span class="fact-dot fact-dot--{{ mavzu.turi|slice:':1' }}"></span>{{ mavzu.turi_nomi }}</li>
+      <li><b>{{ mavzu.soat }}</b> {% translate "soat" %}</li>
+      {% if indikator %}<li>{% translate "Indikator:" %} <b>{{ indikator.kodi }}</b></li>{% endif %}
+    </ul>
+  </div>
+</section>

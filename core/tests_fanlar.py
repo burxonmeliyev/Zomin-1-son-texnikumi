@@ -159,6 +159,42 @@ class FanSahifalariTests(TestCase):
         self.assertEqual(html.count('class="criteria"'), 1)        # indikator ichida (kriteriya hali kiritilmagan holati)
         self.assertIn('hali kiritilmagan', html)
 
+    def test_barcha_mavzu_va_7_bolim_sahifalari_200(self):
+        """Har bir fanning har bir mavzusi va uning 7 bo'limi ochiladi; sarlavhada aynan shu fan va mavzu."""
+        from courses.bolimlar import BOLIMLAR
+        jami = 0
+        for f in barcha_fanlar():
+            for m in f.mavzular:
+                r = self.client.get(m.url, follow=True)
+                self.assertEqual(r.status_code, 200, m.url)
+                if not f.modul:
+                    self.assertEqual(len(r.context['bolimlar']), 7)
+                    self.assertContains(r, f'{f.nom}'.replace("'", "&#x27;"))
+                for b in BOLIMLAR:
+                    url = (m.url if f.modul else m.url) + b['slug'] + '/'
+                    if f.modul:
+                        continue            # modulli fanning bo'limlari courses testlarida
+                    r = self.client.get(url)
+                    self.assertEqual(r.status_code, 200, url)
+                    self.assertEqual(r.context['bolim']['slug'], b['slug'])
+                    jami += 1
+        self.assertGreater(jami, 0)
+
+    def test_mavzu_bolim_404_va_modulli_fan_yonaltirish(self):
+        a = fan_malumoti(self.json_fan)
+        self.assertEqual(self.client.get(a.mavzular[0].url + 'yoq-bolim/').status_code, 404)
+        m = fan_malumoti(self.modulli).mavzular[0]
+        r = self.client.get(f"/fan/{fan_malumoti(self.modulli).slug}/mavzu/{m.tartib}/baholash/")
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r['Location'], f"/mavzu/{Mavzu.objects.get(tartib=m.tartib).slug}/baholash/")
+
+    def test_mavzu_sahifasida_natija_va_indikator_havolasi(self):
+        a = fan_malumoti(self.json_fan)
+        html = self.client.get(a.mavzular[0].url).content.decode()
+        self.assertIn('1-natija', html)
+        self.assertIn('Indikator:', html)
+        self.assertIn(f'href="{a.natija_url(1)}', html)
+
     def test_tayyorlik_bazadan_hisoblanadi(self):
         a = fan_malumoti(self.json_fan)
         self.assertEqual((a.mavzu_soni, a.tayyor_soni, a.tayyor_foiz), (4, 1, 25))

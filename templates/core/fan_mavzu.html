@@ -4,45 +4,48 @@
 {% block title %}{{ mavzu.nomi }} — {{ fan.nom }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
 {% block content %}
-<section class="page-head">
-  <div class="container">
-    {% include 'core/_fan_crumbs.html' with oxirgi=mavzu.nomi %}
-    <div class="page-head-row">
-      <span class="page-head-num" aria-hidden="true">{{ mavzu.tartib|stringformat:"02d" }}</span>
-      <div class="min-w-0">
-        <span class="eyebrow">{{ fan.nom }}{% if natija %} · {% blocktranslate with n=natija.raqami %}{{ n }}-natija{% endblocktranslate %}{% endif %}</span>
-        <h1 class="page-title page-title--md">{{ mavzu.nomi }}</h1>
-      </div>
-    </div>
-    <ul class="page-facts">
-      <li><span class="type-badge type-badge--{{ mavzu.turi }}">{{ mavzu.turi_nomi }}</span></li>
-      <li><b>{{ mavzu.soat }}</b> {% translate "soat" %}</li>
-      <li>{% if mavzu.tayyor %}{% translate "Tayyor" %}{% else %}{% translate "Qoralama" %}{% endif %}</li>
-    </ul>
-  </div>
-</section>
+{% include 'core/_fan_mavzu_head.html' %}
+
 <section class="section pt-4 pt-lg-5">
   <div class="container">
-    {% if natija %}
-      <section class="panel-block">
-        <h2 class="block-title">{% blocktranslate with n=natija.raqami %}{{ n }}-o'qitish natijasi{% endblocktranslate %}</h2>
-        <p>{{ natija.matni }}</p>
-        <a class="btn-rtr-outline" href="{% url 'core:fan_natija' fan.slug natija.raqami %}"><i class="bi bi-bullseye" aria-hidden="true"></i> {% translate "Natija sahifasi" %}</a>
-      </section>
-    {% endif %}
-    <p class="empty-note mt-3">{% translate "Bu mavzuning o'quv materiallari tez orada qo'shiladi." %}</p>
-    {% if fan.resurslar %}
-      <section class="panel-block mt-3"><h2 class="block-title">{% translate "Fan materiallari" %}</h2>
-        <ul class="fan-havolalar">{% for nom, url in fan.resurslar %}<li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-link-45deg" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
-      </section>
-    {% endif %}
+    <div class="section-intro mb-4">
+      <h2 class="section-title-sm">{% translate "Mavzu bo'yicha raqamli ta'lim resurslari" %}</h2>
+      <p class="text-muted-rtr mb-0">{% translate "Kerakli bo'limni tanlang — har biri alohida sahifada ochiladi." %}</p>
+    </div>
+
+    <div class="bolim-grid">
+      {% for b in bolimlar %}
+        <div>
+          <a class="rtr-card rtr-card--hover bolim-tile{% if not b.soni %} bolim-tile--bosh{% endif %}" href="{% url 'core:fan_mavzu_bolim' fan.slug mavzu.tartib b.slug %}">
+            <div class="bolim-tile-head">
+              <span class="bolim-tile-icon" aria-hidden="true"><i class="bi {{ b.ikonka }}"></i></span>
+              <span class="bolim-tile-num">{{ b.raqam }}</span>
+            </div>
+            <h3 class="bolim-tile-title">{{ b.nomi }}</h3>
+            <p class="bolim-tile-text">{{ b.izoh }}</p>
+            <div class="bolim-tile-foot">
+              {% if b.soni %}
+                <span class="bolim-badge bolim-badge--ok"><i class="bi bi-check2-circle" aria-hidden="true"></i> {% blocktranslate with n=b.soni %}{{ n }} ta resurs{% endblocktranslate %}</span>
+              {% else %}
+                <span class="bolim-badge">{% translate "Tayyorlanmoqda" %}</span>
+              {% endif %}
+              <span class="bolim-tile-go">{% translate "Ochish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
     <nav class="pager" aria-label="{% translate "Mavzular bo'yicha o'tish" %}">
-      {% if oldingi %}<a class="btn-rtr-outline" href="{{ oldingi.url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ oldingi.tartib }}. {{ oldingi.nomi|truncatechars:40 }}</a>
+      {% if oldingi %}
+        <a class="btn-rtr-outline" href="{{ oldingi.url }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% blocktranslate with n=oldingi.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a>
       {% else %}<a class="btn-rtr-outline" href="{{ fan.url }}"><i class="bi bi-grid" aria-hidden="true"></i> {% translate "Fan sahifasi" %}</a>{% endif %}
-      {% if keyingi %}<a class="btn-rtr" href="{{ keyingi.url }}">{{ keyingi.tartib }}. {{ keyingi.nomi|truncatechars:40 }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}
+      {% if keyingi %}
+        <a class="btn-rtr" href="{{ keyingi.url }}">{% blocktranslate with n=keyingi.tartib %}{{ n }}-mavzu{% endblocktranslate %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      {% endif %}
     </nav>
   </div>
 </section>
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=22">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v={{ static_ver }}">{% endblock %}

@@ -13,3 +13,10 @@ def natija_url(raqami):
     if fan is None:
         return reverse('courses:dastur')
     return reverse('core:fan_natija', args=[fan_slugi(fan), raqami])
+
+
+@register.simple_tag
+def modul_fan():
+    """To'liq modulli fan: {'nom', 'url'} yoki None (mavzu sahifasi yo'lida «Fanlar / <Fan>» uchun)."""
+    fan = modul_fani()
+    return {'nom': fan.nom, 'url': reverse('core:fan', args=[fan_slugi(fan)])} if fan else None
