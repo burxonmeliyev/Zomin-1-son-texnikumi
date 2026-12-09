@@ -2184,8 +2184,10 @@ body { background: var(--canvas); }
 .app-main > main { flex: 1 0 auto; padding-bottom: 2.5rem; }
 .app-main .container { max-width: 1320px; --bs-gutter-x: 2.5rem; }
 @media (max-width: 575.98px) { .app-main .container { --bs-gutter-x: 2rem; } }
-.js main#asosiy { animation: page-in .5s var(--ease-out) both; }
-@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* MUHIM: fill-mode «backwards» — animatsiya tugagach transform QOLMAYDI. «both» ishlatilsa main ichidagi
+   position:fixed oynalar (fan oynasi, admin panel) ekranga emas, main'ga bog'lanib, scroll buziladi. */
+.js main#asosiy { animation: page-in .5s var(--ease-out) backwards; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
 .topbar { display: none; }
 
 /* 33.3 Yon menyu */
