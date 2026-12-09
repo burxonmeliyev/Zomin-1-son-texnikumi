@@ -439,3 +439,74 @@ A|Elektr jihozlaridan xavfsiz foydalanish mashqi|2
 URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
 URL: Mehnat vazirligi | https://www.mehnat.uz
 URL: Xalqaro mehnat tashkiloti (ILO) | https://www.ilo.org
+
+FAN: Elektrotexnika va elektronika
+TURI: Umumkasbiy modul
+KOD: UKM.5 — Elektrotexnika va elektronika
+HAJM: 54 akademik soat
+PRE: UKM.1
+SOAT: nazariy 16 · amaliy 24 · mustaqil ta'lim 14
+MAZMUN: Modulda elektrotexnika va elektronikaning asosiy tushunchalari, elektr zanjirlarining asosiy qonunlari, elektr kattaliklari hamda ularni multimetr yordamida o'lchash usullari o'rganiladi. Shuningdek, elektr ta'minoti manbalari, rezistor, diod, LED, kondensator kabi asosiy elektron komponentlarning vazifalari bilan tanishtiriladi hamda oddiy elektr va elektron sxemalarni yig'ish bo'yicha amaliy ko'nikmalar shakllantiriladi. Modul davomida AKT qurilmalarini elektr ta'minotiga xavfsiz ulash, ulardan foydalanishda elektr xavfsizligi talablariga rioya qilish va elektr jihozlari bilan ishlashda mehnat muhofazasi qoidalarini qo'llash kompetensiyalari rivojlantiriladi.
+LO: Elektr toki, kuchlanish, qarshilik va quvvat kabi asosiy elektr kattaliklarini tushuntiradi hamda oddiy o'lchash ishlarini bajaradi
+AC: Elektr toki, kuchlanish, qarshilik va quvvat kabi asosiy elektr kattaliklarini tushuntirish
+N|Elektr toki, kuchlanish, qarshilik va quvvat tushunchalari, o'lchov birliklari|2
+A|Om qonuni asosida hisoblash mashqlari|2
+A|Elektr kattaliklarining o'zaro bog'liqligini hisoblash va tahlil qilish|2
+M|Elektr kattaliklari va birliklari jadvalini tayyorlash|2
+AC: Oddiy elektr zanjirida elektr kattaliklarini o'lchash
+N|Elektr zanjiri tuzilishi, ketma-ket va parallel ulanish|2
+A|Oddiy elektr zanjirini yig'ish|2
+A|Zanjirdagi kattaliklarni o'lchash va natijalarni qayd etish|2
+M|O'lchash natijalari bo'yicha hisobot tayyorlash|2
+LO: Multimetr yordamida kuchlanish, tok va qarshilikni o'lchaydi hamda elektr o'lchash ishlarida xavfsizlik qoidalariga rioya qiladi
+AC: Multimetr yordamida kuchlanish, tok va qarshilikni o'lchash
+N|Multimetr tuzilishi va o'lchash rejimlari|2
+A|Kuchlanish va qarshilikni o'lchash|2
+A|Tok kuchini ketma-ket ulash orqali o'lchash|2
+M|Multimetrdan foydalanish yo'riqnomasini o'rganish|2
+AC: Elektr o'lchash ishlarida elektr xavfsizligi qoidalariga rioya qilish
+N|O'lchash ishlarida elektr xavfsizligi qoidalari va himoya vositalari|2
+A|Xavfsiz o'lchash tartibini bajarish|2
+M|Elektr xavfsizligi bo'yicha nazorat ro'yxatini tuzish|2
+LO: Elektr ta'minoti manbalari va asosiy elektron komponentlarni (rezistor, diod, LED, kondensator) farqlaydi hamda oddiy elektr va elektron sxemalarni yig'adi
+AC: Elektr ta'minoti manbalari va asosiy elektron komponentlarni farqlash
+N|Elektr ta'minoti manbalari; rezistor, diod, LED, kondensator va ularning vazifalari|2
+A|Komponentlarni belgilanishi bo'yicha aniqlash va tasniflash|2
+M|Elektron komponentlar katalogini tayyorlash|2
+AC: Oddiy elektr va elektron sxemalarni yig'ish
+N|Elektr sxemalarini o'qish, shartli belgilar|2
+A|Sxema bo'yicha oddiy elektron zanjirni yig'ish|2
+A|Yig'ilgan sxemaning ishlashini tekshirish|2
+M|Sxema chizmasini tayyorlash|2
+LO: AKT qurilmalarini elektr ta'minotiga xavfsiz ulaydi va ulardan foydalanishda elektr xavfsizligi qoidalariga amal qiladi
+AC: AKT qurilmalarini elektr ta'minotiga ulash
+N|AKT qurilmalarining elektr ta'minoti va quvvat bloklari|2
+A|Qurilmalarni elektr tarmog'iga ulash va ishga tayyorligini tekshirish|2
+M|UPS va tarmoq filtrlarining vazifasini o'rganish|2
+AC: Elektr xavfsizligi qoidalariga rioya qilish
+N|Elektr xavfsizligi qoidalari va himoya vositalari|2
+A|Yerga ulash va himoya vositalarini tekshirish|2
+URL: All About Circuits | https://www.allaboutcircuits.com
+URL: Arduino | https://www.arduino.cc
+URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
+IMT: Nazariy tayyorgarlik: Elektrotexnika va elektronikaning asosiy tushunchalarini bilishi.
+IMT: Nazariy tayyorgarlik: Elektr toki, kuchlanish, qarshilik va quvvat tushunchalarini izohlay olishi.
+IMT: Nazariy tayyorgarlik: Om va Kirxgof qonunlarini tushuntira olishi hamda oddiy elektr zanjirlarida qo'llashni bilishi.
+IMT: Nazariy tayyorgarlik: Elektr ta'minoti manbalari va asosiy elektron komponentlarning vazifasini bilishi.
+IMT: Nazariy tayyorgarlik: Elektr o'lchash asboblari hamda elektr xavfsizligi qoidalarini bilishi.
+IMT: Nazariy tayyorgarlik: AKT qurilmalarining elektr ta'minoti ishlash prinsipi haqida tushunchaga ega bo'lishi.
+IMT: Amaliy ko'nikmalar: Oddiy elektr va elektron sxemalarni yig'ish hamda ulash.
+IMT: Amaliy ko'nikmalar: Multimetr yordamida kuchlanish, tok va qarshilikni o'lchash.
+IMT: Amaliy ko'nikmalar: Elektr va elektron sxemalarni o'qish hamda tahlil qilish.
+IMT: Amaliy ko'nikmalar: AKT qurilmalarini elektr ta'minotiga xavfsiz ulash va ishlash holatini tekshirish.
+IMT: Amaliy ko'nikmalar: Elektr va elektron sxemalardagi oddiy nosozliklarni aniqlash hamda bartaraf etish.
+IMT: Texnika xavfsizligi va gigiyena: Elektr toki bilan ishlashda xavfsizlik qoidalariga qat'iy rioya qilishi.
+IMT: Texnika xavfsizligi va gigiyena: Elektr jihozlarini to'g'ri ulash va o'chirish tartibini bilishi.
+IMT: Texnika xavfsizligi va gigiyena: Nam qo'l bilan elektr qurilmalariga tegmaslik qoidalariga amal qilishi.
+IMT: Texnika xavfsizligi va gigiyena: Izolyatsiyalangan asbob-uskunalardan foydalanishi.
+IMT: Texnika xavfsizligi va gigiyena: Favqulodda holatlarda (qisqa tutashuv, tok urishi) to'g'ri harakat qilishni bilishi.
+IMT: Topshiriqni bajarish muddati: Imtihon vaqti topshiriq murakkablik darajasidan kelib chiqib 2–6 soatni tashkil qiladi.
+ADAB: Xoshimov F.A., Turg'unov O.X. Elektrotexnika asoslari. — Toshkent: Fan va texnologiya, 2021.
+ADAB: Abduqodirov A.A. Elektronika va sxemotexnika asoslari. — Toshkent: O'zMU, 2022.
+ADAB: Ismatullayev P.R. Raqamli texnika va mantiqiy sxemalar. — Toshkent: Innovatsiya, 2023.
+ADAB: Boylestad R., Nashelsky L. Electronic Devices and Circuit Theory. 11-nashr, 2020.
