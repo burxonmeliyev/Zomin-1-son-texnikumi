@@ -1,0 +1,12 @@
+{% load i18n %}{# Mavzular guruhlari (auditoriya / mustaqil). Kerak: guruhlar #}
+{% for g in guruhlar %}
+  <div class="topic-group topic-group--{{ g.turi }}">
+    <h3 class="topic-group-title">
+      <i class="bi {{ g.ikonka }}" aria-hidden="true"></i> {{ g.sarlavha }}
+      <span class="topic-group-hours">{% if g.turi == 'auditoriya' %}{% blocktranslate with n=g.nazariy m=g.amaliy %}nazariy {{ n }} · amaliy {{ m }}{% endblocktranslate %} · {% endif %}{% blocktranslate with n=g.soat %}{{ n }} soat{% endblocktranslate %}</span>
+    </h3>
+    <ul class="topic-list">
+      {% for m in g.mavzular %}{% include 'core/_mavzu_qator.html' with guruh_turi=g.turi %}{% endfor %}
+    </ul>
+  </div>
+{% endfor %}

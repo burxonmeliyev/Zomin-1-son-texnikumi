@@ -3,7 +3,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from courses.models import Mavzu, OqitishNatijasi
+from courses.models import Mavzu
 
 from .models import BlogPost
 
@@ -19,15 +19,21 @@ class StatikSahifalar(Sitemap):
         return reverse(item)
 
 
-class NatijalarSitemap(Sitemap):
+class FanlarSitemap(Sitemap):
+    """Barcha faol fanlar va ularning natija sahifalari (fan sahifasi: /fan/<slug>/...)."""
     changefreq = 'monthly'
     priority = 0.6
 
     def items(self):
-        return OqitishNatijasi.objects.order_by('raqami')
+        from .fan_xizmat import barcha_fanlar
+        manzillar = []
+        for f in barcha_fanlar():
+            manzillar.append(f.url)
+            manzillar += [f.natija_url(n.raqami) for n in f.natijalar]
+        return manzillar
 
-    def location(self, obj):
-        return reverse('courses:natija', args=[obj.raqami])
+    def location(self, item):
+        return item
 
 
 class MavzularSitemap(Sitemap):
@@ -54,7 +60,7 @@ class BlogSitemap(Sitemap):
 
 SITEMAPS = {
     'sahifalar': StatikSahifalar,
-    'natijalar': NatijalarSitemap,
+    'fanlar': FanlarSitemap,
     'mavzular': MavzularSitemap,
     'blog': BlogSitemap,
 }

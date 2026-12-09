@@ -25,7 +25,7 @@
       <a class="side-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}" title="{% translate "Mundarija" %}">
         <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span>{% translate "Mundarija" %}</span>
       </a>
-      <a class="side-link" href="{% url 'core:home' %}#fanlar" title="{% translate "Kompyuter tarmoqlari va IT-servis" %}">
+      <a class="side-link" href="{% url 'core:home' %}#fanlar" title="{{ sayt.mutaxassislik_nomi }}">
         <i class="bi bi-diagram-3" aria-hidden="true"></i><span>{% translate "Kasb fanlari" %}</span>
       </a>
       <a class="side-link{% if joriy == 'glossariy' %} active{% endif %}" href="{% url 'courses:glossariy' %}" title="{% translate "Glossariy" %}">

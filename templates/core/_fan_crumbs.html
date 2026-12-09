@@ -1,0 +1,9 @@
+{% load i18n %}{# Joylashuv: Bosh sahifa / Fanlar / <Fan> [/ oxirgi] . Kerak: fan; ixtiyoriy: oxirgi #}
+<nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
+  <ol>
+    <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+    <li><a href="{% url 'core:home' %}#fanlar">{% translate "Fanlar" %}</a></li>
+    {% if oxirgi %}<li><a href="{{ fan.url }}">{{ fan.nom }}</a></li><li aria-current="page">{{ oxirgi }}</li>
+    {% else %}<li aria-current="page">{{ fan.nom }}</li>{% endif %}
+  </ol>
+</nav>

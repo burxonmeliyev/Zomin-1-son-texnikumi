@@ -1,0 +1,13 @@
+{% load i18n %}{# Bitta mavzu qatori — barcha fanlarda bir xil. Kerak: m (MavzuM), guruh_turi #}
+<li class="topic-group--{% if m.turi == 'mustaqil' %}mustaqil{% else %}{{ m.turi }}{% endif %}">
+  <a class="topic-row" href="{{ m.url }}">
+    <span class="topic-num">{{ m.tartib }}</span>
+    <span class="topic-name">{{ m.nomi }}</span>
+    <span class="topic-meta">
+      {% if guruh_turi == 'auditoriya' %}<span class="type-badge type-badge--{{ m.turi }}">{{ m.turi_nomi }}</span>{% endif %}
+      {% if m.materiallar_soni %}<span class="topic-badge" title="{% translate "Materiallar soni" %}"><i class="bi bi-paperclip" aria-hidden="true"></i> {{ m.materiallar_soni }}</span>{% endif %}
+      <span class="topic-hours">{% blocktranslate with n=m.soat %}{{ n }} s{% endblocktranslate %}</span>
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </span>
+  </a>
+</li>

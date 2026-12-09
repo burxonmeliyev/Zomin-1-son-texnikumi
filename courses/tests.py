@@ -259,23 +259,30 @@ class TalabaSahifalariTest(TestCase):
         r = self.client.get('/dastur/')
         self.assertEqual(r.status_code, 200)
         self.assertEqual(len(r.context['natijalar']), 5)
-        for n in range(1, 6):
-            self.assertContains(r, f'href="/dastur/natija/{n}/"')
+        for n in range(1, 6):      # natija kartalari yangi (fanga bog'langan) manzilga olib boradi
+            self.assertContains(r, f'href="/fan/kompyuter-tizimlari/natija/{n}/"')
+
+    def test_eski_natija_manzili_yangisiga_yonaltiriladi(self):
+        r = self.client.get('/dastur/natija/1/')
+        self.assertEqual(r.status_code, 301)
+        self.assertEqual(r['Location'], '/fan/kompyuter-tizimlari/natija/1/')
+        self.assertEqual(self.client.get('/dastur/natija/9/').status_code, 404)
 
     def test_natija_indikator_va_mavzular(self):
-        r = self.client.get('/dastur/natija/1/')
+        r = self.client.get('/dastur/natija/1/', follow=True)
         self.assertEqual(r.status_code, 200)
-        self.assertEqual([b['indikator'].kodi for b in r.context['bloklar']], ['1.1', '1.2', '1.3'])
+        natija = r.context['natija']
+        self.assertEqual([i.kodi for i in natija.indikatorlar], ['1.1', '1.2', '1.3'])
         html = r.content.decode()
         self.assertIn("Nazariy va amaliy mashg&#x27;ulotlar", html)
         self.assertIn("Mustaqil ta&#x27;lim", html)
-        j = r.context['jami']
-        self.assertEqual(j['auditoriya'], j['nazariy'] + j['amaliy'])
-        self.assertEqual(j['soat'], j['auditoriya'] + j['mustaqil'])
+        s = natija.soatlar
+        self.assertEqual(s['auditoriya'], s['nazariy'] + s['amaliy_jami'])
+        self.assertEqual(s['jami'], s['auditoriya'] + s['mustaqil'])
         self.assertIn("Baholash kriteriyalari", html)
-        jami_mavzu = sum(b['mavzu_soni'] for b in r.context['bloklar'])
+        jami_mavzu = sum(len(i.mavzular) for i in natija.indikatorlar)
         self.assertEqual(jami_mavzu, Mavzu.objects.filter(indikator__natija__raqami=1).count())
-        self.assertEqual(self.client.get('/dastur/natija/9/').status_code, 404)
+        self.assertEqual(self.client.get('/fan/kompyuter-tizimlari/natija/9/').status_code, 404)
 
     def test_mavzu_sahifasi(self):
         m = Mavzu.objects.get(tartib=2)

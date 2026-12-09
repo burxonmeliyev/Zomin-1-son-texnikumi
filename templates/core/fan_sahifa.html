@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{{ fan.nom }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    {% include 'core/_fan_crumbs.html' %}
+    <div class="page-head-row">
+      <div class="min-w-0">
+        <span class="eyebrow">{% if sayt.mutaxassislik %}{{ sayt.mutaxassislik }}{% else %}{% translate "Fan" %}{% endif %}</span>
+        <h1 class="page-title page-title--md">{{ fan.nom }}</h1>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section pt-4 pt-lg-5">
+  <div class="container">{% include 'core/_fan_tarkib.html' %}</div>
+</section>
+{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=20">{% endblock %}

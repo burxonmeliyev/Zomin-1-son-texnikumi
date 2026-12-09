@@ -5,7 +5,7 @@
   // Ma'lumot — admin panelda kiritilgan fanlar (sahifaga json sifatida beriladi)
   var xom = document.getElementById('planGrid');
   var fanlar = JSON.parse((xom && xom.dataset.fanlar) || '[]').map(function (f, i) {
-    return { id: f.id, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor, mavzu: f.mavzu || 0, natija: f.natija || 0, tayyor: f.tayyor || 0 };
+    return { id: f.id, slug: f.slug, url: f.url, n: i + 1, nom: f.nom, soat: f.soat, modul: f.modul, tafsilot: f.bor, mavzu: f.mavzu || 0, natija: f.natija || 0, tayyor: f.tayyor || 0 };
   });
   var ASOSIY_CHEGARA = 150;   // shundan ko'p soatli fanlar "asosiy" hisoblanadi
 
@@ -172,15 +172,10 @@
   var panel = document.getElementById('fanTafsilot');
   var eslatma = document.getElementById('planEslatma');
   var oldingi = null;   // yopilganda fokus qaytariladigan element
-  function ochish(n) {
+  var ochiqFan = null;   // hozir ochiq fan (brauzer tarixi uchun)
+  function ochish(n, tarixsiz) {
     var f = fanlar.filter(function (x) { return x.n === n; })[0];
-    if (!f) return;
-    if (!f.tafsilot) {
-      eslatma.textContent = '«' + f.nom + '» fani materiallari tez orada qo‘shiladi.';
-      eslatma.hidden = false;
-      yopish();
-      return;
-    }
+    if (!f || !panel) return;
     eslatma.hidden = true;
     document.getElementById('fanTafsilotNom').textContent = f.nom;
     // Tayyorlik barcha fanlarga nisbatan; ostida tanlangan fanning o'z holati
@@ -198,13 +193,34 @@
       ' · umumiy hajmning ' + (jamiSoat ? Math.round(f.soat * 100 / jamiSoat) : 0) + '% (' + f.soat + ' / ' + jamiSoat + ' soat)';
     var kalit = f.modul ? 'modul' : String(f.id);
     panel.querySelectorAll('.fan-qism').forEach(function (q) { q.hidden = q.dataset.fan !== kalit; });
-    oldingi = document.activeElement;
+    var tolaSahifa = document.getElementById('fanTolaSahifa');
+    if (tolaSahifa && f.url) tolaSahifa.href = f.url;
+    if (!ochiqFan) oldingi = document.activeElement;
     panel.hidden = false;
     panel.scrollTop = 0;
     document.body.classList.add('fan-ochiq');
     document.getElementById('fanYopish').focus();
+    // «Orqaga» tugmasi oynani yopsin: ochilganda tarixga yozuv qo'shiladi
+    if (!tarixsiz && !ochiqFan && f.slug && window.history && history.pushState) {
+      history.pushState({ fan: f.slug }, '', '#fan-' + f.slug);
+    }
+    ochiqFan = f.slug || String(f.id);
   }
-  function yopish() { var och = !panel.hidden; panel.hidden = true; document.body.classList.remove('fan-ochiq'); if (och && oldingi && oldingi.focus) oldingi.focus(); }
+  // Yopish: overflow DOIM tiklanadi
+  function yopish(tarixsiz) {
+    var och = !panel.hidden;
+    panel.hidden = true;
+    document.body.classList.remove('fan-ochiq');
+    document.body.style.removeProperty('overflow');
+    var edi = ochiqFan; ochiqFan = null;
+    if (och && oldingi && oldingi.focus) oldingi.focus();
+    if (och && !tarixsiz && edi && history.state && history.state.fan && history.back) history.back();
+  }
+  window.addEventListener('popstate', function () {
+    var m = /^#fan-(.+)$/.exec(location.hash);
+    if (m) { var f = fanlar.filter(function (x) { return x.slug === m[1]; })[0]; if (f) { ochish(f.n, true); return; } }
+    if (!panel.hidden) yopish(true);
+  });
   grid.addEventListener('click', function (e) {
     var k = e.target.closest('.plan-card'); if (k) ochish(+k.dataset.n);
   });
@@ -257,4 +273,9 @@
   }
 
   chiz();
+  (function () {
+    var m = /^#fan-(.+)$/.exec(location.hash);
+    var f = m && fanlar.filter(function (x) { return x.slug === m[1]; })[0];
+    if (f) ochish(f.n, true);
+  })();
 })();

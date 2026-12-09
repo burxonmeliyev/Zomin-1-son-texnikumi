@@ -1,11 +1,11 @@
-{% load i18n %}{% with ind=mavzu.indikator %}
+{% load i18n fan_tags %}{% with ind=mavzu.indikator %}
 <section class="page-head">
   <div class="container">
     <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
       <ol>
         <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
         <li><a href="{% url 'courses:dastur' %}">{% translate "O'qitish natijalari" %}</a></li>
-        {% if ind %}<li><a href="{% url 'courses:natija' ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">{% blocktranslate with n=ind.natija.raqami %}{{ n }}-natija{% endblocktranslate %} · {{ ind.kodi }}</a></li>{% endif %}
+        {% if ind %}<li><a href="{% natija_url ind.natija.raqami %}#ind-{{ ind.kodi|slugify }}">{% blocktranslate with n=ind.natija.raqami %}{{ n }}-natija{% endblocktranslate %} · {{ ind.kodi }}</a></li>{% endif %}
         {% if bolim %}
           <li><a href="{{ mavzu.get_absolute_url }}">{% blocktranslate with n=mavzu.tartib %}{{ n }}-mavzu{% endblocktranslate %}</a></li>
           <li aria-current="page">{{ bolim.nomi }}</li>

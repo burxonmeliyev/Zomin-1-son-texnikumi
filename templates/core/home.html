@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n %}
 {% load static %}
+{% load fan_tags %}
 
 {% block content %}
 <div class="dash container">
@@ -72,8 +73,8 @@
 <section class="plan" id="fanlar" aria-labelledby="planTitle">
   <span class="plan-blob plan-blob--1" aria-hidden="true"></span><span class="plan-blob plan-blob--2" aria-hidden="true"></span><span class="plan-blob plan-blob--3" aria-hidden="true"></span>
   <header class="plan-head">
-    <span class="plan-kicker">30610403</span>
-    <h2 class="plan-title" id="planTitle">{% translate "Kompyuter tarmoqlari va IT-servis" %}</h2>
+    <span class="plan-kicker">{{ sayt.mutaxassislik_kodi }}</span>
+    <h2 class="plan-title" id="planTitle">{{ sayt.mutaxassislik_nomi }}</h2>
     <p class="plan-sub" id="planSub"></p>
   </header>
 
@@ -115,10 +116,11 @@
         <h2 class="fan-tafsilot-title" id="fanTafsilotNom"></h2>
         <div class="fan-tayyor" id="fanTayyor" aria-live="polite">
           <div class="fan-tayyor-matn"><b id="fanTayyorFoiz">0%</b> <span>{% translate "tayyor" %}</span> · <span id="fanTayyorSon"></span></div>
-          <div class="fan-tayyor-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="{% translate "9 ta fanga nisbatan tayyorlik" %}" id="fanTayyorBar"><span></span></div>
+          <div class="fan-tayyor-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="{% translate "Fanlarga nisbatan tayyorlik" %}" id="fanTayyorBar"><span></span></div>
           <p class="fan-tayyor-fan" id="fanTayyorFan"></p>
         </div>
       </div>
+      <a class="btn-rtr-outline" id="fanTolaSahifa" href="#"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Alohida sahifa" %}</a>
       <button type="button" class="btn-rtr-outline" id="fanYopish"><i class="bi bi-x-lg" aria-hidden="true"></i> {% translate "Yopish" %}</button>
     </div>
     <div class="fan-qism" data-fan="modul" hidden>
@@ -165,7 +167,7 @@
           <ol class="module-list">
             {% for n in natijalar %}
               <li data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
-                <a class="module-row" href="{% url 'courses:natija' n.raqami %}">
+                <a class="module-row" href="{% natija_url n.raqami %}">
                   <span class="module-num">{{ n.raqami|stringformat:"02d" }}</span>
                   <span class="module-body">
                     <span class="module-text">{{ n.matni }}</span>
@@ -361,32 +363,12 @@
   </div>
     </div>{# /modul qismi #}
 
-    {# --- Boshqa fanlarning o'z sahifalari (admin panelda tahrirlanadi) --- #}
-    {% for f in kasb_fanlari %}{% if not f.modul_ulangan %}
-    <div class="fan-qism" data-fan="{{ f.pk }}" hidden>
-      <div class="fan-sahifa">
-        <p class="fan-sahifa-soat"><i class="bi bi-clock" aria-hidden="true"></i> <b>{{ f.soat }}</b> {% translate "soat" %}</p>
-        {% if f.soat_bolinishi %}<ul class="fan-soat-bolinish">{% for n, h in f.soat_bolinishi %}<li><b>{{ h }}</b> {% translate "soat" %} <span>{{ n }}</span></li>{% endfor %}</ul>{% endif %}
-        {% if f.tavsif %}<div class="prose">{{ f.tavsif|safe }}</div>{% endif %}
-        <div class="row g-4">
-          {% if f.natijalar_royxati %}
-          <div class="col-lg-6"><section class="panel-block"><h3 class="block-title">{% translate "O'qitish natijalari" %}</h3>
-            <ol class="fan-royxat">{% for q in f.natijalar_royxati %}<li>{{ q }}</li>{% endfor %}</ol></section></div>
-          {% endif %}
-          {% if f.mavzular_royxati %}
-          <div class="col-lg-6"><section class="panel-block"><h3 class="block-title">{% translate "Mavzular" %}</h3>
-            <ol class="fan-royxat">{% for q in f.mavzular_royxati %}<li>{{ q }}</li>{% endfor %}</ol></section></div>
-          {% endif %}
-        </div>
-        {% if f.havolalar_royxati %}
-        <section class="panel-block mt-4"><h3 class="block-title">{% translate "Materiallar" %}</h3>
-          <ul class="fan-havolalar">{% for nom, url in f.havolalar_royxati %}
-            <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-link-45deg" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul></section>
-        {% endif %}
-        {% if kasb_boshqaruv %}<a class="btn-rtr mt-4" href="{% url 'superadmin:kontent_tahrir' 'kasb_fanlari' f.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Tahrirlash" %}</a>{% endif %}
-      </div>
+    {# --- Boshqa fanlar: hammasi BITTA umumiy shablondan (ma'lumot yo'q bo'lsa ham sahifa buzilmaydi) --- #}
+    {% for fan in fan_modallar %}
+    <div class="fan-qism" data-fan="{{ fan.pk }}" hidden>
+      {% include 'core/_fan_tarkib.html' %}
     </div>
-    {% endif %}{% endfor %}
+    {% endfor %}
   </div>{# /fanTafsilot #}
 </div>
 
@@ -455,6 +437,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=19"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=20"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=19" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=3" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=20" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=3" defer></script>{% endif %}{% endblock %}

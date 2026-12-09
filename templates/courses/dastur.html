@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n fan_tags %}
 
 {% block title %}{% translate "O'qitish natijalari" %} — {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}{% endblock %}
 
@@ -24,7 +24,7 @@
       <div class="outcome-grid">
         {% for n in natijalar %}
           <div data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
-            <a class="rtr-card rtr-card--hover outcome-tile" href="{% url 'courses:natija' n.raqami %}">
+            <a class="rtr-card rtr-card--hover outcome-tile" href="{% natija_url n.raqami %}">
               <div class="outcome-tile-head">
                 <span class="outcome-tile-num">{{ n.raqami|stringformat:"02d" }}</span>
                 <span class="outcome-label">{% blocktranslate with n=n.raqami %}{{ n }}-o'qitish natijasi{% endblocktranslate %}</span>

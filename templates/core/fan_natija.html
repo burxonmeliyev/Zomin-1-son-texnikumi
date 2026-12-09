@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% blocktranslate with n=natija.raqami %}{{ n }}-natija{% endblocktranslate %} — {{ fan.nom }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+{% with s=natija.soatlar %}
+<section class="page-head">
+  <div class="container">
+    {% blocktranslate with n=natija.raqami asvar oxirgi_matn %}{{ n }}-natija{% endblocktranslate %}
+    {% include 'core/_fan_crumbs.html' with oxirgi=oxirgi_matn %}
+    <div class="page-head-row">
+      <span class="page-head-num" aria-hidden="true">{{ natija.raqami|stringformat:"02d" }}</span>
+      <div class="min-w-0">
+        <span class="eyebrow">{{ fan.nom }} · {% blocktranslate with n=natija.raqami %}{{ n }}-o'qitish natijasi{% endblocktranslate %}</span>
+        <h1 class="page-title page-title--md">{{ natija.matni }}</h1>
+      </div>
+    </div>
+    <ul class="page-facts">
+      <li><b>{{ natija.indikatorlar|length }}</b> {% translate "indikator" %}</li>
+      <li><b>{{ natija.mavzular|length }}</b> {% translate "mavzu" %}</li>
+      <li><span class="fact-dot fact-dot--n"></span>{% blocktranslate with a=s.auditoriya n=s.nazariy m=s.amaliy_jami %}Nazariy va amaliy: <b>{{ a }}</b> soat <span class="fact-sub">(nazariy {{ n }} · amaliy {{ m }})</span>{% endblocktranslate %}</li>
+      <li><span class="fact-dot fact-dot--m"></span>{% translate "Mustaqil ta'lim:" %} <b>{{ s.mustaqil }}</b> {% translate "soat" %}</li>
+      <li>{% translate "Jami:" %} <b>{{ s.jami }}</b> {% translate "soat" %}</li>
+    </ul>
+  </div>
+</section>
+{% endwith %}
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    <div class="row g-4">
+      {# Chap: natijalar ro'yxati (sticky, o'zi scroll bo'ladi; mobilda yuqorida) #}
+      <div class="col-md-4 col-lg-3 order-1 side-col">
+        <nav class="outcome-nav rtr-card" aria-label="{% translate "O'qitish natijalari" %}">
+          <div class="outcome-nav-title">{% translate "O'qitish natijalari" %}</div>
+          {% for n in fan.natijalar %}
+            <a href="{% url 'core:fan_natija' fan.slug n.raqami %}" class="{% if n.raqami == natija.raqami %}active{% endif %}"{% if n.raqami == natija.raqami %} aria-current="page"{% endif %}>
+              <span class="outcome-nav-num">{{ n.raqami }}</span>
+              <span class="outcome-nav-text">{{ n.matni|truncatewords:9 }}</span>
+            </a>
+          {% endfor %}
+        </nav>
+      </div>
+
+      {# O'ng: indikatorlar va mavzular #}
+      <div class="col-md-8 col-lg-9 order-2">
+        {% for ind in natija.indikatorlar %}
+          <article class="rtr-card indicator-card" id="ind-{{ ind.kodi|slugify }}">
+            <header class="indicator-head">
+              <span class="indicator-code">{{ ind.kodi }}</span>
+              <div class="min-w-0">
+                <span class="indicator-label">{% translate "Baholash indikatori · Assessment Criteria" %}</span>
+                <h2 class="indicator-title">{{ ind.matni }}</h2>
+              </div>
+              {% if ind.soat %}<span class="indicator-hours">{% blocktranslate with n=ind.soat %}{{ n }} soat{% endblocktranslate %}</span>
+              {% elif ind.ball %}<span class="indicator-hours">{% blocktranslate with n=ind.ball %}{{ n }} ball{% endblocktranslate %}</span>{% endif %}
+            </header>
+
+            {% include 'core/_mavzu_guruhlari.html' with guruhlar=ind.guruhlar %}
+            {% if not ind.mavzular and fan.modul %}<p class="text-muted-rtr mb-0">{% translate "Bu indikator uchun mavzular hali biriktirilmagan." %}</p>{% endif %}
+
+            {% if ind.kriteriyalar %}
+              <details class="criteria">
+                <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</summary>
+                <table class="criteria-table">
+                  <thead><tr><th scope="col">{% translate "Baho" %}</th><th scope="col">{% translate "Kriteriya" %}</th></tr></thead>
+                  <tbody>{% for nomi, kodi, tavsif in ind.kriteriyalar %}
+                    <tr><td><span class="grade grade--{{ kodi }}">{{ nomi }}</span></td><td>{{ tavsif }}</td></tr>
+                  {% endfor %}</tbody>
+                </table>
+              </details>
+            {% endif %}
+          </article>
+        {% empty %}
+          <p class="empty-note">{% translate "Bu natija uchun baholash indikatorlari hali kiritilmagan." %}</p>
+        {% endfor %}
+
+        {# JSON fanlarda mavzular natijaga bog'langan — natija darajasida ko'rsatiladi #}
+        {% if natija_guruhlari %}
+          <article class="rtr-card indicator-card">
+            <header class="indicator-head">
+              <span class="indicator-code"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+              <div class="min-w-0"><h2 class="indicator-title">{% translate "Mavzular" %}</h2></div>
+            </header>
+            {% include 'core/_mavzu_guruhlari.html' with guruhlar=natija_guruhlari %}
+          </article>
+        {% endif %}
+
+        <nav class="pager" aria-label="{% translate "Natijalar bo'yicha o'tish" %}">
+          {% if oldingi %}
+            <a class="btn-rtr-outline" href="{% url 'core:fan_natija' fan.slug oldingi %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% blocktranslate with n=oldingi %}{{ n }}-natija{% endblocktranslate %}</a>
+          {% else %}
+            <a class="btn-rtr-outline" href="{{ fan.url }}"><i class="bi bi-grid" aria-hidden="true"></i> {% translate "Barcha natijalar" %}</a>
+          {% endif %}
+          {% if keyingi %}
+            <a class="btn-rtr" href="{% url 'core:fan_natija' fan.slug keyingi %}">{% blocktranslate with n=keyingi %}{{ n }}-natija{% endblocktranslate %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          {% endif %}
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=20">{% endblock %}

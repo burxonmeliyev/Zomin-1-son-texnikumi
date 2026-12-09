@@ -9,7 +9,7 @@ from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch, Q, Sum
 from django.db.models.functions import Lower
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
 from core.models import BlogPost
@@ -55,54 +55,12 @@ def dastur(request):
 
 
 def natija(request, raqami):
-    natija = get_object_or_404(OqitishNatijasi, raqami=raqami)
-    indikatorlar = natija.indikatorlar.prefetch_related(
-        Prefetch('mavzular', queryset=Mavzu.objects.order_by('tartib').prefetch_related('materiallar')),
-        Prefetch('kriteriyalar', queryset=BaholashKriteriyasi.objects.order_by('-baho')),
-    )
-    bloklar = []
-    jami = {'nazariy': 0, 'amaliy': 0, 'mustaqil': 0, 'mavzu': 0}
-    for ind in indikatorlar:
-        mavzular = list(ind.mavzular.all())
-        royxatlar = {
-            'auditoriya': [m for m in mavzular if m.mashgulot_turi != T.MUSTAQIL],
-            'mustaqil': [m for m in mavzular if m.mashgulot_turi == T.MUSTAQIL],
-        }
-        guruhlar = []
-        for kalit, sarlavha, ikonka in GURUHLAR:
-            royxat = royxatlar[kalit]
-            if not royxat:
-                continue
-            g = {'turi': kalit, 'sarlavha': sarlavha, 'ikonka': ikonka,
-                 'mavzular': royxat, 'soat': sum(m.soat for m in royxat)}
-            if kalit == 'auditoriya':
-                g['nazariy'] = sum(m.soat for m in royxat if m.mashgulot_turi == T.NAZARIY)
-                g['amaliy'] = g['soat'] - g['nazariy']
-                jami['nazariy'] += g['nazariy']
-                jami['amaliy'] += g['amaliy']
-            else:
-                jami['mustaqil'] += g['soat']
-            guruhlar.append(g)
-        jami['mavzu'] += len(mavzular)
-        bloklar.append({
-            'indikator': ind, 'guruhlar': guruhlar,
-            'kriteriyalar': list(ind.kriteriyalar.all()),
-            'soat': sum(m.soat for m in mavzular), 'mavzu_soni': len(mavzular),
-        })
-    jami['auditoriya'] = jami['nazariy'] + jami['amaliy']
-    jami['soat'] = jami['auditoriya'] + jami['mustaqil']
-
-    barcha = list(OqitishNatijasi.objects.values_list('raqami', flat=True))
-    i = barcha.index(natija.raqami)
-    context = {
-        'natija': natija,
-        'bloklar': bloklar,
-        'jami': jami,
-        'barcha_natijalar': OqitishNatijasi.objects.only('raqami', 'matni'),
-        'oldingi': barcha[i - 1] if i > 0 else None,
-        'keyingi': barcha[i + 1] if i + 1 < len(barcha) else None,
-    }
-    return render(request, 'courses/natija.html', context)
+    """Eski manzil /dastur/natija/<n>/ — to'liq modulli fanning yangi sahifasiga doimiy yo'naltiriladi."""
+    from core.fan_xizmat import fan_slugi, modul_fani
+    fan = modul_fani()
+    if fan is None or not OqitishNatijasi.objects.filter(raqami=raqami).exists():
+        raise Http404(_("Bunday natija yo'q"))
+    return redirect('core:fan_natija', slug=fan_slugi(fan), raqam=raqami, permanent=True)
 
 
 def _mavzu_konteksti(slug):

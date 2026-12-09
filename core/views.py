@@ -3,31 +3,34 @@ from urllib.parse import urlparse
 from django.core.paginator import Paginator
 from django.db.models import Count, Prefetch
 from django.http import Http404
+from django.urls import reverse_lazy
+from django.utils.text import format_lazy
 from django.shortcuts import get_object_or_404, render
 
 from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
 from courses.statistika import oquv_yuklamasi, tayyorlik_hisoboti
 
 from .blog import blog_boshqara_oladi
+from .fan_xizmat import barcha_fanlar
 from .models import BlogPost, KasbFani, Oqituvchi
 from django.utils.translation import gettext_lazy as _
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
 RESURS_TARKIBI = [
     {'nomi': _("Mavzular to'plami"), 'izoh': _("Modul bo'yicha barcha mavzular o'qitish natijalari asosida."),
-     'ikonka': 'bi-journal-bookmark', 'url': '/dastur/'},
+     'ikonka': 'bi-journal-bookmark', 'url': reverse_lazy('courses:dastur')},
     {'nomi': _("Taqdimot materiallari"), 'izoh': _("Har bir mashg'ulot uchun slayd-taqdimotlar."),
-     'ikonka': 'bi-file-earmark-slides', 'url': '/media-kutubxona/?turi=taqdimot'},
+     'ikonka': 'bi-file-earmark-slides', 'url': format_lazy('{}?turi=taqdimot', reverse_lazy('courses:media'))},
     {'nomi': _("Ta'lim texnologiyalari"), 'izoh': _("Texnologik xaritalar va o'qitish texnologiyasi modellari."),
-     'ikonka': 'bi-diagram-2', 'url': '/media-kutubxona/?turi=texnologik_xarita'},
+     'ikonka': 'bi-diagram-2', 'url': format_lazy('{}?turi=texnologik_xarita', reverse_lazy('courses:media'))},
     {'nomi': _("Glossariy"), 'izoh': _("Modul atamalari va ularning izohlari."),
-     'ikonka': 'bi-book', 'url': '/glossariy/'},
+     'ikonka': 'bi-book', 'url': reverse_lazy('courses:glossariy')},
     {'nomi': _("Media materiallar"), 'izoh': _("Video darslar, audio va animatsiyalar."),
-     'ikonka': 'bi-play-btn', 'url': '/media-kutubxona/'},
+     'ikonka': 'bi-play-btn', 'url': reverse_lazy('courses:media')},
     {'nomi': _("Baholash vositalari"), 'izoh': _("Testlar, topshiriqlar va baholash kriteriyalari."),
-     'ikonka': 'bi-clipboard-check', 'url': '/talaba/testlar/'},
+     'ikonka': 'bi-clipboard-check', 'url': reverse_lazy('talaba:testlar')},
     {'nomi': _("Vizual-didaktik resurslar"), 'izoh': _("Plakatlar, sxemalar, infografika va jadvallar."),
-     'ikonka': 'bi-easel', 'url': '/media-kutubxona/?turi=plakat'},
+     'ikonka': 'bi-easel', 'url': format_lazy('{}?turi=plakat', reverse_lazy('courses:media'))},
 ]
 
 
@@ -62,25 +65,11 @@ def _pasport(modul, sayt):
     ]
 
 
-def _fanlar_hisobi(hisobot):
-    """Har bir fan uchun o'z ko'rsatkichlari: mavzu, soat, natija soni.
-
-    To'liq modul ulangan fan (Kompyuter tizimlari) — bazadagi modul ma'lumotidan,
-    boshqalar — admin paneldagi fan paneli (yoki matn maydonlari) dan hisoblanadi.
-    """
-    chiqish = []
-    for f in KasbFani.objects.filter(faol=True):
-        if f.modul_ulangan:
-            mavzu, natija, tayyor = hisobot['jami'], hisobot['natijalar'], hisobot['tayyor']
-        else:
-            p = f.panel if isinstance(f.panel, dict) else {}
-            mavzu = len(p['mavzular']) if isinstance(p.get('mavzular'), list) and p.get('natijalar') else len(f.mavzular_royxati)
-            natija = len(p['natijalar']) if isinstance(p.get('natijalar'), list) and p.get('natijalar') else len(f.natijalar_royxati)
-            tayyor = sum(1 for m in p.get('mavzular') or [] if isinstance(m, dict) and m.get('holat') == 'tayyor')
-        chiqish.append({'id': f.pk, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul_ulangan,
-                        'mavzu': mavzu, 'natija': natija, 'tayyor': min(tayyor, mavzu),
-                        'bor': bool(f.modul_ulangan or f.tavsif or f.natijalar or f.mavzular or f.havolalar)})
-    return chiqish
+def _fanlar_hisobi(fanlar):
+    """Bosh sahifadagi kartalar uchun: har bir fanning o'z ko'rsatkichlari (hammasi ma'lumotdan hisoblanadi)."""
+    return [{'id': f.pk, 'slug': f.slug, 'url': f.url, 'nom': f.nom, 'soat': f.soat, 'modul': f.modul,
+             'mavzu': f.mavzu_soni, 'natija': f.natija_soni, 'tayyor': f.tayyor_soni, 'bor': True}
+            for f in fanlar]
 
 
 def home(request):
@@ -91,14 +80,15 @@ def home(request):
         .annotate(mavzular_soni=Count('indikatorlar__mavzular', distinct=True))
         .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
     )
-    fanlar_hisobi = _fanlar_hisobi(hisobot)
+    fanlar = barcha_fanlar()
+    fanlar_hisobi = _fanlar_hisobi(fanlar)
     context = {
         # Statistika — bazadan (testlar va atamalar keyingi bosqichlarda)
         'mavzular_soni': hisobot['jami'],
         'video_soni': hisobot['videolar'],
         'natija_soni': hisobot['natijalar'],
-        'test_soni': 0,
-        'atama_soni': 0,
+        'test_soni': sum(f.test_soni for f in fanlar),
+        'atama_soni': sum(f.atama_soni for f in fanlar),
         'tayyorlik': hisobot,
         'modul': modul,
         'pasport': _pasport(modul, request_sayt(request)),
@@ -108,6 +98,8 @@ def home(request):
         'blog_postlar': BlogPost.objects.chop_etilgan().select_related('muallif')[:3],
         'blog_boshqaruv': blog_boshqara_oladi(request.user),
         'kasb_fanlari': list(KasbFani.objects.filter(faol=True)),
+        'fan_modallar': [f for f in fanlar if not f.modul],      # fan oynasi (yagona shablon)
+        'modul_fani': next((f for f in fanlar if f.modul), None),
         'kasb_json': json.dumps(fanlar_hisobi, ensure_ascii=False),
         'fan_mavzu_jami': sum(f['mavzu'] for f in fanlar_hisobi),
         'fan_soat_jami': sum(f['soat'] for f in fanlar_hisobi),

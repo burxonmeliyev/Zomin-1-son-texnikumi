@@ -64,17 +64,12 @@ def tayyorlik_hisoboti():
     }
 
 
-def oquv_yuklamasi(modul):
+def yuklama_segmentlari(qismlar):
     """
-    Donut diagramma uchun segmentlar (Modul pasportidagi soatlar).
-    SVG doira uzunligi 100 deb olinadi (pathLength="100").
+    Donut diagramma segmentlari. `qismlar` — [{'nomi', 'rang', 'soat'}, ...] (soati 0 bo'lganlari tashlanadi).
+    SVG doira uzunligi 100 deb olinadi (pathLength="100"). Modul va har bir fan uchun umumiy.
     """
-    if modul is None:
-        return {'jami': 0, 'qismlar': []}
-    qismlar = [
-        {'nomi': nomi, 'rang': rang, 'soat': getattr(modul, maydon)}
-        for _, maydon, nomi, rang in YUKLAMA_TURLARI if getattr(modul, maydon)
-    ]
+    qismlar = [dict(q) for q in qismlar if q['soat']]
     jami = sum(q['soat'] for q in qismlar)
     oraliq = 0.8 if len(qismlar) > 1 else 0   # segmentlar orasidagi bo'shliq
     siljish = 0.0
@@ -86,3 +81,13 @@ def oquv_yuklamasi(modul):
         q['offset'] = f"{-siljish:.2f}"
         siljish += ulush
     return {'jami': jami, 'qismlar': qismlar}
+
+
+def oquv_yuklamasi(modul):
+    """Donut diagramma uchun segmentlar (Modul pasportidagi soatlar)."""
+    if modul is None:
+        return {'jami': 0, 'qismlar': []}
+    return yuklama_segmentlari(
+        {'nomi': nomi, 'rang': rang, 'soat': getattr(modul, maydon)}
+        for _, maydon, nomi, rang in YUKLAMA_TURLARI
+    )
