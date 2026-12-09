@@ -49,6 +49,7 @@
           {% endif %}
           <a href="{% url 'accounts:profil' %}" class="{% if joriy == 'profil' %}active{% endif %}"{% if joriy == 'profil' %} aria-current="page"{% endif %}><i class="bi bi-person-lines-fill" aria-hidden="true"></i> {% translate "Profil" %}</a>
           <a href="{% url 'accounts:parol' %}" class="{% if joriy == 'parol' %}active{% endif %}"{% if joriy == 'parol' %} aria-current="page"{% endif %}><i class="bi bi-key" aria-hidden="true"></i> {% translate "Parolni almashtirish" %}</a>
+          {% if telegram_yoqilgan %}<a href="{% url 'telegram_bot:ulash' %}" class="{% if joriy == 'ulash' %}active{% endif %}"{% if joriy == 'ulash' %} aria-current="page"{% endif %}><i class="bi bi-telegram" aria-hidden="true"></i> {% translate "Telegramni ulash" %}</a>{% endif %}
           {% if user.is_superuser or profil.faol_oqituvchi %}<a href="{% url 'panel:bosh' %}"><i class="bi bi-easel" aria-hidden="true"></i> {% translate "O'qituvchi paneli" %}</a>{% endif %}
           {% if sa_panel %}<a href="{% url 'superadmin:bosh' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> {% if user.is_superuser %}{% translate "Super admin panel" %}{% else %}{% translate "Admin panel" %}{% endif %}</a>{% endif %}
           <form method="post" action="{% url 'accounts:chiqish' %}">

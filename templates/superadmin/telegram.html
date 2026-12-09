@@ -1,0 +1,87 @@
+{% extends 'superadmin/_layout.html' %}
+
+{% block sahifa_nomi %}Telegram bot{% endblock %}
+{% block sarlavha %}<i class="bi bi-telegram sa-title-icon" aria-hidden="true"></i> Telegram bot{% endblock %}
+{% block izoh %}<p class="sa-lead">Bot holati, bog'langan foydalanuvchilar va hammaga e'lon yuborish.</p>{% endblock %}
+{% block crumbs %}<li aria-current="page">Telegram bot</li>{% endblock %}
+
+{% block panel %}
+  <div class="row g-4">
+    <div class="col-xl-5">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">Holat</h2></div>
+        <ul class="list-unstyled mb-0">
+          <li>Bot: {% if yoqilgan %}<span class="tag tag--ok">yoqilgan</span>{% else %}<span class="tag tag--wait">o'chiq (token yo'q)</span>{% endif %}</li>
+          <li class="mt-2">Webhook sozlamalari: {% if webhook_tayyor %}<span class="tag tag--ok">to'liq</span>{% else %}<span class="tag tag--wait">to'liq emas</span>{% endif %}</li>
+          <li class="mt-2">Bot nomi: {% if bot_nomi %}@{{ bot_nomi }}{% else %}<span class="text-muted-rtr">kiritilmagan</span>{% endif %}</li>
+          <li class="mt-2">Sayt manzili: {% if sayt_url %}{{ sayt_url }}{% else %}<span class="text-muted-rtr">SAYT_URL kiritilmagan — havolalar chiqmaydi</span>{% endif %}</li>
+          <li class="mt-3"><b>{{ jami }}</b> ta bog'langan ({{ talabalar }} talaba, {{ oqituvchilar }} o'qituvchi)</li>
+          <li><b>{{ yoqilgan_soni }}</b> tasida bildirishnoma yoqilgan</li>
+          <li>So'nggi 24 soatda yuborilgan: <b>{{ sutka_yuborilgan }}</b></li>
+        </ul>
+        <p class="form-text mt-3 mb-0">Webhookni o'rnatish: <code>python manage.py telegram_webhook o'rnat</code>. Chat identifikatorlari bu yerda ko'rsatilmaydi (shaxsiy ma'lumot).</p>
+      </div>
+    </div>
+
+    <div class="col-xl-7">
+      <div class="rtr-card panel h-100">
+        <div class="panel-head"><h2 class="panel-title">Hammaga e'lon</h2></div>
+        {% if not yoqilgan %}
+          <p class="mb-0">Bot o'chiq — e'lon yuborib bo'lmaydi.</p>
+        {% else %}
+          <form method="post">
+            {% csrf_token %}
+            <div class="auth-field">
+              <label class="form-label" for="elon-matn">Matn (oddiy matn, {{ maks_elon }} belgigacha)</label>
+              <textarea id="elon-matn" name="matn" class="form-control" rows="4" maxlength="{{ maks_elon }}" required>{{ matn }}</textarea>
+            </div>
+            <div class="auth-field mt-2">
+              <label class="form-label" for="elon-aud">Kimlarga</label>
+              <select id="elon-aud" name="auditoriya" class="form-select">
+                {% for k, v in auditoriyalar %}<option value="{{ k }}"{% if auditoriya == k %} selected{% endif %}>{{ v }}</option>{% endfor %}
+              </select>
+            </div>
+            {% if korish %}
+              <div class="alert alert-warning mt-3" role="alert">
+                Bu e'lon <b>{{ korish.soni }}</b> ta foydalanuvchiga yuboriladi. Yuborilgan e'lonni qaytarib bo'lmaydi.
+                <div class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" name="tasdiq" value="1" id="elon-tasdiq" required>
+                  <label class="form-check-label" for="elon-tasdiq">Matnni tekshirdim, yuborilsin</label>
+                </div>
+              </div>
+              <button type="submit" name="amal" value="yuborish" class="btn-rtr"><i class="bi bi-send" aria-hidden="true"></i> Yuborish</button>
+              <button type="submit" name="amal" value="korish" class="btn-rtr-outline">Qayta hisoblash</button>
+            {% else %}
+              <button type="submit" name="amal" value="korish" class="btn-rtr mt-3"><i class="bi bi-eye" aria-hidden="true"></i> Ko'rib chiqish</button>
+            {% endif %}
+          </form>
+          <p class="form-text mt-3 mb-0">Ikki bosqich: avval qabul qiluvchilar soni ko'rsatiladi, keyin tasdiqlab yuborasiz. E'lonlar orasida kamida 5 daqiqa. Soniyasiga ~25 xabar tezligida yuboriladi.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="rtr-card panel mt-4">
+    <div class="panel-head"><h2 class="panel-title">So'nggi xatolar</h2></div>
+    {% if xatolar %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>Vaqt</th><th>Kimga</th><th>Turi</th><th>Holat</th><th>Xato</th></tr></thead>
+          <tbody>
+            {% for x in xatolar %}
+              <tr>
+                <td class="text-nowrap">{{ x.vaqt|date:"d.m.Y H:i" }}</td>
+                <td>{{ x.user.username|default:"—" }}</td>
+                <td>{{ x.get_turi_display }}</td>
+                <td>{{ x.get_holat_display }}</td>
+                <td class="small">{{ x.xato_matni }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="mb-0 text-muted-rtr">Xatolar yo'q.</p>
+    {% endif %}
+  </div>
+{% endblock %}

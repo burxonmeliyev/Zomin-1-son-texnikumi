@@ -88,6 +88,7 @@
           {% if 'modul' in sa_ruxsat %}<a href="{% url 'superadmin:modul' %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Modul pasporti</span></a>{% endif %}
           {% if 'sozlamalar' in sa_ruxsat %}<a href="{% url 'superadmin:sozlamalar' %}"><i class="bi bi-sliders" aria-hidden="true"></i><span>Sayt sozlamalari</span></a>{% endif %}
           {% if 'zaxira' in sa_ruxsat %}<a href="{% url 'superadmin:zaxira' %}"><i class="bi bi-hdd-stack" aria-hidden="true"></i><span>Zaxira nusxa</span></a>{% endif %}
+          {% if user.is_superuser %}<a href="{% url 'superadmin:telegram' %}"><i class="bi bi-telegram" aria-hidden="true"></i><span>Telegram bot</span></a>{% endif %}
           {% if user.is_superuser %}<a href="{% url 'panel:import' %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i><span>Excel import</span></a>{% endif %}
           {% if 'foyd_eksport' in sa_ruxsat %}<a href="{% url 'superadmin:foydalanuvchilar_eksport' %}"><i class="bi bi-filetype-csv" aria-hidden="true"></i><span>Foydalanuvchilar (CSV)</span></a>{% endif %}
         </div>

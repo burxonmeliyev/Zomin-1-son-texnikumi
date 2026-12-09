@@ -1,0 +1,51 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+{% load i18n %}
+
+{% block title %}{% translate "Telegramni ulash" %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block cabinet %}
+  <div class="rtr-card panel">
+    <div class="panel-head"><h2 class="panel-title"><i class="bi bi-telegram text-gold" aria-hidden="true"></i> {% translate "Telegram bildirishnomalari" %}</h2></div>
+
+    {% if not yoqilgan %}
+      <p class="mb-0">{% translate "Telegram bot hozircha ishga tushirilmagan. Administrator yoqqach, shu yerdan ulashingiz mumkin." %}</p>
+
+    {% elif hisob %}
+      <p><span class="tag tag--ok"><i class="bi bi-check-circle" aria-hidden="true"></i> {% translate "Telegram ulangan" %}</span>
+        {% if hisob.username %}<span class="tag">@{{ hisob.username }}</span>{% endif %}</p>
+      <p class="text-muted-rtr small">{% blocktranslate with t=hisob.boglangan_vaqt|date:"d.m.Y H:i" %}Bog'langan: {{ t }}. Yangi mavzu, baho va test natijalari haqida botdan xabar olasiz.{% endblocktranslate %}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <form method="post">{% csrf_token %}<input type="hidden" name="amal" value="bildirishnoma">
+          <button type="submit" class="btn-rtr-outline">
+            {% if hisob.bildirishnoma_yoqilgan %}<i class="bi bi-bell-slash" aria-hidden="true"></i> {% translate "Bildirishnomani o'chirish" %}
+            {% else %}<i class="bi bi-bell" aria-hidden="true"></i> {% translate "Bildirishnomani yoqish" %}{% endif %}
+          </button>
+        </form>
+        <form method="post">{% csrf_token %}<input type="hidden" name="amal" value="uzish">
+          <button type="submit" class="btn-rtr-outline"><i class="bi bi-x-circle" aria-hidden="true"></i> {% translate "Uzish" %}</button>
+        </form>
+      </div>
+      <p class="form-text mt-3 mb-0">{% translate "«Uzish» bosilsa, Telegram chat identifikatoringiz bazadan o'chiriladi." %}</p>
+
+    {% else %}
+      {% if kod %}
+        <p>{% translate "Bir martalik kod (10 daqiqa amal qiladi, faqat shu yerda ko'rsatiladi):" %}</p>
+        <p class="fs-2 fw-bold" style="letter-spacing:.2em"><code>{{ kod }}</code></p>
+        {% if deep_link %}
+          <p><a class="btn-rtr" href="{{ deep_link }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-telegram" aria-hidden="true"></i> {% translate "Telegramda ochish" %}</a></p>
+        {% endif %}
+        <p class="text-muted-rtr small mb-0">
+          {% if bot_nomi %}{% blocktranslate with b=bot_nomi %}Yoki @{{ b }} botiga{% endblocktranslate %}{% else %}{% translate "Botga" %}{% endif %}
+          <code>/ulash {{ kod }}</code> {% translate "deb yuboring. Kodni boshqalarga bermang." %}
+        </p>
+      {% else %}
+        <p>{% translate "Telegramni ulang — yangi mavzu, baho va test natijalari haqida botdan xabar oling." %}</p>
+        <form method="post">{% csrf_token %}<input type="hidden" name="amal" value="kod">
+          <button type="submit" class="btn-rtr"><i class="bi bi-link-45deg" aria-hidden="true"></i> {% translate "Kod olish" %}</button>
+        </form>
+      {% endif %}
+    {% endif %}
+
+    <p class="form-text mt-3 mb-0"><i class="bi bi-shield-lock" aria-hidden="true"></i> {% translate "Bot parolingizni hech qachon so'ramaydi. Parolni Telegramga yubormang." %}</p>
+  </div>
+{% endblock %}

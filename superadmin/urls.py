@@ -1,5 +1,7 @@
 from django.urls import path
 
+from telegram_bot import panel_views as telegram_views
+
 from . import views
 
 app_name = 'superadmin'
@@ -28,4 +30,5 @@ urlpatterns = [
     # Sayt
     path('sozlamalar/', views.sozlamalar, name='sozlamalar'),
     path('zaxira/', views.zaxira, name='zaxira'),
+    path('telegram/', telegram_views.panel, name='telegram'),
 ]

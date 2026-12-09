@@ -98,6 +98,7 @@ INSTALLED_APPS = [
     'talaba.apps.TalabaConfig',
     'superadmin.apps.SuperadminConfig',
     'akademik.apps.AkademikConfig',
+    'telegram_bot.apps.TelegramBotConfig',
 ]
 
 MIDDLEWARE = [
@@ -134,6 +135,8 @@ TEMPLATES = [
                 'talaba.context_processors.talaba_hisoblagichlari',
                 # Super admin / admin ruxsatlari (sa_ruxsat, sa_panel, sa_admin)
                 'superadmin.context_processors.admin_huquqlari',
+                # Telegram bot yoqilganmi (kabinet menyusi uchun)
+                'telegram_bot.context_processors.telegram',
             ],
         },
     },
@@ -279,6 +282,7 @@ LOGGING = {
     },
     'loggers': {
         'xavfsizlik': {'handlers': ['fayl', 'konsol'], 'level': 'INFO', 'propagate': False},
+        'telegram_bot': {'handlers': ['fayl', 'konsol'], 'level': 'INFO', 'propagate': False},
         'django.security': {'handlers': ['fayl', 'konsol'], 'level': 'WARNING', 'propagate': False},
         'django.request': {'handlers': ['fayl'], 'level': 'ERROR', 'propagate': True},
     },
@@ -292,8 +296,24 @@ if len(sys.argv) > 1 and sys.argv[1] == 'test':
     # Cheklovning o'zi core/tests_xavfsizlik.py da LocMem kesh bilan tekshiriladi.
     CACHES = {'default': {'BACKEND': 'django.core.cache.backends.dummy.DummyCache'}}
     LOGGING['loggers']['xavfsizlik']['handlers'] = []
+    LOGGING['loggers']['telegram_bot']['handlers'] = []
     LOGGING['loggers']['django.security']['handlers'] = []
     LOGGING['loggers']['django.request']['handlers'] = []
+    # Haqiqiy .env dagi bot tokeni testlarda tarmoqqa chiqmasligi uchun majburan o'chiriladi
+    TELEGRAM_BOT_TOKEN = TELEGRAM_WEBHOOK_SECRET = TELEGRAM_WEBHOOK_PATH = ''
+    TELEGRAM_FON_REJIM = False
+
+# ==========================================================================
+# Telegram bot (telegram_bot ilovasi) — hammasi .env da; TOKEN bo'lmasa bot butunlay o'chiq
+# ==========================================================================
+TELEGRAM_BOT_TOKEN = env('TELEGRAM_BOT_TOKEN').strip()               # @BotFather bergan token (MAXFIY)
+TELEGRAM_WEBHOOK_SECRET = env('TELEGRAM_WEBHOOK_SECRET').strip()     # X-Telegram-Bot-Api-Secret-Token (MAXFIY)
+TELEGRAM_WEBHOOK_PATH = env('TELEGRAM_WEBHOOK_PATH').strip()         # webhook manzilidagi tasodifiy maxfiy qism
+TELEGRAM_BOT_USERNAME = env('TELEGRAM_BOT_USERNAME').strip().lstrip('@')
+# Bildirishnomadagi havolalar uchun sayt manzili (ALLOWED_HOSTS dan olinmaydi), masalan https://texnikum.uz
+SAYT_URL = env('SAYT_URL', 'http://127.0.0.1:8000' if DEBUG else '').strip().rstrip('/')
+# Xabarlar alohida oqimda (so'rovni kutdirmasdan) yuboriladi; testlarda o'chiriladi
+TELEGRAM_FON_REJIM = True
 
 # Xabarlar (messages) uchun Bootstrap klasslari
 from django.contrib.messages import constants as message_constants  # noqa: E402

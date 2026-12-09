@@ -20,6 +20,7 @@ urlpatterns = [
     path('oqituvchi/', include('panel.urls')),
     path('talaba/', include('talaba.urls')),
     path('superadmin/', include('superadmin.urls')),
+    path('', include('telegram_bot.urls')),            # Telegram webhook + kabinetda bog'lash
 
     # Django admin ishlatilmaydi: /admin/... (va "/dastur/admin" kabi manzillar) -> super admin paneli
     re_path(r'^(?:.+/)?admin(?:/.*)?$', RedirectView.as_view(pattern_name='superadmin:bosh', permanent=False)),
