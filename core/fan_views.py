@@ -61,7 +61,8 @@ def fan_natija(request, slug, raqam):
         'oldingi': raqamlar[i - 1] if i > 0 else None,
         'keyingi': raqamlar[i + 1] if i + 1 < len(raqamlar) else None,
         # indikatorsiz mavzular (JSON fanlarda mavzu natijaga bog'lanadi) — natija darajasida ko'rsatiladi
-        'natija_guruhlari': natija.guruhlar if not fm.modul else [],
+        'natija_guruhlari': natija.guruhlar if not natija.indikatorlar else [],
+        'taxminiy_taqsimot': not fm.modul and bool(natija.indikatorlar),
     })
     return render(request, 'core/fan_natija.html', ctx)
 

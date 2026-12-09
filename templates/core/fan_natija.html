@@ -58,7 +58,7 @@
             </header>
 
             {% include 'core/_mavzu_guruhlari.html' with guruhlar=ind.guruhlar %}
-            {% if not ind.mavzular and fan.modul %}<p class="text-muted-rtr mb-0">{% translate "Bu indikator uchun mavzular hali biriktirilmagan." %}</p>{% endif %}
+            {% if not ind.mavzular %}<p class="text-muted-rtr mb-0">{% translate "Bu indikator uchun mavzular hali biriktirilmagan." %}</p>{% endif %}
 
             {% if ind.kriteriyalar %}
               <details class="criteria">
@@ -69,6 +69,11 @@
                     <tr><td><span class="grade grade--{{ kodi }}">{{ nomi }}</span></td><td>{{ tavsif }}</td></tr>
                   {% endfor %}</tbody>
                 </table>
+              </details>
+            {% elif not fan.modul %}
+              <details class="criteria">
+                <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</summary>
+                <p class="empty-note mb-0">{% translate "Bu indikator uchun baholash kriteriyalari hali kiritilmagan." %}{% if ind.ball %} {% blocktranslate with n=ind.ball %}Maksimal ball: {{ n }}.{% endblocktranslate %}{% endif %}</p>
               </details>
             {% endif %}
           </article>
@@ -86,6 +91,8 @@
             {% include 'core/_mavzu_guruhlari.html' with guruhlar=natija_guruhlari %}
           </article>
         {% endif %}
+
+        {% if kasb_boshqaruv and taxminiy_taqsimot %}<p class="fan-izoh">{% translate "Eslatma (faqat boshqaruvchilarga): mavzular indikatorlarga mazmuniga qarab avtomatik biriktirilgan. Aniq bog'lanish va baholash kriteriyalarini fan panelida kiriting." %}</p>{% endif %}
 
         <nav class="pager" aria-label="{% translate "Natijalar bo'yicha o'tish" %}">
           {% if oldingi %}

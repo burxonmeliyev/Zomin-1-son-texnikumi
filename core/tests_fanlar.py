@@ -129,6 +129,36 @@ class FanSahifalariTests(TestCase):
         self.assertEqual(a.natija(1).soatlar['jami'], 30)
         self.assertEqual(a.natija(2).soatlar['mustaqil'], 10)
 
+    def test_har_mavzu_bitta_indikatorga_biriktiriladi(self):
+        for f in barcha_fanlar():
+            if f.modul:
+                continue
+            for n in f.natijalar:
+                with self.subTest(fan=f.nom, natija=n.raqami):
+                    if n.indikatorlar:
+                        yigindi = sorted(m.tartib for i in n.indikatorlar for m in i.mavzular)
+                        self.assertEqual(yigindi, sorted(m.tartib for m in n.mavzular))   # yo'qolmaydi, takrorlanmaydi
+
+    def test_mazmunan_yaqin_indikatorga_biriktiriladi_va_ac_prefiks_olinadi(self):
+        fan = self.json_fan2
+        fan.panel = {'natijalar': [{'id': 'n', 'raqam': 1, 'nom': 'Natija'}],
+                     'indikatorlar': [{'id': 'a', 'natija': 'n', 'matn': 'AC1.1 Qurilmalarni farqlash'},
+                                      {'id': 'b', 'natija': 'n', 'matn': 'AC1.2 Operatsion tizimdan foydalanish'}],
+                     'mavzular': [{'nom': 'Nazariy: Kompyuter qurilmalari', 'soat': 2, 'natija': 'n'},
+                                  {'nom': 'Amaliy: Operatsion tizim interfeysi', 'soat': 2, 'natija': 'n'},
+                                  {'nom': 'Amaliy: Boshqa mavzu', 'soat': 2, 'natija': 'n'}]}
+        fan.save()
+        n = fan_malumoti(fan).natijalar[0]
+        self.assertEqual([i.matni for i in n.indikatorlar], ['Qurilmalarni farqlash', 'Operatsion tizimdan foydalanish'])
+        self.assertEqual([[m.tartib for m in i.mavzular] for i in n.indikatorlar], [[1], [2, 3]])
+
+    def test_natija_sahifasida_indikator_ichida_mavzu_va_kriteriya_bloki(self):
+        a = fan_malumoti(self.json_fan)
+        html = self.client.get(a.natija_url(1)).content.decode()
+        self.assertIn('Kirish', html)
+        self.assertEqual(html.count('class="criteria"'), 1)        # indikator ichida (kriteriya hali kiritilmagan holati)
+        self.assertIn('hali kiritilmagan', html)
+
     def test_tayyorlik_bazadan_hisoblanadi(self):
         a = fan_malumoti(self.json_fan)
         self.assertEqual((a.mavzu_soni, a.tayyor_soni, a.tayyor_foiz), (4, 1, 25))

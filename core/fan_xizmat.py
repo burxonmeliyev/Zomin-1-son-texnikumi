@@ -10,6 +10,7 @@ fan sahifasi, natija sahifasi, mavzu sahifasi va bosh sahifadagi fan oynasi hamm
 Bu modul bazaga hech narsa yozmaydi.
 """
 
+import re
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
@@ -249,6 +250,39 @@ def guruhlash(mavzular):
     return chiqish
 
 
+# Ba'zi fanlarda indikator matni o'zi «AC1.1 ...» kodi bilan boshlanadi — kod alohida belgi sifatida chiqadi
+_AC_PREFIKS = re.compile(r'^\s*AC\s*\d+(?:\.\d+)?\s*[:.\-–]?\s*', re.IGNORECASE)
+
+
+def _asoslar(matn):
+    """Matndagi so'zlarning birinchi 5 harfi (qo'shimchalar farqini yo'qotish uchun): {'kompy', 'qurilm', ...}"""
+    return {w[:5] for w in re.findall(r"[a-zA-ZЀ-ӿ]{4,}", apostrof(matn).lower().replace("'", ''))}
+
+
+def _mavzularni_indikatorga_biriktir(natija):
+    """
+    JSON fanlarda mavzu indikatorga emas, faqat natijaga bog'langan. Sahifa «Kompyuter tizimlari» kabi
+    ko'rinishi uchun mavzular indikator matniga mazmunan yaqinligi bo'yicha biriktiriladi
+    (umumiy so'z asoslari soni; teng yoki 0 bo'lsa — oldingi mavzu qaysi indikatorda bo'lsa, o'sha).
+    Bu TAXMINIY taqsimot: bazadagi ma'lumot o'zgartirilmaydi.
+    """
+    if not natija.indikatorlar:
+        return
+    asoslar = [_asoslar(i.matni) for i in natija.indikatorlar]
+    oldingi = 0
+    for m in natija.mavzular:
+        ball = [len(_asoslar(m.nomi) & a) for a in asoslar]
+        eng = max(ball)
+        if eng == 0:
+            tanlangan = oldingi
+        else:
+            nomzodlar = [i for i, b in enumerate(ball) if b == eng]
+            tanlangan = oldingi if oldingi in nomzodlar else nomzodlar[0]
+        natija.indikatorlar[tanlangan].mavzular.append(m)
+        m.indikator_kodi = natija.indikatorlar[tanlangan].kodi
+        oldingi = tanlangan
+
+
 def _xavfsiz_url(url):
     url = str(url or '').strip()
     return url if urlparse(url).scheme.lower() in ('http', 'https') else ''
@@ -317,7 +351,7 @@ def _panel_fan(fan, slug):
             continue
         sanoq[nat.raqami] = sanoq.get(nat.raqami, 0) + 1
         nat.indikatorlar.append(IndikatorM(
-            kodi=f"{nat.raqami}.{sanoq[nat.raqami]}", matni=apostrof(ind.get('matn')).strip(),
+            kodi=f"{nat.raqami}.{sanoq[nat.raqami]}", matni=_AC_PREFIKS.sub('', apostrof(ind.get('matn'))).strip(),
             ball=_int(ind.get('ball')) or None,
         ))
 
@@ -339,6 +373,9 @@ def _panel_fan(fan, slug):
         mavzular.append(mv)
         if nat:
             nat.mavzular.append(mv)
+
+    for nat in natijalar:
+        _mavzularni_indikatorga_biriktir(nat)
 
     resurslar = []
     for r in p.get('resurslar') or []:
