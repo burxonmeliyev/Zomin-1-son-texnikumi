@@ -647,15 +647,25 @@ Muvaffaqiyatsiz kirishlar, bloklar va CSRF rad etishlari `logs/xavfsizlik.log` g
 
 Testlar: `python manage.py test core.tests_xavfsizlik`
 
-### Serverga joylash (qisqacha)
+### Serverga joylash (Ubuntu + nginx + gunicorn)
 
-1. `.env.example` dan `.env` yarating: `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`,
-   `DJANGO_BEHIND_PROXY=1` (nginx ortida), kuchli `DJANGO_SECRET_KEY`.
-2. `python manage.py migrate`, `python manage.py collectstatic`, `python manage.py tarjima_kompilyatsiya`
-3. Tekshiruv: `python manage.py check --deploy` (faqat ixtiyoriy HSTS preload ogohlantirishi qolishi kerak).
-4. gunicorn + nginx: namunasi `deploy/nginx.conf.example` (HTTPS, media himoyasi, so'rovlar cheklovi).
-5. Fayl huquqlari: `.env`, `.secret_key`, `db.sqlite3` — faqat sayt foydalanuvchisi o'qiy olsin (`chmod 600`).
-6. Bazani muntazam zaxiralang (super admin → Zaxira nusxa) va zaxirani xavfsiz joyda saqlang.
+Tayyor fayllar `deploy/` papkasida: `nginx.conf.example`, `texnikum.service` (systemd), `gunicorn.conf.py`,
+`env.production.example`, `deploy.sh` (o'rnatish/yangilash), `backup.sh` (zaxira).
+
+1. Serverda: `sudo adduser --system --group texnikum`, loyihani `/srv/texnikum` ga `git clone` qiling,
+   `sudo chown -R texnikum:texnikum /srv/texnikum`. `sudo apt install python3-venv nginx certbot python3-certbot-nginx`.
+2. `cp deploy/env.production.example .env` va to'ldiring: `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`,
+   `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_BEHIND_PROXY=1`, `DJANGO_DEBUG=0`. `chmod 600 .env`.
+3. `bash deploy/deploy.sh` — paketlar, migratsiya, collectstatic, tarjimalar va `check --deploy` (faqat ixtiyoriy
+   HSTS preload ogohlantirishi qolishi kerak).
+4. `sudo cp deploy/texnikum.service /etc/systemd/system/ && sudo systemctl enable --now texnikum`.
+5. nginx: `deploy/nginx.conf.example` ni `/etc/nginx/sites-available/` ga nusxalab, domen/yo'llarni almashtiring,
+   `sudo certbot --nginx -d texnikum.uz -d www.texnikum.uz` (HTTPS sertifikat), `sudo nginx -t && sudo systemctl reload nginx`.
+6. Firewall: `sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable` (8000-port tashqariga ochilmaydi).
+7. Zaxira: `crontab -e` → `0 3 * * * /srv/texnikum/deploy/backup.sh` (baza + media, 7 kun). Nusxani serverdan
+   tashqarida ham saqlang. Qo'shimcha: super admin → Zaxira nusxa.
+8. Birinchi super admin: `python manage.py createsuperuser` (yoki saytdagi mavjud jarayon bo'yicha) va **parolni darhol almashtiring**.
+9. Yangilash: `git pull && bash deploy/deploy.sh`.
 
 > **Diqqat:** `db.sqlite3` git'ga kirmaydi (`.gitignore`). Serverdagi bazani git'ga qo'shmang va zaxira
 > nusxalarni (`rtr_zaxira_*.sqlite3`, `rtr_toliq_zaxira_*.zip`) faqat xavfsiz joyda saqlang.

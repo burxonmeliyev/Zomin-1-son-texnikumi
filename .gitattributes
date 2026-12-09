@@ -1,2 +1,4 @@
 # Windows bat fayllari CRLF bilan saqlansin (aks holda cmd noto'g'ri ishlaydi)
 *.bat text eol=crlf
+*.sh text eol=lf
+*.service text eol=lf

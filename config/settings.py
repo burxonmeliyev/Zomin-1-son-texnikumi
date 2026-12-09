@@ -146,7 +146,12 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # Serverda baza veb-ildizdan tashqarida bo'lishi mumkin: DJANGO_DB_PATH=/var/lib/texnikum/db.sqlite3
+        'NAME': env('DJANGO_DB_PATH') or BASE_DIR / 'db.sqlite3',
+        'OPTIONS': {
+            'timeout': 20,    # bir vaqtda yozishda "database is locked" o'rniga kutish
+            'init_command': 'PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;',
+        },
     }
 }
 
