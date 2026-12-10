@@ -300,6 +300,8 @@
       if (y[0].isIntersecting) { so.disconnect(); sonlar.forEach(sana); }
     }, { threshold: 0.4 });
     so.observe(stat);
+  } else {
+    sonlar.forEach(sana);   // animatsiyasiz: sonlar darhol yoziladi (aks holda 0 bo'lib qoladi)
   }
 
   chiz();
