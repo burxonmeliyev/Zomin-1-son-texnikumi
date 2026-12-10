@@ -22,6 +22,7 @@ from courses.models import (
 from courses.statistika import tayyorlik_hisoboti
 
 from .decorators import oqituvchi_kerak
+from .yonalish import tanlangan, yonalishlari
 from .forms import (
     AdabiyotForm, AtamaForm, ImportForm, ImtihonForm, IndikatorForm, MaterialForm, MavzuForm, ModulForm, NatijaForm,
 )
@@ -48,6 +49,8 @@ def _modul_kerak(request):
 # ==========================================================================
 @oqituvchi_kerak
 def bosh(request):
+    if not request.user.is_superuser and tanlangan(request) is None and yonalishlari(request.user).exists():
+        return redirect('panel:yonalish')
     natijalar = OqitishNatijasi.objects.prefetch_related(
         Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.annotate(
             mavzu_soni=Count('mavzular', distinct=True),

@@ -1,0 +1,19 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ kurs_fani.nom }}: {{ birlik }}{% endblock %}
+{% block sarlavha %}{% if yangi %}Yangi {{ birlik }}{% else %}Tahrirlash: {{ birlik }}{% endif %}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:fanlar' %}">Fanlar</a></li><li><a href="{% url 'panel:tarkib' kurs_fani.pk %}">{{ kurs_fani.nom }}</a></li><li aria-current="page">{{ birlik }}</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel">
+    <form method="post" class="auth-form" novalidate>
+      {% csrf_token %}
+      {% for field in form %}{% include 'accounts/_field.html' with field=field %}{% endfor %}
+      <div class="form-actions">
+        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+        {% if yangi %}<button type="submit" name="va_yangi" class="btn-rtr-outline"><i class="bi bi-plus-lg" aria-hidden="true"></i> Saqlash va yana qo'shish</button>{% endif %}
+        <a class="btn-rtr-outline" href="{% url 'panel:tarkib' kurs_fani.pk %}">Bekor qilish</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

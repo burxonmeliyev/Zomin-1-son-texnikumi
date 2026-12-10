@@ -13,16 +13,21 @@ from superadmin.models import AmalJurnali, jurnalga_yoz
 
 from .decorators import oqituvchi_kerak
 from .forms import BahoTopshirigiForm
+from .yonalish import fan_yoki_404, ruxsat_fanlar, tanlangan
 
 
 @oqituvchi_kerak
 def baholash(request):
-    return render(request, 'panel/baholash.html', {'fanlar': KasbFani.objects.all()})
+    qs = ruxsat_fanlar(request.user)
+    joriy = tanlangan(request)
+    if joriy:
+        qs = qs.filter(yonalish=joriy)
+    return render(request, 'panel/baholash.html', {'fanlar': qs})
 
 
 @oqituvchi_kerak
 def baholash_fan(request, fan_pk):
-    fan = get_object_or_404(KasbFani, pk=fan_pk)
+    fan = fan_yoki_404(request, fan_pk)
     fm = fan_malumoti(fan)
     soni = {}
     for kalit in BahoTopshirigi.objects.filter(fan=fan).values_list('indikator', flat=True):
@@ -52,7 +57,7 @@ def _kriteriyalarni_saqlash(fan, modulli, kalit, matnlar):
 
 @oqituvchi_kerak
 def baholash_indikator(request, fan_pk, kalit):
-    fan = get_object_or_404(KasbFani, pk=fan_pk)
+    fan = fan_yoki_404(request, fan_pk)
     fm = fan_malumoti(fan)
     indikator = next((i for n in fm.natijalar for i in n.indikatorlar if i.kalit == kalit), None)
     if indikator is None:

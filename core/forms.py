@@ -76,4 +76,11 @@ class OqituvchiFanForm(KasbFaniForm):
     """O'qituvchi paneli: modulni ulash sozlamasi faqat admin panelda."""
 
     class Meta(KasbFaniForm.Meta):
-        fields = [f for f in KasbFaniForm.Meta.fields if f != 'modul_ulangan']
+        # natija va mavzular alohida sahifada (panel → fan tarkibi) qo'shiladi
+        fields = [f for f in KasbFaniForm.Meta.fields if f not in ('modul_ulangan', 'natijalar', 'mavzular')]
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if user is not None and not user.is_superuser:       # faqat o'ziga biriktirilgan yo'nalishlar
+            self.fields['yonalish'].queryset = Yonalish.objects.filter(oqituvchilar=user, faol=True)
+            self.fields['yonalish'].required = True

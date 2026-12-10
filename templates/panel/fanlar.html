@@ -7,10 +7,10 @@
 {% block panel %}
   <div class="rtr-card panel mb-4">
     <div class="panel-head">
-      <h2 class="panel-title">{{ qatorlar|length }} ta fan · jami {{ jami_soat }} soat</h2>
+      <h2 class="panel-title">{% if joriy %}{{ joriy.nomi }}: {% endif %}{{ qatorlar|length }} ta fan · jami {{ jami_soat }} soat</h2>
       <a class="btn-rtr" href="{% url 'panel:fan_yangi' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi fan</a>
     </div>
-    <p class="form-hint mb-0"><i class="bi bi-lightbulb" aria-hidden="true"></i> Bu yerdagi fanlar bosh sahifadagi fan kartalarida ko'rinadi.</p>
+    <p class="form-hint mb-0"><i class="bi bi-lightbulb" aria-hidden="true"></i> Bu yerdagi fanlar bosh sahifadagi fan kartalarida ko'rinadi. Fan ichiga natija va mavzu qo'shish uchun <i class="bi bi-list-check" aria-hidden="true"></i> tugmasini bosing. <a href="{% url 'panel:yonalish' %}">Yo'nalishni almashtirish</a></p>
   </div>
 
   <div class="rtr-card table-card">
@@ -29,6 +29,7 @@
               <td><span class="type-badge">{% if o.faol %}Ko'rinadi{% else %}Yashirin{% endif %}</span></td>
               <td class="text-end text-nowrap">
                 {% if o.faol %}<a class="icon-btn icon-btn--sm" href="{{ f.url }}" target="_blank" rel="noopener" title="Saytda ko'rish" aria-label="Saytda ko'rish"><i class="bi bi-eye" aria-hidden="true"></i></a>{% endif %}
+                <a class="icon-btn icon-btn--sm" href="{% url 'panel:tarkib' o.pk %}" title="Natija va mavzular" aria-label="Natija va mavzular"><i class="bi bi-list-check" aria-hidden="true"></i></a>
                 <a class="icon-btn icon-btn--sm" href="{% url 'panel:fan' o.pk %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                 <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'panel:fan_ochirish' o.pk %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
               </td>

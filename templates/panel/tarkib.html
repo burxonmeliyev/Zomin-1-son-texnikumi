@@ -1,0 +1,69 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ kurs_fani.nom }}: tarkib{% endblock %}
+{% block sarlavha %}{{ kurs_fani.nom }}: natija va mavzular{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:fanlar' %}">Fanlar</a></li><li aria-current="page">{{ kurs_fani.nom }}</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel mb-4">
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn-rtr" href="{% url 'panel:tarkib_yangi' kurs_fani.pk 'natija' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> O'qitish natijasi</a>
+      <a class="btn-rtr-outline" href="{% url 'panel:tarkib_yangi' kurs_fani.pk 'indikator' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Indikator</a>
+      <a class="btn-rtr-outline" href="{% url 'panel:tarkib_yangi' kurs_fani.pk 'mavzu' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Mavzu</a>
+      <a class="btn-rtr-outline ms-sm-auto" href="{% url 'panel:baholash_fan' kurs_fani.pk %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Baholash va topshiriqlar</a>
+    </div>
+  </div>
+
+  {% for n in natijalar %}
+    <div class="rtr-card panel mb-4">
+      <div class="d-flex align-items-start gap-2 mb-3">
+        <h2 class="panel-title flex-grow-1 mb-0">{{ n.raqam }}-natija. {{ n.nom }}</h2>
+        <a class="icon-btn icon-btn--sm" href="{% url 'panel:tarkib_tahrir' kurs_fani.pk 'natija' n.id %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+        <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'panel:tarkib_ochirish' kurs_fani.pk 'natija' n.id %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
+      </div>
+
+      <h3 class="panel-side-title">Baholash indikatorlari</h3>
+      {% for i in n.indikatorlar %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="outcome-code">{{ i.kodi }}</span>
+          <span class="flex-grow-1 min-w-0">{{ i.matn }}</span>
+          <a class="icon-btn icon-btn--sm" href="{% url 'panel:baholash_indikator' kurs_fani.pk i.id %}" title="Baholash" aria-label="Baholash"><i class="bi bi-clipboard-check" aria-hidden="true"></i></a>
+          <a class="icon-btn icon-btn--sm" href="{% url 'panel:tarkib_tahrir' kurs_fani.pk 'indikator' i.id %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+          <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'panel:tarkib_ochirish' kurs_fani.pk 'indikator' i.id %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
+        </div>
+      {% empty %}
+        <p class="text-muted-rtr">Indikator yo'q.</p>
+      {% endfor %}
+      <p><a class="small" href="{% url 'panel:tarkib_yangi' kurs_fani.pk 'indikator' %}?natija={{ n.id }}">+ indikator qo'shish</a></p>
+
+      <h3 class="panel-side-title">Mavzular ({{ n.mavzular|length }})</h3>
+      {% for m in n.mavzular %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="type-badge">{{ m.turi }}</span>
+          <span class="flex-grow-1 min-w-0">{{ m.nom }}</span>
+          <span class="text-muted-rtr small text-nowrap">{{ m.soat }} soat</span>
+          <a class="icon-btn icon-btn--sm" href="{% url 'panel:tarkib_tahrir' kurs_fani.pk 'mavzu' m.id %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+          <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'panel:tarkib_ochirish' kurs_fani.pk 'mavzu' m.id %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
+        </div>
+      {% empty %}
+        <p class="text-muted-rtr">Mavzu yo'q.</p>
+      {% endfor %}
+      <p class="mb-0"><a class="small" href="{% url 'panel:tarkib_yangi' kurs_fani.pk 'mavzu' %}?natija={{ n.id }}">+ mavzu qo'shish</a></p>
+    </div>
+  {% empty %}
+    <div class="rtr-card panel mb-4"><p class="mb-0">Hali o'qitish natijasi yo'q. <a href="{% url 'panel:tarkib_yangi' kurs_fani.pk 'natija' %}">Birinchisini qo'shing</a>, keyin indikator va mavzularni kiritasiz.</p></div>
+  {% endfor %}
+
+  {% if bogsiz %}
+    <div class="rtr-card panel">
+      <h2 class="panel-title mb-3">Natijaga biriktirilmagan mavzular</h2>
+      {% for m in bogsiz %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="flex-grow-1 min-w-0">{{ m.nom }}</span>
+          <a class="icon-btn icon-btn--sm" href="{% url 'panel:tarkib_tahrir' kurs_fani.pk 'mavzu' m.id %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+          <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'panel:tarkib_ochirish' kurs_fani.pk 'mavzu' m.id %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

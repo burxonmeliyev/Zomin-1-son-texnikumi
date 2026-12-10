@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import baholash_views, fan_views, resurs_views, talaba_views, views
+from . import baholash_views, fan_views, resurs_views, tarkib_views, talaba_views, views
 
 app_name = 'panel'
 
@@ -8,7 +8,12 @@ urlpatterns = [
     path('', views.bosh, name='bosh'),
     path('pasport/', views.pasport, name='pasport'),
 
+    path('yonalish/', fan_views.yonalish_tanlash, name='yonalish'),
     path('fanlar/', fan_views.fanlar, name='fanlar'),
+    path('fanlar/<int:pk>/tarkib/', tarkib_views.tarkib, name='tarkib'),
+    path('fanlar/<int:pk>/tarkib/<slug:qism>/yangi/', tarkib_views.tarkib_forma, name='tarkib_yangi'),
+    path('fanlar/<int:pk>/tarkib/<slug:qism>/<str:kalit>/', tarkib_views.tarkib_forma, name='tarkib_tahrir'),
+    path('fanlar/<int:pk>/tarkib/<slug:qism>/<str:kalit>/ochirish/', tarkib_views.tarkib_ochirish, name='tarkib_ochirish'),
     path('fanlar/yangi/', fan_views.fan_forma, name='fan_yangi'),
     path('fanlar/<int:pk>/', fan_views.fan_forma, name='fan'),
     path('fanlar/<int:pk>/ochirish/', fan_views.fan_ochirish, name='fan_ochirish'),

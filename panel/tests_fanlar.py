@@ -16,8 +16,9 @@ class OqituvchiFanlarTest(TestCase):
 
     def test_qoshish_tahrirlash_ochirish(self):
         maydonlar = {'nom': 'Sinov fani', 'soat': 30, 'tartib': 10, 'faol': 'on'}
-        self.assertRedirects(self.client.post(reverse('panel:fan_yangi'), maydonlar), reverse('panel:fanlar'))
+        r = self.client.post(reverse('panel:fan_yangi'), maydonlar)
         fan = KasbFani.objects.get(nom='Sinov fani')
+        self.assertRedirects(r, reverse('panel:tarkib', args=[fan.pk]))
         self.client.post(reverse('panel:fan', args=[fan.pk]), {**maydonlar, 'soat': 44})
         fan.refresh_from_db()
         self.assertEqual(fan.soat, 44)

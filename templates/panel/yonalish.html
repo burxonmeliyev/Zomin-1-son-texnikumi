@@ -1,0 +1,26 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Yo'nalishni tanlash{% endblock %}
+{% block sarlavha %}Yo'nalishni tanlang{% endblock %}
+{% block crumbs %}<li aria-current="page">Yo'nalish</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel">
+    {% if yonalishlar %}
+      <h2 class="panel-title mb-2">Sizga biriktirilgan yo'nalishlar</h2>
+      <p class="form-hint"><i class="bi bi-lightbulb" aria-hidden="true"></i> Yo'nalishni tanlang — shu yo'nalishning fanlari, natijalari va mavzularini boshqarasiz.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% for y in yonalishlar %}
+          <button type="submit" name="yonalish" value="{{ y.pk }}" class="{% if joriy.pk == y.pk %}btn-rtr{% else %}btn-rtr-outline{% endif %} w-100 text-start mb-2">
+            <i class="bi bi-signpost-split" aria-hidden="true"></i> {{ y.kodi }} {{ y.nomi }} · {{ y.fan_soni }} ta fan
+          </button>
+        {% endfor %}
+        {% if user.is_superuser %}<button type="submit" name="yonalish" value="" class="btn-rtr-outline w-100 text-start"><i class="bi bi-collection" aria-hidden="true"></i> Barcha yo'nalishlar</button>{% endif %}
+      </form>
+    {% else %}
+      <h2 class="panel-title mb-2">Sizga hali yo'nalish biriktirilmagan</h2>
+      <p class="mb-0">Fan qo'shish uchun administratorga murojaat qiling. Administrator «Super admin panel → Yo'nalishlar» bo'limida yo'nalishni ochib, sizni «O'qituvchilar» ro'yxatiga qo'shadi.</p>
+    {% endif %}
+  </div>
+{% endblock %}

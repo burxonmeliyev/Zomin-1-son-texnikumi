@@ -50,7 +50,8 @@
       <div class="col-md-4 col-lg-3 side-col">
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
           <div class="panel-side-title">Fanlar</div>
-          <a href="{% url 'panel:fanlar' %}" class="{% if j == 'fanlar' or j == 'fan' or j == 'fan_ochirish' %}active{% endif %}"><i class="bi bi-collection" aria-hidden="true"></i> Barcha fanlar</a>
+          <a href="{% url 'panel:yonalish' %}" class="{% if j == 'yonalish' %}active{% endif %}"><i class="bi bi-signpost-split" aria-hidden="true"></i> Yo'nalishni tanlash</a>
+          <a href="{% url 'panel:fanlar' %}" class="{% if j == 'fanlar' or j == 'fan' or j == 'fan_ochirish' or j == 'tarkib' or j == 'tarkib_yangi' or j == 'tarkib_tahrir' or j == 'tarkib_ochirish' %}active{% endif %}"><i class="bi bi-collection" aria-hidden="true"></i> Barcha fanlar</a>
           <a href="{% url 'panel:fan_yangi' %}" class="{% if j == 'fan_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Yangi fan</a>
           <a href="{% url 'panel:baholash' %}" class="{% if j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Baholash va topshiriqlar</a>
           <div class="panel-side-title">Dastur</div>
