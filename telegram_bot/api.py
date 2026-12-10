@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 
 from . import sozlama
+from .ulanish import ochish
 
 log = logging.getLogger('telegram_bot')
 
@@ -58,7 +59,7 @@ def chaqir(metod, **parametrlar):
         method='POST',
     )
     try:
-        with urllib.request.urlopen(so_rov, timeout=TIMEOUT) as javob:
+        with ochish(so_rov, timeout=TIMEOUT) as javob:
             tana = javob.read(MAKS_JAVOB)
     except urllib.error.HTTPError as e:
         # 4xx/5xx: Telegram odatda JSON tavsif ham yuboradi

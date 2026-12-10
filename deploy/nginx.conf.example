@@ -49,6 +49,12 @@ server {
 
     location /static/ {
         alias /srv/texnikum/staticfiles/;   # python manage.py collectstatic
+        # Siqish: CSS/JS 5 barobargacha kichrayadi. Faqat statik fayllarga (maxfiy ma'lumotsiz).
+        gzip on;
+        gzip_vary on;
+        gzip_comp_level 5;
+        gzip_min_length 1024;
+        gzip_types text/css application/javascript text/javascript image/svg+xml application/json;
         expires 30d;
         add_header X-Content-Type-Options nosniff always;
     }

@@ -6,6 +6,7 @@ Ishlatish:  python manage.py test telegram_bot
 import io
 import json
 import urllib.error
+import urllib.request
 from datetime import timedelta
 from io import StringIO
 from unittest import mock
@@ -97,7 +98,7 @@ class Asos(TestCase):
     def setUp(self):
         cache.clear()
         self.soxta = Soxta()
-        for nishon, almashtirish in (('telegram_bot.api.urllib.request.urlopen', self.soxta),
+        for nishon, almashtirish in (('telegram_bot.api.ochish', self.soxta),
                                      ('telegram_bot.yuborish.time.sleep', mock.DEFAULT)):
             p = mock.patch(nishon, almashtirish)
             p.start()
@@ -825,7 +826,7 @@ class ApiTest(Asos):
         class OkFalse(_Javob):
             def read(self, n=-1):
                 return b'{"ok": false, "error_code": 400, "description": "Bad Request: chat not found"}'
-        with mock.patch('telegram_bot.api.urllib.request.urlopen', lambda *a, **k: OkFalse()):
+        with mock.patch('telegram_bot.api.ochish', lambda *a, **k: OkFalse()):
             with self.assertRaises(api.TelegramXato) as cm:
                 api.xabar_yubor(1, 'x')
         self.assertTrue(cm.exception.bloklangan)
@@ -1077,3 +1078,53 @@ class PollingTest(Asos):
         with mock.patch('telegram_bot.api.chaqir', side_effect=chaqir):
             self.assertEqual(telegram_polling.bir_qadam(0), 42)
         self.assertEqual(len(self.soxta.xabarlar), 1)
+
+
+class DoimiyUlanishTest(TestCase):
+    """ulanish.ochish: bitta ulanish qayta ishlatiladi, uzilgan bo'lsa yangidan ochiladi."""
+
+    def setUp(self):
+        from . import ulanish
+        self.ulanish = ulanish
+        ulanish._yop()
+        self.addCleanup(ulanish._yop)
+        p = mock.patch('telegram_bot.ulanish.urllib.request.getproxies', return_value={})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def soxta_ulanish(self, status=200, tana=b'{"ok": true}'):
+        u = mock.MagicMock()
+        javob = u.getresponse.return_value
+        javob.status, javob.will_close, javob.reason, javob.headers = status, False, 'x', {}
+        javob.read.return_value = tana
+        return u
+
+    def sorov(self):
+        return urllib.request.Request('https://api.telegram.org/botX/getMe', data=b'{}', method='POST')
+
+    def test_qayta_ishlatiladi(self):
+        u = self.soxta_ulanish()
+        with mock.patch('telegram_bot.ulanish.http.client.HTTPSConnection', return_value=u) as yangi:
+            for _ in range(3):
+                self.assertEqual(self.ulanish.ochish(self.sorov(), 5).read(), b'{"ok": true}')
+        self.assertEqual(yangi.call_count, 1)
+
+    def test_uzilgan_ulanish_yangilanadi(self):
+        eski, yangi_u = self.soxta_ulanish(), self.soxta_ulanish()
+        with mock.patch('telegram_bot.ulanish.http.client.HTTPSConnection', side_effect=[eski, yangi_u]):
+            self.ulanish.ochish(self.sorov(), 5)
+            eski.request.side_effect = ConnectionResetError()
+            self.ulanish.ochish(self.sorov(), 5)
+        self.assertEqual(yangi_u.request.call_count, 1)
+
+    def test_timeout_takrorlanmaydi_va_http_xato(self):
+        u = self.soxta_ulanish()
+        u.getresponse.side_effect = TimeoutError()
+        with mock.patch('telegram_bot.ulanish.http.client.HTTPSConnection', return_value=u):
+            with self.assertRaises(urllib.error.URLError):
+                self.ulanish.ochish(self.sorov(), 5)
+        self.assertEqual(u.request.call_count, 1)
+        with mock.patch('telegram_bot.ulanish.http.client.HTTPSConnection',
+                        return_value=self.soxta_ulanish(403)):
+            with self.assertRaises(urllib.error.HTTPError):
+                self.ulanish.ochish(self.sorov(), 5)

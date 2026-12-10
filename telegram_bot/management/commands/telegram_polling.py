@@ -8,6 +8,7 @@ python manage.py telegram_webhook o'rnat
 
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
@@ -20,21 +21,42 @@ log = logging.getLogger('telegram_bot')
 
 KUTISH = 3          # Telegram yangi xabarni shuncha soniya kutadi (api.TIMEOUT dan kichik bo'lishi shart)
 XATODAN_KEYIN = 5
+ISHCHILAR = 8       # bir vaqtda nechta chatga javob beriladi
 
 
-def bir_qadam(offset):
-    """Yangi xabarlarni oladi, javob beradi va keyingi offset ni qaytaradi."""
+def javob_ber(update):
+    close_old_connections()
+    try:
+        n = handlers.ishla(update)
+        if n:
+            javoblarni_yubor(n.chat_id, n.javoblar, n.callback_id, n.ochirish_id)
+    except Exception:  # noqa: BLE001 — bitta xato xabar botni to'xtatmasin
+        log.exception("Telegram buyrug'ini qayta ishlashda xato")
+
+
+def chat_raqami(update):
+    xabar = update.get('message') or (update.get('callback_query') or {}).get('message') or {}
+    chat_id = (xabar.get('chat') or {}).get('id')
+    return chat_id if isinstance(chat_id, int) else 0
+
+
+class Navbat:
+    """Har xil chatlarga parallel, bitta chatga esa kelgan tartibida javob beradi."""
+
+    def __init__(self, soni=ISHCHILAR):
+        self.ishchilar = [ThreadPoolExecutor(max_workers=1) for _ in range(soni)]
+
+    def __call__(self, update):
+        self.ishchilar[chat_raqami(update) % len(self.ishchilar)].submit(javob_ber, update)
+
+
+def bir_qadam(offset, bajar=javob_ber):
+    """Yangi xabarlarni oladi, `bajar` ga beradi va keyingi offset ni qaytaradi."""
     yangilanishlar = api.chaqir('getUpdates', offset=offset, timeout=KUTISH, limit=20,
                                 allowed_updates=['message', 'callback_query']) or []
     for update in yangilanishlar:
         offset = update['update_id'] + 1
-        close_old_connections()
-        try:
-            n = handlers.ishla(update)
-            if n:
-                javoblarni_yubor(n.chat_id, n.javoblar, n.callback_id, n.ochirish_id)
-        except Exception:  # noqa: BLE001 — bitta xato xabar botni to'xtatmasin
-            log.exception("Telegram buyrug'ini qayta ishlashda xato")
+        bajar(update)
     return offset
 
 
@@ -63,11 +85,11 @@ class Command(BaseCommand):
         self.stdout.write("To'xtatish: Ctrl+C yoki shu oynani yopish.")
         self.stdout.flush()
 
-        offset = 0
+        offset, navbat = 0, Navbat()
         try:
             while True:
                 try:
-                    offset = bir_qadam(offset)
+                    offset = bir_qadam(offset, navbat)
                 except (api.TelegramXato, OSError) as e:
                     self.stderr.write(f"Aloqa xatosi, qayta urinilmoqda: {api.tozala(e)}")
                     time.sleep(XATODAN_KEYIN)
