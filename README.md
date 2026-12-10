@@ -704,8 +704,8 @@ yo'naltiriladi, ulanmaganlarga kabinetda eslatma chiqadi.
 **Botdagi admin panel.** Botga `/burxon` yuboring va `.env` dagi `TELEGRAM_ADMIN_PAROL` ni kiriting (bo'sh bo'lsa panel
 o'chiq). Imkoniyatlar: statistika, e'lon yuborish, foydalanuvchilar ro'yxati va qidiruv (shaxsiy xabar, bloklash,
 hisobni uzish), bildirishnoma turlarini yoqish/o'chirish, salomlashuv matni, texnik ishlar rejimi, xatolar jurnali,
-bot holati. Himoya: parol xabari darhol o'chiriladi, 5 xato urinish → 30 daqiqa blok (hammasi bo'lib sutkasiga 30 ta),
-sessiya 2 soatdan keyin tugaydi. Qisqa parol o'rniga uzunroq parol qo'yish tavsiya etiladi.
+bot holati. Himoya: parol xabari darhol o'chiriladi, 5 xato urinish → 30 daqiqa blok (yangi chatlardan hammasi bo'lib
+sutkasiga 30 ta), sessiya 2 soat harakatsizlikdan keyin (ko'pi bilan 12 soatda) va parol o'zgarganda tugaydi. Qisqa parol o'rniga uzunroq parol qo'yish tavsiya etiladi.
 Testlar: `python manage.py test telegram_bot` (tarmoqqa chiqmaydi).
 
 #### Botni serverga ulash (qadamlar)

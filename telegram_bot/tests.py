@@ -897,6 +897,24 @@ class AdminPanelTest(Asos):
         BotChat.objects.update(admin_gacha=timezone.now() - timedelta(seconds=1))
         self.assertIn('Sessiya tugagan', self.bos('adm:stat'))
 
+    def test_parol_ozgarsa_sessiya_bekor_boladi(self):
+        self.kir()
+        with override_settings(TELEGRAM_ADMIN_PAROL='yangi-parol'):
+            self.assertIn('Sessiya tugagan', self.bos('adm:stat'))
+
+    def test_sessiya_eng_kopi_12_soat(self):
+        self.kir()
+        BotChat.objects.update(admin_kirgan=timezone.now() - admin_bot.MAKS_SESSIYA)
+        self.assertIn('Sessiya tugagan', self.bos('adm:stat'))
+
+    def test_umumiy_blok_tanish_adminni_toxtatmaydi(self):
+        self.kir()
+        self.bos('adm:chiqish')
+        BotSozlama.load()
+        BotSozlama.objects.update(parol_xato_soni=admin_bot.UMUMIY_XATO_LIMIT, parol_xato_boshi=timezone.now())
+        self.assertIn('Admin panel', self.kir())
+        self.assertIn("Juda ko'p", self.yoz('/burxon', 2002))
+
     @override_settings(TELEGRAM_ADMIN_PAROL='')
     def test_parol_sozlanmagan_bolsa_panel_ochiq_emas(self):
         self.assertIn("o'chirilgan", self.yoz('/burxon'))

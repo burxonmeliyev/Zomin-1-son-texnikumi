@@ -141,6 +141,9 @@ class BotChat(models.Model):
     holat_data = models.JSONField("Holat ma'lumoti", default=dict, blank=True)
     # Admin panel sessiyasi
     admin_gacha = models.DateTimeField("Admin sessiyasi tugashi", null=True, blank=True)
+    admin_kirgan = models.DateTimeField("Parol bilan kirgan vaqt", null=True, blank=True)
+    # Qaysi parol bilan kirilgani (HMAC): parol o'zgarsa eski sessiyalar bekor bo'ladi
+    admin_iz = models.CharField("Parol izi", max_length=64, blank=True)
     parol_xato = models.PositiveSmallIntegerField("Noto'g'ri parol urinishlari", default=0)
     parol_blok_gacha = models.DateTimeField("Parol blokining tugashi", null=True, blank=True)
 

@@ -4,9 +4,12 @@ Bot ichidagi admin panel: /burxon -> parol -> inline tugmali boshqaruv.
 Xavfsizlik:
   * parol faqat .env da (TELEGRAM_ADMIN_PAROL); bo'sh bo'lsa panel butunlay o'chiq;
   * parol yozilgan xabar chatdan darhol o'chiriladi;
-  * bitta chatdan 5 ta xato -> 30 daqiqa blok; hamma chatlardan sutkasiga 30 ta xato -> parol bilan
-    kirish sutka oxirigacha yopiladi (qisqa parolni ko'p akkauntdan taxmin qilishga qarshi);
-  * sessiya 2 soat harakatsizlikdan keyin tugaydi;
+  * bitta chatdan 5 ta xato -> 30 daqiqa blok; hamma chatlardan sutkasiga 30 ta xato -> yangi chatlar
+    uchun kirish sutka oxirigacha yopiladi (qisqa parolni ko'p akkauntdan taxmin qilishga qarshi).
+    Joriy parol bilan avval kirgan chatga bu umumiy blok ta'sir qilmaydi — begonalar adminni
+    tashqarida qoldira olmaydi;
+  * sessiya 2 soat harakatsizlikdan keyin, har holda 12 soatdan keyin tugaydi;
+  * parol o'zgartirilsa, eski sessiyalar darhol bekor bo'ladi;
   * HAR BIR admin tugmasi bosilganda sessiya qayta tekshiriladi.
 """
 
@@ -17,6 +20,7 @@ from datetime import timedelta
 from django.contrib.auth import get_user_model
 from django.db.models import F, Q
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
 from accounts.models import Profil
 
@@ -28,6 +32,7 @@ log = logging.getLogger('telegram_bot')
 
 J = BildirishnomaJurnali
 SESSIYA = timedelta(hours=2)
+MAKS_SESSIYA = timedelta(hours=12)
 CHAT_XATO_LIMIT = 5
 CHAT_BLOK = timedelta(minutes=30)
 UMUMIY_XATO_LIMIT = 30
@@ -52,8 +57,20 @@ BEKOR = [tugma("✖️ Bekor qilish", 'adm:menu')]
 BLOK_JAVOBI = "⛔️ Juda ko'p noto'g'ri urinish. Keyinroq qayta urinib ko'ring."
 
 
+def _parol_izi():
+    return salted_hmac('telegram_bot.admin', sozlama.admin_paroli(), algorithm='sha256').hexdigest()
+
+
+def _tanish(chat):
+    """Bu chat joriy parol bilan avval kirganmi (va admin uni chiqarib yubormaganmi)?"""
+    return bool(sozlama.admin_paroli() and chat.admin_iz
+                and hmac.compare_digest(chat.admin_iz, _parol_izi()))
+
+
 def adminmi(chat):
-    return bool(sozlama.admin_paroli() and chat.admin_gacha and chat.admin_gacha > timezone.now())
+    hozir = timezone.now()
+    return bool(_tanish(chat) and chat.admin_gacha and chat.admin_gacha > hozir
+                and chat.admin_kirgan and hozir - chat.admin_kirgan < MAKS_SESSIYA)
 
 
 def _uzaytir(chat):
@@ -88,6 +105,8 @@ def _bloklanganmi(chat):
     hozir = timezone.now()
     if chat.parol_blok_gacha and chat.parol_blok_gacha > hozir:
         return True
+    if _tanish(chat):
+        return False                               # umumiy blok tanish adminga tegmaydi
     s = BotSozlama.load()
     return bool(s.parol_xato_boshi and hozir - s.parol_xato_boshi < UMUMIY_OYNA
                 and s.parol_xato_soni >= UMUMIY_XATO_LIMIT)
@@ -101,7 +120,9 @@ def parol_tekshir(chat, matn):
     if parol and hmac.compare_digest(matn.strip().encode('utf-8'), parol.encode('utf-8')):
         chat.parol_xato, chat.parol_blok_gacha = 0, None
         chat.holat, chat.holat_data = '', {}
-        chat.admin_gacha = timezone.now() + SESSIYA
+        chat.admin_kirgan = timezone.now()
+        chat.admin_gacha = chat.admin_kirgan + SESSIYA
+        chat.admin_iz = _parol_izi()
         chat.save()
         log.info("Telegram: admin panelga kirildi (chat yozuvi %s)", chat.pk)
         return [Javob("✅ Parol to'g'ri. Xush kelibsiz!"), menyu()]
@@ -440,8 +461,8 @@ def callback(chat, data):
             if nishon.pk != chat.pk:               # admin o'zini bloklab qo'ymasin
                 nishon.bloklangan = not nishon.bloklangan
                 if nishon.bloklangan:
-                    nishon.admin_gacha = None
-                nishon.save(update_fields=['bloklangan', 'admin_gacha'])
+                    nishon.admin_gacha, nishon.admin_iz = None, ''
+                nishon.save(update_fields=['bloklangan', 'admin_gacha', 'admin_iz'])
         elif amal == 'uzish':
             TelegramHisob.objects.filter(chat_id=nishon.chat_id).delete()
         else:
@@ -468,7 +489,9 @@ def callback(chat, data):
         BotSozlama.objects.filter(pk=BotSozlama.load().pk).update(salom_matni='')
         return [sozlamalar()]
     if amal == 'chiqarhamma':
-        n = BotChat.objects.exclude(pk=chat.pk).filter(admin_gacha__gt=timezone.now()).update(admin_gacha=None)
+        boshqalar = BotChat.objects.exclude(pk=chat.pk)
+        n = boshqalar.filter(admin_gacha__gt=timezone.now()).count()
+        boshqalar.update(admin_gacha=None, admin_iz='')
         return [Javob(f"✅ Boshqa admin sessiyalari yopildi: {n} ta.", [ORQAGA])]
     if amal == 'jurnal':
         return [jurnal()]
