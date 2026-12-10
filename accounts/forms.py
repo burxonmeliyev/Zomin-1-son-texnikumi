@@ -173,11 +173,8 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
             if not data.get('kurs'):
                 self.add_error('kurs', _("Talaba uchun kursni tanlang."))
             yonalish = data.get('yonalish')
-            if yonalish is None:
-                # Faol yo'nalish hali kiritilmagan bo'lsa, ro'yxatdan o'tish to'xtab qolmasin
-                if 'yonalish' not in self.errors and self.fields['yonalish'].queryset.exists():
-                    self.add_error('yonalish', _("Yo'nalishni tanlang."))
-            elif yonalish_talabalari(yonalish).count() >= MAKS_TALABA:
+            # yo'nalish ro'yxatdan o'tgandan keyin alohida sahifada tanlanadi (talaba:yonalish)
+            if yonalish is not None and yonalish_talabalari(yonalish).count() >= MAKS_TALABA:
                 self.add_error('yonalish', _("Bu yo'nalishda bo'sh o'rin qolmagan. Administratorga murojaat qiling."))
         elif data.get('rol') == Profil.Rol.OQITUVCHI:
             self._oqituvchini_biriktirish(data)

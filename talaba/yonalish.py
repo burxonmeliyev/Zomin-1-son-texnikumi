@@ -73,6 +73,15 @@ def talaba_holati(profil):
     return YonalishHolati(OCHIQ, yonalish, guruh, dastur_yonalishlari)
 
 
+def faol_yonalishlar():
+    """Talaba tanlashi mumkin bo'lgan yo'nalishlar (fanlari soni bilan)."""
+    from django.db.models import Count, Q
+
+    from akademik.models import Yonalish
+    return (Yonalish.objects.filter(faol=True)
+            .annotate(fan_soni=Count('kasb_fanlari', filter=Q(kasb_fanlari__faol=True))).order_by('kodi', 'nomi'))
+
+
 def request_holati(request):
     """
     So'rov uchun holat (bir so'rovda bir marta hisoblanadi).

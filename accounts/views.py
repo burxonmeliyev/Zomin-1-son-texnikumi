@@ -87,6 +87,8 @@ def royxatdan_otish(request):
                 request,
                 _("Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi."),
             )
+        if user.profil.talabami and user.profil.joriy_yonalish is None:
+            return redirect('talaba:yonalish')
         from core.xavfsizlik import xavfsiz_yol
         from telegram_bot import sozlama as telegram
         if telegram.yoqilgan() and not request.GET.get('next'):

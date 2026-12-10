@@ -25,13 +25,16 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from accounts.permissions import profil_olish
-from core.models import SaytMalumoti
+from akademik.models import MAKS_TALABA, yonalish_talabalari
+from core.fan_xizmat import fan_malumoti
+from core.models import KasbFani, SaytMalumoti
 from courses.models import AmaliyMashq, Mavzu, OqitishNatijasi
 
-from . import servis
+from . import ketma_ketlik, servis
 from .decorators import talaba_kerak
 from .forms import JavobForm
-from .models import MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
+from .yonalish import faol_yonalishlar
+from .models import FanMavzuHolati, MavzuHolati, TestUrinish, TopshiriqJavobi, foizdan_baho
 from django.utils.translation import gettext_lazy as _
 
 M = AmaliyMashq.Turi
@@ -72,6 +75,90 @@ def bosh_konteksti(user):
 
 
 # ==========================================================================
+# Yo'nalish va fanlar
+# ==========================================================================
+@talaba_kerak
+def yonalish_tanlash(request):
+    """Yo'nalishi yo'q talaba uni bir marta tanlaydi (keyin faqat administrator o'zgartiradi)."""
+    if request.profil.joriy_yonalish:
+        return redirect('talaba:fanlar')
+    faol = faol_yonalishlar()
+    if request.method == 'POST':
+        qiymat = request.POST.get('yonalish', '')
+        y = faol.filter(pk=qiymat).first() if qiymat.isdigit() else None
+        if y is None:
+            messages.error(request, _("Yo'nalishni tanlang."))
+        elif yonalish_talabalari(y).count() >= MAKS_TALABA:
+            messages.error(request, _("Bu yo'nalishda bo'sh o'rin qolmagan. Administratorga murojaat qiling."))
+        else:
+            request.profil.yonalish = y
+            request.profil.save(update_fields=['yonalish'])
+            messages.success(request, _("Yo'nalish tanlandi. Mana uning fanlari."))
+            return redirect('talaba:fanlar')
+    return render(request, 'talaba/yonalish.html', {'profil': request.profil, 'yonalishlar': faol})
+
+
+def _foiz(qism, jami):
+    return round(qism * 100 / jami) if jami else 0
+
+
+@talaba_kerak
+def fanlar(request):
+    yonalish = request.profil.joriy_yonalish
+    if yonalish is None:
+        return redirect('talaba:yonalish')
+    qatorlar = []
+    for f in KasbFani.objects.filter(yonalish=yonalish, faol=True):
+        royxat = ketma_ketlik.qadamlar(request.user, f)
+        tugagan = sum(1 for q in royxat if q['tugagan'])
+        qatorlar.append({'fan': f, 'jami': len(royxat), 'tugagan': tugagan, 'foiz': _foiz(tugagan, len(royxat))})
+    return render(request, 'talaba/fanlar.html', {
+        'profil': request.profil, 'yonalish': yonalish, 'qatorlar': qatorlar,
+    })
+
+
+def _oz_fani(request, pk):
+    yonalish = request.profil.joriy_yonalish
+    if yonalish is None:
+        raise Http404
+    return get_object_or_404(KasbFani, pk=pk, yonalish=yonalish, faol=True)
+
+
+@talaba_kerak
+def fan(request, pk):
+    obj = _oz_fani(request, pk)
+    royxat = ketma_ketlik.qadamlar(request.user, obj)
+    tugagan = sum(1 for q in royxat if q['tugagan'])
+    return render(request, 'talaba/fan.html', {
+        'profil': request.profil, 'fan': obj, 'qadamlar': royxat, 'tugagan': tugagan,
+        'foiz': _foiz(tugagan, len(royxat)), 'joriy': ketma_ketlik.joriy_qadam(royxat),
+    })
+
+
+@talaba_kerak
+@require_POST
+def fan_mavzu_organildi(request, pk, tartib):
+    """Modulsiz fan darsini tugatish va keyingi darsga o'tish."""
+    obj = _oz_fani(request, pk)
+    if obj.modul_ulangan:
+        raise Http404
+    fm = fan_malumoti(obj)
+    qadam = next((q for q in ketma_ketlik.qadamlar(request.user, obj, fm) if q['mavzu'].tartib == tartib), None)
+    if qadam is None:
+        raise Http404
+    if not qadam['ochiq']:
+        messages.warning(request, _("Bu dars hali yopiq. Avval oldingi darsni o'qib, «O'rgandim» tugmasini bosing."))
+        return redirect('talaba:fan', pk=obj.pk)
+    FanMavzuHolati.objects.get_or_create(user=request.user, fan=obj, kalit=qadam['mavzu'].kalit)
+    keyingi = ketma_ketlik.joriy_qadam(ketma_ketlik.qadamlar(request.user, obj, fm))
+    if keyingi:
+        messages.success(request, _("Barakalla! Keyingi dars ochildi."))
+        return redirect(keyingi['mavzu'].url)
+    messages.success(request, _("Tabriklaymiz! Bu fanning barcha darslarini o'rgandingiz."))
+    return redirect('talaba:fan', pk=obj.pk)
+
+
+# ==========================================================================
 # Mavzular
 # ==========================================================================
 @talaba_kerak
@@ -98,8 +185,10 @@ def mavzular(request):
     if f['q']:
         qs = qs.filter(nomi__icontains=f['q'])
 
+    ochiq = ketma_ketlik.ochiq_modul_mavzulari(user)
     royxat = []
     for m in qs:
+        m.qulf = m.pk not in ochiq
         m.holat = servis.mavzu_holati_nomi(holatlar.get(m.pk))
         if f['holat'] and m.holat != f['holat']:
             continue

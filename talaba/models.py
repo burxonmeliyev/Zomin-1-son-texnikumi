@@ -63,6 +63,28 @@ class MavzuHolati(models.Model):
         return f"{self.user} · {self.mavzu}"
 
 
+class FanMavzuHolati(models.Model):
+    """Modulsiz fan (mavzulari KasbFani.panel da) mavzusini talaba o'rganib bo'lgani."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name="Talaba", on_delete=models.CASCADE,
+        related_name='fan_mavzu_holatlari',
+    )
+    fan = models.ForeignKey(
+        'core.KasbFani', verbose_name="Fan", on_delete=models.CASCADE, related_name='talaba_holatlari',
+    )
+    kalit = models.CharField("Mavzu kaliti", max_length=60)
+    organilgan = models.DateTimeField("O'rganilgan sana", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Fan mavzusi o'rganilgani"
+        verbose_name_plural = "O'rganilgan fan mavzulari"
+        constraints = [models.UniqueConstraint(fields=['user', 'fan', 'kalit'], name='talaba_fan_mavzu_yagona')]
+
+    def __str__(self):
+        return f"{self.user} · {self.fan} · {self.kalit}"
+
+
 # ==========================================================================
 # Test urinishi
 # ==========================================================================

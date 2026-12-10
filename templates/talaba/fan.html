@@ -1,0 +1,50 @@
+{% extends 'accounts/_kabinet_layout.html' %}
+{% load i18n %}
+
+{% block title %}{{ fan.nom }} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+{% block kicker %}{% translate "Talaba kabineti" %} · {% translate "Fanlarim" %}{% endblock %}
+
+{% block cabinet %}
+  <div class="tl-page-head">
+    <div>
+      <h2 class="tl-page-title">{{ fan.nom }}</h2>
+      <p class="text-muted-rtr mb-0">{% translate "Darslar ketma-ket ochiladi: darsni o'qib, «O'rgandim» tugmasini bosing — keyingisi ochiladi." %}</p>
+      <p class="mb-0"><a href="{% url 'talaba:fanlar' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% translate "Barcha fanlar" %}</a></p>
+    </div>
+    <div class="tl-mini-progress">
+      <b>{{ tugagan }}/{{ qadamlar|length }}</b>
+      <span class="tl-bar{% if foiz >= 100 %} tl-bar--ok{% endif %}"><span style="width:{{ foiz }}%"></span></span>
+    </div>
+  </div>
+
+  {% if joriy %}
+    <p><a class="btn-rtr" href="{{ joriy.mavzu.url }}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% blocktranslate with n=joriy.mavzu.tartib %}{{ n }}-darsni o'qish{% endblocktranslate %}</a></p>
+  {% elif qadamlar %}
+    <div class="flash flash--success mb-3"><i class="bi bi-trophy" aria-hidden="true"></i><span>{% translate "Tabriklaymiz! Bu fanning barcha darslarini o'rgandingiz." %}</span></div>
+  {% endif %}
+
+  <section class="rtr-card tl-group">
+    <ul class="tl-topics">
+      {% for q in qadamlar %}
+        <li class="tl-topic tl-topic--{% if q.tugagan %}organilgan{% elif q.ochiq %}jarayonda{% else %}yangi{% endif %}">
+          <span class="tl-topic-mark" aria-hidden="true">{% if q.tugagan %}<i class="bi bi-check-lg"></i>{% elif q.ochiq %}<i class="bi bi-play-fill"></i>{% else %}<i class="bi bi-lock"></i>{% endif %}</span>
+          <div class="tl-topic-body min-w-0">
+            {% if q.ochiq %}<a class="tl-topic-name" href="{{ q.mavzu.url }}">{{ q.mavzu.tartib }}. {{ q.mavzu.nomi }}</a>
+            {% else %}<span class="tl-topic-name text-muted-rtr">{{ q.mavzu.tartib }}. {{ q.mavzu.nomi }}</span>{% endif %}
+            <div class="tl-topic-meta">
+              <span>{{ q.mavzu.turi_nomi }}</span>
+              {% if q.mavzu.soat %}<span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=q.mavzu.soat %}{{ n }} soat{% endblocktranslate %}</span>{% endif %}
+            </div>
+          </div>
+          <div class="tl-topic-actions">
+            {% if q.tugagan %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ q.mavzu.url }}">{% translate "Takrorlash" %}</a>
+            {% elif q.ochiq %}<a class="btn-rtr btn-sm-rtr" href="{{ q.mavzu.url }}">{% translate "O'qish" %}</a>
+            {% else %}<span class="text-muted-rtr small"><i class="bi bi-lock" aria-hidden="true"></i> {% translate "Yopiq" %}</span>{% endif %}
+          </div>
+        </li>
+      {% empty %}
+        <li class="tl-topic">{% translate "O'qituvchi hali mavzu joylamagan." %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

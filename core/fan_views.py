@@ -3,6 +3,8 @@
 from django.http import Http404
 from django.shortcuts import redirect, render
 
+from talaba.ketma_ketlik import mavzu_qadami
+
 from .baholash import indikatorlarga_biriktir
 from .fan_xizmat import fan_malumoti, fan_topish, mavzu_bolimlari, pasport_qatorlari
 
@@ -88,6 +90,7 @@ def _mavzu_konteksti(request, slug, tartib):
     ctx.update({
         'mavzu': mavzu, 'natija': natija, 'indikator': indikator,
         'bolimlar': mavzu_bolimlari(fm, indikator),
+        'qadam': mavzu_qadami(request.user, fan, fm, tartib),
         'oldingi': fm.mavzular[i - 1] if i > 0 else None,
         'keyingi': fm.mavzular[i + 1] if i + 1 < len(fm.mavzular) else None,
     })

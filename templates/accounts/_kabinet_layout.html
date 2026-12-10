@@ -37,6 +37,7 @@
             {% with ns=request.resolver_match.namespace %}
             <div class="panel-side-title">{% translate "O'qish" %}</div>
             <a href="{% url 'accounts:kabinet' %}" class="{% if joriy == 'kabinet' %}active{% endif %}"{% if joriy == 'kabinet' %} aria-current="page"{% endif %}><i class="bi bi-speedometer2" aria-hidden="true"></i> {% translate "Bosh sahifa" %}</a>
+            <a href="{% url 'talaba:fanlar' %}" class="{% if ns == 'talaba' and joriy == 'fanlar' or ns == 'talaba' and joriy == 'fan' %}active{% endif %}"><i class="bi bi-collection" aria-hidden="true"></i> {% translate "Fanlarim" %}</a>
             <a href="{% url 'talaba:mavzular' %}" class="{% if ns == 'talaba' and joriy == 'mavzular' %}active{% endif %}"><i class="bi bi-journal-text" aria-hidden="true"></i> {% translate "Mavzularim" %}</a>
             <a href="{% url 'talaba:testlar' %}" class="{% if ns == 'talaba' and joriy == 'testlar' or joriy == 'test' or joriy == 'test_natija' %}active{% endif %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% translate "Testlar" %}</a>
             <a href="{% url 'talaba:topshiriqlar' %}" class="{% if joriy == 'topshiriqlar' or joriy == 'topshiriq' %}active{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Topshiriqlar" %}{% if talaba_qaytarilgan %} <span class="nav-count nav-count--bad" title="{% translate "Qayta ishlash kerak" %}">{{ talaba_qaytarilgan }}</span>{% endif %}</a>

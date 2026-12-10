@@ -25,3 +25,16 @@
     </ul>
   </div>
 </section>
+{% if qadam %}
+<div class="container pt-3">
+  {% if qadam.tugagan %}
+    <p class="mb-0"><i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i> {% translate "Bu darsni o'rgangansiz." %} <a href="{% url 'talaba:fan' qadam.fan_pk %}">{% translate "Darslar ro'yxati" %}</a></p>
+  {% else %}
+    <form method="post" action="{% url 'talaba:fan_mavzu_organildi' qadam.fan_pk mavzu.tartib %}" class="d-flex flex-wrap align-items-center gap-2">
+      {% csrf_token %}
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2-circle" aria-hidden="true"></i> {% translate "O'rgandim — keyingi darsga o'tish" %}</button>
+      <a href="{% url 'talaba:fan' qadam.fan_pk %}">{% translate "Darslar ro'yxati" %}</a>
+    </form>
+  {% endif %}
+</div>
+{% endif %}

@@ -68,6 +68,7 @@ class MavzuM:
     materiallar_soni: int = 0
     natija_raqami: int | None = None
     indikator_kodi: str = ''
+    kalit: str = ''                  # o'zgarmas kalit: modulli fanda pk, qolganida panel JSON "id"
 
     @property
     def turi_nomi(self):
@@ -380,7 +381,7 @@ def _panel_fan(fan, slug):
             turi, nom = PREFIKS_TURI[bosh.strip().lower()], qolgan.strip()
         nat = id_xarita.get(m.get('natija'))
         mv = MavzuM(
-            tartib=i, nomi=nom, soat=_int(m.get('soat')), turi=turi, holat=str(m.get('holat') or 'qoralama'),
+            kalit=str(m.get('id') or f't{i}'), tartib=i, nomi=nom, soat=_int(m.get('soat')), turi=turi, holat=str(m.get('holat') or 'qoralama'),
             url=reverse('core:fan_mavzu', args=[slug, i]), natija_raqami=nat.raqami if nat else None,
         )
         mavzular.append(mv)
@@ -431,7 +432,7 @@ def _modul_fan(fan, slug):
                 (k.get_baho_display(), k.baho, k.tavsifi) for k in ind.kriteriyalar.all()])
             for m in ind.mavzular.all():
                 mv = MavzuM(
-                    tartib=m.tartib, nomi=apostrof(m.nomi), soat=m.soat, turi=tur_xaritasi.get(m.mashgulot_turi, 'nazariy'),
+                    kalit=str(m.pk), tartib=m.tartib, nomi=apostrof(m.nomi), soat=m.soat, turi=tur_xaritasi.get(m.mashgulot_turi, 'nazariy'),
                     holat='tayyor' if m.holati == Mavzu.Holat.TAYYOR else 'qoralama', url=m.get_absolute_url(),
                     materiallar_soni=len(m.materiallar.all()), natija_raqami=n.raqami, indikator_kodi=ind.kodi,
                 )

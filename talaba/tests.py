@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from accounts.models import Profil
 from akademik.models import Guruh, Yonalish
@@ -175,8 +176,19 @@ class TalabaJarayoniTest(TestCase):
         self.assertEqual((u.togri, u.javoblar), (0, {}))
 
     def test_testsiz_mavzu(self):
+        MavzuHolati.objects.create(user=self.u, mavzu=self.m1, organilgan=timezone.now())
         r = self.client.get(reverse('talaba:test', args=[self.m2.slug]))
         self.assertRedirects(r, reverse('talaba:testlar'))
+
+    def test_keyingi_dars_oldingisi_organilgach_ochiladi(self):
+        fanlar = reverse('talaba:mavzular')
+        for url in (self.m2.get_absolute_url(), reverse('courses:mavzu_bolim', args=[self.m2.slug, 'baholash'])):
+            self.assertRedirects(self.client.get(url), fanlar, fetch_redirect_response=False)
+        # yopiq darsni «o'rgandim» deb ham bo'lmaydi
+        self.client.post(reverse('talaba:mavzu_organildi', args=[self.m2.pk]))
+        self.assertFalse(MavzuHolati.objects.filter(user=self.u, mavzu=self.m2).exists())
+        self.client.post(reverse('talaba:mavzu_organildi', args=[self.m1.pk]))
+        self.assertEqual(self.client.get(self.m2.get_absolute_url()).status_code, 200)
 
     def test_foizdan_baho(self):
         self.assertEqual([foizdan_baho(x) for x in (100, 86, 85, 71, 70, 56, 55, 0)], [5, 5, 4, 4, 3, 3, 2, 2])
@@ -416,8 +428,17 @@ class RoyxatdaYonalishTest(TestCase):
         data.update(qoshimcha)
         return RoyxatForm(data)
 
-    def test_yonalish_majburiy(self):
-        self.assertIn('yonalish', self.forma().errors)
+    def test_yonalish_royxatdan_keyin_tanlanadi(self):
+        form = self.forma()
+        self.assertTrue(form.is_valid(), form.errors)
+        user = form.save()
+        self.client.force_login(user)
+        self.assertContains(self.client.get(reverse('accounts:kabinet')), self.boshqa.nomi)
+        r = self.client.post(reverse('talaba:yonalish'), {'yonalish': self.boshqa.pk})
+        self.assertRedirects(r, reverse('talaba:fanlar'))
+        # ikkinchi marta o'zgartira olmaydi
+        self.client.post(reverse('talaba:yonalish'), {'yonalish': self.y.pk})
+        self.assertEqual(Profil.objects.get(user=user).yonalish, self.boshqa)
 
     def test_tanlangan_yonalish_boyicha_kiradi(self):
         from talaba.yonalish import talaba_holati
@@ -500,3 +521,39 @@ class YonalishCheklovTest(TestCase):
         foydalanuvchi('ustoz', 'oqituvchi')
         self.client.login(username='ustoz', password=PAROL)
         self.assertEqual(self.client.get(self.m1.get_absolute_url()).status_code, 200)
+
+
+class FanKetmaKetligiTest(TestCase):
+    """Modulsiz fan: talaba o'z yo'nalishi fanlarini ko'radi va darslarni birin-ketin o'qiydi."""
+
+    def setUp(self):
+        from core.models import KasbFani
+        self.y = Yonalish.objects.create(nomi="Sinov yonalishi")
+        self.fan = KasbFani.objects.create(yonalish=self.y, nom="Ketma ket fan", soat=4, panel={'mavzular': [
+            {'id': 'm1', 'nom': 'Nazariy: Birinchi dars', 'soat': 2},
+            {'id': 'm2', 'nom': 'Amaliy: Ikkinchi dars', 'soat': 2},
+        ]})
+        u = foydalanuvchi('ketma', 'talaba')
+        Profil.objects.filter(user=u).update(oquv_guruhi=None, yonalish=self.y)
+        self.client.login(username='ketma', password=PAROL)
+
+    def test_darslar_birin_ketin_ochiladi(self):
+        from core.fan_xizmat import fan_malumoti
+        bir, ikki = [m.url for m in fan_malumoti(self.fan).mavzular]
+        fan_url = reverse('talaba:fan', args=[self.fan.pk])
+        self.assertContains(self.client.get(reverse('accounts:kabinet')), "Ketma ket fan")
+        self.assertContains(self.client.get(reverse('talaba:fanlar')), "Ketma ket fan")
+        self.assertContains(self.client.get(fan_url), "Yopiq")
+        self.assertContains(self.client.get(bir), "keyingi darsga")
+        self.assertRedirects(self.client.get(ikki), fan_url)
+        self.client.post(reverse('talaba:fan_mavzu_organildi', args=[self.fan.pk, 2]))
+        self.assertRedirects(self.client.get(ikki), fan_url)
+        r = self.client.post(reverse('talaba:fan_mavzu_organildi', args=[self.fan.pk, 1]))
+        self.assertRedirects(r, ikki)
+        self.assertEqual(self.client.get(ikki).status_code, 200)
+
+    def test_begona_yonalish_fani_royxatda_yoq(self):
+        from core.models import KasbFani
+        begona = KasbFani.objects.exclude(yonalish=self.y).first()
+        self.assertNotContains(self.client.get(reverse('talaba:fanlar')), begona.nom)
+        self.assertEqual(self.client.get(reverse('talaba:fan', args=[begona.pk])).status_code, 404)
