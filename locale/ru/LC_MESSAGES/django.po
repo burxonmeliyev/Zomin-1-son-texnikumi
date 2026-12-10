@@ -1592,6 +1592,10 @@ msgstr "Сохранить пароль"
 msgid "Parolni takrorlang"
 msgstr "Повторите пароль"
 
+#: accounts/forms.py
+msgid "Kamida 8 ta belgi. Faqat raqamlardan iborat yoki juda oddiy bo'lmasin."
+msgstr "Не менее 8 символов. Не только цифры и не слишком простой пароль."
+
 #: templates/accounts/kirish.html
 msgid "Parolni unutgan bo'lsangiz, o'qituvchingiz yoki administratorga murojaat qiling."
 msgstr "Если вы забыли пароль, обратитесь к преподавателю или администратору."

@@ -5,6 +5,19 @@
     <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
     {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
   </div>
+{% elif field.widget_type == 'checkboxselectmultiple' %}
+  <fieldset class="auth-field">
+    <legend class="form-label">
+      {{ field.label }}{% if field.field.required %}<span class="req" aria-hidden="true">*</span>{% endif %}
+    </legend>
+    {% if field.help_text %}<div class="form-text check-list-hint">{{ field.help_text|safe }}</div>{% endif %}
+    <div class="check-list">
+      {% for c in field %}
+        <label class="check-item" for="{{ c.id_for_label }}">{{ c.tag }}<span>{{ c.choice_label }}</span></label>
+      {% endfor %}
+    </div>
+    {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+  </fieldset>
 {% else %}
   <div class="auth-field">
     <label class="form-label" for="{{ field.id_for_label }}">

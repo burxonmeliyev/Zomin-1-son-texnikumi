@@ -152,6 +152,8 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
             self.fields[nom].widget.attrs['placeholder'] = matn
         self.fields['password1'].label = _("Parol")
         self.fields['password2'].label = _("Parolni takrorlang")
+        # Django'ning standart izohi o'zbek tilida inglizcha chiqadi — qisqa o'z matnimiz
+        self.fields['password1'].help_text = _("Kamida 8 ta belgi. Faqat raqamlardan iborat yoki juda oddiy bo'lmasin.")
         self.fields['password2'].help_text = ''
         self.fields['username'].widget.attrs['autocomplete'] = 'username'
         self.fields['telefon'].widget.attrs['inputmode'] = 'tel'
