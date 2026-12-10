@@ -22,6 +22,7 @@ def oqituvchi(login):
 
 class OquvJarayoniTest(TestCase):
     def setUp(self):
+        Yonalish.objects.all().delete()          # migratsiya qo'shgan boshlang'ich yo'nalishsiz
         self.client.force_login(User.objects.create_superuser('boss', 'b@e.uz', PAROL))
         self.y = Yonalish.objects.create(nomi="Kompyuter tizimlari")
         self.o = oqituvchi('ustoz1')
@@ -111,3 +112,10 @@ class OquvJarayoniTest(TestCase):
         self.assertRedirects(self.client.get('/superadmin/kontent/guruhlar/'), '/superadmin/')
         AdminRuxsati.objects.filter(user=a).update(ruxsatlar=['oquv_jarayoni'])
         self.assertEqual(self.client.get('/superadmin/kontent/guruhlar/').status_code, 200)
+
+
+class BoshlangichYonalishTest(TestCase):
+    def test_yonalish_va_9_fan_1000_soat(self):
+        y = Yonalish.objects.get(kodi='30610403')
+        self.assertEqual(y.nomi, 'Kompyuter tarmoqlari va IT-servis')
+        self.assertEqual((y.fanlar.count(), sum(f.soat for f in y.fanlar.all())), (9, 1000))

@@ -22,7 +22,9 @@ def royxat_malumoti(rol='talaba', **qoshimcha):
         'password1': PAROL, 'password2': PAROL, 'rozilik': 'on',
     }
     if rol == 'talaba':
-        data.update({'guruh': 'KT-21', 'kurs': '2'})
+        from akademik.models import Yonalish
+        data.update({'guruh': 'KT-21', 'kurs': '2',
+                     'yonalish': Yonalish.objects.values_list('pk', flat=True).first()})
     else:
         data.update({'lavozim': "Informatika o'qituvchisi"})
     data.update(qoshimcha)
