@@ -124,7 +124,7 @@
     Array.prototype.forEach.call(grid.children, function (el) { eski[el.dataset.id] = el.getBoundingClientRect(); });
 
     grid.textContent = '';
-    bosh.hidden = royxat.length > 0;
+    bosh.hidden = royxat.length > 0 || !fanlar.length;
     royxat.forEach(function (f, i) {
       var el = kesh[f.id] || (kesh[f.id] = karta(f));
       el._tartib = i % 3;

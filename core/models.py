@@ -447,6 +447,11 @@ class Oqituvchi(models.Model):
 # Bosh sahifadagi «Kompyuter tarmoqlari va IT-servis» fanlari (admin panelda boshqariladi)
 # ==========================================================================
 class KasbFani(models.Model):
+    yonalish = models.ForeignKey(
+        'akademik.Yonalish', verbose_name="Yo'nalish", on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='kasb_fanlari',
+        help_text="Fan bosh sahifada shu yo'nalish menyusida chiqadi.",
+    )
     nom = models.CharField("Fan nomi", max_length=200)
     soat = models.PositiveSmallIntegerField("Soat", default=0)
     tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1,
@@ -479,7 +484,21 @@ class KasbFani(models.Model):
     def save(self, *args, **kwargs):
         from courses.sanitize import html_tozalash
         self.tavsif = html_tozalash(self.tavsif)          # XSS himoyasi
+        maydonlar = kwargs.get('update_fields')
+        moslash = maydonlar is None or {'nom', 'soat', 'yonalish'} & set(maydonlar)
+        eski = (KasbFani.objects.filter(pk=self.pk).values_list('yonalish_id', 'nom').first()
+                if self.pk and moslash else None)
         super().save(*args, **kwargs)
+        if moslash and self.yonalish_id:
+            self._yonalish_fanini_moslash(eski)
+
+    def _yonalish_fanini_moslash(self, eski):
+        """«Yo'nalish fanlari» ro'yxati (akademik.Fan) shu fanga mos turadi; o'qituvchilari saqlanadi."""
+        from akademik.models import Fan
+        yangi = Fan.objects.filter(yonalish_id=self.yonalish_id, nomi=self.nom)
+        if eski and eski[0] and eski != (self.yonalish_id, self.nom) and not yangi.exists():
+            Fan.objects.filter(yonalish_id=eski[0], nomi=eski[1]).update(yonalish_id=self.yonalish_id, nomi=self.nom)
+        Fan.objects.update_or_create(yonalish_id=self.yonalish_id, nomi=self.nom, defaults={'soat': self.soat})
 
     @staticmethod
     def _qatorlar(matn):

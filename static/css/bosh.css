@@ -108,3 +108,16 @@
 .fan-tayyor-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--bs-grad); transition: width .8s ease; }
 
 .fan-tayyor-fan { margin: .5rem 0 0; font-size: 1.05rem; opacity: .85; }
+
+/* Yo'nalishlar menyusi (10 tagacha) */
+.yn-menyu { margin: 0 0 1.25rem; scroll-margin-top: 5rem; }
+.yn-royxat { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.yn-royxat > li { display: flex; }
+.yn-band { display: flex; flex-direction: column; gap: .2rem; width: 100%; padding: .85rem 1rem; border: 1px solid rgba(127, 127, 127, .28); border-radius: 14px; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.yn-band:hover { border-color: #4f7cff; color: inherit; transform: translateY(-2px); }
+.yn-band.is-on { border-color: #4f7cff; box-shadow: 0 0 0 2px #4f7cff inset; }
+.yn-kod { font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: #4f7cff; }
+.yn-nom { font-weight: 600; line-height: 1.3; }
+.yn-son { margin-top: auto; font-size: .8rem; opacity: .7; }
+.yn-band--yangi { align-items: center; justify-content: center; border-style: dashed; }
+@media (prefers-reduced-motion: reduce) { .yn-band { transition: none; } .yn-band:hover { transform: none; } }

@@ -7,7 +7,7 @@ from django.db import transaction
 from accounts.forms import BootstrapMixin
 from accounts.models import Profil
 
-from .models import MAKS_TALABA, Fan, Guruh, Yonalish, sigim_xatolari
+from .models import MAKS_FAN, MAKS_TALABA, MAKS_YONALISH, Fan, Guruh, Yonalish, sigim_xatolari
 
 User = get_user_model()
 
@@ -65,6 +65,12 @@ class YonalishForm(BootstrapMixin, forms.ModelForm):
             self.fields['nomi'].help_text = f"Talabalar: {n} / {MAKS_TALABA}."
         self._bootstrap()
 
+    def clean(self):
+        d = super().clean()
+        if not self.instance.pk and Yonalish.objects.count() >= MAKS_YONALISH:
+            raise forms.ValidationError(f"Ko'pi bilan {MAKS_YONALISH} ta yo'nalish qo'shiladi.")
+        return d
+
 
 class FanForm(BootstrapMixin, forms.ModelForm):
     oqituvchilar = OqituvchilarField(
@@ -80,6 +86,12 @@ class FanForm(BootstrapMixin, forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['yonalish'].empty_label = "— yo'nalishni tanlang —"
         self._bootstrap()
+
+    def clean_yonalish(self):
+        y = self.cleaned_data['yonalish']
+        if y.fanlar.exclude(pk=self.instance.pk).count() >= MAKS_FAN:
+            raise forms.ValidationError(f"Bu yo'nalishda {MAKS_FAN} ta fan bor — bundan ko'p qo'shilmaydi.")
+        return y
 
     @transaction.atomic
     def save(self, commit=True):

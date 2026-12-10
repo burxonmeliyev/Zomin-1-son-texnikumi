@@ -16,7 +16,7 @@ from .decorators import oqituvchi_kerak
 @oqituvchi_kerak
 def fanlar(request):
     royxat = barcha_fanlar(faqat_faol=False)
-    obyektlar = KasbFani.objects.in_bulk([f.pk for f in royxat])
+    obyektlar = KasbFani.objects.select_related('yonalish').in_bulk([f.pk for f in royxat])
     return render(request, 'panel/fanlar.html', {
         'qatorlar': [(obyektlar[f.pk], f) for f in royxat],
         'jami_soat': sum(o.soat for o in obyektlar.values()),

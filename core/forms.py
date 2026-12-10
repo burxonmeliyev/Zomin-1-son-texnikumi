@@ -4,6 +4,8 @@ from accounts.forms import BootstrapMixin
 from courses.widgets import BoyMatnWidget
 
 from .models import BlogPost, KasbFani, Oqituvchi
+from .yonalish import asosiy_yonalish
+from akademik.models import MAKS_FAN, Yonalish
 
 
 class BlogPostForm(BootstrapMixin, forms.ModelForm):
@@ -38,7 +40,7 @@ class OqituvchiForm(BootstrapMixin, forms.ModelForm):
 class KasbFaniForm(BootstrapMixin, forms.ModelForm):
     class Meta:
         model = KasbFani
-        fields = ['nom', 'soat', 'tartib', 'faol', 'modul_ulangan', 'tavsif', 'natijalar', 'mavzular', 'havolalar']
+        fields = ['yonalish', 'nom', 'soat', 'tartib', 'faol', 'modul_ulangan', 'tavsif', 'natijalar', 'mavzular', 'havolalar']
         widgets = {
             'tavsif': BoyMatnWidget(),
             'natijalar': forms.Textarea(attrs={'rows': 5}),
@@ -56,7 +58,18 @@ class KasbFaniForm(BootstrapMixin, forms.ModelForm):
                 self.fields[maydon].help_text = ("Bu fanda ular ishchi dasturdan olingan: saytda o'zgartirish uchun "
                                                  "bosh sahifadagi fan panelidan foydalaning.")
                 self.fields[maydon].disabled = True
+        self.fields['yonalish'].empty_label = "— yo'nalishni tanlang —"
+        if not self.instance.pk:
+            self.initial.setdefault('yonalish', asosiy_yonalish(Yonalish.objects.all()))
         self._bootstrap()
+
+    def clean(self):
+        d = super().clean()
+        y = d.get('yonalish') or asosiy_yonalish(Yonalish.objects.all())
+        d['yonalish'] = y
+        if y and y.kasb_fanlari.exclude(pk=self.instance.pk).count() >= MAKS_FAN:
+            self.add_error('yonalish', f"Bu yo'nalishda {MAKS_FAN} ta fan bor — bundan ko'p qo'shilmaydi.")
+        return d
 
 
 class OqituvchiFanForm(KasbFaniForm):

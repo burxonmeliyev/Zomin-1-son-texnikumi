@@ -18,10 +18,15 @@
 
     <div class="course-hero-body enter">
       <div class="course-chips" style="--d:0">
-        {% if modul and modul.modul_kodi %}<span class="chip chip--sun">{{ modul.modul_kodi }}</span>{% endif %}
+        {% if not yonalish and modul and modul.modul_kodi %}<span class="chip chip--sun">{{ modul.modul_kodi }}</span>{% endif %}
       </div>
-      <h1 class="course-title" id="heroTitle" style="--d:1">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</h1>
-      {% if modul and modul.mutaxassislik %}<p class="course-spec" style="--d:2">{{ modul.mutaxassislik }}</p>{% elif sayt.mutaxassislik %}<p class="course-spec" style="--d:2">{{ sayt.mutaxassislik }}</p>{% endif %}
+      {% if yonalish %}
+        <h1 class="course-title" id="heroTitle" style="--d:1">{{ yonalish.nomi }}</h1>
+        {% if yonalish.kodi %}<p class="course-spec" style="--d:2">{{ yonalish.kodi }}</p>{% endif %}
+      {% else %}
+        <h1 class="course-title" id="heroTitle" style="--d:1">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</h1>
+        {% if modul and modul.mutaxassislik %}<p class="course-spec" style="--d:2">{{ modul.mutaxassislik }}</p>{% elif sayt.mutaxassislik %}<p class="course-spec" style="--d:2">{{ sayt.mutaxassislik }}</p>{% endif %}
+      {% endif %}
 
       {# Ko'rsatkichlar fanlardan yig'iladi (har fanning o'zinikini kartada ko'ring) #}
       <ul class="course-meta" style="--d:3">
@@ -70,11 +75,30 @@
 
 {# ==================== KASB FANLARI (o'quv rejasi) — kartalar static/js/fanlar.js orqali yaratiladi ==================== #}
 <div class="container">
+{# Yo'nalishlar menyusi: superadmin panelida qo'shilgan yo'nalish shu yerda o'zi paydo bo'ladi #}
+{% if yonalishlar %}
+<nav class="yn-menyu" id="yonalishlar" aria-label="{% translate "Yo'nalishlar" %}">
+  <ul class="yn-royxat">
+    {% for y in yonalishlar %}
+      <li>
+        <a class="yn-band{% if y.pk == yonalish.pk %} is-on{% endif %}" href="?yonalish={{ y.pk }}#yonalishlar"{% if y.pk == yonalish.pk %} aria-current="page"{% endif %}>
+          {% if y.kodi %}<span class="yn-kod">{{ y.kodi }}</span>{% endif %}
+          <span class="yn-nom">{{ y.nomi }}</span>
+          <span class="yn-son">{{ y.fan_soni }} {% translate "fan" %} · {{ y.soat_jami }} {% translate "soat" %}</span>
+        </a>
+      </li>
+    {% endfor %}
+    {% if yonalish_boshqaruv and yana_yonalish_mumkin %}
+      <li><a class="yn-band yn-band--yangi" href="{% url 'superadmin:kontent_yangi' 'yonalishlar' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> <span class="yn-nom">{% translate "Yo'nalish qo'shish" %}</span></a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
 <section class="plan" id="fanlar" aria-labelledby="planTitle">
   <span class="plan-blob plan-blob--1" aria-hidden="true"></span><span class="plan-blob plan-blob--2" aria-hidden="true"></span><span class="plan-blob plan-blob--3" aria-hidden="true"></span>
   <header class="plan-head">
-    <span class="plan-kicker">{{ sayt.mutaxassislik_kodi }}</span>
-    <h2 class="plan-title" id="planTitle">{{ sayt.mutaxassislik_nomi }}</h2>
+    <span class="plan-kicker">{% if yonalish %}{{ yonalish.kodi }}{% else %}{{ sayt.mutaxassislik_kodi }}{% endif %}</span>
+    <h2 class="plan-title" id="planTitle">{% if yonalish %}{{ yonalish.nomi }}{% else %}{{ sayt.mutaxassislik_nomi }}{% endif %}</h2>
     <p class="plan-sub" id="planSub"></p>
   </header>
 
@@ -96,6 +120,7 @@
   </div>
 
   <div class="plan-grid" id="planGrid" role="list" data-fanlar="{{ kasb_json }}"></div>
+  {% if not kasb_fanlari %}<p class="empty-note">{% translate "Bu yo'nalishga hali fan qo'shilmagan." %}</p>{% endif %}
   {% if kasb_boshqaruv %}<p class="plan-admin"><a class="btn-rtr btn-rtr--sm" href="{% url 'superadmin:kontent_yangi' 'kasb_fanlari' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> {% translate "Fan qo'shish" %}</a>
     <a class="btn-rtr-outline" href="{% url 'superadmin:kontent' 'kasb_fanlari' %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Boshqarish" %}</a></p>{% endif %}
   <p class="plan-note" id="planEslatma" role="status" hidden></p>
@@ -198,6 +223,6 @@
 
 {% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=22"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=1">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/fanlar.css' %}?v=22"><link rel="stylesheet" href="{% static 'css/bosh.css' %}?v=2">{% if kasb_boshqaruv %}<link rel="stylesheet" href="{% static 'css/fanpanel.css' %}?v=1">{% endif %}{% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=22" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=3" defer></script>{% endif %}{% endblock %}
+{% block extra_js %}<script src="{% static 'js/slayd.js' %}" defer></script><script src="{% static 'js/bosh.js' %}?v=1" defer></script><script src="{% static 'js/fanlar.js' %}?v=23" defer></script>{% if kasb_boshqaruv %}<script src="{% static 'js/fanpanel.js' %}?v=3" defer></script>{% endif %}{% endblock %}

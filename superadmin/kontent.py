@@ -14,7 +14,7 @@ from courses.models import (
     OqitishNatijasi,
 )
 from akademik.forms import FanForm, GuruhForm, YonalishForm
-from akademik.models import MAKS_TALABA, Fan, Guruh, Yonalish
+from akademik.models import MAKS_FAN, MAKS_TALABA, MAKS_YONALISH, Fan, Guruh, Yonalish
 from core.forms import BlogPostForm, KasbFaniForm, OqituvchiForm
 from core.models import BlogPost, KasbFani, Oqituvchi
 from panel.forms import (
@@ -307,18 +307,20 @@ BOLIMLAR = [
         ustunlar=[
             Ustun("№", lambda o: format_html('<b class="sa-num">{}</b>', o.tartib)),
             Ustun("Fan nomi", lambda o: o.nom, keng=True),
+            Ustun("Yo'nalish", lambda o: o.yonalish.nomi if o.yonalish else None),
             Ustun("Soat", lambda o: o.soat, sinf='text-center'),
             Ustun("Ochilganda", lambda o: belgi("To'liq modul", 'info') if o.modul_ulangan
                   else belgi("Fan sahifasi", 'ok') if (o.tavsif or o.natijalar or o.mavzular or o.havolalar)
                   else belgi("Bo'sh", 'warn')),
             Ustun("Holati", lambda o: belgi("Ko'rinadi", 'ok') if o.faol else belgi("Yashirin", 'warn')),
         ],
-        qidiruv=['nom', 'tavsif'],
-        filtrlar=[Filtr('faol', "Holati", [('1', "Ko'rinadi"), ('0', "Yashirin")], 'faol')],
-        sayt_url=lambda o: '/#fanlar',
+        qidiruv=['nom', 'tavsif'], select_related=['yonalish'],
+        filtrlar=[Filtr('yonalish', "Yo'nalish", _yonalishlar, 'yonalish_id'),
+                  Filtr('faol', "Holati", [('1', "Ko'rinadi"), ('0', "Yashirin")], 'faol')],
+        sayt_url=lambda o: f'/?yonalish={o.yonalish_id}#fanlar' if o.yonalish_id else '/#fanlar',
         tavsif="Bosh sahifadagi fan kartalari. Karta bosilganda shu yerda yozilgan ma'lumot ochiladi.",
         maydon_guruhlari=[
-            ("Karta", 'bi-card-heading', ['nom', 'soat', 'tartib', 'faol']),
+            ("Karta", 'bi-card-heading', ['yonalish', 'nom', 'soat', 'tartib', 'faol']),
             ("Ochiladigan oyna", 'bi-window-fullscreen', ['modul_ulangan', 'tavsif', 'natijalar', 'mavzular', 'havolalar']),
         ],
         ruxsat='kasb_fanlari', ochirish_ruxsati='kasb_fanlari', guruh=OQUV,
@@ -336,7 +338,9 @@ BOLIMLAR = [
         ],
         qidiruv=['kodi', 'nomi', 'tavsif'],
         filtrlar=[Filtr('faol', "Holati", [('1', "Faol"), ('0', "Nofaol")], 'faol')],
-        tavsif=f"Ta'lim yo'nalishlari: fanlar, o'qituvchilar va guruhlar. Har bir yo'nalishga ko'pi bilan {MAKS_TALABA} talaba.",
+        sayt_url=lambda o: f'/?yonalish={o.pk}#fanlar',
+        tavsif=(f"Ta'lim yo'nalishlari (ko'pi bilan {MAKS_YONALISH} ta) — bosh sahifada menyu bo'lib chiqadi. "
+                f"Har birida {MAKS_FAN} tagacha fan va {MAKS_TALABA} tagacha talaba."),
         maydon_guruhlari=[
             ("Asosiy", 'bi-info-circle', ['kodi', 'nomi', 'faol', 'tavsif']),
             ("O'qituvchilar", 'bi-person-badge', ['oqituvchilar']),

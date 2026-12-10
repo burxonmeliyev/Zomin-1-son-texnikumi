@@ -13,6 +13,8 @@ from django.conf import settings
 from django.db import models
 
 MAKS_TALABA = 35
+MAKS_YONALISH = 10      # saytda ko'pi bilan shuncha yo'nalish
+MAKS_FAN = 50           # bitta yo'nalishda ko'pi bilan shuncha fan
 
 OQITUVCHI_TANLOVI = {'profil__rol': 'oqituvchi'}
 

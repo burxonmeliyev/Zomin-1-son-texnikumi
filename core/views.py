@@ -9,6 +9,8 @@ from django.shortcuts import get_object_or_404, render
 from .blog import blog_boshqara_oladi
 from .fan_xizmat import barcha_fanlar
 from .models import BlogPost, KasbFani, Oqituvchi
+from .yonalish import menyu_yonalishlari, tanlangan_yonalish, yonalish_fanlari
+from akademik.models import MAKS_YONALISH
 from django.utils.translation import gettext_lazy as _
 
 # Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
@@ -38,10 +40,16 @@ def _fanlar_hisobi(fanlar):
 
 
 def home(request):
-    fanlar = barcha_fanlar()
+    yonalishlar = menyu_yonalishlari()
+    tanlangan = tanlangan_yonalish(request, yonalishlar)
+    fanlar = yonalish_fanlari(barcha_fanlar(), tanlangan, yonalishlar)
     fanlar_hisobi = _fanlar_hisobi(fanlar)
     context = {
-        'kasb_fanlari': list(KasbFani.objects.filter(faol=True)),
+        'yonalishlar': yonalishlar,
+        'yonalish': tanlangan,
+        'kasb_fanlari': fanlar,
+        'yonalish_boshqaruv': _yonalish_boshqara_oladi(request.user),
+        'yana_yonalish_mumkin': len(yonalishlar) < MAKS_YONALISH,
         'kasb_json': json.dumps(fanlar_hisobi, ensure_ascii=False),
         'fan_mavzu_jami': sum(f['mavzu'] for f in fanlar_hisobi),
         'fan_soat_jami': sum(f['soat'] for f in fanlar_hisobi),
@@ -97,6 +105,11 @@ def fan_panel_api(request, pk):
 def _fan_boshqara_oladi(user):
     from superadmin.ruxsatlar import foydalanuvchi_ruxsatlari
     return bool(user.is_authenticated and (user.is_superuser or 'kasb_fanlari' in foydalanuvchi_ruxsatlari(user)))
+
+
+def _yonalish_boshqara_oladi(user):
+    from superadmin.ruxsatlar import foydalanuvchi_ruxsatlari
+    return bool(user.is_authenticated and (user.is_superuser or 'oquv_jarayoni' in foydalanuvchi_ruxsatlari(user)))
 
 
 def _oqituvchi_boshqara_oladi(user):

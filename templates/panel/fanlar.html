@@ -16,12 +16,13 @@
   <div class="rtr-card table-card">
     <div class="table-scroll">
       <table class="data-table">
-        <thead><tr><th scope="col">№</th><th scope="col">Fan nomi</th><th scope="col">Soat</th><th scope="col">Mavzu</th><th scope="col">Natija</th><th scope="col">Holati</th><th scope="col" class="text-end">Amallar</th></tr></thead>
+        <thead><tr><th scope="col">№</th><th scope="col">Fan nomi</th><th scope="col">Yo'nalish</th><th scope="col">Soat</th><th scope="col">Mavzu</th><th scope="col">Natija</th><th scope="col">Holati</th><th scope="col" class="text-end">Amallar</th></tr></thead>
         <tbody>
           {% for o, f in qatorlar %}
             <tr>
               <td class="fw-bold">{{ o.tartib }}</td>
               <td class="cell-wide"><a href="{% url 'panel:fan' o.pk %}">{{ o.nom }}</a></td>
+              <td>{{ o.yonalish.nomi|default:"—" }}</td>
               <td>{{ o.soat }}</td>
               <td>{{ f.mavzular|length }}</td>
               <td>{{ f.natijalar|length }}</td>
@@ -33,7 +34,7 @@
               </td>
             </tr>
           {% empty %}
-            <tr><td colspan="7" class="text-center text-muted-rtr py-4">Hali fan qo'shilmagan. <a href="{% url 'panel:fan_yangi' %}">Birinchisini qo'shish</a></td></tr>
+            <tr><td colspan="8" class="text-center text-muted-rtr py-4">Hali fan qo'shilmagan. <a href="{% url 'panel:fan_yangi' %}">Birinchisini qo'shish</a></td></tr>
           {% endfor %}
         </tbody>
       </table>
