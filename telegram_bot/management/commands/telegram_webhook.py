@@ -56,6 +56,8 @@ class Command(BaseCommand):
             allowed_updates=['message', 'callback_query'], max_connections=10,
         )
         self.stdout.write(self.style.SUCCESS(f"Webhook o'rnatildi: {yashir(webhook_url())}"))
+        api.buyruqlar_ornat()
+        self.stdout.write("Buyruqlar menyusi yangilandi.")
 
     def _ochir(self):
         api.chaqir('deleteWebhook')

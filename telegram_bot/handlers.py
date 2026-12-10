@@ -11,58 +11,72 @@ Parol botga HECH QACHON so'ralmaydi. Foydalanuvchi matni hech qachon HTML ichiga
 
 import logging
 import re
-from dataclasses import dataclass, field
-from html import escape, unescape
+from html import unescape
 
 from django.db import IntegrityError, transaction
+from django.db.models import Q
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import strip_tags
 
 from core.models import KasbFani, Oqituvchi, SaytMalumoti
 
-from . import cheklov, sozlama
-from .models import KOD_ALIFBOSI, KOD_UZUNLIGI, BoglashKodi, TelegramHisob, kod_hashi
+from . import admin_bot, cheklov, sozlama
+from .models import KOD_ALIFBOSI, KOD_UZUNLIGI, BoglashKodi, BotChat, BotSozlama, TelegramHisob, kod_hashi
+from .xabar import CHEGARA, Javob, Natija, bol, e, tugma
 
 log = logging.getLogger('telegram_bot')
 
-CHEGARA = 4096              # Telegram xabar uzunligi
-BOLISH_CHEGARASI = 3800     # bo'lishda zaxira bilan
-MAKS_MATN = 1000            # kiruvchi matn (ortig'i kesiladi)
+MAKS_MATN = 4000            # kiruvchi matn (ortig'i kesiladi)
 KOD_NAMUNA = re.compile(rf'^[{KOD_ALIFBOSI}]{{{KOD_UZUNLIGI}}}$')
 USERNAME_NAMUNA = re.compile(r'^[A-Za-z0-9_]{1,64}$')
 CALLBACK_FAN = re.compile(r'^fan:(\d{1,9})$')
 MAKS_TUGMA = 40
 
+# Pastdagi doimiy tugmalar
+T_HISOB = "👤 Hisobim"
+T_BILDIRISHNOMA = "🔔 Bildirishnomalar"
+T_BAHOLAR = "📊 Baholarim"
+T_TESTLAR = "📝 Test natijalari"
+T_TEKSHIRISH = "📥 Tekshiriladiganlar"
+T_ULASH = "🔗 Hisobni ulash"
+T_FANLAR = "📚 Fanlar"
+T_OQITUVCHILAR = "👨‍🏫 O'qituvchilar"
+T_ALOQA = "📞 Aloqa"
+T_SAYT = "🌐 Sayt haqida"
+T_YORDAM = "❓ Yordam"
+T_ADMIN = "🛠 Admin panel"
 
-@dataclass
-class Javob:
-    matn: str
-    tugmalar: list = field(default_factory=list)      # inline_keyboard
+# tugma matni -> buyruq
+TUGMALAR = {
+    T_HISOB: 'hisob', T_BILDIRISHNOMA: 'sozlash', T_BAHOLAR: 'baholar', T_TESTLAR: 'testlar',
+    T_TEKSHIRISH: 'tekshirish', T_ULASH: 'ulashyordam', T_FANLAR: 'fanlar', T_OQITUVCHILAR: 'oqituvchilar',
+    T_ALOQA: 'aloqa', T_SAYT: 'sayt', T_YORDAM: 'yordam', T_ADMIN: 'burxon',
+}
 
 
-@dataclass
-class Natija:
-    chat_id: int
-    javoblar: list
-    callback_id: str = ''
+def asosiy_klaviatura(hisob=None, admin=False):
+    """Foydalanuvchi holatiga mos bosh menyu."""
+    qatorlar = []
+    if hisob:
+        profil = getattr(hisob.user, 'profil', None)
+        qatorlar.append([T_HISOB, T_BILDIRISHNOMA])
+        if profil and profil.talabami:
+            qatorlar.append([T_BAHOLAR, T_TESTLAR])
+        elif profil and profil.faol_oqituvchi:
+            qatorlar.append([T_TEKSHIRISH])
+    else:
+        qatorlar.append([T_ULASH])
+    qatorlar += [[T_FANLAR, T_OQITUVCHILAR], [T_ALOQA, T_SAYT], [T_YORDAM]]
+    if admin:
+        qatorlar[-1].append(T_ADMIN)
+    return qatorlar
 
 
-def e(qiymat):
-    return escape(str(qiymat if qiymat is not None else ''), quote=False)
-
-
-def bol(bloklar, chegara=BOLISH_CHEGARASI):
-    """Bloklarni (har biri bitta butun HTML parcha) 4096 belgidan oshmaydigan xabarlarga yig'adi."""
-    xabarlar, joriy = [], ''
-    for blok in bloklar:
-        blok = blok[:CHEGARA - 100]
-        if joriy and len(joriy) + len(blok) + 2 > chegara:
-            xabarlar.append(joriy)
-            joriy = ''
-        joriy = f"{joriy}\n\n{blok}" if joriy else blok
-    if joriy:
-        xabarlar.append(joriy)
-    return xabarlar
+def havola_tugmasi(matn, yol):
+    """Saytga olib boradigan tugma. Telegram faqat ommaviy https manzilni qabul qiladi."""
+    url = sozlama.sayt_havolasi(yol)
+    return [[{'text': matn, 'url': url}]] if url.startswith('https://') else []
 
 
 def _javoblar(bloklar, tugmalar=None):
@@ -77,13 +91,15 @@ def oddiy_matn(html, n):
 
 
 BUYRUQLAR = (
+    ("/start", "bosh menyu"),
+    ("/hisob", "o'z ma'lumotlaringiz (ulangan bo'lsa)"),
     ("/fanlar", "fanlar va mutaxassisliklar"),
     ("/oqituvchilar", "o'qituvchilar ro'yxati"),
     ("/aloqa", "manzil, telefon, ish vaqti"),
+    ("/sayt", "sayt va bot haqida"),
     ("/ulash <i>kod</i>", "Telegramni sayt hisobingizga ulash"),
     ("/uzish", "bog'lanishni o'chirish"),
     ("/bildirishnoma", "bildirishnomani yoqish / o'chirish"),
-    ("/holat", "o'z ma'lumotlaringiz (ulangan bo'lsa)"),
     ("/yordam", "shu ro'yxat"),
 )
 
@@ -95,19 +111,57 @@ def buyruqlar_matni():
 # ==========================================================================
 # Buyruqlar
 # ==========================================================================
-def tanishtiruv(hisob=None):
+def _ism(user):
+    profil = getattr(user, 'profil', None)
+    return profil.toliq_ism if profil else user.username
+
+
+def tanishtiruv(hisob=None, admin=False):
     sayt = SaytMalumoti.load()
-    boshi = f"👋 Assalomu alaykum! Men <b>{e(sayt.muassasa_qisqa_nomi)}</b> o'quv platformasining botiman.\n"
-    boshi += ("Saytdagi hisobingiz ulangan — yangi mavzu, baho va test natijalari haqida xabar olasiz."
-              if hisob else
-              "Ma'lumot olish uchun buyruqlardan foydalaning. Bildirishnoma olish uchun saytdagi kabinetingizdan "
-              "«Telegramni ulash» bo'limida kod oling va menga <code>/ulash KOD</code> deb yuboring.")
-    return [Javob(f"{boshi}\n\n<b>Buyruqlar:</b>\n{buyruqlar_matni()}")]
+    salom = BotSozlama.load().salom_matni
+    boshi = (e(salom) if salom else
+             f"👋 <b>Assalomu alaykum!</b>\nMen <b>{e(sayt.muassasa_qisqa_nomi)}</b> o'quv platformasining botiman.")
+    if hisob:
+        davomi = (f"✅ Hisobingiz ulangan: <b>{e(_ism(hisob.user))}</b>\n"
+                  "Yangiliklar va natijalar haqida shu yerga xabar keladi.")
+    else:
+        davomi = f"🔗 Bildirishnoma olish uchun sayt hisobingizni ulang — «{T_ULASH}» tugmasini bosing."
+    return [Javob(f"{boshi}\n\n{davomi}\n\n👇 Quyidagi tugmalardan foydalaning.",
+                  klaviatura=asosiy_klaviatura(hisob, admin))]
 
 
 def yordam():
-    return [Javob(f"<b>Buyruqlar:</b>\n{buyruqlar_matni()}\n\n"
-                  "ℹ️ Parolingizni botga HECH QACHON yubormang — bot uni so'ramaydi.")]
+    return [Javob(f"❓ <b>Yordam</b>\nPastdagi tugmalarni bosing yoki buyruq yozing:\n\n{buyruqlar_matni()}\n\n"
+                  "ℹ️ Sayt parolingizni botga HECH QACHON yubormang — hisob bir martalik kod bilan ulanadi.")]
+
+
+def sayt_haqida():
+    s = SaytMalumoti.load()
+    qatorlar = [f"🌐 <b>{e(s.muassasa_nomi)}</b>"]
+    if s.mutaxassislik:
+        qatorlar.append(f"🎓 Mutaxassislik: {e(s.mutaxassislik)}")
+    qatorlar.append(f"📚 Fanlar: {KasbFani.objects.filter(faol=True).count()} ta")
+    qatorlar.append(f"👨‍🏫 O'qituvchilar: {len(Oqituvchi.objects.korinadigan())} ta")
+    if sozlama.sayt_url():
+        qatorlar.append(f"🔗 Sayt: {e(sozlama.sayt_url())}")
+    qatorlar.append("\n🤖 <b>Bot nima qiladi?</b>\n"
+                    "• yangi mavzu va materiallar haqida xabar beradi\n"
+                    "• topshiriq bahosi va test natijasini yuboradi\n"
+                    "• o'qituvchiga yangi topshiriq kelganini aytadi\n"
+                    "• parol o'zgarsa ogohlantiradi")
+    return [Javob('\n'.join(qatorlar), havola_tugmasi("🌐 Saytni ochish", '/'))]
+
+
+def ulash_yordami(hisob):
+    if hisob:
+        return [Javob(f"✅ Hisobingiz allaqachon ulangan: <b>{e(_ism(hisob.user))}</b>",
+                      klaviatura=asosiy_klaviatura(hisob))]
+    tugmalar = (havola_tugmasi("🔗 Saytda kod olish", reverse('telegram_bot:ulash'))
+                + havola_tugmasi("📝 Ro'yxatdan o'tish", reverse('accounts:royxat')))
+    return [Javob("🔗 <b>Hisobni ulash — 3 qadam</b>\n\n"
+                  "1️⃣ Saytga kiring (hisobingiz bo'lmasa, ro'yxatdan o'ting)\n"
+                  "2️⃣ Kabinetda «Telegramni ulash» → «Kod olish»\n"
+                  "3️⃣ «Telegramda ochish» ni bosing yoki kodni shu yerga yuboring", tugmalar)]
 
 
 def fanlar():
@@ -213,16 +267,20 @@ def ulash(chat_id, username, kod):
     except IntegrityError:        # chat_id boshqa foydalanuvchiga o'sha zahoti ulangan
         return [Javob("Bu Telegram allaqachon sayt hisobiga ulangan. Avval /uzish yuboring.")]
     cheklov.kod_tozala(chat_id)
-    ism = getattr(getattr(obj.user, 'profil', None), 'toliq_ism', obj.user.username)
-    return [Javob(f"✅ Ulandi: <b>{e(ism)}</b>.\nEndi yangi mavzu, baho va test natijalari haqida xabar olasiz. "
-                  "O'chirish: /bildirishnoma, uzish: /uzish.")]
+    hisob = TelegramHisob.objects.select_related('user__profil').get(chat_id=chat_id)
+    return [Javob(f"✅ <b>Ulandi: {e(_ism(obj.user))}</b>\n\n"
+                  "Endi shu yerga keladi:\n"
+                  "📚 yangi mavzu va materiallar\n📊 baho va test natijalari\n🔐 hisob xavfsizligi xabarlari\n\n"
+                  "👇 Hisobingizni pastdagi tugmalar orqali boshqaring.",
+                  klaviatura=asosiy_klaviatura(hisob))]
 
 
 def uzish(hisob):
     if not hisob:
         return [Javob("Bu Telegram hech qanday hisobga ulanmagan.")]
     hisob.delete()
-    return [Javob("Bog'lanish o'chirildi. Endi bildirishnoma kelmaydi. Qayta ulash: saytdagi kabinet → «Telegramni ulash».")]
+    return [Javob("Bog'lanish o'chirildi. Endi bildirishnoma kelmaydi. Qayta ulash: saytdagi kabinet → «Telegramni ulash».",
+                  klaviatura=asosiy_klaviatura())]
 
 
 def bildirishnoma(hisob, arg):
@@ -261,11 +319,83 @@ def holat(hisob):
     elif profil.lavozim:
         qatorlar.append(f"Lavozim: {e(profil.lavozim)}")
     qatorlar.append("Bildirishnoma: " + ("yoqilgan 🔔" if hisob.bildirishnoma_yoqilgan else "o'chirilgan 🔕"))
-    return [Javob('\n'.join(qatorlar))]
+    tugmalar = [[tugma("🔔 Bildirishnomalar", 'sozlash'), tugma("✂️ Hisobni uzish", 'uzish?')]]
+    tugmalar += havola_tugmasi("🌐 Kabinetni ochish", reverse('accounts:kabinet'))
+    return [Javob('\n'.join(qatorlar), tugmalar)]
 
 
-def nomalum():
-    return [Javob("Kechirasiz, buni tushunmadim 🙂 Buyruqlar ro'yxati uchun /yordam yuboring.")]
+def bildirishnoma_sozlash(hisob):
+    if not hisob:
+        return [Javob(YOPIQ_JAVOB)]
+    yoqiq = hisob.bildirishnoma_yoqilgan
+    holati = "yoqilgan ✅" if yoqiq else "o'chirilgan 🔕"
+    return [Javob(f"🔔 <b>Bildirishnomalar</b>\nHozir: <b>{holati}</b>",
+                  [[tugma("🔕 O'chirish" if yoqiq else "🔔 Yoqish", 'bild:och' if yoqiq else 'bild:yoq')]])]
+
+
+def uzish_tasdiq(hisob):
+    if not hisob:
+        return [Javob(YOPIQ_JAVOB)]
+    return [Javob("✂️ Hisobni uzmoqchimisiz? Bildirishnomalar kelmay qoladi.",
+                  [[tugma("Ha, uzilsin", 'uzish!'), tugma("Yo'q", 'bekor')]])]
+
+
+def baholar(hisob):
+    from talaba.models import TopshiriqJavobi
+
+    if not hisob:
+        return [Javob(YOPIQ_JAVOB)]
+    royxat = (TopshiriqJavobi.objects.select_related('mashq')
+              .filter(user=hisob.user, holati=TopshiriqJavobi.Holat.BAHOLANGAN).order_by('-baholangan')[:10])
+    if not royxat:
+        return [Javob("📊 Hozircha baholangan topshiriq yo'q.")]
+    qatorlar = ["📊 <b>So'nggi baholaringiz</b>"]
+    for j in royxat:
+        qatorlar.append(f"• {e(j.mashq.sarlavha[:70])} — <b>{j.baho}</b>")
+    return [Javob('\n'.join(qatorlar), havola_tugmasi("🌐 Hamma baholar", reverse('talaba:baholarim')))]
+
+
+def testlar(hisob):
+    from talaba.models import TestUrinish
+
+    if not hisob:
+        return [Javob(YOPIQ_JAVOB)]
+    royxat = TestUrinish.objects.select_related('mavzu').filter(user=hisob.user).order_by('-sana')[:10]
+    if not royxat:
+        return [Javob("📝 Hozircha test topshirmagansiz.")]
+    qatorlar = ["📝 <b>So'nggi test natijalari</b>"]
+    for u in royxat:
+        qatorlar.append(f"• {u.mavzu.tartib}-mavzu: {u.togri}/{u.jami} ({u.foiz}%) — <b>{u.baho}</b>")
+    return [Javob('\n'.join(qatorlar), havola_tugmasi("🌐 Testlar", reverse('talaba:testlar')))]
+
+
+def tekshiriladiganlar(hisob):
+    """Faol o'qituvchiga: o'ziga biriktirilgan talabalarning tekshirilmagan topshiriqlari."""
+    from talaba.models import TopshiriqJavobi
+
+    profil = getattr(hisob.user, 'profil', None) if hisob else None
+    if not profil or not profil.faol_oqituvchi:
+        return [Javob("Bu bo'lim faqat tasdiqlangan o'qituvchilar uchun.")]
+    u = hisob.user
+    idlar = (TopshiriqJavobi.objects.filter(holati=TopshiriqJavobi.Holat.YUBORILGAN)
+             .filter(Q(user__profil__oquv_guruhi__rahbar=u)
+                     | Q(user__profil__oquv_guruhi__oqituvchilar=u)
+                     | Q(user__profil__oquv_guruhi__yonalish__oqituvchilar=u)
+                     | Q(user__profil__oquv_guruhi__isnull=True, user__profil__yonalish__oqituvchilar=u))
+             .values('pk'))
+    royxat = TopshiriqJavobi.objects.select_related('mashq', 'user__profil').filter(pk__in=idlar).order_by('yuborilgan')
+    soni = royxat.count()
+    if not soni:
+        return [Javob("📥 Tekshirilmagan topshiriq yo'q ✅")]
+    qatorlar = [f"📥 <b>Tekshirilishi kerak: {soni} ta</b>"]
+    for j in royxat[:10]:
+        qatorlar.append(f"• {e(_ism(j.user))} — {e(j.mashq.sarlavha[:60])}")
+    return [Javob('\n'.join(qatorlar), havola_tugmasi("🌐 Tekshirish", reverse('panel:bosh')))]
+
+
+def nomalum(hisob=None, admin=False):
+    return [Javob("Kechirasiz, buni tushunmadim 🙂 Pastdagi tugmalardan foydalaning yoki /yordam yuboring.",
+                  klaviatura=asosiy_klaviatura(hisob, admin))]
 
 
 # ==========================================================================
@@ -279,6 +409,14 @@ def _chat_id(chat):
     return v if -(2 ** 62) < v < 2 ** 62 else None
 
 
+def _chatni_yoz(chat_id, username, ism):
+    chat, yangi = BotChat.objects.get_or_create(chat_id=chat_id, defaults={'username': username, 'ism': ism})
+    if not yangi:
+        chat.username, chat.ism, chat.oxirgi = username, ism or chat.ism, timezone.now()
+        chat.save(update_fields=['username', 'ism', 'oxirgi'])
+    return chat
+
+
 def ishla(update):
     """Telegram update'ini qayta ishlaydi. Natija yoki None (e'tiborsiz qoldirilgan)."""
     if not isinstance(update, dict):
@@ -288,53 +426,115 @@ def ishla(update):
         xabar = callback.get('message') if isinstance(callback.get('message'), dict) else {}
         chat, matn, callback_id = xabar.get('chat'), '', str(callback.get('id') or '')[:128]
         data = str(callback.get('data') or '')[:64]
-        username = (callback.get('from') or {}).get('username', '') if isinstance(callback.get('from'), dict) else ''
+        kimdan = callback.get('from')
     else:
         xabar = update.get('message')
         if not isinstance(xabar, dict):
             return None
         chat, callback_id, data = xabar.get('chat'), '', ''
         matn = str(xabar.get('text') or '')[:MAKS_MATN]
-        username = (xabar.get('from') or {}).get('username', '') if isinstance(xabar.get('from'), dict) else ''
+        kimdan = xabar.get('from')
     if not isinstance(chat, dict) or chat.get('type') != 'private':
         return None                                    # guruh/kanal xabarlariga javob berilmaydi
     chat_id = _chat_id(chat)
     if chat_id is None:
         return None
+    kimdan = kimdan if isinstance(kimdan, dict) else {}
+    username = kimdan.get('username', '')
     username = username if isinstance(username, str) and USERNAME_NAMUNA.match(username) else ''
+    ism = ' '.join(str(kimdan.get(k) or '') for k in ('first_name', 'last_name')).strip()[:128]
+    xabar_id = xabar.get('message_id')
+    xabar_id = xabar_id if isinstance(xabar_id, int) and 0 < xabar_id < 2 ** 62 else 0
 
     n = cheklov.xabar_soni(chat_id)
     if cheklov.oshdimi(n):
-        log.info("Telegram: chat tezlik chegarasidan oshdi")
-        if n == cheklov._limit() + 1:                  # bir marta ogohlantiramiz, keyin jim
-            return Natija(chat_id, [Javob("Juda tez yozyapsiz. Bir daqiqadan keyin qayta urinib ko'ring.")], callback_id)
+        mavjud = BotChat.objects.filter(chat_id=chat_id).first()
+        if not (mavjud and admin_bot.adminmi(mavjud)):         # admin tugmalarni tez bosishi mumkin
+            log.info("Telegram: chat tezlik chegarasidan oshdi")
+            if n == cheklov._limit() + 1:                      # bir marta ogohlantiramiz, keyin jim
+                return Natija(chat_id, [Javob("Juda tez yozyapsiz. Bir daqiqadan keyin qayta urinib ko'ring.")],
+                              callback_id)
+            return None
+
+    bot_chat = _chatni_yoz(chat_id, username, ism)
+    if bot_chat.bloklangan:
         return None
+    admin = admin_bot.adminmi(bot_chat)
+    qismlar = matn.split(None, 1)
+    buyruq = qismlar[0].split('@')[0].lower() if qismlar else ''
+    admin_yoli = buyruq == '/burxon' or bot_chat.holat == 'parol' or data.startswith('adm:')
+    if not admin and not admin_yoli and BotSozlama.load().texnik_ishlar:
+        return Natija(chat_id, [Javob("🚧 Botda texnik ishlar olib borilmoqda. Birozdan keyin urinib ko'ring.")],
+                      callback_id)
 
     if callback_id:
-        return Natija(chat_id, _callback(data), callback_id)
-    return Natija(chat_id, _buyruq(chat_id, username, matn), '')
+        javoblar = _callback(data, bot_chat)
+        if data.startswith('adm:') and javoblar:
+            javoblar[0].tahrir_id = xabar_id           # admin panel bitta xabar ichida ishlaydi
+        return Natija(chat_id, javoblar, callback_id)
+
+    # Bot biror matn yozilishini kutayotgan bo'lsa (buyruq yoki menyu tugmasi buni bekor qiladi)
+    if bot_chat.holat and not matn.startswith('/') and matn.strip() not in TUGMALAR:
+        if bot_chat.holat == 'parol':
+            return Natija(chat_id, admin_bot.parol_tekshir(bot_chat, matn), ochirish_id=xabar_id)
+        javoblar = admin_bot.matn_keldi(bot_chat, matn)
+        if javoblar is not None:
+            return Natija(chat_id, javoblar)
+    if bot_chat.holat:
+        admin_bot.holat_yoz(bot_chat)
+    return Natija(chat_id, _buyruq(bot_chat, username, matn))
 
 
-def _callback(data):
+def _hisob_top(chat_id):
+    return (TelegramHisob.objects
+            .select_related('user__profil__oquv_guruhi__yonalish', 'user__profil__yonalish')
+            .filter(chat_id=chat_id, user__is_active=True).first())
+
+
+def _callback(data, bot_chat=None):
     if data == 'fanlar':
         return fanlar()
     m = CALLBACK_FAN.match(data)
-    return fan_tafsiloti(int(m.group(1))) if m else []
+    if m:
+        return fan_tafsiloti(int(m.group(1)))
+    if bot_chat is None:
+        return []
+    if data.startswith('adm:'):
+        return admin_bot.callback(bot_chat, data)
+    if data == 'bekor':
+        admin_bot.holat_yoz(bot_chat)
+        return [Javob("Bekor qilindi.")]
+    if data in ('sozlash', 'bild:yoq', 'bild:och', 'uzish?', 'uzish!'):
+        hisob = _hisob_top(bot_chat.chat_id)
+        if data == 'sozlash':
+            return bildirishnoma_sozlash(hisob)
+        if data == 'uzish?':
+            return uzish_tasdiq(hisob)
+        if data == 'uzish!':
+            return uzish(hisob)
+        return bildirishnoma(hisob, data.split(':')[1])
+    return []
 
 
-def _buyruq(chat_id, username, matn):
-    qismlar = matn.strip().split(None, 1)
-    if not qismlar or not qismlar[0].startswith('/'):
-        return nomalum()
-    nom = qismlar[0][1:].split('@')[0].lower()
-    arg = qismlar[1].strip() if len(qismlar) > 1 else ''
-    hisob = None
-    if nom in ('uzish', 'bildirishnoma', 'holat', 'start'):
-        hisob = TelegramHisob.objects.select_related('user__profil__oquv_guruhi', 'user__profil__yonalish').filter(
-            chat_id=chat_id).first()
+def _buyruq(bot_chat, username, matn):
+    chat_id = bot_chat.chat_id
+    matn = matn.strip()
+    admin = admin_bot.adminmi(bot_chat)
+    if matn in TUGMALAR:
+        nom, arg = TUGMALAR[matn], ''
+    elif matn.startswith('/'):
+        qismlar = matn.split(None, 1)
+        nom = qismlar[0][1:].split('@')[0].lower()
+        arg = qismlar[1].strip() if len(qismlar) > 1 else ''
+    elif KOD_NAMUNA.match(matn):                       # kodning o'zini yuborish ham yetarli
+        nom, arg = 'ulash', matn
+    else:
+        return nomalum(_hisob_top(chat_id), admin)
 
-    if nom == 'start':
-        return ulash(chat_id, username, arg) if arg else tanishtiruv(hisob)
+    if nom == 'burxon':
+        return admin_bot.kirish(bot_chat)
+    if nom == 'ulash' or (nom == 'start' and arg):
+        return ulash(chat_id, username, arg)
     if nom in ('yordam', 'help'):
         return yordam()
     if nom == 'fanlar':
@@ -343,12 +543,26 @@ def _buyruq(chat_id, username, matn):
         return oqituvchilar()
     if nom == 'aloqa':
         return aloqa()
-    if nom == 'ulash':
-        return ulash(chat_id, username, arg)
+    if nom == 'sayt':
+        return sayt_haqida()
+
+    hisob = _hisob_top(chat_id)
+    if nom == 'start':
+        return tanishtiruv(hisob, admin)
+    if nom == 'ulashyordam':
+        return ulash_yordami(hisob)
     if nom == 'uzish':
         return uzish(hisob)
     if nom == 'bildirishnoma':
         return bildirishnoma(hisob, arg)
-    if nom == 'holat':
+    if nom == 'sozlash':
+        return bildirishnoma_sozlash(hisob)
+    if nom in ('hisob', 'holat'):
         return holat(hisob)
-    return nomalum()
+    if nom == 'baholar':
+        return baholar(hisob)
+    if nom == 'testlar':
+        return testlar(hisob)
+    if nom == 'tekshirish':
+        return tekshiriladiganlar(hisob)
+    return nomalum(hisob, admin)

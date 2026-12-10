@@ -65,7 +65,7 @@ def webhook(request, yol):
     try:
         natija = handlers.ishla(update)
         if natija:
-            fon(javoblarni_yubor, natija.chat_id, natija.javoblar, natija.callback_id)
+            fon(javoblarni_yubor, natija.chat_id, natija.javoblar, natija.callback_id, natija.ochirish_id)
     except Exception:  # noqa: BLE001 — Telegram qayta-qayta yubormasligi uchun baribir 200
         log.exception("Telegram buyrug'ini qayta ishlashda xato")
     return JsonResponse({'ok': True})

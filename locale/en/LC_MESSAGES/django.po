@@ -2534,3 +2534,6 @@ msgstr "Answers were submitted after the time limit and were not counted."
 
 msgid "Ajratilgan vaqt tugadi — test avtomatik topshirildi."
 msgstr "Time is up — the test was submitted automatically."
+
+msgid "Hisobingiz Telegram botga ulanmagan. Baho va yangiliklarni botdan oling."
+msgstr "Your account is not connected to the Telegram bot. Get grades and news through the bot."

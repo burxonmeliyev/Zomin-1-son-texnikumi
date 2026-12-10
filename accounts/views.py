@@ -88,6 +88,9 @@ def royxatdan_otish(request):
                 _("Hisobingiz yaratildi. O'qituvchi huquqlari administrator tasdiqlagandan keyin faollashadi."),
             )
         from core.xavfsizlik import xavfsiz_yol
+        from telegram_bot import sozlama as telegram
+        if telegram.yoqilgan() and not request.GET.get('next'):
+            return redirect('telegram_bot:ulash')       # har bir yangi hisobga botni ulash taklif qilinadi
         return redirect(xavfsiz_yol(request, request.GET.get('next', ''), reverse('accounts:kabinet')))
     return render(request, 'accounts/royxat.html', {'form': form})
 

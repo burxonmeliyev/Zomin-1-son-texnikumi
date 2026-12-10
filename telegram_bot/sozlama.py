@@ -36,6 +36,11 @@ def bot_nomi():
     return (getattr(settings, 'TELEGRAM_BOT_USERNAME', '') or '').lstrip('@')
 
 
+def admin_paroli():
+    """Bot ichidagi admin panel (/burxon) paroli. Bo'sh bo'lsa panel o'chiq."""
+    return getattr(settings, 'TELEGRAM_ADMIN_PAROL', '') or ''
+
+
 def sayt_url():
     return (getattr(settings, 'SAYT_URL', '') or '').rstrip('/')
 

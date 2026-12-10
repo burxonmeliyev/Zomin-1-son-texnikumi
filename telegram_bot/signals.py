@@ -3,9 +3,11 @@ Mavjud joylarga ulangan signallar. TOKEN yo'q bo'lsa har biri darrov chiqib keta
 Yuborish `transaction.on_commit` ichida; xatolar saytga ta'sir qilmaydi (yuborish.navbatga_qoy).
 """
 
+from django.contrib.auth import get_user_model
 from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
 
+from accounts.models import Profil
 from courses.models import Material, Mavzu
 from talaba.models import TestUrinish, TopshiriqJavobi
 
@@ -64,3 +66,18 @@ def javob_keyin(sender, instance, **kwargs):
 def test_keyin(sender, instance, created, **kwargs):
     if sozlama.yoqilgan() and created:
         navbatga_qoy(bildirish.test_natijasi, instance.pk)
+
+
+@receiver(pre_save, sender=get_user_model(), dispatch_uid='tg_parol_oldin')
+def parol_oldin(sender, instance, **kwargs):
+    # _password faqat set_password() dan keyin to'ladi (kirishdagi avtomatik qayta xeshlashda None)
+    if sozlama.yoqilgan() and instance.pk and getattr(instance, '_password', None) is not None:
+        navbatga_qoy(bildirish.parol_ozgardi, instance.pk)
+
+
+@receiver(pre_save, sender=Profil, dispatch_uid='tg_profil_oldin')
+def profil_oldin(sender, instance, **kwargs):
+    if not sozlama.yoqilgan() or not instance.pk or not (instance.oqituvchimi and instance.tasdiqlangan):
+        return
+    if Profil.objects.filter(pk=instance.pk, tasdiqlangan=False).exists():
+        navbatga_qoy(bildirish.oqituvchi_tasdiqlandi, instance.user_id)

@@ -307,6 +307,7 @@ TELEGRAM_BOT_TOKEN = env('TELEGRAM_BOT_TOKEN').strip()               # @BotFathe
 TELEGRAM_WEBHOOK_SECRET = env('TELEGRAM_WEBHOOK_SECRET').strip()     # X-Telegram-Bot-Api-Secret-Token (MAXFIY)
 TELEGRAM_WEBHOOK_PATH = env('TELEGRAM_WEBHOOK_PATH').strip()         # webhook manzilidagi tasodifiy maxfiy qism
 TELEGRAM_BOT_USERNAME = env('TELEGRAM_BOT_USERNAME').strip().lstrip('@')
+TELEGRAM_ADMIN_PAROL = env('TELEGRAM_ADMIN_PAROL').strip()           # botdagi /burxon admin paneli (MAXFIY)
 # Bildirishnomadagi havolalar uchun sayt manzili (ALLOWED_HOSTS dan olinmaydi), masalan https://texnikum.uz
 SAYT_URL = env('SAYT_URL', 'http://127.0.0.1:8000' if DEBUG else '').strip().rstrip('/')
 # Xabarlar alohida oqimda (so'rovni kutdirmasdan) yuboriladi; testlarda o'chiriladi
@@ -314,7 +315,7 @@ TELEGRAM_FON_REJIM = True
 
 # Testlarda bot HAR DOIM o'chiq (haqiqiy .env tokeni tarmoqqa chiqmasin); testlar kerakli qiymatni override_settings bilan beradi
 if len(sys.argv) > 1 and sys.argv[1] == 'test':
-    TELEGRAM_BOT_TOKEN = TELEGRAM_WEBHOOK_SECRET = TELEGRAM_WEBHOOK_PATH = ''
+    TELEGRAM_BOT_TOKEN = TELEGRAM_WEBHOOK_SECRET = TELEGRAM_WEBHOOK_PATH = TELEGRAM_ADMIN_PAROL = ''
     TELEGRAM_FON_REJIM = False
 
 # Xabarlar (messages) uchun Bootstrap klasslari

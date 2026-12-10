@@ -682,6 +682,7 @@ Sozlamalar (`.env`, namuna: `.env.example`, `deploy/env.production.example`):
 | `TELEGRAM_WEBHOOK_SECRET` | Webhook sarlavhasi uchun maxfiy qator (`A-Z a-z 0-9 _ -`) |
 | `TELEGRAM_WEBHOOK_PATH` | Webhook manzilidagi tasodifiy qism: `/telegram/webhook/<shu>/` (kamida 16 belgi) |
 | `TELEGRAM_BOT_USERNAME` | Bot nomi (kabinetdagi `t.me` havolasi uchun) |
+| `TELEGRAM_ADMIN_PAROL` | Botdagi `/burxon` admin paneli paroli (maxfiy) |
 | `SAYT_URL` | Bildirishnoma havolalari va webhook uchun sayt manzili (`https://...`) |
 
 Tasodifiy qiymat: `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
@@ -695,6 +696,16 @@ Tasodifiy qiymat: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
 
 Boshqaruv buyruqlari: `python manage.py telegram_webhook o'rnat|o'chir|holat`, `python manage.py telegram_sinov <chat_id>`.
 Super admin → «Telegram bot»: holat, so'nggi xatolar va hammaga e'lon (tasdiq va 5 daqiqalik cheklov bilan).
+
+**Tugmali menyu.** Bot pastda doimiy tugmalar ko'rsatadi; ulangan talabaga «Hisobim», «Baholarim», «Test natijalari»,
+o'qituvchiga «Tekshiriladiganlar». Yangi ro'yxatdan o'tgan foydalanuvchi saytda darhol «Telegramni ulash» sahifasiga
+yo'naltiriladi, ulanmaganlarga kabinetda eslatma chiqadi.
+
+**Botdagi admin panel.** Botga `/burxon` yuboring va `.env` dagi `TELEGRAM_ADMIN_PAROL` ni kiriting (bo'sh bo'lsa panel
+o'chiq). Imkoniyatlar: statistika, e'lon yuborish, foydalanuvchilar ro'yxati va qidiruv (shaxsiy xabar, bloklash,
+hisobni uzish), bildirishnoma turlarini yoqish/o'chirish, salomlashuv matni, texnik ishlar rejimi, xatolar jurnali,
+bot holati. Himoya: parol xabari darhol o'chiriladi, 5 xato urinish → 30 daqiqa blok (hammasi bo'lib sutkasiga 30 ta),
+sessiya 2 soatdan keyin tugaydi. Qisqa parol o'rniga uzunroq parol qo'yish tavsiya etiladi.
 Testlar: `python manage.py test telegram_bot` (tarmoqqa chiqmaydi).
 
 #### Botni serverga ulash (qadamlar)
@@ -710,8 +721,7 @@ Testlar: `python manage.py test telegram_bot` (tarmoqqa chiqmaydi).
    Telegram faqat HTTPS (443) ga yuboradi va sertifikat ishonchli bo'lishi kerak; `DJANGO_BEHIND_PROXY=1` bo'lsa
    `SECURE_SSL_REDIRECT` webhookka halaqit bermaydi.
 6. Botga `/start` yuboring; kabinetda «Telegramni ulash» orqali hisobni ulang. Sinov: `python manage.py telegram_sinov <chat_id>`.
-7. @BotFather → `/setcommands` bilan buyruqlar menyusi (ixtiyoriy):
-   `start, yordam, fanlar, oqituvchilar, aloqa, ulash, uzish, bildirishnoma, holat`.
+7. «/» buyruqlar menyusi `telegram_webhook o'rnat` da avtomatik o'rnatiladi.
 
 > **Diqqat:** `db.sqlite3` git'ga kirmaydi (`.gitignore`). Serverdagi bazani git'ga qo'shmang va zaxira
 > nusxalarni (`rtr_zaxira_*.sqlite3`, `rtr_toliq_zaxira_*.zip`) faqat xavfsiz joyda saqlang.

@@ -17,7 +17,7 @@ from django.urls import reverse
 from accounts.models import Profil
 
 from . import sozlama
-from .models import BildirishnomaJurnali, TelegramHisob
+from .models import BildirishnomaJurnali, BotChat, BotSozlama, TelegramHisob
 from .yuborish import fon, yubor_royxat
 
 T = BildirishnomaJurnali.Turi
@@ -48,8 +48,36 @@ def _hisoblar(profillar_qs):
 
 
 def _yubor(elementlar, turi):
+    """Admin o'chirgan turlar va bloklangan chatlar o'tkazib yuboriladi. Yuboriladiganlar sonini qaytaradi."""
+    if not elementlar or turi in BotSozlama.load().ochirilgan_turlar:
+        return 0
+    taqiq = set(BotChat.objects.filter(bloklangan=True).values_list('chat_id', flat=True))
+    elementlar = [x for x in elementlar if x[1] not in taqiq]
     if elementlar:
         fon(yubor_royxat, elementlar, turi)
+    return len(elementlar)
+
+
+def chatlarga_yubor(juftlar, matn, turi):
+    """juftlar: [(user_id | None, chat_id), ...] — tayyor HTML matnni yuboradi."""
+    return _yubor([(u, c, matn) for u, c in juftlar], turi)
+
+
+# --- Hisob hodisalari (foydalanuvchining o'ziga) ----------------------------------
+def parol_ozgardi(user_id):
+    hisob = _hisob(user_id)
+    if hisob:
+        _yubor([(user_id, hisob.chat_id,
+                 "🔐 <b>Parolingiz o'zgartirildi</b>\nAgar buni siz qilmagan bo'lsangiz, darhol administratorga "
+                 "murojaat qiling.")], T.HISOB)
+
+
+def oqituvchi_tasdiqlandi(user_id):
+    hisob = _hisob(user_id)
+    if hisob:
+        _yubor([(user_id, hisob.chat_id,
+                 "✅ <b>Hisobingiz tasdiqlandi</b>\nO'qituvchi paneli endi sizga ochiq."
+                 + havola(reverse('panel:bosh'), "Panelni ochish"))], T.HISOB)
 
 
 # --- Yangi mavzu / material (talabalarga, yo'nalish nazorati bilan) ---------------
@@ -176,7 +204,5 @@ def elon_oluvchilari(auditoriya):
 
 def elon_yubor(matn, auditoriya):
     """E'lonni oluvchilarga yuboradi, qabul qiluvchilar sonini qaytaradi."""
-    hisoblar = list(elon_oluvchilari(auditoriya))
-    xabar = f"📢 <b>E'lon</b>\n{e(matn)}"
-    _yubor([(h.user_id, h.chat_id, xabar) for h in hisoblar], T.ELON)
-    return len(hisoblar)
+    juftlar = list(elon_oluvchilari(auditoriya).values_list('user_id', 'chat_id'))
+    return chatlarga_yubor(juftlar, f"📢 <b>E'lon</b>\n{e(matn)}", T.ELON)

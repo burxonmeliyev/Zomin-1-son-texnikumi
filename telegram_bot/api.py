@@ -80,12 +80,47 @@ def chaqir(metod, **parametrlar):
     return d.get('result')
 
 
-def xabar_yubor(chat_id, matn, tugmalar=None):
-    """sendMessage (HTML, havola oldindan ko'rinishi yo'q). tugmalar: inline_keyboard ro'yxati."""
+def xabar_yubor(chat_id, matn, tugmalar=None, klaviatura=None):
+    """
+    sendMessage (HTML, havola oldindan ko'rinishi yo'q).
+    tugmalar: inline_keyboard ro'yxati; klaviatura: pastdagi doimiy tugmalar [['A', 'B'], ...].
+    """
     p = {'chat_id': chat_id, 'text': matn, 'parse_mode': 'HTML', 'disable_web_page_preview': True}
     if tugmalar:
         p['reply_markup'] = {'inline_keyboard': tugmalar}
+    elif klaviatura:
+        p['reply_markup'] = {
+            'keyboard': [[{'text': t} for t in qator] for qator in klaviatura],
+            'resize_keyboard': True, 'is_persistent': True,
+        }
     return chaqir('sendMessage', **p)
+
+
+def xabar_tahrirla(chat_id, xabar_id, matn, tugmalar=None):
+    return chaqir('editMessageText', chat_id=chat_id, message_id=xabar_id, text=matn, parse_mode='HTML',
+                  disable_web_page_preview=True, reply_markup={'inline_keyboard': tugmalar or []})
+
+
+def xabar_ochir(chat_id, xabar_id):
+    return chaqir('deleteMessage', chat_id=chat_id, message_id=xabar_id)
+
+
+# Telegramdagi «/» menyusi. /burxon ataylab ko'rsatilmaydi.
+BUYRUQ_MENYUSI = (
+    ('start', "Bosh menyu"),
+    ('hisob', "Hisobim"),
+    ('fanlar', "Fanlar"),
+    ('oqituvchilar', "O'qituvchilar"),
+    ('aloqa', "Aloqa ma'lumotlari"),
+    ('sayt', "Sayt va bot haqida"),
+    ('bildirishnoma', "Bildirishnomani yoqish / o'chirish"),
+    ('uzish', "Hisobni uzish"),
+    ('yordam', "Yordam"),
+)
+
+
+def buyruqlar_ornat():
+    return chaqir('setMyCommands', commands=[{'command': k, 'description': t} for k, t in BUYRUQ_MENYUSI])
 
 
 def callback_javob(callback_id, matn=''):

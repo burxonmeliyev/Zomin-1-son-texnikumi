@@ -4,6 +4,8 @@ Telegram bot:
     TelegramHisob        — foydalanuvchining Telegram chat'i (chat_id shaxsiy ma'lumot sifatida ko'riladi)
     BoglashKodi          — hisobni bog'lash uchun bir martalik kod (faqat HASH saqlanadi)
     BildirishnomaJurnali — yuborish natijasi (kimga, turi, holat, xato) — chat_id va xabar matnisiz
+    BotChat              — botga yozgan har bir chat (admin panel: ro'yxat, e'lon, bloklash, sessiya)
+    BotSozlama           — admin paneldan o'zgartiriladigan sozlamalar (bitta yozuv)
 """
 
 import hashlib
@@ -101,6 +103,7 @@ class BildirishnomaJurnali(models.Model):
         TEST = 'test', "Test natijasi"
         TOPSHIRIQ = 'topshiriq', "Topshiriq yuborildi (o'qituvchiga)"
         ELON = 'elon', "E'lon"
+        HISOB = 'hisob', "Hisob xavfsizligi va holati"
         SINOV = 'sinov', "Sinov"
 
     class Holat(models.TextChoices):
@@ -124,3 +127,46 @@ class BildirishnomaJurnali(models.Model):
 
     def __str__(self):
         return f"{self.get_turi_display()} · {self.get_holat_display()}"
+
+
+class BotChat(models.Model):
+    chat_id = models.BigIntegerField("Chat ID", unique=True)
+    username = models.CharField("Telegram username", max_length=64, blank=True)
+    ism = models.CharField("Ism", max_length=128, blank=True)
+    birinchi = models.DateTimeField("Birinchi kirgan", auto_now_add=True)
+    oxirgi = models.DateTimeField("Oxirgi faollik", default=timezone.now, db_index=True)
+    bloklangan = models.BooleanField("Admin bloklagan", default=False)
+    # Suhbat holati: bot foydalanuvchidan nima yozishini kutyapti
+    holat = models.CharField("Suhbat holati", max_length=20, blank=True)
+    holat_data = models.JSONField("Holat ma'lumoti", default=dict, blank=True)
+    # Admin panel sessiyasi
+    admin_gacha = models.DateTimeField("Admin sessiyasi tugashi", null=True, blank=True)
+    parol_xato = models.PositiveSmallIntegerField("Noto'g'ri parol urinishlari", default=0)
+    parol_blok_gacha = models.DateTimeField("Parol blokining tugashi", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Bot foydalanuvchisi"
+        verbose_name_plural = "Bot foydalanuvchilari"
+        ordering = ['-oxirgi']
+
+    def __str__(self):
+        return f"Bot foydalanuvchisi · {self.pk}"
+
+
+class BotSozlama(models.Model):
+    salom_matni = models.TextField("Salomlashuv matni", blank=True)
+    texnik_ishlar = models.BooleanField("Texnik ishlar rejimi", default=False)
+    ochirilgan_turlar = models.JSONField("O'chirilgan bildirishnoma turlari", default=list, blank=True)
+    parol_xato_soni = models.PositiveIntegerField("Noto'g'ri parollar (sutkalik)", default=0)
+    parol_xato_boshi = models.DateTimeField("Hisob boshlangan vaqt", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Bot sozlamasi"
+        verbose_name_plural = "Bot sozlamalari"
+
+    def __str__(self):
+        return "Bot sozlamalari"
+
+    @classmethod
+    def load(cls):
+        return cls.objects.get_or_create(pk=1)[0]

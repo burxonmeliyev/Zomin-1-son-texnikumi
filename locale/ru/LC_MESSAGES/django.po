@@ -2534,3 +2534,6 @@ msgstr "Ответы отправлены после отведённого вр
 
 msgid "Ajratilgan vaqt tugadi — test avtomatik topshirildi."
 msgstr "Отведённое время истекло — тест отправлен автоматически."
+
+msgid "Hisobingiz Telegram botga ulanmagan. Baho va yangiliklarni botdan oling."
+msgstr "Ваш аккаунт не подключён к Telegram-боту. Получайте оценки и новости через бота."

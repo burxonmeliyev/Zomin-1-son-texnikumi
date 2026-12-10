@@ -25,8 +25,8 @@ from courses.models import AmaliyMashq, Material, Mavzu, Modul
 from superadmin.models import AmalJurnali
 from talaba.models import TestUrinish, TopshiriqJavobi
 
-from . import api, handlers
-from .models import BildirishnomaJurnali, BoglashKodi, TelegramHisob, kod_hashi
+from . import admin_bot, api, handlers
+from .models import BildirishnomaJurnali, BoglashKodi, BotChat, BotSozlama, TelegramHisob, kod_hashi
 
 User = get_user_model()
 TOKEN = '123456:TEST-TOKEN-ABCdef'
@@ -203,8 +203,13 @@ class BuyruqlarTest(Asos):
     def test_start_va_yordam(self):
         t = self.javob('/start')
         self.assertIn('Assalomu alaykum', t)
-        for b in ('/fanlar', '/oqituvchilar', '/aloqa', '/ulash', '/uzish', '/bildirishnoma', '/holat'):
+        tugmalar = [t['text'] for q in self.soxta.chaqiruvlar[0][1]['reply_markup']['keyboard'] for t in q]
+        self.assertIn(handlers.T_ULASH, tugmalar)
+        self.assertNotIn(handlers.T_ADMIN, tugmalar)                # admin tugmasi begonaga ko'rinmaydi
+        t = self.javob('/yordam')
+        for b in ('/fanlar', '/oqituvchilar', '/aloqa', '/ulash', '/uzish', '/bildirishnoma', '/hisob'):
             self.assertIn(b, t)
+        self.assertNotIn('burxon', t)
         self.assertIn('/oqituvchilar', self.javob('/yordam'))
         self.assertIn('/fanlar', self.javob('/yordam@texnikum_test_bot'))
 
@@ -831,3 +836,213 @@ class ApiTest(Asos):
             self.soxta.xato = http_xato(500, f'xato {TOKEN}')
             yubor_royxat([(self.s1.pk, 5, 'salom')], 'sinov')
         self.assertNotIn(TOKEN, '\n'.join(log.output))
+
+
+def bosildi(data, chat_id=1001):
+    return {'update_id': 3, 'callback_query': {
+        'id': 'cb', 'data': data, 'from': {'username': 'ali_v'},
+        'message': {'message_id': 50, 'chat': {'id': chat_id, 'type': 'private'}}}}
+
+
+@override_settings(**BOT, TELEGRAM_ADMIN_PAROL='7788')
+class AdminPanelTest(Asos):
+    def yoz(self, matn, chat_id=1001):
+        n = handlers.ishla(update(matn, chat_id))
+        return n and '\n'.join(j.matn for j in n.javoblar)
+
+    def bos(self, data, chat_id=1001):
+        n = handlers.ishla(bosildi(data, chat_id))
+        return n and '\n'.join(j.matn for j in n.javoblar)
+
+    def kir(self, chat_id=1001):
+        self.yoz('/burxon', chat_id)
+        return self.yoz('7788', chat_id)
+
+    def test_parol_soraladi_va_togri_parol_ochadi(self):
+        self.assertIn('Parolni yuboring', self.yoz('/burxon'))
+        self.assertIn('Admin panel', self.yoz('7788'))
+        self.assertTrue(admin_bot.adminmi(BotChat.objects.get(chat_id=1001)))
+        self.assertIn('Statistika', self.bos('adm:stat'))
+
+    def test_parol_xabari_chatdan_ochiriladi(self):
+        yubor(update('/burxon'))
+        yubor(update('7788'))
+        self.assertIn('deleteMessage', [m for m, _, _ in self.soxta.chaqiruvlar])
+
+    def test_notogri_parol_va_blok(self):
+        self.yoz('/burxon')
+        for _ in range(4):
+            self.assertIn("noto'g'ri", self.yoz('0000'))
+        self.assertIn("Juda ko'p", self.yoz('0000'))
+        self.assertIn("Juda ko'p", self.yoz('/burxon'))
+        self.assertFalse(admin_bot.adminmi(BotChat.objects.get(chat_id=1001)))
+
+    def test_umumiy_chegara_boshqa_chatni_ham_toxtatadi(self):
+        BotSozlama.load()
+        BotSozlama.objects.update(parol_xato_soni=admin_bot.UMUMIY_XATO_LIMIT, parol_xato_boshi=timezone.now())
+        self.assertIn("Juda ko'p", self.yoz('/burxon', 2002))
+
+    def test_sessiyasiz_tugmalar_ishlamaydi(self):
+        self.ulash(self.s1, 11)
+        self.yoz('/start', 11)
+        pk = BotChat.objects.get(chat_id=11).pk
+        for data in ('adm:stat', f'adm:uzish:{pk}', f'adm:blok:{pk}', 'adm:texnik', 'adm:elonyubor'):
+            self.assertIn('Sessiya tugagan', self.bos(data, 999))
+        self.assertTrue(TelegramHisob.objects.filter(chat_id=11).exists())
+        self.assertFalse(BotChat.objects.get(pk=pk).bloklangan)
+        self.assertFalse(BotSozlama.load().texnik_ishlar)
+
+    def test_sessiya_muddati_tugaydi(self):
+        self.kir()
+        BotChat.objects.update(admin_gacha=timezone.now() - timedelta(seconds=1))
+        self.assertIn('Sessiya tugagan', self.bos('adm:stat'))
+
+    @override_settings(TELEGRAM_ADMIN_PAROL='')
+    def test_parol_sozlanmagan_bolsa_panel_ochiq_emas(self):
+        self.assertIn("o'chirilgan", self.yoz('/burxon'))
+
+    def test_chiqish(self):
+        self.kir()
+        self.bos('adm:chiqish')
+        self.assertIn('Sessiya tugagan', self.bos('adm:stat'))
+
+    def test_hamma_bolimlar_ochiladi(self):
+        self.kir()
+        pk = BotChat.objects.get(chat_id=1001).pk
+        for data in ('adm:menu', 'adm:stat', 'adm:elon', 'adm:users:0', f'adm:user:{pk}', 'adm:qidir',
+                     'adm:turlar', 'adm:sozlama', 'adm:jurnal', 'adm:jurnaltozala', 'adm:tizim',
+                     'adm:buyruqlar', 'adm:chiqarhamma', 'adm:users:999', 'adm:user:abc', 'adm:nimadir'):
+            self.assertTrue(self.bos(data), data)
+
+    def test_admin_tugmasi_xabarni_tahrirlaydi(self):
+        self.kir()
+        self.soxta.chaqiruvlar.clear()
+        yubor(bosildi('adm:stat'))
+        self.assertEqual([m for m, _, _ in self.soxta.chaqiruvlar], ['answerCallbackQuery', 'editMessageText'])
+
+    def test_elon_tasdiq_bilan_va_takrorlanmaydi(self):
+        self.yoz('/start', 2002)
+        self.ulash(self.s1, 11)
+        self.kir()
+        self.bos('adm:elon:bot')
+        self.assertIn("Ko'rib chiqing", self.yoz('Ertaga <dars> yo‘q'))
+        self.assertEqual(self.soxta.xabarlar, [])
+        self.bos('adm:elonyubor')
+        self.assertEqual(sorted(c for c, _ in self.soxta.xabarlar), [11, 1001, 2002])
+        self.assertIn('&lt;dars&gt;', self.soxta.xabarlar[0][1])
+        self.assertIn('allaqachon', self.bos('adm:elonyubor'))
+        self.assertEqual(len(self.soxta.xabarlar), 3)
+
+    def test_menyu_tugmasi_kutishni_bekor_qiladi(self):
+        self.kir()
+        self.bos('adm:elon:bot')
+        self.assertIn('Yordam', self.yoz(handlers.T_YORDAM))
+        self.assertEqual(BotChat.objects.get(chat_id=1001).holat, '')
+
+    def test_bloklash(self):
+        self.yoz('/start', 2002)
+        self.kir()
+        pk = BotChat.objects.get(chat_id=2002).pk
+        self.assertIn('bloklangan', self.bos(f'adm:blok:{pk}'))
+        self.assertIsNone(self.yoz('/start', 2002))
+        self.bos(f'adm:blok:{pk}')
+        self.assertTrue(self.yoz('/start', 2002))
+
+    def test_shaxsiy_xabar_va_qidiruv(self):
+        self.ulash(self.s1, 11)
+        self.yoz('/start', 11)
+        self.kir()
+        self.bos('adm:qidir')
+        self.assertIn('1 ta', self.yoz('Testov'))
+        self.bos(f"adm:yoz:{BotChat.objects.get(chat_id=11).pk}")
+        self.yoz('Salom')
+        self.assertEqual([c for c, _ in self.soxta.xabarlar], [11])
+
+    def test_texnik_ishlar(self):
+        self.kir()
+        self.bos('adm:texnik')
+        self.assertIn('texnik ishlar', self.yoz('/fanlar', 2002))
+        self.assertNotIn('texnik ishlar olib', self.yoz('/yordam'))   # adminga ishlayveradi
+        self.assertIn('Parolni yuboring', self.yoz('/burxon', 3003))
+
+    def test_salom_matni(self):
+        self.kir()
+        self.bos('adm:salom')
+        self.yoz('Xush kelibsiz <bizga>')
+        self.assertIn('Xush kelibsiz &lt;bizga&gt;', self.yoz('/start', 2002))
+
+    def test_bildirishnoma_turini_ochirish(self):
+        self.ulash(self.s1, 11)
+        self.kir()
+        self.bos('adm:tur:yangi_mavzu')
+        with self.captureOnCommitCallbacks(execute=True):
+            self.mavzu(1)
+        self.assertEqual(self.soxta.xabarlar, [])
+        self.bos('adm:tur:yangi_mavzu')
+        with self.captureOnCommitCallbacks(execute=True):
+            self.mavzu(2)
+        self.assertEqual([c for c, _ in self.soxta.xabarlar], [11])
+
+
+@override_settings(**BOT)
+class TugmaliMenyuTest(Asos):
+    def javob(self, matn, chat_id=11):
+        return handlers.ishla(update(matn, chat_id)).javoblar[0]
+
+    def test_talaba_va_oqituvchi_menyusi(self):
+        self.ulash(self.s1, 11)
+        self.ulash(self.oqituvchi, 33)
+        talaba = sum(self.javob('/start').klaviatura, [])
+        ustoz = sum(self.javob('/start', 33).klaviatura, [])
+        self.assertIn(handlers.T_BAHOLAR, talaba)
+        self.assertNotIn(handlers.T_TEKSHIRISH, talaba)
+        self.assertIn(handlers.T_TEKSHIRISH, ustoz)
+
+    def test_hamma_tugmalar_javob_beradi(self):
+        self.ulash(self.s1, 11)
+        self.ulash(self.oqituvchi, 33)
+        for chat_id in (11, 33, 99):
+            for matn in handlers.TUGMALAR:
+                self.assertTrue(self.javob(matn, chat_id).matn, (chat_id, matn))
+
+    def test_tekshiriladiganlar_faqat_oz_talabalari(self):
+        self.ulash(self.oqituvchi, 33)
+        self.ulash(self.boshqa_oqituvchi, 44)
+        m = self.mavzu(1, 'qoralama')
+        mashq = AmaliyMashq.objects.create(mavzu=m, sarlavha='Kabel', topshiriq='T')
+        TopshiriqJavobi.objects.create(user=self.s1, mashq=mashq, matn='J')
+        self.assertIn('1 ta', self.javob(handlers.T_TEKSHIRISH, 33).matn)
+        self.assertIn("yo'q", self.javob(handlers.T_TEKSHIRISH, 44).matn)
+
+    def test_kodning_ozini_yuborish_ulaydi(self):
+        _, kod = BoglashKodi.yarat(self.s1)
+        self.assertIn('Ulandi', self.javob(kod).matn)
+
+    def test_uzish_tasdiq_bilan(self):
+        self.ulash(self.s1, 11)
+        handlers.ishla(bosildi('uzish?', 11))
+        self.assertTrue(TelegramHisob.objects.exists())
+        handlers.ishla(bosildi('uzish!', 11))
+        self.assertFalse(TelegramHisob.objects.exists())
+
+    def test_parol_ozgarganda_xabar(self):
+        self.ulash(self.s1, 11)
+        with self.captureOnCommitCallbacks(execute=True):
+            self.s1.set_password('Yangi-parol-12345')
+            self.s1.save()
+        self.assertIn('Parolingiz', self.soxta.matnlar(11)[0])
+
+    def test_oqituvchi_tasdiqlanganda_xabar(self):
+        self.ulash(self.oqituvchi, 33)
+        Profil.objects.filter(user=self.oqituvchi).update(tasdiqlangan=False)
+        p = Profil.objects.get(user=self.oqituvchi)
+        with self.captureOnCommitCallbacks(execute=True):
+            p.tasdiqlangan = True
+            p.save()
+        self.assertIn('tasdiqlandi', self.soxta.matnlar(33)[0])
+
+    def test_kabinetda_ulash_eslatmasi(self):
+        self.client.force_login(self.s1)
+        self.assertContains(self.client.get(reverse('accounts:kabinet')), 'botga ulanmagan')
+        self.ulash(self.s1, 11)
+        self.assertNotContains(self.client.get(reverse('accounts:kabinet')), 'botga ulanmagan')

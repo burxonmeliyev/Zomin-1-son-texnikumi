@@ -59,6 +59,12 @@
         </nav>
       </div>
       <div class="col-lg-9">
+        {% if telegram_ulanmagan and joriy != 'ulash' %}
+          <div class="alert alert-info d-flex flex-wrap align-items-center justify-content-between gap-2" role="status">
+            <span><i class="bi bi-telegram" aria-hidden="true"></i> {% translate "Hisobingiz Telegram botga ulanmagan. Baho va yangiliklarni botdan oling." %}</span>
+            <a class="btn-rtr" href="{% url 'telegram_bot:ulash' %}">{% translate "Telegramni ulash" %}</a>
+          </div>
+        {% endif %}
         {% block cabinet %}{% endblock %}
       </div>
     </div>

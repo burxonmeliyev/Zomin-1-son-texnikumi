@@ -64,14 +64,14 @@ def jurnalga(user_id, turi, holat, xato=''):
         log.warning("Bildirishnoma jurnaliga yozib bo'lmadi")
 
 
-def _bittasini_yubor(chat_id, matn, tugmalar=None):
+def _bittasini_yubor(chat_id, matn, tugmalar=None, klaviatura=None):
     """429 bo'lsa bir marta kutib qayta uriniladi. Muvaffaqiyatsizlikda istisno ko'tariladi."""
     try:
-        return api.xabar_yubor(chat_id, matn, tugmalar)
+        return api.xabar_yubor(chat_id, matn, tugmalar, klaviatura)
     except api.TelegramXato as e:
         if e.kod == 429:
             time.sleep(min(e.qayta_urinish or 1, 5))
-            return api.xabar_yubor(chat_id, matn, tugmalar)
+            return api.xabar_yubor(chat_id, matn, tugmalar, klaviatura)
         raise
 
 
@@ -100,18 +100,36 @@ def yubor_royxat(elementlar, turi):
             jurnalga(user_id, turi, J.Holat.YUBORILDI)
 
 
-def javoblarni_yubor(chat_id, javoblar, callback_id=None):
+def _tahrirla(chat_id, j):
+    """Mavjud xabarni tahrirlaydi. Bo'lmasa False — yangi xabar yuboriladi."""
+    try:
+        api.xabar_tahrirla(chat_id, j.tahrir_id, j.matn, j.tugmalar)
+    except api.TelegramXato as e:
+        return 'not modified' in (e.tavsif or '').lower()
+    except Exception:  # noqa: BLE001
+        return False
+    return True
+
+
+def javoblarni_yubor(chat_id, javoblar, callback_id=None, ochirish_id=0):
     """Bot buyrug'iga javoblar (Javob ro'yxati) — webhook ishidan keyin fon oqimida."""
     if callback_id:
         try:
             api.callback_javob(callback_id)
         except Exception as e:  # noqa: BLE001
             log.warning("answerCallbackQuery xatosi: %s", type(e).__name__)
+    if ochirish_id:
+        try:
+            api.xabar_ochir(chat_id, ochirish_id)
+        except Exception as e:  # noqa: BLE001
+            log.warning("deleteMessage xatosi: %s", type(e).__name__)
     for i, j in enumerate(javoblar):
         if i:
             time.sleep(ORALIQ)
+        if j.tahrir_id and _tahrirla(chat_id, j):
+            continue
         try:
-            _bittasini_yubor(chat_id, j.matn, j.tugmalar)
+            _bittasini_yubor(chat_id, j.matn, j.tugmalar, j.klaviatura)
         except api.TelegramXato as e:
             if e.bloklangan:
                 TelegramHisob.objects.filter(chat_id=chat_id).delete()
