@@ -196,10 +196,21 @@ class KontentBoshqaruvTest(TestCase):
         self.assertContains(self.client.get(url), "butunlay o'chirilsinmi")
         self.client.post(url)
         self.assertFalse(OqitishNatijasi.objects.exists())
-        # Jurnal
-        amallar = set(AmalJurnali.objects.values_list('amal', flat=True))
-        self.assertEqual(amallar, {'qoshish', 'ozgartirish', 'ochirish'})
-        self.assertContains(self.client.get(reverse('superadmin:jurnal')), "Imtihon talablari")
+        # Jurnal: o'chirilganlarning hech qanday yozuvi qolmaydi, qolganlari turadi
+        self.assertEqual(list(AmalJurnali.objects.values_list('bolim', flat=True).distinct()), ["Modul pasporti"])
+        self.assertContains(self.client.get(reverse('superadmin:jurnal')), "Modul pasporti")
+
+    def test_ochirilgan_foydalanuvchi_jurnalda_qolmaydi(self):
+        from superadmin.models import AmalJurnali, jurnalga_yoz
+        bir, ikki, qoladi = yarat('bir'), yarat('ikki'), yarat('qoladi')
+        for u in (bir, ikki, qoladi):
+            AmalJurnali.objects.create(amal='qoshish', bolim="Foydalanuvchilar", obyekt=u.username,
+                                       havola=reverse('superadmin:foydalanuvchi', args=[u.pk]))
+            AmalJurnali.objects.create(amal='ozgartirish', bolim="Foydalanuvchilar", obyekt=f"{u.username} — parol yangilandi")
+        self.client.post(reverse('superadmin:foydalanuvchi_ochirish', args=[bir.pk]))
+        self.client.post(reverse('superadmin:foydalanuvchilar'), {'amal': 'ochirish', 'tanlangan': [ikki.pk]})
+        self.assertEqual(sorted(AmalJurnali.objects.values_list('obyekt', flat=True)),
+                         ['qoladi', 'qoladi — parol yangilandi'])
 
     def test_qidiruv_va_eksport(self):
         yarat('qidirilgan')

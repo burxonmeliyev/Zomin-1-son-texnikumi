@@ -31,14 +31,30 @@ class AmalJurnali(models.Model):
 
 
 def jurnalga_yoz(request, amal, bolim, obyekt='', havola=''):
-    """Amalni jurnalga yozish (xato bo'lsa ham asosiy ishni to'xtatmaydi)."""
+    """
+    Amalni jurnalga yozish (xato bo'lsa ham asosiy ishni to'xtatmaydi).
+    O'chirish yozilmaydi: o'chirilgan obyektning eski yozuvlari ham jurnaldan olib tashlanadi.
+    """
     try:
+        if amal == AmalJurnali.Amal.OCHIRISH:
+            jurnaldan_tozala(str(bolim)[:60], str(obyekt)[:255], havola[:300])
+            return
         AmalJurnali.objects.create(
             foydalanuvchi=request.user if request.user.is_authenticated else None,
             amal=amal, bolim=str(bolim)[:60], obyekt=str(obyekt)[:255], havola=havola[:300],
         )
     except Exception:  # noqa: BLE001 — jurnal ixtiyoriy
         pass
+
+
+def jurnaldan_tozala(bolim, obyekt, havola=''):
+    """Bitta obyektga tegishli yozuvlarni o'chirish (havola bo'lsa, bir xil nomli boshqa obyektga tegilmaydi)."""
+    if not obyekt:
+        return
+    nomi = models.Q(obyekt=obyekt) | models.Q(obyekt__startswith=f"{obyekt} — ")
+    if havola:
+        nomi = (nomi & models.Q(havola='')) | models.Q(havola=havola)
+    AmalJurnali.objects.filter(nomi, bolim=bolim).delete()
 
 
 class AdminRuxsati(models.Model):

@@ -147,8 +147,11 @@ def _ommaviy_amal(request, amal, idlar):
     elif amal == 'bloklash':
         n = qs.filter(is_active=True).update(is_active=False)
     elif amal == 'ochirish':
-        n = qs.count()
+        ochiriladi = list(qs.values_list('pk', 'username'))
+        n = len(ochiriladi)
         qs.delete()
+        for pk, nom in ochiriladi:
+            jurnalga_yoz(request, A.OCHIRISH, "Foydalanuvchilar", nom, reverse('superadmin:foydalanuvchi', args=[pk]))
     return n
 
 
@@ -170,8 +173,8 @@ def foydalanuvchilar(request):
                 messages.warning(request, "O'z hisobingiz amaldan chiqarib qo'yildi.")
             n = _ommaviy_amal(request, amal, idlar)
             messages.success(request, f"«{OMMAVIY_AMALLAR[amal]}»: {n} ta foydalanuvchi.")
-            jurnalga_yoz(request, A.OCHIRISH if amal == 'ochirish' else A.OZGARTIRISH, "Foydalanuvchilar",
-                         f"{OMMAVIY_AMALLAR[amal]}: {n} ta")
+            if amal != 'ochirish':
+                jurnalga_yoz(request, A.OZGARTIRISH, "Foydalanuvchilar", f"{OMMAVIY_AMALLAR[amal]}: {n} ta")
         return redirect(_keyingi(request, reverse('superadmin:foydalanuvchilar')))
 
     qs = User.objects.select_related('profil', 'admin_ruxsati').order_by('-date_joined')
@@ -302,10 +305,10 @@ def foydalanuvchi_ochirish(request, pk):
         messages.error(request, "Oxirgi super adminni o'chirib bo'lmaydi.")
         return redirect('superadmin:foydalanuvchilar')
     if request.method == 'POST':
-        nom = user.username
+        nom, havola = user.username, reverse('superadmin:foydalanuvchi', args=[user.pk])
         user.delete()
         messages.success(request, f"«{nom}» hisobi o'chirildi.")
-        jurnalga_yoz(request, A.OCHIRISH, "Foydalanuvchilar", nom)
+        jurnalga_yoz(request, A.OCHIRISH, "Foydalanuvchilar", nom, havola)
         return redirect('superadmin:foydalanuvchilar')
     return render(request, 'superadmin/ochirish.html', {'obj': user})
 
@@ -477,10 +480,11 @@ def kontent_royxat(request, kalit):
             qs = b.model.objects.filter(pk__in=idlar)
             n = 0
             for obj in qs:                 # signal'lar (fayllarni o'chirish) ishlashi uchun birma-bir
+                nom, havola = str(obj), reverse('superadmin:kontent_tahrir', args=[kalit, obj.pk])
                 obj.delete()
+                jurnalga_yoz(request, A.OCHIRISH, b.nomi, nom, havola)
                 n += 1
             messages.success(request, f"{n} ta {b.birlik} o'chirildi.")
-            jurnalga_yoz(request, A.OCHIRISH, b.nomi, f"{n} ta (ommaviy)")
         return redirect(_keyingi(request, reverse('superadmin:kontent', args=[kalit])))
 
     qs = b.queryset()
@@ -575,10 +579,10 @@ def kontent_ochirish(request, kalit, pk):
         return javob
     obj = get_object_or_404(b.model, pk=pk)
     if request.method == 'POST':
-        nom = str(obj)
+        nom, havola = str(obj), reverse('superadmin:kontent_tahrir', args=[kalit, obj.pk])
         obj.delete()
         messages.success(request, f"«{nom}» o'chirildi.")
-        jurnalga_yoz(request, A.OCHIRISH, b.nomi, nom)
+        jurnalga_yoz(request, A.OCHIRISH, b.nomi, nom, havola)
         return redirect('superadmin:kontent', kalit)
     return render(request, 'superadmin/kontent_ochirish.html', {
         'b': b, 'obj': obj, 'bogliqlar': _bogliq_obyektlar(obj),
@@ -640,7 +644,7 @@ def jurnal(request):
     parametrlar = request.GET.copy()
     parametrlar.pop('sahifa', None)
     return render(request, 'superadmin/jurnal.html', {
-        'sahifa': sahifa, 'f': f, 'amallar': A.choices,
+        'sahifa': sahifa, 'f': f, 'amallar': [c for c in A.choices if c[0] != A.OCHIRISH],
         'bolimlar': AmalJurnali.objects.values_list('bolim', flat=True).distinct().order_by('bolim'),
         'parametrlar': parametrlar.urlencode(),
     })
