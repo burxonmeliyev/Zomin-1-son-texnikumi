@@ -57,6 +57,8 @@
 .panel-fan .kpi-value { background: var(--pf-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .panel-fan a:not(.btn-rtr):not(.btn-rtr-outline):not(.active):not(.dropdown-item):not(.pf-back) { color: #8fb0ff; }
 
+.panel-fan [data-pane] .w-100.text-start { white-space: normal; }
+
 /* Bo'limlar almashganda mazmun silliq paydo bo'ladi */
 .panel-fan [data-pane] > * { animation: pf-in .35s ease both; }
 @keyframes pf-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -64,9 +66,9 @@
 /* Telefonda menyu: tepada gorizontal aylantiriladigan tablar */
 @media (max-width: 767.98px) {
   .panel-fan .side-col { margin-bottom: .5rem; }
-  .panel-fan .panel-side { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; position: static; padding: .5rem; -webkit-overflow-scrolling: touch; }
+  .panel-fan .panel-side { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; overflow-x: auto; gap: .4rem; position: static; padding: .5rem; -webkit-overflow-scrolling: touch; }
   .panel-fan .panel-side a { flex: 0 0 auto; width: auto; white-space: nowrap; min-height: 44px; }
-  .panel-fan .panel-side-title { display: none; }
+  .panel-fan .panel-side-title, .panel-fan .side-tree { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -131,7 +131,7 @@ def fan(request, pk):
     tugagan = sum(1 for q in royxat if q['tugagan'])
     return render(request, 'talaba/fan.html', {
         'profil': request.profil, 'fan': obj, 'qadamlar': royxat, 'tugagan': tugagan,
-        'foiz': _foiz(tugagan, len(royxat)), 'joriy': ketma_ketlik.joriy_qadam(royxat),
+        'foiz': _foiz(tugagan, len(royxat)), 'joriy_dars': ketma_ketlik.joriy_qadam(royxat),
     })
 
 
