@@ -15,6 +15,7 @@ from html import unescape
 
 from django.db import IntegrityError, transaction
 from django.db.models import Q
+from django.conf import settings
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import strip_tags
@@ -144,11 +145,16 @@ def sayt_haqida():
     qatorlar.append(f"👨‍🏫 O'qituvchilar: {len(Oqituvchi.objects.korinadigan())} ta")
     if sozlama.sayt_url():
         qatorlar.append(f"🔗 Sayt: {e(sozlama.sayt_url())}")
-    qatorlar.append("\n🤖 <b>Bot nima qiladi?</b>\n"
+    qatorlar.append("\n🎯 <b>Saytning vazifasi</b>\n"
+                    "Talabalarga fanlarni auditoriyada va mustaqil o'rganishda yordam berish: mavzular, "
+                    "o'quv materiallari, testlar, topshiriqlar va baholash bir joyda.")
+    qatorlar.append("\n🤖 <b>Botning vazifasi</b>\n"
                     "• yangi mavzu va materiallar haqida xabar beradi\n"
                     "• topshiriq bahosi va test natijasini yuboradi\n"
                     "• o'qituvchiga yangi topshiriq kelganini aytadi\n"
                     "• parol o'zgarsa ogohlantiradi")
+    qatorlar.append(f"\n👤 <b>Muallif:</b> {e(s.muallif_fish)}\n"
+                    f"💻 <b>Dasturchi:</b> {e(settings.DASTURCHI)}")
     return [Javob('\n'.join(qatorlar), havola_tugmasi("🌐 Saytni ochish", '/'))]
 
 
