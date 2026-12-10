@@ -95,7 +95,8 @@ class FanSahifalariTests(TestCase):
         self.assertEqual(fan_malumoti(fan).natijalar[0].matni, "Qo'shimcha o'rnatadi")
 
     def test_bosh_fanlar_bor_bolsin_bosh_holat(self):
-        bosh = next(f for f in barcha_fanlar() if not f.bosh)
+        KasbFani.objects.create(nom='Yangi sinov fani', soat=10, tartib=100)
+        bosh = next(f for f in barcha_fanlar() if f.nom == 'Yangi sinov fani')
         r = self.client.get(bosh.url)
         self.assertContains(r, "Hozircha mavzular qo'shilmagan")
 

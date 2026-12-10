@@ -510,3 +510,220 @@ ADAB: Xoshimov F.A., Turg'unov O.X. Elektrotexnika asoslari. — Toshkent: Fan v
 ADAB: Abduqodirov A.A. Elektronika va sxemotexnika asoslari. — Toshkent: O'zMU, 2022.
 ADAB: Ismatullayev P.R. Raqamli texnika va mantiqiy sxemalar. — Toshkent: Innovatsiya, 2023.
 ADAB: Boylestad R., Nashelsky L. Electronic Devices and Circuit Theory. 11-nashr, 2020.
+
+FAN: Operatsion tizimlar va server xizmatlari
+TURI: Kasbiy modul
+KOD: KM.3 — Operatsion tizimlar va server xizmatlari
+HAJM: 351 akademik soat
+PRE: KM.2
+SOAT: nazariy 62 · amaliy 108 · ishlab chiqarish amaliyoti 90 · mustaqil ta'lim 91
+MAZMUN: Mazkur modul operatsion tizimlar va server xizmatlari bo'yicha bilimlarni shakllantirish hamda amaliy ko'nikmalarni rivojlantirishga yo'naltirilgan. Unda operatsion tizimlarning asosiy tushunchalari, funksiyalari va ularning axborot tizimidagi o'rni yoritiladi. O'quv jarayonida operatsion tizimni o'rnatish, dastlabki sozlash va konfiguratsiya qilish bosqichlari o'rganiladi. Fayl tizimi bilan ishlash, foydalanuvchilar va ularning huquqlarini boshqarish bo'yicha amaliy ko'nikmalar shakllantiriladi. Server xizmatlarini o'rnatish va sozlash, tarmoq xizmatlarini tashkil etish hamda masofaviy boshqaruv usullari ko'rib chiqiladi. Jarayon davomida operatsion tizim va server muhitida axborot xavfsizligini ta'minlash bo'yicha zarur choralarni qo'llash ko'nikmalari rivojlantiriladi.
+LO: Operatsion tizimlarning asosiy tushunchalari va funksiyalarini tafsiflaydi
+AC: Operatsion tizim tushunchasi, uning asosiy vazifalari va kompyuter ishlashidagi ahamiyatini aniqlash
+N|Operatsion tizim tushunchasi, vazifalari va kompyuter ishlashidagi ahamiyati|2
+N|OT tuzilishi: yadro, drayverlar, tizim xizmatlari va interfeys; yuklanish jarayoni|2
+A|OT interfeysi va oyna boshqaruvi bilan ishlash|2
+A|Tizim ma'lumotlarini olish va tizim vositalari bilan ishlash|2
+A|Buyruq qatorining asosiy buyruqlarini bajarish|2
+I|Tashkilotda foydalanilayotgan OT lar bilan tanishish va inventarizatsiya|6
+M|OT vazifalari bo'yicha konspekt tayyorlash|2
+M|OT tuzilishi sxemasini chizish|2
+M|Kompyuterning yuklanish bosqichlarini blok-sxemada tasvirlash|2
+AC: Windows, Linux va boshqa operatsion tizimlarning asosiy xususiyatlarini farqlash
+N|Windows OT oilasi: xususiyatlari va qo'llanilish sohalari|2
+N|Linux va uning distributivlari; fayl tizimi hamda dastur o'rnatishdagi farqlar|2
+A|Virtual mashina yaratish va Linux muhitini ishga tushirish|2
+A|Windows va Linux fayl tizimi hamda interfeysini taqqoslash|2
+A|Bir xil vazifalarni ikki OT da bajarish va natijani solishtirish|2
+M|OT larni mezonlar bo'yicha taqqoslash jadvalini tayyorlash|2
+M|Har bir OT uchun kuchli va zaif tomonlar ro'yxatini tuzish|2
+M|Berilgan vaziyatlar uchun OT tanlash va tanlovni asoslash|2
+AC: Operatsion tizimning ishlash prinsipi va kompyuter resurslarini boshqarishdagi asosiy vazifalarini tavsiflash
+N|Jarayon va oqim; protsessorni boshqarish va rejalashtirish|2
+N|Xotirani boshqarish, virtual xotira va qurilmalar bilan ishlash|2
+A|Vazifalar dispetcheri bilan ishlash va jarayonlarni kuzatish|2
+A|Turli yuklama ostida resurs ko'rsatkichlarini o'lchash|2
+A|Sekinlashuv sababini aniqlash bo'yicha diagnostika mashqi|2
+I|Ishchi stansiyalarda resurs yuklamasini kuzatish va tahlil qilish|6
+M|Resurslarni boshqarish sxemasini tayyorlash|2
+M|«Kompyuter sekin ishlayapti» muammosini tahlil qilish algoritmini tuzish|2
+LO: Operatsion tizimni o'rnatadi va sozlaydi
+AC: Operatsion tizimni o'rnatish
+N|OT o'rnatishga tayyorgarlik va zaxiralash tartibi|2
+N|BIOS/UEFI sozlamalari va yuklanuvchi qurilma tayyorlash|2
+A|Yuklanuvchi USB tayyorlash va BIOS/UEFI ni sozlash|2
+A|OT ni o'rnatish va foydalanuvchi hisobini yaratish|2
+A|O'rnatishdagi tipik muammolarni aniqlash va bartaraf etish|2
+I|Ishchi kompyuterlarga OT o'rnatish va foydalanuvchiga topshirish|6
+M|OT o'rnatish yo'riqnomasini tayyorlash|2
+M|O'rnatishga tayyorgarlik nazorat ro'yxatini tuzish|2
+M|Tipik muammolar va ularning yechimlari jadvalini tayyorlash|2
+AC: Diskni bo'lish (partition) va formatlash
+N|Disk bo'limlash tushunchasi; MBR va GPT uslublari|2
+N|Bo'limlash sxemasini rejalashtirish va fayl tizimini tanlash|2
+A|Disklarni boshqarish vositasi bilan bo'lim yaratish va formatlash|2
+A|Buyruq qatorida (diskpart) disk bilan ishlash|2
+A|Turli fayl tizimlarida formatlash va natijalarni solishtirish|2
+I|Disk resurslarini taqsimlash va disk auditini o'tkazish|6
+M|Turli vazifalar uchun disk bo'limlash sxemasini tayyorlash|2
+M|Bo'limlash bilan bog'liq xavflar va ularning oldini olish yo'llarini yozish|2
+AC: Operatsion tizimni amaliy tarzda o'rnatish va boshlang'ich sozlamalarni bajarish
+N|O'rnatishdan keyingi sozlash tartibi va drayverlar bilan ishlash|2
+N|Til, sana-vaqt va tarmoq sozlamalari; tizimni optimallashtirish|2
+A|Drayverlarni o'rnatish va noma'lum qurilmani aniqlash|2
+A|Til, vaqt va tarmoq sozlamalarini bajarish hamda tekshirish|2
+A|Avtoyuklamani tozalash va yuklanish vaqtini o'lchash|2
+I|Ishchi stansiyalarni standartga muvofiq foydalanishga tayyorlash|6
+M|Sozlash bosqichlari nazorat ro'yxatini tayyorlash|2
+M|Drayver manbalari va yangilanish tartibini o'rganish|2
+LO: Fayl tizimi va foydalanuvchilar bilan ishlaydi
+AC: Fayl va papkalar bilan ishlash
+N|Fayl va katalog tushunchalari; fayl tizimi iyerarxiyasi va yo'llar|2
+N|Fayl atributlari va metama'lumotlar; fayllarni tashkil etish tamoyillari|2
+A|Fayl tuzilmasini loyihalash va yaratish (grafik interfeys va buyruq qatorida)|2
+A|Fayllar bilan asosiy amallar va atributlar bilan ishlash|2
+A|Qidiruv usullari va arxivlash bilan ishlash|2
+I|Tashkilot fayl tuzilmasi bilan ishlash va uni tahlil qilish|6
+M|Fayllarni tartibga solish tizimini loyihalash|2
+M|Nomlash qoidasini ishlab chiqish va namunalar keltirish|2
+M|Fayllarni zaxiralash rejasini tuzish|2
+AC: Fayl tizimi turlari va ularning xususiyatlarini bilish
+N|Fayl tizimi tushunchasi, klaster va jurnal (journaling) mexanizmi|2
+N|FAT32, exFAT, NTFS va ext4 fayl tizimlarining xususiyatlari|2
+A|FAT32 va exFAT da formatlash hamda cheklovlarni sinash|2
+A|NTFS da formatlash, huquqlar va siqish imkoniyatlarini sinash|2
+A|Fayl tizimlarini tezlik va moslik bo'yicha taqqoslash|2
+M|Fayl tizimlarini taqqoslash jadvalini tayyorlash|2
+M|Amaliy vaziyatlar uchun fayl tizimini tanlash va asoslash|2
+M|Fayl tizimini o'zgartirish bilan bog'liq xavflarni o'rganish|2
+AC: Foydalanuvchi hisoblari va huquqlarini boshqarish
+N|Foydalanuvchi hisoblari turlari va guruhlar bilan ishlash|2
+N|Ruxsatlar tizimi, meros va kam huquqlar tamoyili|2
+A|Foydalanuvchi hisoblari va guruhlarni yaratish|2
+A|Kataloglarga NTFS huquqlarini belgilash|2
+A|Huquqlarni sinovdan o'tkazish; Linux da huquqlar bilan ishlash|2
+I|Foydalanuvchilar hisoblarini boshqarish va auditda ishtirok etish|6
+M|Kirish huquqlari matritsasini tayyorlash|2
+M|Xodimni ishga qabul qilish va ishdan bo'shatish tartibini yozish|2
+LO: Server xizmatlarini o'rnatadi va sozlaydi
+AC: Server tushunchasi va uning vazifalarini aniqlash
+N|Server tushunchasi, turlari va mijoz-server arxitekturasi|2
+N|Server apparat ta'minoti, joylashuvi va virtualizatsiya|2
+A|Virtual mashina yaratish va server OT ni o'rnatish|2
+A|Serverni boshlang'ich sozlash va statik manzil berish|2
+A|Snapshot bilan ishlash va mijoz bilan aloqani tekshirish|2
+I|Tashkilot server infratuzilmasi bilan tanishish|6
+M|Server turlari bo'yicha taqdimot tayyorlash|2
+M|Virtual server pasportini rasmiylashtirish|2
+M|Server xonasiga qo'yiladigan talablarni o'rganish|2
+AC: Asosiy server xizmatlarini (DHCP, DNS, fayl server) bilish
+N|DHCP xizmati va uning ishlash prinsipi|2
+N|DNS xizmati, yozuv turlari va fayl server xizmati|2
+A|DHCP rolini o'rnatish va diapazonni sozlash|2
+A|DNS rolini o'rnatish, zona va yozuvlarni yaratish|2
+A|Xizmatlarni sinovdan o'tkazish va nosozlikni aniqlash|2
+I|Amaldagi tarmoqda server xizmatlarini kuzatish|6
+M|Server xizmatlari sxemasini tayyorlash|2
+M|Nosozlikni aniqlash algoritmini blok-sxemada tuzish|2
+AC: Server xizmatlarini o'rnatish va sozlash
+N|Server rollari (Roles and Features), o'rnatish tartibi va hujjatlashtirish|2
+A|Fayl server rolini o'rnatish va umumiy resurslarni yaratish|2
+A|Web-server (IIS) rolini o'rnatish va saytni sozlash|2
+A|Xizmatlar holatini tekshirish va konfiguratsiyani hujjatlashtirish|2
+I|Server xizmatlariga texnik xizmat ko'rsatish|6
+M|Server konfiguratsiya hujjatini tayyorlash|2
+M|PowerShell orqali rol o'rnatish buyruqlarini o'rganish|2
+LO: Tarmoq xizmatlari va masofaviy boshqaruvni amalga oshiradi
+AC: Tarmoq xizmatlari va ularning vazifalarini aniqlash
+N|Protokol va port tushunchalari; HTTP va HTTPS|2
+N|Pochta xizmati protokollari va proxy-server|2
+A|Veb-saytni sozlash va HTTPS sertifikat bilan ishlash|2
+A|Proxy-serverni o'rnatish va mijozni sozlash|2
+A|Filtrlash qoidalarini sozlash va kesh samarasini o'lchash|2
+I|Tashkilot tarmoq xizmatlari bilan ishlash|6
+M|Tarmoq xizmatlari va protokollari jadvalini tayyorlash|2
+M|Portlar bo'yicha xavfsizlik tavsiyalarini yozish|2
+M|Sertifikat va shifrlash bo'yicha ma'lumot to'plash|2
+AC: Masofaviy ulanishni bajarish
+N|Masofaviy boshqaruv protokollari (RDP, SSH) va ularning xavfsizligi|2
+A|RDP ni yoqish va masofaviy ulanishni o'rnatish|2
+A|SSH ni sozlash va kalit autentifikatsiyasini joriy etish|2
+A|Xavfsizlik choralarini qo'llash va nosozlikni aniqlash|2
+I|Masofadan texnik yordam ko'rsatish|6
+M|Masofaviy ulanish yo'riqnomasini tayyorlash|2
+M|Kalit autentifikatsiyasi bosqichlarini yozish|2
+M|Masofaviy yordamning axloqiy qoidalarini tayyorlash|2
+AC: Tarmoq xizmatlarini sozlash va ulardan foydalanish
+N|Umumiy resurslar (shared), SMB protokoli va tarmoq printerlari|2
+A|Kataloglarni ulashish va huquqlarni belgilash|2
+A|Tarmoq diskini ulash va avtomatik ulashni sozlash|2
+A|Tarmoq printerini ulash va chop etish navbatini boshqarish|2
+I|Tarmoq resurslarini foydalanuvchilarga taqsimlash|6
+M|Tarmoq resurslari va huquqlar ro'yxatini tayyorlash|2
+M|Tipik nosozliklar va ularning yechimlari jadvalini tuzish|2
+LO: Operatsion tizim va serverlarda xavfsizlik choralarini qo'llaydi
+AC: Tizim xavfsizligi va himoya choralarini qo'llash
+N|Xavfsizlik tamoyillari, tahdidlar va parol siyosati|2
+A|Parol va hisobni bloklash siyosatini sozlash|2
+A|Audit siyosatini yoqish va jurnal yozuvlarini tahlil qilish|2
+A|Tizim xavfsizligi holatini baholash|2
+I|Ish o'rnida xavfsizlik siyosatini qo'llash va audit o'tkazish|6
+M|Xavfsizlik choralari ro'yxatini qatlamlar bo'yicha tayyorlash|2
+M|Parol siyosati talablarini ishlab chiqish|2
+AC: Antivirus, firewall va yangilanishlarni boshqarish
+N|Antivirus, firewall va yangilanishlarni boshqarish|2
+A|Antivirusni sozlash va sinovdan o'tkazish|2
+A|Firewall qoidalarini yaratish va tekshirish|2
+I|Yangilanishlarni nazorat qilish ishlari|6
+M|Firewall qoidalari jadvalini tayyorlash|2
+M|Yangilanishlarni boshqarish tartibini yozish|2
+AC: Foydalanuvchi huquqlarini cheklash va himoya qilish
+N|«Kam huquqlar» (least privilege) tamoyili va guruh siyosatlari (GPO)|2
+A|Foydalanuvchi huquqlarini cheklash|2
+A|Guruh siyosatini yaratish, qo'llash va tekshirish|2
+M|Huquqlarni cheklash sxemasini tayyorlash|2
+M|Huquqlar auditi tartibini ishlab chiqish|2
+AC: Zaxiralash va tiklash jarayonlarini amalda bajarish
+N|Zaxira nusxa turlari, 3-2-1 qoidasi va tiklash nuqtalari|2
+A|To'liq va inkremental zaxira nusxa yaratish|2
+A|Ma'lumotlarni tiklash va tiklash sinovini o'tkazish|2
+M|Zaxiralash rejasini tayyorlash|2
+M|Tiklash tartibi yo'riqnomasini rasmiylashtirish|1
+URL: Microsoft Learn | https://learn.microsoft.com
+URL: Cisco Networking Academy | https://www.netacad.com
+URL: Red Hat hujjatlari | https://docs.redhat.com
+URL: Lex.uz (qonunchilik bazasi) | https://www.lex.uz
+URL: ZiyoNET | https://www.ziyonet.uz
+IMT: Nazariy tayyorgarlik: Operatsion tizim tushunchasi, vazifalari va asosiy funksiyalarini tushuntira olishi.
+IMT: Nazariy tayyorgarlik: Operatsion tizimlarning turlari va qo'llanilish sohalarini bilishi.
+IMT: Nazariy tayyorgarlik: Operatsion tizimni o'rnatish va sozlash bosqichlarini bilishi.
+IMT: Nazariy tayyorgarlik: Fayl tizimlari, fayl va papkalar bilan ishlash tamoyillarini tushuntira olishi.
+IMT: Nazariy tayyorgarlik: Foydalanuvchi hisoblari, guruhlar va kirish huquqlarini boshqarish asoslarini bilishi.
+IMT: Nazariy tayyorgarlik: Server tushunchasi va asosiy server xizmatlarining vazifalarini tushuntira olishi.
+IMT: Nazariy tayyorgarlik: Asosiy tarmoq xizmatlari (DNS, DHCP, FTP, Web-server) haqida tushunchaga ega bo'lishi.
+IMT: Nazariy tayyorgarlik: Masofaviy boshqaruv vositalari va ulardan foydalanish tartibini bilishi.
+IMT: Nazariy tayyorgarlik: OT va serverlarda axborot xavfsizligini ta'minlashning asosiy usullarini tushuntira olishi.
+IMT: Amaliy ko'nikmalar: Operatsion tizimni o'rnatish va dastlabki sozlash ishlarini bajarish.
+IMT: Amaliy ko'nikmalar: OT parametrlarini foydalanuvchi talablariga muvofiq sozlash.
+IMT: Amaliy ko'nikmalar: Fayl va papkalarni yaratish, nusxalash, ko'chirish va boshqarish.
+IMT: Amaliy ko'nikmalar: Foydalanuvchi hisoblari va guruhlarini yaratish hamda boshqarish.
+IMT: Amaliy ko'nikmalar: Fayl tizimida kirish huquqlarini sozlash.
+IMT: Amaliy ko'nikmalar: Server xizmatlarini o'rnatish va asosiy sozlamalarni bajarish.
+IMT: Amaliy ko'nikmalar: DNS, DHCP, FTP yoki Web-server xizmatlarini ishga tushirish va sozlash.
+IMT: Amaliy ko'nikmalar: Masofaviy boshqaruv vositalari orqali serverga ulanish va boshqarish.
+IMT: Amaliy ko'nikmalar: Tarmoq xizmatlarining ishlash holatini tekshirish.
+IMT: Amaliy ko'nikmalar: OT va serverlarda xavfsizlik choralarini qo'llash.
+IMT: Texnika xavfsizligi va gigiyena: Kompyuter va server uskunalari bilan ishlashda texnika xavfsizligi qoidalariga rioya qilishi.
+IMT: Texnika xavfsizligi va gigiyena: Elektr jihozlarini ulash va ulardan foydalanishda xavfsizlik talablariga amal qilishi.
+IMT: Texnika xavfsizligi va gigiyena: Server va tarmoq qurilmalari bilan ishlashda belgilangan xavfsizlik qoidalariga rioya qilishi.
+IMT: Texnika xavfsizligi va gigiyena: Axborot xavfsizligi va ma'lumotlar maxfiyligini ta'minlash choralarini ko'rishi.
+IMT: Texnika xavfsizligi va gigiyena: Foydalanuvchi parollari va autentifikatsiya vositalaridan xavfsiz foydalanishi.
+IMT: Texnika xavfsizligi va gigiyena: Ish joyini tartibli va xavfsiz holatda saqlashi.
+IMT: Texnika xavfsizligi va gigiyena: Favqulodda holatlarda (tizim nosozligi, elektr uzilishi, tarmoq uzilishi) belgilangan tartibda harakat qilishi.
+IMT: Topshiriqni bajarish muddati: Imtihon vaqti topshiriq murakkablik darajasidan kelib chiqib 2–10 soatni tashkil qiladi.
+ADAB: Ganiyev S.K., Ganiyev A.A. Operatsion tizimlar. Toshkent: Aloqachi, 2021.
+ADAB: Xoldorov Q.X. Server qurilmalariga xizmat ko'rsatish va tarmoq boshqaruvi. Toshkent: Fan va texnologiyalar, 2022.
+ADAB: Sattorov A. Linux operatsion tizimi asoslari. Toshkent: IT-Park nashriyoti, 2023.
+ADAB: Ziyodullayev A.R. Windows Server 2022 ma'murligi. Toshkent: Innovatsion rivojlanish, 2024.
+ADAB: Silberschatz A., Galvin P.B., Gagne G. Operating System Concepts. 10th ed. Wiley, 2021.
+ADAB: Tanenbaum A.S., Bos H. Modern Operating Systems. 5th ed. Pearson, 2023.
