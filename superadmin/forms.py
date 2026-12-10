@@ -6,7 +6,7 @@ from django.contrib.auth import get_user_model, password_validation
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.utils import timezone
 
-from accounts.forms import BootstrapMixin
+from accounts.forms import BootstrapMixin, GuruhlarField, belgilash_katakchalari
 from accounts.models import Profil
 from akademik.models import MAKS_TALABA, Guruh, Yonalish, sigim_xatolari, yonalish_talabalari
 from core.models import SaytMalumoti
@@ -57,6 +57,15 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
                                   coerce=int, empty_value=None, required=False)
     lavozim = forms.CharField(label="Lavozim / fan", max_length=150, required=False)
 
+    oqituvchi_yonalishlar = forms.ModelMultipleChoiceField(
+        label="Biriktirilgan yo'nalishlar", queryset=Yonalish.objects.order_by('nomi'), required=False,
+        widget=belgilash_katakchalari(),
+        help_text="O'qituvchi o'qituvchi panelida faqat shu yo'nalishlarning fanlarini boshqaradi.")
+    oqituvchi_guruhlari = GuruhlarField(
+        label="Biriktirilgan guruhlar", queryset=Guruh.objects.select_related('yonalish').order_by('nomi'),
+        required=False, widget=belgilash_katakchalari(),
+        help_text="Guruh belgilansa, uning yo'nalishi ham o'qituvchiga biriktiriladi.")
+
     tasdiqlangan = forms.BooleanField(label="O'qituvchi paneliga kira oladi (tasdiqlangan)",
                                       required=False, initial=True)
     is_active = forms.BooleanField(label="Hisob faol (belgi olib tashlansa — bloklanadi, tizimga kira olmaydi)",
@@ -92,6 +101,8 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
                 'guruh': p.guruh if p else '', 'kurs': p.kurs if p else None,
                 'lavozim': p.lavozim if p else '', 'tasdiqlangan': p.tasdiqlangan if p else True,
                 'ruxsatlar': list(self.admin_yozuvi.ruxsatlar) if self.admin_yozuvi else [],
+                'oqituvchi_yonalishlar': list(user.yonalishlar.all()),
+                'oqituvchi_guruhlari': list(user.oqitadigan_guruhlar.all()),
             }
         super().__init__(*args, **kwargs)
         if joriy_admin is not None and not joriy_admin.is_superuser:
@@ -253,6 +264,14 @@ class FoydalanuvchiForm(BootstrapMixin, forms.Form):
         elif yangi_profil or self.user is None:
             profil.tasdiqlangan = False         # ruxsatsiz admin o'qituvchini tasdiqlay olmaydi
         profil.save()      # signal: o'qituvchi huquqlari (is_staff + guruh)
+
+        if rol == Profil.Rol.OQITUVCHI:
+            guruhlar = list(d.get('oqituvchi_guruhlari') or [])
+            user.yonalishlar.set({*(d.get('oqituvchi_yonalishlar') or []), *(g.yonalish for g in guruhlar)})
+            user.oqitadigan_guruhlar.set(guruhlar)
+        elif talaba:
+            user.yonalishlar.clear()
+            user.oqitadigan_guruhlar.clear()
 
         if not self.fields['rol'].disabled:
             self._admin_ruxsatini_saqlash(user, rol, d)

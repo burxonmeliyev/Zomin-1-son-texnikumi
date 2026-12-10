@@ -26,7 +26,9 @@ def royxat_malumoti(rol='talaba', **qoshimcha):
         data.update({'guruh': 'KT-21', 'kurs': '2',
                      'yonalish': Yonalish.objects.values_list('pk', flat=True).first()})
     else:
-        data.update({'lavozim': "Informatika o'qituvchisi"})
+        from akademik.models import Yonalish
+        data.update({'lavozim': "Informatika o'qituvchisi",
+                     'oqituvchi_yonalishlar': list(Yonalish.objects.values_list('pk', flat=True)[:1])})
     data.update(qoshimcha)
     return data
 
@@ -69,11 +71,14 @@ class RoyxatdanOtishTest(TestCase):
 
     def test_oqituvchi_avtomatik_tasdiqlanadi(self):
         r = self.client.post(reverse('accounts:royxat'), royxat_malumoti('oqituvchi'))
-        self.assertRedirects(r, reverse('panel:bosh'))
+        self.assertRedirects(r, reverse('panel:bosh'), fetch_redirect_response=False)
         user = User.objects.get(username='oqituvchi_1')
         self.assertTrue(user.profil.tasdiqlangan)
         self.assertTrue(user.is_staff)
         self.assertTrue(user.groups.filter(name=OQITUVCHI_GURUHI).exists())
+        # Ro'yxatdan o'tishda yo'nalish biriktirildi — panel avval qaysi birida ishlashni so'raydi
+        self.assertRedirects(self.client.get(reverse('panel:bosh')), reverse('panel:yonalish'))
+        self.client.post(reverse('panel:yonalish'), {'yonalish': user.yonalishlar.get().pk})
         self.assertEqual(self.client.get(reverse('panel:bosh')).status_code, 200)
         self.assertEqual(self.client.get(reverse('panel:mavzular')).status_code, 200)
         # Super admin paneli o'qituvchiga yopiq

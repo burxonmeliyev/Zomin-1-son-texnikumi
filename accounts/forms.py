@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, UserCreationForm
 
-from akademik.models import MAKS_TALABA, Yonalish, yonalish_talabalari
+from akademik.models import MAKS_TALABA, Guruh, Yonalish, yonalish_talabalari
 from core.models import SaytMalumoti
 
 from .models import Profil
@@ -92,6 +92,17 @@ class RolliKirishForm(BootstrapMixin, AuthenticationForm):
             )
 
 
+class GuruhlarField(forms.ModelMultipleChoiceField):
+    """O'qituvchiga biriktiriladigan guruhlar (belgilash katakchalari)."""
+
+    def label_from_instance(self, g):
+        return f"{g.nomi} — {g.yonalish.nomi}"
+
+
+def belgilash_katakchalari():
+    return forms.CheckboxSelectMultiple(attrs={'class': 'form-check-input me-2'})
+
+
 class RoyxatForm(BootstrapMixin, UserCreationForm):
     """Ro'yxatdan o'tish: umumiy maydonlar + rolga qarab qo'shimchalar."""
 
@@ -111,6 +122,12 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
     kurs = forms.TypedChoiceField(label=_("Kurs"), choices=[('', _("— tanlang —"))] + list(Profil.Kurs.choices),
                                   coerce=int, empty_value=None, required=False)
     lavozim = forms.CharField(label=_("Lavozim / fan"), max_length=150, required=False)
+    oqituvchi_yonalishlar = forms.ModelMultipleChoiceField(
+        label=_("Yo'nalish"), queryset=Yonalish.objects.none(), required=False, widget=belgilash_katakchalari(),
+        help_text=_("Dars beradigan yo'nalishlaringizni belgilang."))
+    oqituvchi_guruhlari = GuruhlarField(
+        label=_("Guruh"), queryset=Guruh.objects.none(), required=False, widget=belgilash_katakchalari(),
+        help_text=_("Dars beradigan guruhlaringizni belgilang."))
 
     rozilik = forms.BooleanField(label=_("Kiritilgan ma'lumotlar to'g'riligini tasdiqlayman"))
 
@@ -123,6 +140,9 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['yonalish'].queryset = Yonalish.objects.filter(faol=True)
+        self.fields['oqituvchi_yonalishlar'].queryset = Yonalish.objects.filter(faol=True)
+        self.fields['oqituvchi_guruhlari'].queryset = (
+            Guruh.objects.filter(yonalish__faol=True).select_related('yonalish'))
         placeholders = {
             'last_name': _("Familiyangiz"), 'first_name': _("Ismingiz"), 'otasining_ismi': _("Otangizning ismi"),
             'email': "pochta@example.uz", 'telefon': "+998 90 123 45 67", 'username': _("masalan: aliyev_a"),
@@ -159,7 +179,25 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
                     self.add_error('yonalish', _("Yo'nalishni tanlang."))
             elif yonalish_talabalari(yonalish).count() >= MAKS_TALABA:
                 self.add_error('yonalish', _("Bu yo'nalishda bo'sh o'rin qolmagan. Administratorga murojaat qiling."))
+        elif data.get('rol') == Profil.Rol.OQITUVCHI:
+            self._oqituvchini_biriktirish(data)
         return data
+
+    def _oqituvchini_biriktirish(self, data):
+        """O'qituvchi uchun yo'nalish va guruh majburiy (saytda ular hali kiritilmagan bo'lsa — talab qilinmaydi)."""
+        yonalishlar = list(data.get('oqituvchi_yonalishlar') or [])
+        guruhlar = list(data.get('oqituvchi_guruhlari') or [])
+        if not yonalishlar:
+            if 'oqituvchi_yonalishlar' not in self.errors and self.fields['oqituvchi_yonalishlar'].queryset.exists():
+                self.add_error('oqituvchi_yonalishlar', _("Yo'nalishni tanlang."))
+            return
+        mavjud = self.fields['oqituvchi_guruhlari'].queryset.filter(yonalish__in=yonalishlar)
+        if 'oqituvchi_guruhlari' in self.errors:
+            return
+        if any(g.yonalish not in yonalishlar for g in guruhlar):
+            self.add_error('oqituvchi_guruhlari', _("Guruh tanlangan yo'nalishga tegishli bo'lishi kerak."))
+        elif not guruhlar and mavjud.exists():
+            self.add_error('oqituvchi_guruhlari', _("Guruhni tanlang."))
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -181,6 +219,9 @@ class RoyxatForm(BootstrapMixin, UserCreationForm):
                 # O'qituvchi: Super admin → Sozlamalar → "avtomatik tasdiqlash" yoqilgan bo'lsa darhol tasdiqlanadi
                 tasdiqlangan=talaba or SaytMalumoti.load().oqituvchi_avto_tasdiq,
             )
+            if not talaba:
+                user.yonalishlar.set(d.get('oqituvchi_yonalishlar') or [])
+                user.oqitadigan_guruhlar.set(d.get('oqituvchi_guruhlari') or [])
         return user
 
 

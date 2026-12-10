@@ -78,6 +78,12 @@
           <div class="col-sm-6">{% include 'accounts/_field.html' with field=form.kurs %}</div>
         </div>
       </div>
+      <div data-rol-blok="oqituvchi">
+        {% if form.oqituvchi_yonalishlar.field.queryset %}{% include 'accounts/_field.html' with field=form.oqituvchi_yonalishlar %}
+        {% else %}<p class="form-hint">Hali yo'nalish qo'shilmagan. <a href="{% url 'superadmin:kontent_yangi' 'yonalishlar' %}">Yo'nalish qo'shish</a></p>{% endif %}
+        {% if form.oqituvchi_guruhlari.field.queryset %}{% include 'accounts/_field.html' with field=form.oqituvchi_guruhlari %}
+        {% else %}<p class="form-hint">Hali guruh qo'shilmagan. <a href="{% url 'superadmin:kontent_yangi' 'guruhlar' %}">Guruh qo'shish</a></p>{% endif %}
+      </div>
       <div data-rol-blok="oqituvchi admin superadmin">
         {% include 'accounts/_field.html' with field=form.lavozim %}
       </div>

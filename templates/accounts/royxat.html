@@ -40,6 +40,8 @@
 
     <div data-rol-blok="oqituvchi">
       <h2 class="auth-section-title">{% translate "Ish joyi" %}</h2>
+      {% if form.oqituvchi_yonalishlar.field.queryset %}{% include 'accounts/_field.html' with field=form.oqituvchi_yonalishlar %}{% endif %}
+      {% if form.oqituvchi_guruhlari.field.queryset %}{% include 'accounts/_field.html' with field=form.oqituvchi_guruhlari %}{% endif %}
       {% include 'accounts/_field.html' with field=form.lavozim %}
       <div class="auth-note">
         {% if oqituvchi_avto_tasdiq %}
