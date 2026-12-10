@@ -17,6 +17,8 @@ staticfiles/
 db.sqlite3
 *.sqlite3
 *.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 rtr_zaxira_*
 rtr_toliq_zaxira_*
 .env

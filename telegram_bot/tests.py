@@ -1064,3 +1064,16 @@ class TugmaliMenyuTest(Asos):
         self.assertContains(self.client.get(reverse('accounts:kabinet')), 'botga ulanmagan')
         self.ulash(self.s1, 11)
         self.assertNotContains(self.client.get(reverse('accounts:kabinet')), 'botga ulanmagan')
+
+
+@override_settings(**BOT)
+class PollingTest(Asos):
+    def test_xabarni_olib_javob_beradi_va_offset_siljiydi(self):
+        from .management.commands import telegram_polling
+
+        haqiqiy = api.chaqir
+        chaqir = lambda metod, **p: ([{**update('/yordam'), 'update_id': 41}]  # noqa: E731
+                                     if metod == 'getUpdates' else haqiqiy(metod, **p))
+        with mock.patch('telegram_bot.api.chaqir', side_effect=chaqir):
+            self.assertEqual(telegram_polling.bir_qadam(0), 42)
+        self.assertEqual(len(self.soxta.xabarlar), 1)
