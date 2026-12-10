@@ -35,7 +35,7 @@ class OquvJarayoniTest(TestCase):
     def test_sahifalar_ochiladi(self):
         g = Guruh.objects.create(nomi='KT-21', yonalish=self.y)
         f = Fan.objects.create(nomi='Tarmoqlar', yonalish=self.y)
-        for kalit, pk in (('yonalishlar', self.y.pk), ('fanlar', f.pk), ('guruhlar', g.pk)):
+        for kalit, pk in (('yonalishlar', self.y.pk), ('yonalish_fanlari', f.pk), ('guruhlar', g.pk)):
             for url in (f'/superadmin/kontent/{kalit}/', f'/superadmin/kontent/{kalit}/yangi/',
                         f'/superadmin/kontent/{kalit}/{pk}/', f'/superadmin/kontent/{kalit}/{pk}/ochirish/'):
                 self.assertEqual(self.client.get(url).status_code, 200, url)
@@ -47,7 +47,7 @@ class OquvJarayoniTest(TestCase):
         y = Yonalish.objects.get(nomi='Elektrotexnika')
         self.assertEqual(list(y.oqituvchilar.all()), [self.o])
         o2 = oqituvchi('ustoz2')
-        r = self.client.post('/superadmin/kontent/fanlar/yangi/',
+        r = self.client.post('/superadmin/kontent/yonalish_fanlari/yangi/',
                              {'yonalish': y.pk, 'nomi': 'Elektr zanjirlari', 'oqituvchilar': [o2.pk]})
         self.assertEqual(r.status_code, 302)
         self.assertEqual(list(Fan.objects.get().oqituvchilar.all()), [o2])

@@ -49,4 +49,18 @@ class KasbFaniForm(BootstrapMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['nom'].widget.attrs['placeholder'] = "Masalan: Axborot texnologiyalari"
+        # Ishchi dasturi yuklangan fanda natija va mavzular shu ma'lumotdan olinadi — matn maydonlari ta'sir qilmaydi
+        panel = self.instance.panel or {}
+        for maydon in ('natijalar', 'mavzular'):
+            if panel.get(maydon) and maydon in self.fields:
+                self.fields[maydon].help_text = ("Bu fanda ular ishchi dasturdan olingan: saytda o'zgartirish uchun "
+                                                 "bosh sahifadagi fan panelidan foydalaning.")
+                self.fields[maydon].disabled = True
         self._bootstrap()
+
+
+class OqituvchiFanForm(KasbFaniForm):
+    """O'qituvchi paneli: modulni ulash sozlamasi faqat admin panelda."""
+
+    class Meta(KasbFaniForm.Meta):
+        fields = [f for f in KasbFaniForm.Meta.fields if f != 'modul_ulangan']

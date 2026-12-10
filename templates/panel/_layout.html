@@ -33,6 +33,7 @@
         <div class="dropdown">
           <button class="pf-add dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-lg" aria-hidden="true"></i> Qo'shish</button>
           <ul class="dropdown-menu dropdown-menu-end pf-menu">
+            <li><a class="dropdown-item" href="{% url 'panel:fan_yangi' %}">Fan</a></li>
             <li><a class="dropdown-item" href="{% url 'panel:natija_yangi' %}">O'qitish natijasi</a></li>
             <li><a class="dropdown-item" href="{% url 'panel:indikator_yangi' %}">Baholash indikatori</a></li>
             <li><a class="dropdown-item" href="{% url 'panel:mavzu_yangi' %}">Mavzu</a></li>
@@ -48,6 +49,9 @@
     <div class="row g-4">
       <div class="col-md-4 col-lg-3 side-col">
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
+          <div class="panel-side-title">Fanlar</div>
+          <a href="{% url 'panel:fanlar' %}" class="{% if j == 'fanlar' or j == 'fan' or j == 'fan_ochirish' %}active{% endif %}"><i class="bi bi-collection" aria-hidden="true"></i> Barcha fanlar</a>
+          <a href="{% url 'panel:fan_yangi' %}" class="{% if j == 'fan_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Yangi fan</a>
           <div class="panel-side-title">Dastur</div>
           <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' %}active{% endif %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
           {% dastur_daraxti %}

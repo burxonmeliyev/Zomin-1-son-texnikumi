@@ -1,12 +1,17 @@
 from django.urls import path
 
-from . import resurs_views, talaba_views, views
+from . import fan_views, resurs_views, talaba_views, views
 
 app_name = 'panel'
 
 urlpatterns = [
     path('', views.bosh, name='bosh'),
     path('pasport/', views.pasport, name='pasport'),
+
+    path('fanlar/', fan_views.fanlar, name='fanlar'),
+    path('fanlar/yangi/', fan_views.fan_forma, name='fan_yangi'),
+    path('fanlar/<int:pk>/', fan_views.fan_forma, name='fan'),
+    path('fanlar/<int:pk>/ochirish/', fan_views.fan_ochirish, name='fan_ochirish'),
 
     path('natija/yangi/', views.natija_forma, name='natija_yangi'),
     path('natija/<int:pk>/', views.natija_forma, name='natija'),

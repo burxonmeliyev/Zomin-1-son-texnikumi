@@ -1,0 +1,42 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Fanlar{% endblock %}
+{% block sarlavha %}Fanlar{% endblock %}
+{% block crumbs %}<li aria-current="page">Fanlar</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel mb-4">
+    <div class="panel-head">
+      <h2 class="panel-title">{{ qatorlar|length }} ta fan · jami {{ jami_soat }} soat</h2>
+      <a class="btn-rtr" href="{% url 'panel:fan_yangi' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi fan</a>
+    </div>
+    <p class="form-hint mb-0"><i class="bi bi-lightbulb" aria-hidden="true"></i> Bu yerdagi fanlar bosh sahifadagi fan kartalarida ko'rinadi.</p>
+  </div>
+
+  <div class="rtr-card table-card">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th scope="col">№</th><th scope="col">Fan nomi</th><th scope="col">Soat</th><th scope="col">Mavzu</th><th scope="col">Natija</th><th scope="col">Holati</th><th scope="col" class="text-end">Amallar</th></tr></thead>
+        <tbody>
+          {% for o, f in qatorlar %}
+            <tr>
+              <td class="fw-bold">{{ o.tartib }}</td>
+              <td class="cell-wide"><a href="{% url 'panel:fan' o.pk %}">{{ o.nom }}</a></td>
+              <td>{{ o.soat }}</td>
+              <td>{{ f.mavzular|length }}</td>
+              <td>{{ f.natijalar|length }}</td>
+              <td><span class="type-badge">{% if o.faol %}Ko'rinadi{% else %}Yashirin{% endif %}</span></td>
+              <td class="text-end text-nowrap">
+                {% if o.faol %}<a class="icon-btn icon-btn--sm" href="{{ f.url }}" target="_blank" rel="noopener" title="Saytda ko'rish" aria-label="Saytda ko'rish"><i class="bi bi-eye" aria-hidden="true"></i></a>{% endif %}
+                <a class="icon-btn icon-btn--sm" href="{% url 'panel:fan' o.pk %}" title="Tahrirlash" aria-label="Tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                <a class="icon-btn icon-btn--sm icon-btn--danger" href="{% url 'panel:fan_ochirish' o.pk %}" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-center text-muted-rtr py-4">Hali fan qo'shilmagan. <a href="{% url 'panel:fan_yangi' %}">Birinchisini qo'shish</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

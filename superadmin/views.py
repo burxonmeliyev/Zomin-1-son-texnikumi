@@ -465,6 +465,8 @@ def _bolim_ruxsati_yoq(request, b, ochirish=False):
 
 @ruxsat_kerak()
 def kontent_royxat(request, kalit):
+    if kalit == 'fanlar':          # eski manzil: saytdagi fanlar ro'yxati
+        return redirect('superadmin:kontent', 'kasb_fanlari')
     b = _bolim(kalit)
     if (javob := _bolim_ruxsati_yoq(request, b)):
         return javob

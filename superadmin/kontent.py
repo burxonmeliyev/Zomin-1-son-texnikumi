@@ -321,7 +321,7 @@ BOLIMLAR = [
             ("Karta", 'bi-card-heading', ['nom', 'soat', 'tartib', 'faol']),
             ("Ochiladigan oyna", 'bi-window-fullscreen', ['modul_ulangan', 'tavsif', 'natijalar', 'mavzular', 'havolalar']),
         ],
-        ruxsat='kasb_fanlari', ochirish_ruxsati='kasb_fanlari', guruh="Sayt",
+        ruxsat='kasb_fanlari', ochirish_ruxsati='kasb_fanlari', guruh=OQUV,
     ),
     Bolim(
         'yonalishlar', "Yo'nalishlar", "yo'nalish", 'bi-signpost-split', Yonalish, YonalishForm,
@@ -344,7 +344,7 @@ BOLIMLAR = [
         ruxsat='oquv_jarayoni', ochirish_ruxsati='oquv_jarayoni', guruh=OQUV,
     ),
     Bolim(
-        'fanlar', "Fanlar", "fan", 'bi-book-half', Fan, FanForm,
+        'yonalish_fanlari', "Yo'nalish fanlari", "yo'nalish fani", 'bi-book-half', Fan, FanForm,
         ustunlar=[
             Ustun("Fan", lambda o: o.nomi, keng=True),
             Ustun("Kod", lambda o: o.kodi),

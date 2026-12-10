@@ -3,7 +3,7 @@
 {% block sahifa_nomi %}{{ b.nomi }}{% endblock %}
 {% block sarlavha %}<i class="bi {{ b.ikonka }} sa-title-icon" aria-hidden="true"></i> {{ b.nomi }} <span class="sa-title-count">{{ jami }}</span>{% endblock %}
 {% block izoh %}{% if b.tavsif %}<p class="sa-lead">{{ b.tavsif }}</p>{% endif %}{% endblock %}
-{% block crumbs %}<li>O'quv dasturi</li><li aria-current="page">{{ b.nomi }}</li>{% endblock %}
+{% block crumbs %}<li>{{ b.guruh }}</li><li aria-current="page">{{ b.nomi }}</li>{% endblock %}
 {% block tepa_tugmalar %}
   <a class="btn-rtr btn-rtr--gold" href="{% url 'superadmin:kontent_yangi' b.kalit %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Yangi {{ b.birlik }}</a>
 {% endblock %}
