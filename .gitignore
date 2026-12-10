@@ -20,7 +20,14 @@ db.sqlite3
 rtr_zaxira_*
 rtr_toliq_zaxira_*
 .env
+.env.*
+*.env
+!.env.example
 .secret_key
+*.pem
+*.key
+*.bak
+*.zip
 .cache/
 logs/
 
