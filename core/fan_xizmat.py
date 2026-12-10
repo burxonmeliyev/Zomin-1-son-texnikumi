@@ -321,6 +321,15 @@ def modul_fani():
 # ---------------------------------------------------------------------------
 # Qurish
 # ---------------------------------------------------------------------------
+def _panel_kriteriyalari(xom):
+    """Panel JSON dagi {"5": matn, ...} → [(baho_nomi, baho, matn)], yuqori bahodan boshlab."""
+    from courses.models import BaholashKriteriyasi
+    if not isinstance(xom, dict):
+        return []
+    return [(b.label, b.value, apostrof(xom[str(b.value)]).strip())
+            for b in sorted(BaholashKriteriyasi.Baho, reverse=True) if xom.get(str(b.value))]
+
+
 def _panel_fan(fan, slug):
     p = fan.panel if isinstance(fan.panel, dict) else {}
     reja = {}
@@ -353,6 +362,7 @@ def _panel_fan(fan, slug):
         nat.indikatorlar.append(IndikatorM(
             kodi=f"{nat.raqami}.{sanoq[nat.raqami]}", matni=_AC_PREFIKS.sub('', apostrof(ind.get('matn'))).strip(),
             ball=_int(ind.get('ball')) or None,
+            kriteriyalar=_panel_kriteriyalari(ind.get('kriteriyalar')),
         ))
 
     mavzular = []

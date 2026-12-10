@@ -1,0 +1,719 @@
+{
+ "Mehnat muhofazasi va texnika xavfsizligi": {
+  "1.1": {
+   "2": "Sanitariya-gigiyena, elektr va yong'in xavfsizligi qoidalarini bilmaydi yoki noto'g'ri tushuntiradi.",
+   "3": "Sanitariya-gigiyena, elektr va yong'in xavfsizligi qoidalarini qisman tushuntiradi, ayrim talablarni farqlaydi, biroq ularning ish joyidagi ahamiyatini to'liq izohlay olmaydi.",
+   "4": "Sanitariya-gigiyena, elektr va yong'in xavfsizligi qoidalarini to'g'ri tushuntiradi, ularni ish jarayonida qo'llashni izohlaydi, ayrim kichik noaniqliklarga yo'l qo'yadi.",
+   "5": "Sanitariya-gigiyena, elektr va yong'in xavfsizligi qoidalarini to'liq tushuntiradi, ularning ish joyidagi ahamiyatini asoslaydi va amaliy misollar bilan izohlaydi."
+  },
+  "1.2": {
+   "2": "Xavfsiz mehnat usullariga amal qilmaydi, ish jarayonida xavfsizlik talablarini buzadi.",
+   "3": "Xavfsiz mehnat usullarini o'qituvchi ko'rsatmasi bilan qo'llaydi, biroq ayrim xavfsizlik talablariga to'liq amal qilmaydi.",
+   "4": "Xavfsiz mehnat usullarini mustaqil qo'llaydi, xavfsizlik talablariga asosan amal qiladi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Xavfsiz mehnat usullarini to'liq va mustaqil qo'llaydi, barcha xavfsizlik talablariga rioya qiladi hamda ish joyida xavfsiz mehnat madaniyatini namoyon etadi."
+  },
+  "2.1": {
+   "2": "Favqulodda vaziyatlarda harakatlanish va evakuatsiya qoidalarini bilmaydi yoki noto'g'ri bajaradi.",
+   "3": "Evakuatsiya qoidalarini biladi, biroq amaliy vaziyatlarda ularni to'liq qo'llay olmaydi va harakatlar ketma-ketligini buzadi.",
+   "4": "Favqulodda vaziyatlarda to'g'ri harakat qiladi va evakuatsiya qoidalariga amal qiladi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Favqulodda vaziyatlarda vaziyatni to'g'ri baholab, belgilangan evakuatsiya tartibiga to'liq amal qiladi hamda o'zining va boshqalarning xavfsizligini ta'minlaydi."
+  },
+  "2.2": {
+   "2": "Birinchi yordam ko'rsatish usullarini bilmaydi yoki noto'g'ri bajaradi.",
+   "3": "Birinchi yordamni o'qituvchi ko'rsatmasi bilan bajaradi, amaliy harakatlarda xatolarga yo'l qo'yadi.",
+   "4": "Birinchi yordamni mustaqil ko'rsatadi, biroq ayrim amaliy xatolarga yo'l qo'yadi.",
+   "5": "Jabrlanuvchining holatini to'g'ri aniqlaydi, birinchi yordamni belgilangan tartibda to'liq va to'g'ri ko'rsatadi hamda zarur hollarda tegishli xizmatlarga murojaat qiladi."
+  },
+  "3.1": {
+   "2": "Shaxsiy himoya vositalarini tanlay olmaydi yoki ulardan noto'g'ri foydalanadi.",
+   "3": "Shaxsiy himoya vositalarini tanlaydi, biroq ulardan foydalanishda xatolarga yo'l qo'yadi.",
+   "4": "Shaxsiy himoya vositalarini to'g'ri tanlaydi va ulardan foydalanadi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Shaxsiy himoya vositalarini ish turiga mos ravishda to'g'ri tanlaydi, ulardan to'liq va belgilangan tartibda foydalanadi."
+  },
+  "3.2": {
+   "2": "Mehnat xavfsizligi talablarini bilmaydi yoki amalda ularga rioya qilmaydi.",
+   "3": "Mehnat xavfsizligi talablarini biladi, biroq amaliy faoliyatda ularga to'liq amal qilmaydi.",
+   "4": "Mehnat xavfsizligi talablariga asosan amal qiladi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Mehnat xavfsizligi talablariga to'liq amal qiladi, xavfsiz mehnat madaniyatini namoyon etadi va xavfsizlik qoidalarini izchil bajaradi."
+  },
+  "4.1": {
+   "2": "Qurilmalardan foydalanish tartibini bilmaydi yoki ulardan foydalanishda xavfsizlik talablariga amal qilmaydi.",
+   "3": "Qurilmalardan foydalanish tartibini biladi, biroq ulardan foydalanishda ayrim xavfsizlik talablariga to'liq amal qilmaydi.",
+   "4": "Qurilmalardan belgilangan tartibda foydalanadi, xavfsizlik talablariga asosan amal qiladi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Qurilmalardan foydalanishda barcha xavfsizlik talablariga to'liq amal qiladi, ish joyini tartibli saqlaydi va qurilmalardan xavfsiz foydalanish madaniyatini namoyon etadi."
+  },
+  "4.2": {
+   "2": "Elektr xavfsizligi talablarini bilmaydi yoki ularga amal qilmaydi.",
+   "3": "Elektr xavfsizligi talablarini biladi, biroq amaliy ish jarayonida ularga to'liq amal qilmaydi.",
+   "4": "Elektr xavfsizligi talablariga amal qiladi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Elektr xavfsizligi talablariga to'liq amal qiladi, elektr jihozlaridan xavfsiz foydalanadi hamda xavf tug'diruvchi holatlarning oldini oladi."
+  }
+ },
+ "Elektrotexnika va elektronika": {
+  "1.1": {
+   "2": "Elektr kattaliklari tushunchalarini bilmaydi yoki noto'g'ri izohlaydi.",
+   "3": "Elektr kattaliklari haqida umumiy tushunchaga ega, biroq ularni farqlashda xatolarga yo'l qo'yadi.",
+   "4": "Elektr kattaliklarini to'g'ri tushuntiradi, vazifasi va qo'llanilishini izohlaydi.",
+   "5": "Tushunchalarni to'liq tushuntiradi, o'zaro bog'liqligi hamda elektr zanjiridagi ahamiyatini asoslab beradi."
+  },
+  "1.2": {
+   "2": "Elektr zanjirini yig'a olmaydi yoki elektr kattaliklarini o'lchashni bajara olmaydi.",
+   "3": "Elektr zanjirini o'qituvchi ko'magida yig'adi va kattaliklarni qisman o'lchaydi.",
+   "4": "Zanjirni mustaqil yig'adi, kattaliklarni to'g'ri o'lchaydi, kichik o'lchash xatolariga yo'l qo'yadi.",
+   "5": "Zanjirni to'g'ri yig'adi, kattaliklarni belgilangan tartibda aniq o'lchaydi hamda natijalarni to'g'ri qayd etadi."
+  },
+  "2.1": {
+   "2": "Multimetrdan foydalanishni bilmaydi, o'lchash rejimlarini noto'g'ri tanlaydi.",
+   "3": "Multimetr bilan o'lchaydi, biroq rejimlarni tanlash va o'lchash ketma-ketligida xatolarga yo'l qo'yadi.",
+   "4": "Multimetr yordamida elektr kattaliklarini to'g'ri o'lchaydi, ayrim kichik noaniqliklarga yo'l qo'yadi.",
+   "5": "O'lchash rejimlarini to'g'ri tanlaydi, aniq o'lchaydi, natijalarni me'yoriy qiymatlar bilan taqqoslab asoslangan xulosa chiqaradi."
+  },
+  "2.2": {
+   "2": "Elektr xavfsizligi qoidalarini bilmaydi yoki amaliy ish jarayonida ularga amal qilmaydi.",
+   "3": "Elektr xavfsizligi qoidalarini biladi, biroq amaliyotda ularga to'liq amal qilmaydi.",
+   "4": "Elektr xavfsizligi qoidalariga amal qiladi, himoya vositalaridan foydalanadi, ayrim kamchiliklarga yo'l qo'yadi.",
+   "5": "Qoidalarga to'liq amal qiladi, himoya vositalaridan to'g'ri foydalanadi hamda xavfli vaziyatlarning oldini oladi."
+  },
+  "3.1": {
+   "2": "Elektr ta'minoti manbalari va elektron komponentlarni tanimaydi, nomi va vazifasini ayta olmaydi.",
+   "3": "Komponentlarni qisman farqlaydi, biroq vazifasi va qo'llanilishini to'liq tushuntira olmaydi.",
+   "4": "Manbalar va komponentlarni to'g'ri farqlaydi, vazifasini tushuntiradi, ayrim noaniqliklarga yo'l qo'yadi.",
+   "5": "Barcha komponentlarni to'liq farqlaydi, nomi, belgilanishi, vazifasi va qo'llanilish sohasini aniq tushuntiradi."
+  },
+  "3.2": {
+   "2": "Elektr sxemasini o'qiy olmaydi, komponentlarni noto'g'ri ulaydi yoki sxemani yig'a olmaydi.",
+   "3": "Sxemani o'qituvchi ko'magida yig'adi, ulanishlarda xatolarga yo'l qo'yadi.",
+   "4": "Sxemani mustaqil yig'adi va ishlatadi, yig'ish ketma-ketligida ayrim kamchiliklarga yo'l qo'yadi.",
+   "5": "Sxemani mustaqil va to'g'ri yig'adi, komponentlarni belgilangan sxema asosida ulaydi hamda ishlashini ta'minlaydi."
+  },
+  "4.1": {
+   "2": "AKT qurilmalarini elektr tarmog'iga ulay olmaydi yoki noto'g'ri ulaydi.",
+   "3": "Qurilmalarni o'qituvchi ko'magida ulaydi, ulash ketma-ketligida xatolarga yo'l qo'yadi.",
+   "4": "Qurilmalarni to'g'ri ulaydi, biroq ulash jarayonida ayrim kamchiliklarga yo'l qo'yadi.",
+   "5": "Belgilangan texnik talablar asosida to'g'ri va xavfsiz ulaydi, qurilmaning ishga tayyorligini tekshiradi."
+  },
+  "4.2": {
+   "2": "Elektr xavfsizligi qoidalarini bilmaydi yoki amaliyotda ularga amal qilmaydi.",
+   "3": "Qoidalarni biladi, biroq amaliy ish vaqtida ularga to'liq amal qilmaydi.",
+   "4": "Qoidalarga asosan amal qiladi, himoya vositalaridan foydalanadi, kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Qoidalarga to'liq amal qiladi, himoya vositalaridan to'g'ri foydalanadi hamda xavfsiz mehnat madaniyatini namoyon etadi."
+  }
+ },
+ "Elementar dasturlash": {
+  "1.1": {
+   "2": "Dasturlash tillari va algoritmning nima ekanligini, uning xossalarini tushuntira olmaydi.",
+   "3": "Algoritmning ta'rifini va uning kundalik hayotdagi oddiy misollarini keltira oladi.",
+   "4": "Algoritmlashning turli usullari (matnli, blok-sxema) va ularning afzalliklarini tahlil qiladi.",
+   "5": "Dasturlashning mantiqiy asoslarini va algoritmning optimallik darajasini professional izohlaydi."
+  },
+  "1.2": {
+   "2": "Berilgan masalani yechish uchun ketma-ket qadamlarni (algoritmni) tuza olmaydi.",
+   "3": "Tayyor namuna asosida masalaning yechish qadamlarini matn ko'rinishida bayon qiladi.",
+   "4": "Mustaqil ravishda chiziqli va tarmoqlanuvchi algoritmlarni bloksxema ko'rinishida tuzadi.",
+   "5": "Murakkab bo'lmagan mantiqiy masalalarning eng qisqa va samarali algoritmini ishlab chiqadi"
+  },
+  "1.3": {
+   "2": "Algoritm bosqichlarining tartibini buzyapti, natija mantiqsiz chiqadi.",
+   "3": "Algoritmning boshlanishi, bajarilishi va yakunlanishi bosqichlarini to'g'ri ketma-ketlikka qo'yadi.",
+   "4": "Har bir bosqichning o'zaro bog'liqligini va shartlarning bajarilish tartibini tahlil qiladi.",
+   "5": "Algoritmning iyerarxik tuzilishini va iteratsiyalar tartibini benuqson ifodalaydi."
+  },
+  "2.1": {
+   "2": "Python tilining yozilish qoidalarini (indentatsiya, tinish belgilari) bilmaydi.",
+   "3": "Kod yozishda asosiy sintaksis qoidalariga amal qiladi, ammo mayda xatolarga yo'l qo'yadi.",
+   "4": "Python tilida kodni toza va \"PEP 8\" standartlariga yaqin ko'rinishda tahlil qilib yozadi.",
+   "5": "Ko strukturasini professional darajada barcha sintaktik imkoniyatlardan foydalanib bajaradi"
+  },
+  "2.2": {
+   "2": "O'zgaruvchilarni e'lon qilishni va asosiy turlarni (int, str, float) farqlay olmaydi.",
+   "3": "Ma'lumot turlarini to'g'ri tanlaydi va o'zgaruvchilarga qiymat yuklay oladi",
+   "4": "Turli ma'lumot turlarini bir-biriga aylantirish (type casting) usullarini tahlil qilib qo'llaydi.",
+   "5": "Murakkab ma'lumot tuzilmalarini to'g'ri tanlaydi va o'zgaruvchilar bilan samarali ishlaydi."
+  },
+  "2.3": {
+   "2": "input() va print() funksiyalaridan foydalanishni, ma'lumot olish va chiqarishni bilmaydi.",
+   "3": "Foydalanuvchidan ma'lumot olishni va natijani ekranga chiqarishni amalga oshiradi.",
+   "4": "Ma'lumotlarni formatlangan holda (f strings) chiqarishni va tahlil qilishni bajaradi.",
+   "5": "Ma'lumotlar oqimini professional darajada boshqaradi va muloqot interfeysini to'g'ri sozlaydi."
+  },
+  "2.4": {
+   "2": "Matematik amallar (+, -, *, /) va mantiqiy solishtirish operatorlarini qo'llay olmaydi.",
+   "3": "Arifmetik ifodalarni hisoblovchi kod yozadi va oddiy mantiqiy amallarni bajaradi.",
+   "4": "Amallarning ustuvorlik tartibini va murakkab mantiqiy ifodalarni (and, or, not) tahlil qiladi.",
+   "5": "Matematik va mantiqiy masalalarning eng qisqa kodli yechimini operatorlar orqali ifodalaydi."
+  },
+  "3.1": {
+   "2": "Tanlash operatorlarining tuzilishini tushunmaydi va shart qo'ya olmaydi.",
+   "3": "Oddiy if va else shartlari yordamida tarmoqlanuvchi dasturlar tuzadi.",
+   "4": "Ko'p tarmoqli (if-elif-else) shartlarni va ichma-ich joylashgan shartlarni tahlil qiladi.",
+   "5": "Murakkab mantiqiy sharoitlarda qaror qabul qiluvchi optimallashtirilgan kod yozadi."
+  },
+  "3.2": {
+   "2": "Tsikllarning vazifasini tushunmaydi va ularni dasturga tatbiq qila olmaydi.",
+   "3": "Berilgan oraliqda yoki shart asosida oddiy takrorlanuvchi amallarni bajaradi",
+   "4": "Tsikllarni (break, boshqarish buyruqlarini continue) va range()funksiyasini tahlil qiladi.",
+   "5": "Ichma-ich tsikllardan foydalanib, murakkab ma'lumot to'plamlari bilan samarali ishlaydi"
+  },
+  "3.3": {
+   "2": "Shart va takrorlash operatorlarini bir loyihada birlashtirishda xatolikka yo'l qo'yadi.",
+   "3": "Namuna asosida shartli tsikllardan iborat sodda funksional kod tuzadi.",
+   "4": "Operatorlarning o'zaro ta'sirini va ma'lumot aylanishini tahlil qilib kod yozadi.",
+   "5": "Murakkab mantiqli va bir necha operatorlarni o'z ichiga olganmukammal dastur yaratadi."
+  },
+  "3.4": {
+   "2": "Operatorlarni masalaning shartiga ko'ra to'g'ri tanlay olmaydi.",
+   "3": "Matematik formulalarni dasturiy ko'rinishga o'tkazadi va natija oladi.",
+   "4": "Masala yechimini turli operatorlar kombinatsiyasi orqali tahlil qiladi va bajaradi.",
+   "5": "Har qanday o'quv topshirig'ini operatorlar yordamida mustaqil va xatosiz yechadi."
+  },
+  "4.1": {
+   "2": "Kodning qayerida yozuv xatosi (imlo, qavslar) borligini topa olmaydi.",
+   "3": "Interpretator ko'rsatgan xato xabarini o'qiydi va joyini aniqlaydi.",
+   "4": "Xato xabarlarini tahlil qilib, ularning kelib chiqish sabablarini izohlaydi.",
+   "5": "Sintaktik xatolarni kodni ishga tushirmasdanoq vizual tahlil orqali aniqlaydi."
+  },
+  "4.2": {
+   "2": "Dastur ishlayapti, lekin natija noto'g'ri chiqayotganini (mantiqiy xato) tushunmaydi.",
+   "3": "Kodni qadamba-qadam tekshirib, mantiqiy uzilish bor joyni taxmin qiladi",
+   "4": "Turli kirish qiymatlari berish orqali dastur mantiqini tahlil qiladi.",
+   "5": "Murakkab algoritmlardagi mantiqiy xatolarni tizimli tahlil yordamida tezkor topadi."
+  },
+  "4.3": {
+   "2": "Topilgan xatoni tuzatishda yangi xatolarga yo'l qo'yadi, dastur ishlamay qoladi.",
+   "3": "Xatoni to'g'rilaydi va dasturni qayta ishga tushirib natijani tekshiradi.",
+   "4": "Kodning ishlash samaradorligini tahlil qiladi va uni tuzatish orqali yaxshilaydi.",
+   "5": "Debugging (sozlash) vositalaridan foydalanib, dasturni to'liq benuqson holatga keltiradi."
+  },
+  "5.1": {
+   "2": "Hayotiy yoki amaliy topshiriqni dastur tiliga o'tkazish algoritmini bilmaydi.",
+   "3": "Masala shartini tahlil qilib, unga mos sodda qadamlarni belgilaydi.",
+   "4": "Amaliy masalaning barcha shartlarini qamrab oluvchi algoritmni tahlil qiladi.",
+   "5": "Kreativ yondashib, amaliy masalaning eng optimal algoritmik modelini yaratadi."
+  },
+  "5.2": {
+   "2": "Algoritmni Python kodiga aylantirishda qiynaladi va mustaqil bajara olmaydi.",
+   "3": "Namuna asosida yoki qisman yordam bilan amaliy masalaning kodini yozadi.",
+   "4": "Masalani mustaqil ravishda to'liq kod ko'rinishida yozadi va tahlil qiladi.",
+   "5": "Amaliy masalani barcha istisnolarni (edge cases) hisobga olgan holda dasturlaydi."
+  },
+  "5.3": {
+   "2": "Dastur natijasini kutilgan javob bilan solishtira olmaydi va tekshirmaydi.",
+   "3": "Chiqqan natijaning to'g'riligini tekshirish uchun oddiy test o'tkazadi.",
+   "4": "Natijaning aniqlik darajasini va turli holatlarda o'zgarishini tahlil qiladi.",
+   "5": "Natijaning ishonchliligini matematik va mantiqiy jihatdan to'liq isbotlab beradi."
+  },
+  "5.4": {
+   "2": "Berilgan individual topshiriqlarni mustaqil bajara olmaydi, doim yordam so'raydi.",
+   "3": "Oddiy individual topshiriqlarni asosan mustaqil bajaradi.",
+   "4": "Yangi turdagi masalalarni tahlil qilib, mustaqil yechim topadi.",
+   "5": "Har qanday o'quv loyihasini noldan boshlab yakunigacha to'liq mustaqil bajaradi."
+  }
+ },
+ "Axborot xavfsizligi": {
+  "1.1": {
+   "2": "Axborot xavfsizligining asosiy tushunchalarini farqlay olmaydi yoki noto'g'ri javob beradi.",
+   "3": "Axborot xavfsizligining asosiy tushunchalarini (axborot, axborot xavfsizligi, tahdid, xavf va himoya) sanab beradi.",
+   "4": "Axborot xavfsizligining asosiy tushunchalarini to'g'ri farqlaydi va ularning mazmunini tavsiflaydi.",
+   "5": "Axborot xavfsizligining asosiy tushunchalarini farqlaydi hamda ularning o'zaro bog'liqligini amaliy misollar bilan izohlaydi."
+  },
+  "1.2": {
+   "2": "Axborot xavfsizligining asosiy tamoyillarini bilmaydi yoki noto'g'ri tavsiflaydi.",
+   "3": "Axborot xavfsizligining asosiy tamoyillarini (maxfiylik, yaxlitlik, mavjudlik) sanab beradi.",
+   "4": "Axborot xavfsizligining asosiy tamoyillarini tavsiflaydi va ularning vazifalarini tushuntiradi.",
+   "5": "Axborot xavfsizligining asosiy tamoyillarini tavsiflaydi hamda ularning axborotni himoya qilishdagi ahamiyatini misollar bilan izohlaydi."
+  },
+  "1.3": {
+   "2": "Axborot xavfsizligi tamoyillarining amaliy qo'llanilishini tushuntira olmaydi.",
+   "3": "Axborot xavfsizligi tamoyillarining qo'llanilishiga oddiy misollar keltiradi.",
+   "4": "Axborot xavfsizligi tamoyillarining axborotni himoya qilishdagi o'rnini izohlaydi.",
+   "5": "Turli amaliy vaziyatlarda axborot xavfsizligi tamoyillarining qo'llanilishini to'g'ri izohlaydi va misollar bilan asoslaydi."
+  },
+  "2.1": {
+   "2": "Hujumlar qanday amalga oshirilishini va tizimga kirish yo'llarini izohlay olmaydi.",
+   "3": "Kiberhujumlarning amalga oshirilish bosqichlarini umumiy ko'rinishda tushuntiradi.",
+   "4": "Ma'lumotlarni o'g'irlash yoki tizimni ishdan chiqarish mexanizmlarini tahlil qiladi.",
+   "5": "Murakkab hujum ssenariylarini tushuntiradi va ularning oldini olish yo'llarini ko'rsatadi."
+  },
+  "2.2": {
+   "2": "Tizimdagi tahdidlarni aniqlash metodikasini bilmaydi.",
+   "3": "Tahdidlarni aniqlashning asosiy vositalarini tushuntirib beradi.",
+   "4": "Ma'lum bir tizim misolida mavjud tahdidlarni tahlil qiladi va baholaydi.",
+   "5": "Tahdidlarni monitoring qilish va ularning xavf darajasini tizimli baholash rejasini tuzadi."
+  },
+  "2.3": {
+   "2": "Kiberxavfsizlikka oid real holatlarni tahlil qila olmaydi.",
+   "3": "Mashhur kiberhujumlar va ularning oqibatlarini sanab beradi.",
+   "4": "Berilgan kiberhodisaning kelib chiqish sabablarini tahlil qiladi.",
+   "5": "Real keyslar asosida xavfni kamaytirish bo'yicha mustaqil yechimlar beradi."
+  },
+  "3.1": {
+   "2": "Kuchli va kuchsiz parollar o'rtasidagi farqni tushunmaydi, yaratishni bilmaydi.",
+   "3": "Xavfsiz parol yaratishning asosiy mezonlarini sanab beradi.",
+   "4": "Parollarni saqlash va muntazam yangilab turish qoidalarini tahlil qiladi.",
+   "5": "Brute-force hujumlariga bardoshli, murakkab parollar tizimini amalda qo'llaydi."
+  },
+  "3.2": {
+   "2": "Autentifikatsiya va avtorizatsiya tushunchalarini bir-biridan farqlay olmaydi.",
+   "3": "Shaxsni tasdiqlash va ruxsat berish jarayonlarini umumiy tushuntiradi.",
+   "4": "Turli xil identifikatsiya usullarining afzalliklarini tahlil qiladi.",
+   "5": "Tizimga kirishni boshqarish usullarini amaliy vaziyatlarda to'g'ri tatbiq etadi."
+  },
+  "3.3": {
+   "2": "2FA nimaligini va uni qanday sozlashni tushuntira olmaydi.",
+   "3": "Ikki bosqichli autentifikatsiyaning xavfsizlikdagi o'rnini tushuntiradi.",
+   "4": "Turli xil 2FA usullarini (SMS, ilova, token) tahlil qiladi va farqlaydi.",
+   "5": "Shaxsiy va ishchi akkauntlarida 2FA tizimini xatosiz o'rnatadi va boshqaradi."
+  },
+  "4.1": {
+   "2": "Internetda xavfsiz ishlashning asosiy talablarini tushuntirib bera olmaydi.",
+   "3": "Ochiq Wi-Fi tarmoqlari va ijtimoiy tarmoqlardagi xavfsizlik qoidalarini sanab beradi.",
+   "4": "Internetda xavfsiz harakatlanish metodlarini tahlil qiladi va izohlaydi.",
+   "5": "Global tarmoqda xavfsiz ishlash bo'yicha shaxsiy yo'riqnoma ishlab chiqadi va unga amal qiladi."
+  },
+  "4.2": {
+   "2": "Zararli havolalarni va shubhali fayllarni tanib olish ko'nikmasiga ega emas.",
+   "3": "Shubhali e-mail va havolalarning asosiy belgilarini tushuntiradi.",
+   "4": "Havola va fayllarni tekshirish usullarini (URL tahlili, skanerlash) tahlil qiladi.",
+   "5": "Fishing hujumlarini amaliy vaziyatda fosh etadi va xavfsiz harakat qiladi."
+  },
+  "4.3": {
+   "2": "Ma'lumotlarni tarmoq orqali uzatishda himoya qilish usullarini bilmaydi.",
+   "3": "VPN va HTTPS protokollarining vazifasini tushuntiradi.",
+   "4": "Ma'lumotlarni ochiq tarmoqlarda uzatish xavflarini tahlil qiladi.",
+   "5": "Tarmoq trafigini himoyalash bo'yicha texnik choralarni to'g'ri qo'llaydi."
+  },
+  "4.4": {
+   "2": "Shaxsiy ma'lumotlarni ochiq tarmoqlarda tarqalish xavfini tushunmaydi.",
+   "3": "Raqamli iz va shaxsiy ma'lumotlar daxlsizligini saqlash qoidalarini sanab beradi.",
+   "4": "Ijtimoiy tarmoqlarda maxfiylik sozlamalarini tahlil qiladi va to'g'ri o'rnatadi.",
+   "5": "Raqamli muhitda shaxsiy ma'lumotlar xavfsizligini ta'minlash rejasini ishlab chiqadi."
+  },
+  "5.1": {
+   "2": "Antivirus dasturlarining ishlash tartibini va turlarini tushuntira olmaydi.",
+   "3": "Antivirus va fayrvollarning (firewall) asosiy vazifalarini sanab beradi.",
+   "4": "Zararli dasturlarni aniqlash va karantinga olish jarayonini tahlil qiladi.",
+   "5": "Tizimga mos antivirusni tanlaydi, o'rnatadi va monitoringini olib boradi."
+  },
+  "5.2": {
+   "2": "Shifrlash va zaxira nusxa olishning ahamiyatini va usullarini bilmaydi.",
+   "3": "Ma'lumotlarni zaxiralash turlarini (bulutli, lokal) sanab beradi.",
+   "4": "Shifrlash usullarining axborot yaxlitligini ta'minlashdagi o'rnini tahlil qiladi.",
+   "5": "Zaxiralash jadvalini tuzadi va ma'lumotlarni shifrlangan holda saqlashni ta'minlaydi."
+  },
+  "5.3": {
+   "2": "Xavfsizlik dasturlarini o'rnatish va asosiy sozlamalarni bajarishda qiynaladi.",
+   "3": "Himoya vositalarini o'rnatish ketma-ketligini tushuntiradi.",
+   "4": "Operatsion tizimning ichki himoya vositalarini tahlil qiladi va sozlaydi.",
+   "5": "Kompyuter tizimini kompleks himoya vositalari bilan to'liq jihozlaydi va sozlaydi."
+  },
+  "6.1": {
+   "2": "Kiberjinoyatchilikka qarshi qonunchilik talablarini bilmaydi.",
+   "3": "Axborot xavfsizligiga oid asosiy milliy va xalqaro qonunlarni sanab beradi.",
+   "4": "Huquqiy me'yorlarning buzilishi oqibatida kelib chiqadigan javobgarlikni tahlil qiladi.",
+   "5": "Faoliyatida huquqiy me'yorlarga qat'iy rioya qiladi va qonuniy asoslarni sharhlaydi."
+  },
+  "6.2": {
+   "2": "Intellektual mulk va mualliflik huquqi qoidalarini tushuntira olmaydi.",
+   "3": "Ma'lumotlardan foydalanishda iqtibos keltirish qoidalarini tushuntiradi.",
+   "4": "Plagiatning huquqiy va axloqiy oqibatlarini tahlil qiladi.",
+   "5": "O'z ishlarida mualliflik huquqini to'liq himoya qiladi va manbalardan to'g'ri foydalanadi."
+  },
+  "6.3": {
+   "2": "Axborotni tarqatish va foydalanishda mas'uliyat hissini tushunmaydi.",
+   "3": "Axborotdan foydalanish madaniyati va mas'uliyati haqida umumiy tushunchaga ega.",
+   "4": "Noto'g'ri ma'lumot tarqatishning ijtimoiy xavfini tahlil qiladi.",
+   "5": "Axborot makonida har doim mas'uliyatli va asosli harakat qilish madaniyatini namoyon etadi."
+  },
+  "6.4": {
+   "2": "Internetda muloqot va axloq qoidalarini (netiket) bilmaydi.",
+   "3": "Tarmoqda boshqalarning huquqlarini hurmat qilish qoidalarini tushuntiradi.",
+   "4": "Kiberbulling va axloqsiz xatti-harakatlarning oqibatlarini tahlil qiladi.",
+   "5": "Raqamli muhitda yuksak madaniyatli va mas'uliyatli xulq-atvorni namoyish etadi."
+  },
+  "7.1": {
+   "2": "Axborotni himoya qilish uchun zarur choralarni aniqlay olmaydi hamda vaziyatga mos himoya usullarini tanlay olmaydi.",
+   "3": "Axborotni himoya qilishning asosiy choralarini (kuchli parol, antivirus, yangilash, zaxiralash va boshqalar) sanab beradi va ularni tanlaydi.",
+   "4": "Vaziyatga mos himoya choralarini to'g'ri tanlaydi hamda ularning qo'llanilish maqsadini tushuntiradi.",
+   "5": "Turli axborot xavfsizligi holatlarini tahlil qilib, eng maqbul himoya choralarini tanlaydi va tanlovini asoslaydi."
+  },
+  "7.2": {
+   "2": "Himoya choralarini amalda qo'llay olmaydi yoki noto'g'ri bajaradi.",
+   "3": "O'qituvchi ko'rsatmasi asosida kuchli parol yaratadi, antivirusni ishga tushiradi yoki boshqa oddiy himoya choralarini bajaradi.",
+   "4": "Axborotni himoya qilish bo'yicha asosiy choralarni (parolni sozlash, antivirusni tekshirish, tizimni yangilash, zaxira nusxa yaratish) mustaqil bajaradi.",
+   "5": "Himoya choralarini xavfsizlik talablari asosida to'liq va ketma-ket amalga oshiradi hamda ish natijasini tekshiradi."
+  },
+  "7.3": {
+   "2": "Qo'llangan himoya choralarining natijasini baholay olmaydi yoki aniqlangan kamchiliklarni ko'rsatib bera olmaydi.",
+   "3": "Himoya choralarining natijasini oddiy darajada baholaydi va ayrim kamchiliklarni ko'rsatadi.",
+   "4": "Amalga oshirilgan himoya choralarining samaradorligini baholaydi hamda aniqlangan kamchiliklarni izohlaydi.",
+   "5": "Himoya choralarining samaradorligini tahlil qiladi, mavjud xavflarni baholaydi va ularni bartaraf etish bo'yicha asosli tavsiyalar beradi."
+  }
+ },
+ "Media va axborot savodxonligi": {
+  "1.1": {
+   "2": "Media va axborot savodxonligiga oid asosiy tushunchalarni bilmaydi yoki noto'g'ri izohlaydi.",
+   "3": "Media va axborot savodxonligining asosiy tushunchalarini sanab beradi hamda qisqacha tavsiflaydi.",
+   "4": "Media va axborot savodxonligi tushunchalarini to'g'ri izohlaydi hamda ularning mazmunini tushuntiradi.",
+   "5": "Media va axborot savodxonligi tushunchalarini to'liq izohlaydi, ularning kundalik hayot va kasbiyfaoliyatdagi ahamiyatini sodda misollar orqali tushuntiradi."
+  },
+  "1.2": {
+   "2": "Media turlarini farqlay olmaydi hamda ularning vazifalarini ayta olmaydi.",
+   "3": "An'anaviy va raqamli media turlarini sanab beradi.",
+   "4": "Media turlarini to'g'ri farqlaydi hamda ularning asosiy vazifalarini tushuntiradi.",
+   "5": "Media turlarini to'g'ri farqlaydi, ularning o'ziga xos xususiyatlarini izohlaydi hamda foydalanish holatlariga mos misollar keltiradi."
+  },
+  "1.3": {
+   "2": "Media va axborot savodxonligining amaliy ahamiyatini tushuntira olmaydi.",
+   "3": "Media va axborot savodxonligining kundalik hayotdagi ahamiyatini aytadi.",
+   "4": "Media va axborot savodxonligining o'qish va kasbiy faoliyatdagi ahamiyatini tushuntiradi.",
+   "5": "Media va axborot savodxonligining kundalik hayot, ta'lim va kasbiy faoliyatdagi ahamiyatini misollar orqali izohlaydi hamda undan foydalanish zarurligini tushuntiradi."
+  },
+  "2.1": {
+   "2": "Axborot izlash vositalaridan foydalana olmaydi va qidiruv tizimlarini bilmaydi.",
+   "3": "Asosiy qidiruv tizimlari va axborot izlashning sodda usullarini tushuntiradi.",
+   "4": "Kalit so'zlardan foydalanib, kerakli ma'lumotni qidirish va topish ko'nikmalarini namoyon etadi.",
+   "5": "Murakkab qidiruv filtrlarini qo'llaydi va eng samarali qidiruv strategiyasini ishlab chiqadi."
+  },
+  "3.1": {
+   "2": "Media kontentning ishonchliligini aniqlash mezonlarini bilmaydi va media kontentni baholay olmaydi.",
+   "3": "Media kontent ishonchliligini aniqlashning asosiy belgilarini sanab beradi.",
+   "4": "Oddiy mezonlar asosida media kontentning ishonchliligini aniqlaydi.",
+   "5": "Turli media kontentlarni taqqoslab, ishonchli media kontentni to'g'ri aniqlaydi hamda tanlovini sodda izohlaydi."
+  },
+  "3.2": {
+   "2": "Ishonchli va ishonchsiz axborotni farqlay olmaydi.",
+   "3": "Ishonchli va ishonchsiz axborotning asosiy belgilarini aytadi.",
+   "4": "Berilgan axborot namunalarini ishonchli va ishonchsiz turlarga to'g'ri ajratadi.",
+   "5": "Turli media manbalaridagi axborotni taqqoslab, ishonchli va ishonchsiz axborotni to'g'ri farqlaydi hamda sababini tushuntiradi."
+  },
+  "3.3": {
+   "2": "Vazifaga mos ishonchli axborotni tanlay olmaydi yoki undan noto'g'ri foydalanadi.",
+   "3": "O'qituvchi ko'magida vazifaga mos ishonchli axborotni tanlaydi.",
+   "4": "Berilgan vazifaga mos ishonchli axborotni mustaqil tanlaydi va undan foydalanadi.",
+   "5": "Bir nechta media manbalaridan vazifaga mos ishonchli axborotni tanlaydi hamda undan maqsadga muvofiq foydalanadi."
+  },
+  "6.1": {
+   "2": "Media xabarlarning asl maqsadini (targ'ibot, tijorat va b.) anglay olmaydi.",
+   "3": "Media xabarlar orqali yetkazilayotgan asosiy g'oyani tushunadi va tushuntiradi",
+   "4": "Xabarning kim uchun mo'ljallanganligini va qanday maqsadda yaratilganligini tahlil qiladi.",
+   "5": "Media kontent ortidagi yashirin maqsad va manfaatlarni chuqur tahlil qilib, asoslab beradi."
+  },
+  "6.2": {
+   "2": "Media orqali qilinadigan manipulyatsiya usullarini aniqlay olmaydi",
+   "3": "Feyk (yolg'on) xabarlar va manipulyatsiyaning umumiy belgilarini tushuntiradi.",
+   "4": "Media xabarida qo'llanilgan hissiy ta'sir ko'rsatish usullarini tahlil qiladi.",
+   "5": "Manipulyativ usullarni to'liq fosh etadi va noto'g'ri ma'lumotning zararini asoslaydi"
+  },
+  "6.3": {
+   "2": "Kontentni tahlil qilishda faqat yuzaki ma'lumotlarga tayanadi.",
+   "3": "Media mahsulotining ijobiy va salbiy tomonlarini umumiy tushuntiradi.",
+   "4": "Kontentdagi ma'lumotlarning mantiqiy asoslanganligini tanqidiy nuqtai nazardan tahlil qiladi.",
+   "5": "Media xabarlarga nisbatan shaxsiy mustaqil munosabatini shakllantiradi va asosli tanqid qiladi."
+  },
+  "4.1": {
+   "2": "Kontent yaratishning rejalashtirish va tayyorlash bosqichlarini tushuntira olmaydi.",
+   "3": "Kontent yaratishning asosiy bosqichlarini (g'oya, ssenariy, amalga oshirish) tushuntiradi.",
+   "4": "Ma'lum bir mavzu bo'yicha media kontent yaratish rejasini tahlil qiladi.",
+   "5": "G'oyadan tayyor mahsulotgacha bo'lgan jarayonni tizimli boshqaradi va loyiha yaratadi."
+  },
+  "4.2": {
+   "2": "Media vositalaridan foydalanib oddiy kontent yaratish ko'nikmasiga ega emas",
+   "3": "Sodda matnli, tasvirli yoki qisqa video materiallarni tayyorlay oladi.",
+   "4": "Turli media formatlarini birlashtirib, mazmunli kontent ishlab chiqadi.",
+   "5": "Professional darajada dizayn va tahrir elementlaridan foydalanib original kontent yaratadi."
+  },
+  "4.3": {
+   "2": "Axborotni auditoriyaga mos ravishda taqdim etishni bilmaydi.",
+   "3": "Axborotni taqdim etishning asosiy qoidalariga amal qiladi.",
+   "4": "Taqdimot vositalaridan foydalanib, ma'lumotni ko'rgazmali va tushunarli tahlil qiladi.",
+   "5": "Auditoriya ehtiyojini hisobga olgan holda axborotni eng samarali usulda taqdim etadi."
+  },
+  "5.1": {
+   "2": "Axborot olamidagi etika va huquqiy me'yorlarni tushuntira olmaydi.",
+   "3": "Internetda va mediada o'zini tutishning asosiy odob qoidalarini (netiket) tushuntiradi.",
+   "4": "Axborotdan foydalanishda huquqiy javobgarlik masalalarini tahlil qiladi.",
+   "5": "Axloqiy va huquqiy normalarni amaliy faoliyatda to'liq qo'llaydi va boshqalarni ogohlantiradi."
+  },
+  "5.2": {
+   "2": "Plagiat nimaligini bilmaydi va mualliflik huquqini buzish oqibatlarini tushunmaydi.",
+   "3": "Mualliflik huquqi va plagiat tushunchalarini sanab beradi hamda farqlaydi.",
+   "4": "Manbalarga havola berish va iqtibos keltirish qoidalarini to'g'ri tahlil qiladi.",
+   "5": "O'z ishlarida intellektual mulk huquqiga qat'iy amal qiladi va plagiatga yo'l qo'ymaydi."
+  },
+  "5.3": {
+   "2": "Shaxsiy ma'lumotlar xavfsizligini ta'minlashni bilmaydi va mas'uliyatsiz foydalanadi.",
+   "3": "Tarmoqda xavfsiz ishlash va shaxsiy daxlsizlikni asrash qoidalarini tushuntiradi.",
+   "4": "Kiberbullling xavflarini va boshqa tarmoq aniqlaydi hamda himoyalanishni tahlil qiladi.",
+   "5": "Raqamli gigiyena qoidalariga rioya qilgan holda mas'uliyatli raqamli fuqarolikni namoyon etadi."
+  }
+ },
+ "Axborot texnologiyalari": {
+  "1.1": {
+   "2": "Kompyuterning asosiy va qo'shimcha qurilmalarini taniy olmaydi yoki ularning vazifalarini noto'g'ri tushuntiradi.",
+   "3": "Asosiy qurilmalarni taniydi, biroq qo'shimcha qurilmalarni farqlashda va ularning vazifalarini tushuntirishda xatolarga yo'l qo'yadi.",
+   "4": "Asosiy va qo'shimcha qurilmalarni to'g'ri farqlaydi hamda ularning vazifalarini tushuntiradi, ayrim kichik noaniqliklarga yo'l qo'yadi.",
+   "5": "Kompyuterning barcha asosiy va qo'shimcha qurilmalarini to'g'ri farqlaydi, ularning vazifalari va qo'llanilish sohasini aniq tushuntiradi."
+  },
+  "1.2": {
+   "2": "Operatsion tizimning asosiy funksiyalaridan foydalana olmaydi yoki amallarni noto'g'ri bajaradi",
+   "3": "Operatsion tizimning asosiy funksiyalaridan o'qituvchi ko'rsatmasi bilan foydalanadi, ayrim amallarni bajarishda xatolarga yo'l qo'yadi.",
+   "4": "Operatsion tizimning asosiy funksiyalaridan mustaqil foydalanadi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Operatsion tizimning asosiy funksiyalaridan mustaqil va to'g'ri foydalanadi, ish muhitini belgilangan tartibda tashkil etadi."
+  },
+  "2.1": {
+   "2": "Amaliy dasturlardan foydalana olmaydi, elektron hujjat yoki raqamli material yarata olmaydi.",
+   "3": "O'qituvchi ko'rsatmasi asosida oddiy elektron hujjat yoki raqamli material yaratadi, biroq mazmuni yoki rasmiylashtirishida kamchiliklarga yo'l qo'yadi.",
+   "4": "Mustaqil ravishda elektron hujjat yoki raqamli material yaratadi,bajaradi, asosiy talablarni ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Amaliy dasturlar yordamida elektron hujjat yoki raqamli materialni mustaqil, to'liq va belgilangan talablarga muvofiq yaratadi."
+  },
+  "2.2": {
+   "2": "Elektron hujjat yoki raqamli materialni tahrir qila olmaydi yoki noto'g'ri tahrir qiladi.",
+   "3": "Elektron hujjat yoki raqamli materialni qisman tahrir qiladi, biroq matn, obyekt yoki formatlashda xatolarga yo'l qo'yadi",
+   "4": "Elektron hujjat yoki raqamli materialni to'g'ri tahrir qiladi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Elektron hujjat yoki raqamli materialni mustaqil va to'liq tahrir qiladi, belgilangan format va talablarni to'liq saqlaydi."
+  },
+  "2.3": {
+   "2": "Elektron hujjat yoki raqamli materialni saqlay olmaydi yoki noto'g'ri joyga saqlaydi.",
+   "3": "Elektron hujjat yoki raqamli materialni saqlaydi, biroq fayl nomi, formati yoki saqlash joyini tanlashda xatolarga yo'l qo'yadi.",
+   "4": "Elektron hujjat yoki raqamli materialni to'g'ri nomlaydi va saqlaydi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Elektron hujjat yoki raqamli materialni belgilangan formatda, to'g'ri nomlab va kerakli saqlash joyiga mustaqil saqlaydi."
+  },
+  "3.1": {
+   "2": "Fayl va papkalarni yarata olmaydi, nusxalash va ko'chirish amallarini bajara olmaydi yoki noto'g'ri bajaradi.",
+   "3": "Fayl va papkalarni o'qituvchi ko'rsatmasi asosida yaratadi, nusxalaydi va ko'chiradi, biroq amallarni bajarishda xatolarga yo'l qo'yadi.",
+   "4": "Fayl va papkalarni mustaqil yaratadi, nusxalaydi va ko'chiradi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Fayl va papkalarni mustaqil, to'g'ri va belgilangan tartibda yaratadi, nusxalaydi hamda ko'chiradi."
+  },
+  "3.2": {
+   "2": "Fayllarni saqlay olmaydi yoki ma'lumotlarni saqlash vositalaridan foydalana olmaydi.",
+   "3": "Fayllarni saqlaydi va ma'lumotlarni saqlash vositalaridan foydalanadi, biroq fayl nomlash, saqlash joyini tanlash yoki foydalanishda xatolarga yo'l qo'yadi.",
+   "4": "Fayllarni to'g'ri saqlaydi hamda ma'lumotlarni saqlash vositalaridan foydalanadi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Fayllarni belgilangan tartibda to'g'ri nomlaydi va saqlaydi, ichki va tashqi ma'lumotlarni saqlash vositalaridan mustaqil va to'g'ri foydalanadi."
+  },
+  "4.1": {
+   "2": "Internet va tarmoq xizmatlaridan foydalana olmaydi yoki ulardan noto'g'ri foydalanadi.",
+   "3": "Internet va uning xizmatlaridan o'qituvchi ko'rsatmasi asosida foydalanadi, biroq axborotni izlash va xizmatlardan foydalanishda xatolarga yo'l qo'yadi.",
+   "4": "Internet va tarmoq xizmatlaridan mustaqil foydalanadi, kerakli axborotni topadi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Internet va tarmoq xizmatlaridan mustaqil, to'g'ri va maqsadga muvofiq foydalanadi, kerakli axborotni izlaydi va undan samarali foydalanadi."
+  },
+  "4.2": {
+   "2": "Elektron axborot almashinuvini bajara olmaydi yoki noto'g'ri amalga oshiradi.",
+   "3": "Elektron pochta yoki boshqa elektron xizmatlar orqali axborot almashinuvini o'qituvchi ko'rsatmasi bilan amalga oshiradi, biroq fayllarni yuborish yoki qabul qilishda xatolarga yo'l qo'yadi.",
+   "4": "Elektron axborot almashinuvini mustaqil amalga oshiradi, fayllarni yuboradi va qabul qiladi, ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "5": "Elektron axborot almashinuvini belgilangan tartibda mustaqil amalga oshiradi, elektron pochta va boshqa xizmatlar orqali fayllarni to'g'ri yuboradi, qabul qiladi hamda ulashadi."
+  },
+  "5.1": {
+   "2": "Axborot xavfsizligi qoidalarini biladi, biroq amaliy faoliyatda ularga to'liq rioya qilmaydi.",
+   "3": "Axborot xavfsizligi qoidalariga asosan rioya qiladi, biroq ayrim kichik kamchiliklarga yo'l qo'yadi.",
+   "4": "Axborot xavfsizligining asosiy qoidalariga to'liq rioya qiladi, axborot bilan ishlashda xavfsiz harakatlarni izchil qo'llaydi."
+  },
+  "5.2": {
+   "2": "Shaxsiy va xizmat ma'lumotlarini himoya qilish usullarini bilmaydi yoki amalda qo'llay olmaydi.",
+   "3": "Paroldan foydalanish va ma'lumotlarni himoya qilishning oddiy usullarini o'qituvchi ko'rsatmasi bilan qo'llaydi, biroq xatolarga yo'l qo'yadi.",
+   "4": "Kuchli parollardan foydalanadi hamda shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy uullarini qo'llaydi, ayrim kichik kamchiliklarga yo'l qo'yadi",
+   "5": "Kuchli parollardan foydalanadi, shaxsiy va xizmat ma'lumotlarini himoya qilishning oddiy usullarini to'g'ri qo'llaydi hamda zararli havolalar, shubhali fayllar va noma'lum manbalardan foydalanishda xavfsizlik talablariga to'liq amal qiladi."
+  }
+ },
+ "Kompyuter apparat ta'minoti va IT-servis": {
+  "1.1": {
+   "2": "Kompyuter apparat ta'minoti tarkibiga kiruvchi asosiy qurilmalarni nomlay olmaydi hamda vazifalarini tushuntira olmaydi.",
+   "3": "Kompyuter apparat ta'minoti tarkibiga kiruvchi asosiy qurilmalarni sanab beradi hamda vazifalarini umumiy izohlaydi.",
+   "4": "Kompyuter apparat ta'minoti tarkibidagi asosiy qurilmalarni to'g'ri farqlaydi va ularning vazifalarini izohlaydi.",
+   "5": "Kompyuter apparat ta'minoti tarkibidagi asosiy qurilmalarning vazifalarini tizimli ravishda tavsiflaydi va asoslaydi."
+  },
+  "1.2": {
+   "2": "Apparat qurilmalarining ishlash prinsiplari va texnik xususiyatlari o'rtasidagi farqlarni tushuntira olmaydi.",
+   "3": "Apparat qurilmalarining ishlash prinsiplari va texnik xususiyatlarini umumiy tavsiflaydi",
+   "4": "Apparat qurilmalarining ishlash prinsiplari hamda texnik xususiyatlarini to'g'ri taqqoslaydi va izohlaydi.",
+   "5": "Apparat qurilmalarining texnik xususiyatlarini qo'llanilishiga ko'ra tahlil qiladi va asosli xulosa chiqaradi."
+  },
+  "2.1": {
+   "2": "Kompyuterning asosiy apparat qurilmalarini yig'ish ketma-ketligini bilmaydi va amalda bajara olmaydi",
+   "3": "Kompyuterning asosiy apparat qurilmalarini o'qituvchi ko'rsatmasi asosida yig'adi",
+   "4": "Kompyuterning asosiy apparat qurilmalarini texnologik ketma-ketlikka rioya qilgan holda yig'adi.",
+   "5": "Kompyuterning asosiy apparat qurilmalarini mustaqil, to'g'ri va belgilangan ketma-ketlikda yig'adi"
+  },
+  "2.2": {
+   "2": "Ichki va tashqi qurilmalarni to'g'ri o'rnata olmaydi hamda ulashda xatolarga yo'l qo'yadi.",
+   "3": "Ichki va tashqi qurilmalarni o'qituvchi ko'rsatmasi asosida o'rnatadi va ulaydi.",
+   "4": "Ichki va tashqi qurilmalarni to'g'ri o'rnatadi hamda belgilangan tartibda ulaydi",
+   "5": "Ichki va tashqi qurilmalarni mustaqil o'rnatadi, ulaydi va ulanish sifatini tekshiradi."
+  },
+  "2.3": {
+   "2": "Yig'ilgan kompyuterning ishga tayyor holatini tekshira olmaydi.",
+   "3": "Yig'ilgan kompyuterning ishga tayyor holatini o'qituvchi yordamida tekshiradi.",
+   "4": "Yig'ilgan kompyuterning ishga tayyor holatini mustaqil tekshiradi va aniqlangan kamchiliklarni ko'rsatadi.",
+   "5": "Yig'ilgan kompyuterning barcha asosiy qurilmalari to'g'ri ishlashini tekshiradi va natijasini izohlaydi."
+  },
+  "3.1": {
+   "2": "Periferik qurilmalarni to'g'ri o'rnata olmaydi va ulash tartibiga rioya qilmaydi.",
+   "3": "Periferik qurilmalarni o'qituvchi ko'rsatmasi asosida o'rnatadi.",
+   "4": "Periferik qurilmalarni texnik talablarga muvofiq to'g'ri o'rnatadi.",
+   "5": "Periferik qurilmalarni mustaqil ravishda to'g'ri o'rnatadi va o'rnatish sifatini tekshiradi."
+  },
+  "3.2": {
+   "2": "Periferik qurilmalarning ishlash parametrlarini sozlay olmaydi.",
+   "3": "Periferik qurilmalarning asosiy parametrlarini o'qituvchi yordamida sozlaydi.",
+   "4": "Periferik qurilmalarning ishlash parametrlarini belgilangan talablarga muvofiq sozlaydi.",
+   "5": "Periferik qurilmalarning ishlash parametrlarini mustaqil sozlaydi va sozlamalarni tekshiradi."
+  },
+  "3.3": {
+   "2": "Nosozlik bartaraf etilgandan so'ng apparat qurilmalarining ishlashini tekshira olmaydi",
+   "3": "Qurilmalarning ishlash holatini o'qituvchi yordamida tekshiradi.",
+   "4": "Qurilmalarning ishlash holatini mustaqil tekshiradi va natijasini baholaydi",
+   "5": "Qurilmalarning to'g'ri ishlashini tekshiradi hamda nosozlik bartaraf etilganligini tasdiqlaydi."
+  },
+  "4.1": {
+   "2": "Kompyuter apparat ta'minotiga texnik xizmat ko'rsatish ishlarini bajara olmaydi.",
+   "3": "Kompyuter apparat ta'minotiga texnik xizmat ko'rsatish ishlarini o'qituvchi ko'rsatmasi asosida bajaradi.",
+   "4": "Kompyuter apparat ta'minotiga texnik xizmat ko'rsatish ishlarini belgilangan tartibda mustaqil bajaradi.",
+   "5": "Kompyuter apparat ta'minotiga texnik xizmat ko'rsatish ishlarini to'liq, sifatli va mustaqil bajaradi."
+  },
+  "4.2": {
+   "2": "Profilaktik xizmat ko'rsatish ishlarini bajara olmaydi yoki xavfsizlik qoidalariga rioya qilmaydi.",
+   "3": "Profilaktik xizmat ko'rsatish ishlarini o'qituvchi ko'rsatmasi asosida bajaradi.",
+   "4": "Profilaktik xizmat ko'rsatish ishlarini belgilangan tartibda va xavfsiz usullar asosida bajaradi.",
+   "5": "Profilaktik xizmat ko'rsatish ishlarini mustaqil bajaradi va xavfsizlik talablariga to'liq rioya qiladi."
+  },
+  "4.3": {
+   "2": "Texnik yordam ko'rsatilgandan so'ng kompyuter va qurilmalarning ishlash holatini tekshira olmaydi.",
+   "3": "Texnik yordam ko'rsatilgandan so'ng kompyuter va qurilmalarning ishlash holatini o'qituvchi yordamida tekshiradi.",
+   "4": "Texnik yordam ko'rsatilgandan so'ng kompyuter va qurilmalarning ishlash holatini mustaqil tekshiradi.",
+   "5": "Texnik yordam ko'rsatilgandan so'ng kompyuter va qurilmalarning ishlash holatini tekshiradi hamda bajarilgan ish natijasini foydalanuvchiga tushuntiradi."
+  },
+  "7.1": {
+   "2": "Tarmoq ulanishi uchun zarur parametrlarni sozlay olmaydi yoki noto'g'ri sozlaydi",
+   "3": "Tarmoq parametrlarini o'qituvchi ko'rsatmalari asosida sozlaydi",
+   "4": "Tarmoq parametrlarini belgilangan tartibda to'g'ri sozlaydi.",
+   "5": "Tarmoq parametrlarini mustaqil sozlaydi va tarmoq ulanishini barqaror ishlashini ta'minlaydi."
+  },
+  "7.2": {
+   "2": "Mahalliy tarmoq va internet ulanishining ishlash holatini tekshira olmaydi.",
+   "3": "Mahalliy tarmoq va internet ulanishini o'qituvchi yordamida tekshiradi.",
+   "4": "Mahalliy tarmoq va internet ulanishining ishlash holatini mustaqil tekshiradi.",
+   "5": "Mahalliy tarmoq va internet ulanishidagi nosozliklarni aniqlaydi hamda ulanish holatini to'g'ri izohlaydi."
+  },
+  "7.3": {
+   "2": "Tarmoq va internetdan foydalanishda xavfsizlik qoidalariga amal qilmaydi",
+   "3": "Tarmoq va internetdan foydalanishda o'qituvchi ko'rsatmasi asosida xavfsizlik qoidalariga amal qiladi.",
+   "4": "Tarmoq va internetdan foydalanishda belgilangan xavfsizlik qoidalariga rioya qiladi.",
+   "5": "Tarmoq va internetdan foydalanishda xavfsizlik qoidalariga to'liq amal qiladi hamda xavfsiz ulanishni ta'minlaydi."
+  }
+ },
+ "Operatsion tizimlar va server xizmatlari": {
+  "1.1": {
+   "2": "Operatsion tizim tushunchasi va uning asosiy vazifalarini aytib bera olmaydi.",
+   "3": "OT ning umumiy ta'rifini va kompyuterdagi asosiy vazifalarini aytib beradi.",
+   "4": "OT ning kompyuter qurilmalari va dasturlarining ishlashini ta'minlashdagi asosiy vazifalarini to'g'ri tavsiflaydi.",
+   "5": "OT ning asosiy vazifalarini to'liq tavsiflaydi va uning kompyuter ishlashi uchun ahamiyatini misollar bilan ko'rsatadi."
+  },
+  "1.2": {
+   "2": "Turli operatsion tizimlarni nomlay olmaydi yoki asosiy farqlarini ko'rsata olmaydi.",
+   "3": "Windows, Linux va boshqa OT larni nomlaydi va ayrim umumiy xususiyatlarini aytib beradi.",
+   "4": "Windows va Linux kabi OT larning asosiy xususiyatlarini to'g'ri farqlaydi va qo'llanilish sohalarini ko'rsatadi.",
+   "5": "Bir nechta OT ning xususiyatlarini farqlaydi va berilgan vazifaga mos OT ni to'g'ri tanlaydi."
+  },
+  "1.3": {
+   "2": "OT ning ishlash prinsipi va resurslarni boshqarishdagi vazifalarini aytib bera olmaydi.",
+   "3": "OT ning umumiy ishlash prinsipini va resurslar bilan ishlashini qisqacha tavsiflaydi.",
+   "4": "OT ning fayllar, xotira, dasturlar va qurilmalar bilan ishlashdagi asosiy vazifalarini to'g'ri tavsiflaydi.",
+   "5": "OT ning dasturlarni ishga tushirish, fayllarni boshqarish, xotira va qurilmalar bilan ishlashdagi vazifalarini ketma-ketlikda tavsiflaydi."
+  },
+  "2.1": {
+   "2": "OT ni o'rnatish tartibini va yuklanuvchi qurilmani tayyorlashni bilmaydi.",
+   "3": "BIOS/UEFI sozlamalarini va o'rnatish bosqichlarini ketma-ketlikda sanab beradi.",
+   "4": "OT o'rnatish vaqtida yuzaga kelishi mumkin bo'lgan muammolarni tahlil qiladi va oldini oladi.",
+   "5": "OT ni yuklanuvchi diskdan boshlab, to'liq ishchi holatigacha xatosiz o'rnatib beradi."
+  },
+  "2.2": {
+   "2": "Disk qismlarini yaratish, fayl tizimini tanlash va formatlashni bajara olmaydi.",
+   "3": "MBR/GPT uslublari va asosiy disk bo'limlarini yaratishni tushuntiradi.",
+   "4": "Disk resurslarini mantiqiy taqsimlash va optimal fayl tizimini (NTFS, EXT4) tahlil qilib tanlaydi.",
+   "5": "Diskni amalda xatosiz bo'laklarga bo'ladi va o'rnatish uchun tayyorlaydi."
+  },
+  "2.3": {
+   "2": "OT o'rnatilgandan so'ng drayverlar va til sozlamalarini bajarishda qiynaladi.",
+   "3": "OT o'rnatilgandan keyingi asosiy sozlamalarni (vaqt, mintaqa, tarmoq) tushuntiradi.",
+   "4": "Tizim drayverlarini va kerakli kutubxonalarni o'rnatish jarayonini tahlil qiladi.",
+   "5": "OT ni to'liq optimallashtiradi va foydalanish uchun barcha sozlamalarni amalda bajaradi."
+  },
+  "3.1": {
+   "2": "Fayl va papkalarni yaratish, ko'chirish yoki qidirish amallarini bajara olmaydi.",
+   "3": "Fayl va papkalar iyerarxiyasini hamda asosiy atributlarni tushuntiradi.",
+   "4": "Fayllarni tartibga solish va mantiqiy joylashtirish usullarini tahlil qiladi.",
+   "5": "Murakkab fayl tuzilmalari bilan erkin ishlaydi va tizimli qidiruvni amalga oshiradi."
+  },
+  "3.2": {
+   "2": "FAT, NTFS, EXT kabi fayl tizimlarining farqini va qo'llanilishini bilmaydi.",
+   "3": "Turli fayl tizimlarining asosiy parametrlarini va chegaralarini sanab beradi.",
+   "4": "Fayl tizimlarining daxlsizlik va xavfsizlik jihatlarini o'zaro tahlil qiladi.",
+   "5": "Ma'lumotlarni saqlash qurilmasiga mos optimal fayl tizimini asoslab tanlaydi."
+  },
+  "3.3": {
+   "2": "Yangi foydalanuvchi yaratish va ularga kirish huquqlarini berishni bilmaydi.",
+   "3": "Administrator va oddiy foydalanuvchi hisoblarining farqini tushuntiradi.",
+   "4": "Foydalanuvchilar guruhini yaratish va ruxsatlar (permissions) tahlilini o'tkazadi.",
+   "5": "Tizimda foydalanuvchilar o'rtasida resurslarni xavfsiz taqsimlashni amalda sozlaydi."
+  },
+  "4.1": {
+   "2": "Serverning shaxsiy kompyuterdan farqini va asosiy tushunchalarni bilmaydi.",
+   "3": "Server turlarini (apparat va dasturiy) hamda ularning vazifasini tushuntiradi.",
+   "4": "Mijoz-server arxitekturasining ishlash mexanizmini tahlil qilib beradi.",
+   "5": "Zamonaviy tarmoqlarda serverlarning rolini va iqtisodiy samaradorligini asoslaydi."
+  },
+  "4.2": {
+   "2": "DHCP, DNS va fayl serverlarining tarmoqdagi vazifasini tushunmaydi.",
+   "3": "Ushbu xizmatlarning nomini va tarmoqdagi rolini umumiy ta'riflaydi.",
+   "4": "Har bir xizmatning ishlash protokollari va algoritmlarini tahlil qiladi.",
+   "5": "Tarmoq talablari asosida qaysi server xizmatlari kerakligini to'liq belgilaydi."
+  },
+  "4.3": {
+   "2": "Server OT da yangi rollarni qo'shish va sozlash jarayonini bajara olmaydi.",
+   "3": "Server rollarini o'rnatish tartibini ketma-ket tushuntiradi.",
+   "4": "Xizmatlarning parametrlarini (scope, zones va b.) sozlashni tahlil qiladi.",
+   "5": "Server xizmatlarini xatosiz o'rnatadi va tarmoqda ishlashini amalda ko'rsatadi."
+  },
+  "5.1": {
+   "2": "Web, mail, proxy kabi tarmoq xizmatlarining ishlashini tushunmaydi.",
+   "3": "Asosiy tarmoq xizmatlarini sanab beradi va vazifasini tushuntiradi.",
+   "4": "Tarmoq xizmatlarining o'zaro bog'liqligini va protokollarini tahlil qiladi.",
+   "5": "Tarmoq xizmatlari orqali foydalanuvchi talablarini qondirish rejasini tuzadi."
+  },
+  "5.2": {
+   "2": "Kompyuterga masofadan ulanish usullarini va protokollarni bilmaydi.",
+   "3": "RDP, SSH va boshqa vositalarning farqini tushuntiradi.",
+   "4": "Masofaviy ulanishda xavfsizlik (shifrlash, portlar) masalalarini tahlil qiladi.",
+   "5": "Masofaviy ulanishni amalda muvaffaqiyatli o'rnatadi va aloqani ta'minlaydi."
+  },
+  "5.3": {
+   "2": "Tarmoq resurslariga (printer, fayl) kirishni sozlashni bajara olmaydi.",
+   "3": "Umumiy foydalanishdagi (shared) resurslarni yaratishni tushuntiradi.",
+   "4": "Tarmoq xizmatlarining foydalanish qulayligi va yuklamasini tahlil qiladi.",
+   "5": "Tarmoq resurslarini foydalanuvchilar uchun xatosiz sozlaydi va boshqaradi."
+  },
+  "6.1": {
+   "2": "Tizim xavfsizligining asosiy prinsiplari va tahdidlarni bilmaydi.",
+   "3": "Parol siyosati va tizim daxlsizligini saqlash usullarini tushuntiradi.",
+   "4": "Tizim zaifliklarini va ularni bartaraf etish usullarini tahlil qiladi.",
+   "5": "OT va server xavfsizligini ta'minlash bo'yicha kompleks reja tuzadi va asoslaydi."
+  },
+  "6.2": {
+   "2": "Xavfsizlik dasturlarini o'rnatish va yangilanishlarni nazorat qilishni bilmaydi.",
+   "3": "Fayrvollarni sozlash va antivirus bazasini yangilash tartibini tushuntiradi.",
+   "4": "Tizim xavfsizligi yangilanishlarining (patch management) rolini tahlil qiladi.",
+   "5": "Antivirus va firewall tizimini amalda to'liq sozlaydi va ishini nazorat qiladi."
+  },
+  "6.3": {
+   "2": "Keraksiz huquqlarni olib tashlash va ruxsatlarni cheklashni bajara olmaydi.",
+   "3": "“Kam huquqlar” tamoyilini va uning ahamiyatini tushuntiradi.",
+   "4": "Foydalanuvchi faoliyatini cheklovchi guruh siyosatlarini (GPO) tahlil qiladi.",
+   "5": "Tizim resurslariga ruxsatsiz kirishni amalda to'liq cheklaydi va nazorat qiladi."
+  },
+  "6.4": {
+   "2": "Ma'lumotlarni zaxiralash va tizimni avvalgi holatiga qaytarishni bilmaydi.",
+   "3": "Zaxira nusxa turlari (full, incremental) va tiklash nuqtalarini tushuntiradi.",
+   "4": "Zaxiralash jadvali va ma'lumotlarni tiklash strategiyasini tahlil qiladi.",
+   "5": "Zaxira nusxa yaratadi va ma'lumotlarni amalda muvaffaqiyatli tiklab ko'rsatadi."
+  }
+ }
+}
