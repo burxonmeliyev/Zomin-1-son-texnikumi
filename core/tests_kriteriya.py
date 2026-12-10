@@ -18,6 +18,15 @@ class BaholashKriteriyalariTest(TestCase):
                 korsatilgan = {str(b): matn for _, b, matn in indikatorlar[kod].kriteriyalar}
                 self.assertEqual(set(korsatilgan), set(baholar), f'{nom} {kod}')
 
+    def test_mavzuning_baholash_bolimida_jadval_chiqadi(self):
+        for fan in barcha_fanlar():
+            if fan.nom not in MANBA:
+                continue
+            mavzu = next(m for m in fan.mavzular if m.indikator_kodi)
+            r = self.client.get(f'/fan/{fan.slug}/mavzu/{mavzu.tartib}/baholash/')
+            self.assertContains(r, 'class="criteria-table"', count=1, msg_prefix=fan.nom)
+            self.assertContains(r, 'grade--2', msg_prefix=fan.nom)
+
     def test_natija_sahifasida_jadval_chiqadi(self):
         fan = next(f for f in barcha_fanlar() if f.nom == 'Elektrotexnika va elektronika')
         r = self.client.get(f'/fan/{fan.slug}/natija/1/')

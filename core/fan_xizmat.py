@@ -508,8 +508,8 @@ def mavzu_bolimlari(fm, indikator=None):
     """
     Mavzu sahifasining 7 ta bo'limi (courses.bolimlar.BOLIMLAR bilan bir xil) + har bir bo'limda nechta element borligi.
     JSON fanlarda bo'lim materiallari (video, bayon, atamalar) hali bazada yo'q — soni faqat haqiqiy ma'lumotdan:
-    «Mavzular to'plami» — fan bo'yicha havolalar, «Baholash vositalari» — indikator va uning balli.
+    «Mavzular to'plami» — fan bo'yicha havolalar, «Baholash vositalari» — indikatorning baholash kriteriyalari yoki balli.
     """
     from courses.bolimlar import BOLIMLAR
-    soni = {'mavzular-toplami': len(fm.resurslar), 'baholash': 1 if (indikator and indikator.ball) else 0}
+    soni = {'mavzular-toplami': len(fm.resurslar), 'baholash': 1 if (indikator and (indikator.kriteriyalar or indikator.ball)) else 0}
     return [{**b, 'soni': soni.get(b['slug'], 0)} for b in BOLIMLAR]
