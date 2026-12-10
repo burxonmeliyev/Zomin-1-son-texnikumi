@@ -85,6 +85,8 @@ class IndikatorM:
     ball: int | None = None
     mavzular: list = field(default_factory=list)
     kriteriyalar: list = field(default_factory=list)    # [(baho_nomi, baho_kodi, tavsif)]
+    kalit: str = ''                  # o'zgarmas kalit: modulli fanda pk, qolganida panel JSON "id"
+    jadval: dict = field(default_factory=dict)           # baholash jadvali (core/baholash.py)
 
     @property
     def soat(self):
@@ -359,8 +361,9 @@ def _panel_fan(fan, slug):
         if nat is None:
             continue
         sanoq[nat.raqami] = sanoq.get(nat.raqami, 0) + 1
+        kodi = f"{nat.raqami}.{sanoq[nat.raqami]}"
         nat.indikatorlar.append(IndikatorM(
-            kodi=f"{nat.raqami}.{sanoq[nat.raqami]}", matni=_AC_PREFIKS.sub('', apostrof(ind.get('matn'))).strip(),
+            kalit=str(ind.get('id') or kodi), kodi=kodi, matni=_AC_PREFIKS.sub('', apostrof(ind.get('matn'))).strip(),
             ball=_int(ind.get('ball')) or None,
             kriteriyalar=_panel_kriteriyalari(ind.get('kriteriyalar')),
         ))
@@ -424,7 +427,7 @@ def _modul_fan(fan, slug):
     for n in qs:
         nat = NatijaM(raqami=n.raqami, matni=apostrof(n.matni))
         for ind in n.indikatorlar.all():
-            im = IndikatorM(kodi=ind.kodi, matni=apostrof(ind.matni), kriteriyalar=[
+            im = IndikatorM(kalit=str(ind.pk), kodi=ind.kodi, matni=apostrof(ind.matni), kriteriyalar=[
                 (k.get_baho_display(), k.baho, k.tavsifi) for k in ind.kriteriyalar.all()])
             for m in ind.mavzular.all():
                 mv = MavzuM(

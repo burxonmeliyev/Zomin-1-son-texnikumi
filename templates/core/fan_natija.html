@@ -60,22 +60,10 @@
             {% include 'core/_mavzu_guruhlari.html' with guruhlar=ind.guruhlar %}
             {% if not ind.mavzular %}<p class="text-muted-rtr mb-0">{% translate "Bu indikator uchun mavzular hali biriktirilmagan." %}</p>{% endif %}
 
-            {% if ind.kriteriyalar %}
-              <details class="criteria">
-                <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</summary>
-                <table class="criteria-table">
-                  <thead><tr><th scope="col">{% translate "Baho" %}</th><th scope="col">{% translate "Kriteriya" %}</th></tr></thead>
-                  <tbody>{% for nomi, kodi, tavsif in ind.kriteriyalar %}
-                    <tr><td><span class="grade grade--{{ kodi }}">{{ nomi }}</span></td><td>{{ tavsif }}</td></tr>
-                  {% endfor %}</tbody>
-                </table>
-              </details>
-            {% elif not fan.modul %}
-              <details class="criteria">
-                <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</summary>
-                <p class="empty-note mb-0">{% translate "Bu indikator uchun baholash kriteriyalari hali kiritilmagan." %}{% if ind.ball %} {% blocktranslate with n=ind.ball %}Maksimal ball: {{ n }}.{% endblocktranslate %}{% endif %}</p>
-              </details>
-            {% endif %}
+            <details class="criteria" open>
+              <summary><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</summary>
+              {% include 'core/_baho_jadvali.html' with jadval=ind.jadval fan_pk=fan.pk %}
+            </details>
           </article>
         {% empty %}
           <p class="empty-note">{% translate "Bu natija uchun baholash indikatorlari hali kiritilmagan." %}</p>

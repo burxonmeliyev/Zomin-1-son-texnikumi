@@ -3,6 +3,7 @@
 from django.http import Http404
 from django.shortcuts import redirect, render
 
+from .baholash import indikatorlarga_biriktir
 from .fan_xizmat import fan_malumoti, fan_topish, mavzu_bolimlari, pasport_qatorlari
 
 
@@ -55,6 +56,7 @@ def fan_natija(request, slug, raqam):
         raise Http404("Bunday natija yo'q")
     raqamlar = [n.raqami for n in fm.natijalar]
     i = raqamlar.index(raqam)
+    indikatorlarga_biriktir(fan.pk, natija.indikatorlar)
     ctx = _umumiy(request, fm, fan)
     ctx.update({
         'natija': natija,
@@ -109,6 +111,8 @@ def fan_mavzu_bolim(request, slug, tartib, bolim):
     if tanlangan is None:
         raise Http404("Bunday bo'lim yo'q")
     i = [b['slug'] for b in BOLIMLAR].index(bolim)
+    if bolim == 'baholash' and ctx['indikator']:
+        indikatorlarga_biriktir(ctx['fan_obj'].pk, [ctx['indikator']])
     ctx.update({
         'bolim': tanlangan,
         'oldingi_bolim': ctx['bolimlar'][i - 1] if i > 0 else None,

@@ -1,0 +1,25 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Baholash: {{ kurs_fani.nom }}{% endblock %}
+{% block sarlavha %}Baholash: {{ kurs_fani.nom }}{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:baholash' %}">Baholash</a></li><li aria-current="page">{{ kurs_fani.nom }}</li>{% endblock %}
+
+{% block panel %}
+  {% for n in fm.natijalar %}
+    <div class="rtr-card panel mb-4">
+      <h2 class="panel-title mb-3">{{ n.raqami }}-natija. {{ n.matni }}</h2>
+      {% for i in n.indikatorlar %}
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="outcome-code">{{ i.kodi }}</span>
+          <span class="flex-grow-1 min-w-0">{{ i.matni }}</span>
+          <span class="type-badge">{{ i.kriteriyalar|length }}/4 kriteriya · {{ i.topshiriq_soni }} topshiriq</span>
+          <a class="btn-rtr btn-sm-rtr" href="{% url 'panel:baholash_indikator' kurs_fani.pk i.kalit %}"><i class="bi bi-pencil" aria-hidden="true"></i> Tahrirlash</a>
+        </div>
+      {% empty %}
+        <p class="text-muted-rtr mb-0">Bu natijada baholash indikatori yo'q.</p>
+      {% endfor %}
+    </div>
+  {% empty %}
+    <div class="rtr-card panel"><p class="mb-0">Bu fanda o'qitish natijalari hali kiritilmagan.</p></div>
+  {% endfor %}
+{% endblock %}

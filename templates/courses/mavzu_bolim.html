@@ -175,7 +175,13 @@
               <ol class="plan-list">{% for s in mavzu.savollar_royxati %}<li>{{ s }}</li>{% endfor %}</ol>
             </div>
           {% endif %}
-          {% if kriteriyalar %}
+          {% if baho_jadvali %}
+            <div class="rtr-card panel mb-4">
+              <h2 class="panel-title mb-2"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</h2>
+              <p class="mb-3"><span class="outcome-code">{{ mavzu.indikator.kodi }}</span> {{ mavzu.indikator.matni }}</p>
+              {% include 'core/_baho_jadvali.html' with jadval=baho_jadvali fan_pk=baho_fan_pk %}
+            </div>
+          {% elif kriteriyalar %}
             <div class="rtr-card panel mb-4">
               <h2 class="panel-title mb-2"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</h2>
               <p class="mb-3"><span class="outcome-code">{{ mavzu.indikator.kodi }}</span> {{ mavzu.indikator.matni }}</p>

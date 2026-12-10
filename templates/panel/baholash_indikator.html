@@ -1,0 +1,23 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ indikator.kodi }} baholash{% endblock %}
+{% block sarlavha %}{{ kurs_fani.nom }} · {{ indikator.kodi }} indikatori{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:baholash' %}">Baholash</a></li><li><a href="{% url 'panel:baholash_fan' kurs_fani.pk %}">{{ kurs_fani.nom }}</a></li><li aria-current="page">{{ indikator.kodi }}</li>{% endblock %}
+
+{% block panel %}
+  <form method="post" enctype="multipart/form-data" class="auth-form" novalidate>
+    {% csrf_token %}
+    <div class="rtr-card panel mb-4"><p class="mb-0"><span class="outcome-code">{{ indikator.kodi }}</span> {{ indikator.matni }}</p></div>
+    {% for baho, form in bloklar %}
+      <div class="rtr-card panel mb-4">
+        <h2 class="panel-title mb-3"><span class="grade grade--{{ baho.value }}">{{ baho.label }}</span></h2>
+        {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
+        {% for field in form %}{% include 'accounts/_field.html' with field=field %}{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
+      <a class="btn-rtr-outline" href="{% url 'panel:baholash_fan' kurs_fani.pk %}">Bekor qilish</a>
+    </div>
+  </form>
+{% endblock %}

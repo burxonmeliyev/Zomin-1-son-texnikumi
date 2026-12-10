@@ -1,0 +1,26 @@
+{% load i18n %}{# Baholash jadvali. Kirish: jadval (core/baholash.py), fan_pk #}
+{% if jadval.qatorlar %}
+  <div class="table-scroll">
+    <table class="criteria-table">
+      <thead><tr><th scope="col">{% translate "Baho" %}</th><th scope="col">{% translate "Kriteriya" %}</th>{% if jadval.topshiriq_bor %}<th scope="col">{% translate "Amaliy topshiriq" %}</th>{% endif %}</tr></thead>
+      <tbody>{% for q in jadval.qatorlar %}
+        <tr>
+          <td><span class="grade grade--{{ q.baho }}">{{ q.nomi }}</span></td>
+          <td>{{ q.matn|default:"—" }}</td>
+          {% if jadval.topshiriq_bor %}
+            <td>{% with t=q.topshiriq %}{% if t %}
+              {% if t.topshiriq %}<div>{{ t.topshiriq|linebreaksbr }}</div>{% endif %}
+              {% if t.fayl %}<a class="d-block" href="{{ t.fayl.url }}" download><i class="bi bi-download" aria-hidden="true"></i> {% translate "Topshiriq fayli" %}</a>{% endif %}
+              {% if t.havola %}<a class="d-block" href="{{ t.havola }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-link-45deg" aria-hidden="true"></i> {% translate "Havolani ochish" %}</a>{% endif %}
+            {% else %}—{% endif %}{% endwith %}</td>
+          {% endif %}
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="empty-note mb-0">{% translate "Bu indikator uchun baholash kriteriyalari hali kiritilmagan." %}</p>
+{% endif %}
+{% if user.is_superuser or user.profil.faol_oqituvchi %}
+  <p class="mt-3 mb-0"><a class="btn-rtr-outline btn-sm-rtr" href="{% url 'panel:baholash_indikator' fan_pk jadval.kalit %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% translate "Baholashni tahrirlash va topshiriq yuklash" %}</a></p>
+{% endif %}

@@ -1,0 +1,19 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}Baholash va topshiriqlar{% endblock %}
+{% block sarlavha %}Baholash va topshiriqlar{% endblock %}
+{% block crumbs %}<li aria-current="page">Baholash</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel">
+    <h2 class="panel-title mb-2">Fanni tanlang</h2>
+    <p class="form-hint"><i class="bi bi-lightbulb" aria-hidden="true"></i> Har bir indikatorning 5, 4, 3, 2 baho kriteriyasini tahrirlaysiz va har bir bahoga amaliy topshiriq (matn, fayl yoki havola) qo'shasiz.</p>
+    <ul class="list-unstyled mb-0">
+      {% for f in fanlar %}
+        <li class="mb-2"><a class="btn-rtr-outline w-100 text-start" href="{% url 'panel:baholash_fan' f.pk %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {{ f.tartib }}. {{ f.nom }}</a></li>
+      {% empty %}
+        <li>Hali fan qo'shilmagan. <a href="{% url 'panel:fan_yangi' %}">Fan qo'shish</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endblock %}

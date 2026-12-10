@@ -147,6 +147,15 @@ def mavzu_bolim(request, slug, bolim):
         'mashqlar': list(ctx['mavzu'].mashqlar.all()) if b['slug'] == 'baholash' else [],
     })
     ctx['test_bor'] = any(x.turi == 'test' for x in ctx['mashqlar'])
+    indikator = ctx['mavzu'].indikator
+    if b['slug'] == 'baholash' and indikator:
+        from core.baholash import jadval
+        from core.fan_xizmat import modul_fani
+        fan = modul_fani()
+        if fan:
+            ctx['baho_fan_pk'] = fan.pk
+            ctx['baho_jadvali'] = jadval(fan.pk, str(indikator.pk), [
+                (k.get_baho_display(), k.baho, k.tavsifi) for k in ctx['kriteriyalar']])
     if ctx.get('talaba_rejimi'):
         for x in ctx['mashqlar']:
             x.javob = ctx['mashq_javoblari'].get(x.pk)

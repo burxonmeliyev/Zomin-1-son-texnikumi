@@ -52,6 +52,7 @@
           <div class="panel-side-title">Fanlar</div>
           <a href="{% url 'panel:fanlar' %}" class="{% if j == 'fanlar' or j == 'fan' or j == 'fan_ochirish' %}active{% endif %}"><i class="bi bi-collection" aria-hidden="true"></i> Barcha fanlar</a>
           <a href="{% url 'panel:fan_yangi' %}" class="{% if j == 'fan_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Yangi fan</a>
+          <a href="{% url 'panel:baholash' %}" class="{% if j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Baholash va topshiriqlar</a>
           <div class="panel-side-title">Dastur</div>
           <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' %}active{% endif %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
           {% dastur_daraxti %}

@@ -2,6 +2,7 @@ from django import forms
 from django.db.models import Max
 
 from accounts.forms import BootstrapMixin
+from core.models import BahoTopshirigi
 from courses.models import (
     Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
     Material, Mavzu, Modul, OqitishNatijasi,
@@ -375,3 +376,40 @@ class ImportForm(_Asos, forms.Form):
         if f.size > 10 * 1024 * 1024:
             raise forms.ValidationError("Fayl hajmi 10 MB dan oshmasligi kerak.")
         return f
+
+
+# --------------------------------------------------------------------------
+class BahoTopshirigiForm(_Asos, forms.ModelForm):
+    """Bitta baho: kriteriya matni + amaliy topshiriq (matn / fayl / havola)."""
+
+    kriteriya = forms.CharField(label="Baholash kriteriyasi", required=False, max_length=2000, widget=matn_maydon(3))
+
+    field_order = ['kriteriya', 'topshiriq', 'fayl', 'havola']
+
+    class Meta:
+        model = BahoTopshirigi
+        fields = ['topshiriq', 'fayl', 'havola']
+        widgets = {'topshiriq': matn_maydon(3)}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['havola'].widget.attrs['placeholder'] = "https://..."
+        self._tayyorla()
+
+    def clean_fayl(self):
+        f = self.cleaned_data.get('fayl')
+        if f and hasattr(f, 'size') and f.size > MAX_FAYL_MB * 1024 * 1024:
+            raise forms.ValidationError(f"Fayl hajmi {MAX_FAYL_MB} MB dan oshmasligi kerak.")
+        return f
+
+    def clean_havola(self):
+        url = self.cleaned_data.get('havola', '')
+        if url and not url.lower().startswith(('http://', 'https://')):
+            raise forms.ValidationError("Havola http:// yoki https:// bilan boshlanishi kerak.")
+        return url
+
+    @property
+    def bosh(self):
+        """Topshiriq qismi bo'shmi (fayl «tozalash» belgilangan bo'lsa ham)."""
+        d = self.cleaned_data
+        return not (d.get('topshiriq') or d.get('fayl') or d.get('havola'))

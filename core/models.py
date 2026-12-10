@@ -1,11 +1,14 @@
 import re
 
 from django.conf import settings
+from django.core.validators import FileExtensionValidator
 
 from django.db import models
 from django.db.models.signals import post_delete, pre_save
 from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _
+
+from courses.models import RUXSAT_ETILGAN_KENGAYTMALAR
 
 
 def _tel_havola(telefon):
@@ -507,3 +510,49 @@ class KasbFani(models.Model):
             if url.lower().startswith(('http://', 'https://')):
                 chiqish.append((nom.strip() or url, url))
         return chiqish
+
+
+# ==========================================================================
+# Indikatorning har bir bahosiga biriktiriladigan amaliy topshiriq
+# ==========================================================================
+def baho_topshirigi_yoli(instance, filename):
+    return f"baholash/{instance.fan_id}/{filename}"
+
+
+class BahoTopshirigi(models.Model):
+    fan = models.ForeignKey(KasbFani, verbose_name="Fan", on_delete=models.CASCADE, related_name='baho_topshiriqlari')
+    # To'liq modulli fanda — BaholashIndikatori.pk, qolganlarida — panel JSON dagi indikator "id" si
+    indikator = models.CharField("Indikator", max_length=60)
+    baho = models.PositiveSmallIntegerField("Baho")
+    topshiriq = models.TextField("Amaliy topshiriq matni", blank=True)
+    fayl = models.FileField(
+        "Topshiriq fayli", upload_to=baho_topshirigi_yoli, blank=True, max_length=300,
+        validators=[FileExtensionValidator(RUXSAT_ETILGAN_KENGAYTMALAR)],
+        help_text="Ruxsat etilgan: " + ", ".join(RUXSAT_ETILGAN_KENGAYTMALAR),
+    )
+    havola = models.URLField("Havola", max_length=500, blank=True,
+                             help_text="Masalan: video yo'riqnoma yoki onlayn topshiriq manzili.")
+
+    class Meta:
+        verbose_name = "Baho topshirig'i"
+        verbose_name_plural = "Baho topshiriqlari"
+        ordering = ['fan', 'indikator', '-baho']
+        constraints = [models.UniqueConstraint(fields=['fan', 'indikator', 'baho'], name='baho_topshirigi_yagona')]
+
+    def __str__(self):
+        return f"{self.fan} · {self.indikator} · {self.baho}"
+
+
+@receiver(post_delete, sender=BahoTopshirigi)
+def baho_faylini_ochirish(sender, instance, **kwargs):
+    if instance.fayl:
+        instance.fayl.delete(save=False)
+
+
+@receiver(pre_save, sender=BahoTopshirigi)
+def baho_eski_faylini_ochirish(sender, instance, **kwargs):
+    if not instance.pk:
+        return
+    eski = BahoTopshirigi.objects.filter(pk=instance.pk).first()
+    if eski and eski.fayl and eski.fayl.name != (instance.fayl.name if instance.fayl else None):
+        eski.fayl.delete(save=False)
