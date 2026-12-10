@@ -6,7 +6,9 @@ O'quv dasturini shaxsiy ma'lumotlarsiz JSON faylga chiqarish (git'da saqlash uch
 
 Faylga kiradi: sayt sozlamalari (telefon, email, Telegram va rasmlarsiz), modul, o'qitish natijalari,
 indikatorlar, kriteriyalar, mavzular, materiallar, glossariy, mashqlar, imtihon talablari, adabiyotlar,
-yo'nalish / fan / guruhlar. KIRMAYDI: foydalanuvchilar, parollar, talabalar natijalari, jurnallar.
+yo'nalish / fan / guruhlar, barcha fanlar (KasbFani) va baho topshiriqlari.
+KIRMAYDI: foydalanuvchilar, parollar, o'qituvchi biriktirishlari, talabalar ro'yxati va natijalari, jurnallar,
+«Namuna» ma'lumotlar. Yuklangan fayllar (media/) alohida ko'chiriladi.
 """
 
 import json
@@ -33,10 +35,22 @@ class Command(BaseCommand):
         modellar = [apps.get_model('core', 'SaytMalumoti')]
         modellar += list(apps.get_app_config('akademik').get_models())
         modellar += list(apps.get_app_config('courses').get_models())
+        modellar += [apps.get_model('core', 'KasbFani'), apps.get_model('core', 'BahoTopshirigi')]
         yozuvlar = []
         for m in modellar:
             yozuvlar += json.loads(serializers.serialize('json', m.objects.order_by('pk')))
+        yozuvlar = [y for y in yozuvlar
+                    if not (y['model'] == 'akademik.guruh' and y['fields']['nomi'].startswith('Namuna'))]
         for y in yozuvlar:
+            # foydalanuvchilarga havolalar: yangi bazada ular yo'q
+            for f in ('oqituvchilar', 'rahbar'):
+                if f in y['fields']:
+                    y['fields'][f] = None if f == 'rahbar' else []
+            if y['model'] == 'core.kasbfani':
+                panel = y['fields'].get('panel') or {}
+                for f in ('talabalar', 'javoblar'):      # shaxsiy ma'lumot
+                    if f in panel:
+                        panel[f] = []
             if y['model'] == 'core.saytmalumoti':
                 for f in MAXFIY_MAYDONLAR:
                     if f in y['fields']:

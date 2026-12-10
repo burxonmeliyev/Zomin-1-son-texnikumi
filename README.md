@@ -75,8 +75,11 @@ copy .env.example .env
 # 5. Ma'lumotlar bazasini yaratish (boshlang'ich ma'lumotlar avtomatik kiritiladi)
 python manage.py migrate
 
-# 5a. O'quv dasturini yuklash (5 natija, 13 indikator, 48 mavzu, kriteriyalar)
-python manage.py loaddata dataoshlangich_malumot.json
+# 5a. To'liq ma'lumotni yuklash (9 ta fan, natija va mavzular, kriteriyalar, glossariy, testlar)
+python manage.py loaddata data/boshlangich_malumot.json
+
+# 5b. Ixtiyoriy: sinov uchun namuna guruh, talaba, o'qituvchi va yangiliklar
+python manage.py namuna_malumot              # o'chirish: python manage.py namuna_malumot --ochirish
 
 # 6. Admin foydalanuvchi yaratish (login va parolni o'zingiz o'ylab toping)
 python manage.py createsuperuser
