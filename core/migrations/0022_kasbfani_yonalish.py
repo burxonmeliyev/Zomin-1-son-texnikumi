@@ -11,7 +11,7 @@ def biriktirish(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [('core', '0020_baholash_kriteriyalari'), ('akademik', '0002_boshlangich_yonalish')]
+    dependencies = [('core', '0021_baho_topshirigi'), ('akademik', '0002_boshlangich_yonalish')]
     operations = [
         migrations.AddField(
             model_name='kasbfani',
