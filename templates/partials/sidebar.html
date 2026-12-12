@@ -23,7 +23,7 @@
         <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>{% translate "Bosh sahifa" %}</span>
       </a>
       {% if not user.profil.talabami %}
-      <a class="side-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}" title="{% translate "Mundarija" %}">
+      <a class="side-link{% if ns == 'courses' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}" title="{% translate "Mundarija" %}">
         <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span>{% translate "Mundarija" %}</span>
       </a>
       <a class="side-link" href="{% url 'core:home' %}#fanlar" title="{{ sayt.mutaxassislik_nomi }}">
@@ -32,12 +32,6 @@
       {% endif %}
       <a class="side-link{% if ns == 'core' and joriy|slice:':6' == 'resurs' %} active{% endif %}" href="{% url 'core:resurslar' %}" title="{% translate "Resurslar" %}">
         <i class="bi bi-folder2-open" aria-hidden="true"></i><span>{% translate "Resurslar" %}</span>
-      </a>
-      <a class="side-link{% if joriy == 'glossariy' %} active{% endif %}" href="{% url 'courses:glossariy' %}" title="{% translate "Glossariy" %}">
-        <i class="bi bi-book" aria-hidden="true"></i><span>{% translate "Glossariy" %}</span>
-      </a>
-      <a class="side-link{% if joriy == 'media' %} active{% endif %}" href="{% url 'courses:media' %}" title="{% translate "Media" %}">
-        <i class="bi bi-play-btn" aria-hidden="true"></i><span>{% translate "Media" %}</span>
       </a>
       <a class="side-link{% if joriy == 'blog' or joriy == 'blog_post' %} active{% endif %}" href="{% url 'core:blog' %}" title="{% translate "Blog" %}">
         <i class="bi bi-newspaper" aria-hidden="true"></i><span>{% translate "Blog" %}</span>

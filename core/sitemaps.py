@@ -13,7 +13,7 @@ class StatikSahifalar(Sitemap):
     priority = 0.8
 
     def items(self):
-        return ['core:home', 'courses:dastur', 'courses:glossariy', 'courses:media', 'core:blog']
+        return ['core:home', 'courses:dastur', 'core:blog']
 
     def location(self, item):
         return reverse(item)

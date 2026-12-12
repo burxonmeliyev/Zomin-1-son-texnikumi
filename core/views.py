@@ -3,7 +3,6 @@ from urllib.parse import urlparse
 from django.core.paginator import Paginator
 from django.http import Http404
 from django.urls import reverse_lazy
-from django.utils.text import format_lazy
 from django.shortcuts import get_object_or_404, render
 
 from .blog import blog_boshqara_oladi
@@ -13,22 +12,18 @@ from .yonalish import menyu_yonalishlari, tanlangan_yonalish, yonalish_fanlari
 from akademik.models import MAKS_YONALISH
 from django.utils.translation import gettext_lazy as _
 
-# Resurs tarkibi (tanlov talabidagi 7 ta bo'lim).
+# Resurs tarkibi (bosh sahifadagi tezkor bo'limlar).
 RESURS_TARKIBI = [
     {'nomi': _("Mavzular to'plami"), 'izoh': _("Modul bo'yicha barcha mavzular o'qitish natijalari asosida."),
      'ikonka': 'bi-journal-bookmark', 'url': reverse_lazy('courses:dastur')},
     {'nomi': _("Taqdimot materiallari"), 'izoh': _("Har bir mashg'ulot uchun slayd-taqdimotlar."),
-     'ikonka': 'bi-file-earmark-slides', 'url': format_lazy('{}?turi=taqdimot', reverse_lazy('courses:media'))},
+     'ikonka': 'bi-file-earmark-slides', 'url': reverse_lazy('core:resurslar')},
     {'nomi': _("Ta'lim texnologiyalari"), 'izoh': _("Texnologik xaritalar va o'qitish texnologiyasi modellari."),
-     'ikonka': 'bi-diagram-2', 'url': format_lazy('{}?turi=texnologik_xarita', reverse_lazy('courses:media'))},
-    {'nomi': _("Glossariy"), 'izoh': _("Modul atamalari va ularning izohlari."),
-     'ikonka': 'bi-book', 'url': reverse_lazy('courses:glossariy')},
-    {'nomi': _("Media materiallar"), 'izoh': _("Video darslar, audio va animatsiyalar."),
-     'ikonka': 'bi-play-btn', 'url': reverse_lazy('courses:media')},
+     'ikonka': 'bi-diagram-2', 'url': reverse_lazy('core:resurslar')},
     {'nomi': _("Baholash vositalari"), 'izoh': _("Testlar, topshiriqlar va baholash kriteriyalari."),
      'ikonka': 'bi-clipboard-check', 'url': reverse_lazy('talaba:testlar')},
     {'nomi': _("Vizual-didaktik resurslar"), 'izoh': _("Plakatlar, sxemalar, infografika va jadvallar."),
-     'ikonka': 'bi-easel', 'url': format_lazy('{}?turi=plakat', reverse_lazy('courses:media'))},
+     'ikonka': 'bi-easel', 'url': reverse_lazy('core:resurslar')},
 ]
 
 

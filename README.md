@@ -265,8 +265,6 @@ python manage.py test courses
 | `/dastur/` | "O'qishni boshlash" tugmasi shu yerga olib keladi: 5 ta o'qitish natijasi kartochkada (indikator kodlari, mavzular soni, nazariy / amaliy / mustaqil soatlar) |
 | `/dastur/natija/<raqam>/` | Natija: har bir baholash indikatori alohida blokda — nazariy, amaliy va mustaqil ta'lim mavzulari guruhlangan; baholash kriteriyalari (5/4/3/2) ochiladigan jadvalda; chapda natijalar menyusi |
 | `/mavzu/<slug>/` | Mavzu: maqsad, reja, bayon, nazorat savollari, materiallar; oldingi / keyingi mavzu |
-| `/glossariy/` | Barcha mavzular atamalari alifbo bo'yicha; harflar bo'yicha o'tish, qidiruv, atamadan mavzuga havola |
-| `/media-kutubxona/` | Barcha materiallar (video, taqdimot, texnologik xarita, plakat...) bitta joyda; tur bo'yicha tablar, qidiruv |
 | `/qidiruv/?q=...` | Sayt bo'yicha qidiruv: mavzular (nomi, maqsad, reja, bayon), glossariy, materiallar, blog |
 | `/sitemap.xml` | Qidiruv tizimlari uchun sayt xaritasi (`robots.txt` da ko'rsatilgan) |
 
@@ -451,7 +449,7 @@ Zomin-1-son-texnikumi/
   `{{ sayt.muassasa_nomi }}` kabi o'zgaruvchilar ishlaydi. Shablonlarga hech qanday
   ma'lumot qattiq yozilmagan.
 - **`core/views.py`** — statistika (`mavzular_soni`, `video_soni`, `test_soni`,
-  `atama_soni`, hozircha `0`) va 7 ta "Resurs tarkibi" bo'limi (`RESURS_TARKIBI`).
+  `atama_soni`, hozircha `0`) va "Resurs tarkibi" bo'limlari (`RESURS_TARKIBI`).
   Keyingi bosqichlarda `url: '#'` qiymatlari haqiqiy sahifalarga almashtiriladi.
 - **`/404/`** — DEBUG rejimida 404 sahifasini ko'rish uchun maxsus manzil.
 
@@ -615,10 +613,10 @@ python manage.py boshlangich_eksport
 |---|---|---|
 | 1 | Loyiha karkasi va bosh sahifa | ✅ Tayyor |
 | 2 | Modulli ishchi dastur bazasi (natijalar, indikatorlar, mavzular, Excel import) | ✅ Tayyor |
-| 3 | Taqdimot materiallari (yuklash, mavzu sahifasida va media kutubxonada ko'rish) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 3 | Taqdimot materiallari (yuklash, mavzu sahifasida ko'rish) | ✅ Kod tayyor, kontent to'ldirilmoqda |
 | 4 | Ta'lim texnologiyalari (texnologik xarita, o'qitish modeli) | ✅ Kod tayyor, kontent to'ldirilmoqda |
-| 5 | Glossariy (mavzu bo'limi + umumiy `/glossariy/` sahifasi) | ✅ Kod tayyor, kontent to'ldirilmoqda |
-| 6 | Media materiallar (`/media-kutubxona/`) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 5 | Glossariy (mavzu bo'limi) | ✅ Kod tayyor, kontent to'ldirilmoqda |
+| 6 | Media materiallar (mavzu bo'limi) | ✅ Kod tayyor, kontent to'ldirilmoqda |
 | 7 | Baholash vositalari (testlar: urinish cheklovi, aralashtirish, taymer; topshiriqlar va baholash) | ✅ Tayyor |
 | 8 | Vizual-didaktik resurslar va oflayn yig'ish (`ishga_tushirish.bat`) | ✅ Kod tayyor, kontent to'ldirilmoqda |
 

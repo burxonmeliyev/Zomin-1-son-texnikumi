@@ -201,60 +201,10 @@ def mavzu_bolim(request, slug, bolim):
 
 
 # ==========================================================================
-# Ommaviy sahifalar: glossariy, media kutubxona, sayt bo'yicha qidiruv
+# Ommaviy sahifa: sayt bo'yicha qidiruv
 # ==========================================================================
-# Har doim ko'rinadigan tablar; qolgan turlar materiali bo'lsa qo'shiladi
-ASOSIY_MEDIA_TURLARI = [
-    Material.Turi.VIDEO, Material.Turi.AUDIO, Material.Turi.ANIMATSIYA,
-    Material.Turi.TAQDIMOT, Material.Turi.PLAKAT, Material.Turi.RASM,
-]
-
-
 def _qidiruv_soz(request, nom='q'):
     return (request.GET.get(nom) or '').strip()[:100]
-
-
-def glossariy(request):
-    """Barcha mavzular atamalari — alifbo bo'yicha guruhlangan lug'at."""
-    q = _qidiruv_soz(request)
-    atamalar = Atama.objects.select_related('mavzu').order_by(Lower('atama'))
-    if q:
-        atamalar = atamalar.filter(Q(atama__icontains=q) | Q(tarifi__icontains=q) | Q(inglizcha__icontains=q))
-    harflar = {}
-    for a in atamalar:
-        harflar.setdefault((a.atama[:1] or '#').upper(), []).append(a)
-    return render(request, 'courses/glossariy.html', {
-        'joriy': 'glossariy', 'q': q, 'harflar': sorted(harflar.items()),
-        'jami': sum(len(v) for v in harflar.values()),
-    })
-
-
-def media_kutubxona(request):
-    """Barcha mavzulardagi video, taqdimot, texnologik xarita, plakat va boshqa materiallar bitta joyda."""
-    turi = request.GET.get('turi', '')
-    q = _qidiruv_soz(request)
-    qs = Material.objects.select_related('mavzu')
-    soni = dict(qs.order_by().values_list('turi').annotate(n=Count('id')))
-    if turi in Material.Turi.values:
-        qs = qs.filter(turi=turi)
-    else:
-        turi = ''
-    if q:
-        qs = qs.filter(Q(sarlavha__icontains=q) | Q(izoh__icontains=q) | Q(mavzu__nomi__icontains=q))
-    sahifa = Paginator(qs, 24).get_page(request.GET.get('sahifa'))
-    for m in sahifa:
-        k = m.kengaytma
-        m.korinish = ('rasm' if k in RASM_KENGAYTMALARI else
-                      'video' if k in VIDEO_KENGAYTMALARI else
-                      'audio' if k in AUDIO_KENGAYTMALARI else
-                      'pdf' if k == 'pdf' else
-                      'youtube' if m.youtube_id else 'fayl')
-    return render(request, 'courses/media.html', {
-        'joriy': 'media', 'sahifa': sahifa, 'turi': turi, 'q': q,
-        'turlar': [(t.value, t.label, soni.get(t.value, 0)) for t in Material.Turi
-                   if t in ASOSIY_MEDIA_TURLARI or soni.get(t.value) or t.value == turi],
-        'jami': sum(soni.values()),
-    })
 
 
 def qidiruv(request):

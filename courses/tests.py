@@ -372,7 +372,7 @@ class AdminVaBoshSahifaTest(TestCase):
 
 
 class OmmaviySahifalarTest(TestCase):
-    """Glossariy, media kutubxona, qidiruv, sitemap."""
+    """Qidiruv, sitemap."""
 
     def setUp(self):
         from .models import Atama, Material
@@ -388,26 +388,6 @@ class OmmaviySahifalarTest(TestCase):
         Material.objects.create(mavzu=self.m, turi='texnologik_xarita', sarlavha="1-dars xaritasi",
                                 havola="https://example.com/x")
 
-    def test_glossariy(self):
-        r = self.client.get(reverse('courses:glossariy'))
-        self.assertEqual(r.status_code, 200)
-        self.assertEqual([h for h, _ in r.context['harflar']], ['B', 'P'])
-        self.assertContains(r, "(CPU)")
-        r = self.client.get(reverse('courses:glossariy') + '?q=cpu')
-        self.assertEqual(r.context['jami'], 1)
-
-    def test_media_kutubxona(self):
-        r = self.client.get(reverse('courses:media'))
-        self.assertEqual(r.status_code, 200)
-        self.assertContains(r, "CPU qanday ishlaydi")
-        self.assertContains(r, "1-dars xaritasi")
-        r = self.client.get(reverse('courses:media') + '?turi=video')
-        self.assertNotContains(r, "1-dars xaritasi")
-        r = self.client.get(reverse('courses:media'))
-        self.assertContains(r, "youtube-nocookie.com/embed/abcdefghijk")
-        r = self.client.get(reverse('courses:media') + '?turi=audio')
-        self.assertEqual(len(r.context['sahifa'].object_list), 0)
-
     def test_qidiruv(self):
         r = self.client.get(reverse('courses:qidiruv') + '?q=mantiqiy')
         self.assertEqual([m.pk for m in r.context['natijalar']['mavzular']], [self.m.pk])
@@ -417,8 +397,8 @@ class OmmaviySahifalarTest(TestCase):
         self.assertEqual(r.context['natijalar'], {})
 
     def test_menyuda_bosh_havola_yoq(self):
-        r = self.client.get(reverse('courses:glossariy'))
-        self.assertContains(r, reverse('courses:media'))
+        r = self.client.get(reverse('courses:qidiruv'))
+        self.assertContains(r, reverse('core:blog'))
         self.assertNotContains(r, 'class="nav-link" href="#"')
 
     def test_sitemap_va_robots(self):
