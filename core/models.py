@@ -575,3 +575,55 @@ def baho_eski_faylini_ochirish(sender, instance, **kwargs):
     eski = BahoTopshirigi.objects.filter(pk=instance.pk).first()
     if eski and eski.fayl and eski.fayl.name != (instance.fayl.name if instance.fayl else None):
         eski.fayl.delete(save=False)
+
+
+def fan_resursi_yoli(instance, filename):
+    return f"resurslar/{instance.fan_id}/{filename}"
+
+
+class FanResursi(models.Model):
+    """
+    Resurslar markazi: fan → natija → indikator → 7 bo'limdan biriga yuklangan fayl yoki havola.
+    Barcha fanlar uchun bir xil. `indikator` — IndikatorM.kalit (BahoTopshirigi bilan bir xil),
+    indikatori yo'q natijada — «natija-<raqami>».
+    """
+    fan = models.ForeignKey(KasbFani, verbose_name="Fan", on_delete=models.CASCADE, related_name='resurslar')
+    indikator = models.CharField("Indikator", max_length=60)
+    bolim = models.CharField("Bo'lim", max_length=30)
+    sarlavha = models.CharField("Sarlavha", max_length=255)
+    fayl = models.FileField("Fayl", upload_to=fan_resursi_yoli, blank=True, max_length=300)
+    havola = models.URLField("Havola", max_length=500, blank=True)
+    yaratilgan = models.DateTimeField("Qo'shilgan", auto_now_add=True)
+
+    kesh_prefiksi = 'f'      # PDF keshi nomi Material keshi bilan to'qnashmasin (courses/korish.py)
+    izoh = ''
+
+    class Meta:
+        verbose_name = "Fan resursi"
+        verbose_name_plural = "Fan resurslari"
+        ordering = ['yaratilgan', 'pk']
+        indexes = [models.Index(fields=['fan', 'indikator'])]
+
+    def __str__(self):
+        return self.sarlavha
+
+    @property
+    def kengaytma(self):
+        return self.fayl.name.rsplit('.', 1)[-1].lower() if self.fayl and '.' in self.fayl.name else ''
+
+    @property
+    def hajm_matn(self):
+        from courses.utils import odam_oqiydigan_hajm
+        try:
+            return odam_oqiydigan_hajm(self.fayl.size) if self.fayl else ''
+        except (OSError, ValueError):
+            return ''
+
+    @property
+    def youtube_id(self):
+        from courses.models import Material
+        return Material.youtube_id.fget(self)
+
+    def get_turi_display(self):
+        from django.utils.translation import gettext
+        return gettext("Fayl") if self.fayl else gettext("Havola")

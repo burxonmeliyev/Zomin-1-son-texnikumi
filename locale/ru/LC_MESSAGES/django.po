@@ -2541,3 +2541,69 @@ msgstr "Отведённое время истекло — тест отправ
 
 msgid "Hisobingiz Telegram botga ulanmagan. Baho va yangiliklarni botdan oling."
 msgstr "Ваш аккаунт не подключён к Telegram-боту. Получайте оценки и новости через бота."
+
+msgid "Resurslar"
+msgstr "Ресурсы"
+
+msgid "Yo'nalishni tanlang"
+msgstr "Выберите направление"
+
+msgid "Yo'nalishni tanlang."
+msgstr "Выберите направление."
+
+msgid "Hozircha yo'nalishlar yo'q."
+msgstr "Направлений пока нет."
+
+msgid "Fanni tanlang"
+msgstr "Выберите предмет"
+
+msgid "Bu yo'nalishda hali fanlar yo'q."
+msgstr "В этом направлении пока нет предметов."
+
+msgid "O'qitish natijasini tanlang"
+msgstr "Выберите результат обучения"
+
+msgid "Bu fanda o'qitish natijalari hali kiritilmagan."
+msgstr "Результаты обучения по этому предмету пока не добавлены."
+
+msgid "Baholash indikatorini tanlang"
+msgstr "Выберите индикатор оценивания"
+
+msgid "Resurslar markazi"
+msgstr "Центр ресурсов"
+
+msgid "%(n)s ta fan"
+msgstr "Предметов: %(n)s"
+
+msgid "%(n)s ta natija"
+msgstr "Результатов: %(n)s"
+
+msgid "%(n)s ta indikator"
+msgstr "Индикаторов: %(n)s"
+
+msgid "Natija bo'yicha resurslar"
+msgstr "Ресурсы по результату"
+
+msgid "Bu natijada indikatorlar kiritilmagan."
+msgstr "Для этого результата индикаторы не добавлены."
+
+msgid "Fan bo'yicha havolalar"
+msgstr "Ссылки по предмету"
+
+msgid "Bo'limlar"
+msgstr "Разделы"
+
+msgid "Mavzu resurslari"
+msgstr "Ресурсы тем"
+
+msgid "Mashq, topshiriq va testlar"
+msgstr "Упражнения, задания и тесты"
+
+msgid "Raqamli ta'lim resurslari"
+msgstr "Цифровые образовательные ресурсы"
+
+msgid "Fayl"
+msgstr "Файл"
+
+msgid "Havola"
+msgstr "Ссылка"

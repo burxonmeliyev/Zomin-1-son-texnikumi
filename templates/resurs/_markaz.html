@@ -1,0 +1,101 @@
+{% load i18n %}{# Indikatorning resurslar markazi: 7 bo'lim. boshqaruv=True — o'qituvchi (yuklash, o'chirish) #}
+<nav class="res-tabs mb-4" aria-label="{% translate "Bo'limlar" %}">
+  {% for x in bolimlar %}
+    <a href="?bolim={{ x.slug }}" class="res-tab{% if x.slug == bolim.slug %} active{% endif %}"{% if x.slug == bolim.slug %} aria-current="page"{% endif %}>
+      <i class="bi {{ x.ikonka }}" aria-hidden="true"></i>
+      <span class="res-tab-nom">{{ x.raqam }}. {{ x.nomi }}</span>
+      <span class="res-tab-n{% if x.n %} is-bor{% endif %}">{{ x.n }}</span>
+    </a>
+  {% endfor %}
+</nav>
+<p class="text-muted-rtr mb-3"><i class="bi {{ bolim.ikonka }} text-gold" aria-hidden="true"></i> {{ bolim.izoh }}</p>
+
+{% if boshqaruv %}
+  <form method="post" action="?bolim={{ bolim.slug }}" enctype="multipart/form-data" class="rtr-card panel mb-4 auth-form">
+    {% csrf_token %}<input type="hidden" name="bolim" value="{{ bolim.slug }}">
+    <h2 class="panel-title mb-3"><i class="bi bi-cloud-arrow-up text-gold" aria-hidden="true"></i> «{{ bolim.nomi }}» bo'limiga yuklash</h2>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <label class="form-label" for="rm-fayllar">Fayllar (bir nechtasini tanlash mumkin)</label>
+        <input class="form-control" type="file" id="rm-fayllar" name="fayllar" multiple>
+        <p class="form-text mb-0">Ruxsat: {{ ruxsat }}. Har bir fayl {{ max_mb }} MB gacha.</p>
+      </div>
+      <div class="col-lg-6">
+        <label class="form-label" for="rm-havola">URL havolalar</label>
+        <textarea class="form-control" id="rm-havola" name="havolalar" rows="3" placeholder="https://www.youtube.com/watch?v=...&#10;Sarlavha | https://..."></textarea>
+        <p class="form-text mb-0">Har qatorda bitta havola.</p>
+      </div>
+    </div>
+    <button type="submit" class="btn-rtr mt-3"><i class="bi bi-upload" aria-hidden="true"></i> Yuklash</button>
+  </form>
+{% endif %}
+
+{% if resurslar %}
+  <div class="res-grid{% if bolim.slug == 'vizual-didaktik' %} res-grid--gallery{% endif %}">
+    {% for m in resurslar %}
+      <div>
+        {% include 'courses/_material_korinish.html' %}
+        {% if boshqaruv %}
+          <form method="post" action="?bolim={{ bolim.slug }}" class="mt-2 text-end" data-tasdiq="«{{ m.sarlavha }}» o'chirilsinmi?">
+            {% csrf_token %}<input type="hidden" name="bolim" value="{{ bolim.slug }}"><input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="{{ m.pk }}">
+            <button type="submit" class="btn-danger-rtr btn-sm-rtr"><i class="bi bi-trash" aria-hidden="true"></i> O'chirish</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if mavzu_materiallari %}
+  <h2 class="section-title-sm mb-3">{% translate "Mavzu resurslari" %}</h2>
+  <div class="res-grid{% if bolim.slug == 'vizual-didaktik' %} res-grid--gallery{% endif %}">
+    {% for m in mavzu_materiallari %}
+      <div>
+        <p class="small text-muted-rtr mb-1">{{ m.mavzu.tartib }}. {{ m.mavzu.nomi }}</p>
+        {% include 'courses/_material_korinish.html' %}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if atamalar %}
+  <div class="rtr-card panel mb-4">
+    <h2 class="panel-title mb-3"><i class="bi bi-book-half text-gold" aria-hidden="true"></i> {% translate "Atamalar" %}</h2>
+    <dl class="glos-list">
+      {% for a in atamalar %}<div class="glos-item"><dt>{{ a.atama }}{% if a.inglizcha %} <span class="glos-en">({{ a.inglizcha }})</span>{% endif %}</dt><dd>{{ a.tarifi|linebreaksbr }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+{% endif %}
+
+{% if mashqlar %}
+  <div class="rtr-card panel mb-4">
+    <h2 class="panel-title mb-3"><i class="bi bi-ui-checks text-gold" aria-hidden="true"></i> {% translate "Mashq, topshiriq va testlar" %}</h2>
+    <ul class="plan-list plan-list--dot mb-0">
+      {% for x in mashqlar %}<li><a href="{% url 'courses:mavzu_bolim' x.mavzu.slug 'baholash' %}">{{ x.sarlavha }}</a> <span class="text-muted-rtr small">· {{ x.get_turi_display }}</span></li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% if bolim.slug == 'baholash' and indikator %}
+  <div class="rtr-card panel mb-4">
+    <h2 class="panel-title mb-3"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "Baholash kriteriyalari" %}</h2>
+    {% include 'core/_baho_jadvali.html' with jadval=indikator.jadval %}
+  </div>
+{% endif %}
+
+{% if not bolim.n and not boshqaruv %}
+  <div class="rtr-card panel empty-bolim">
+    <i class="bi {{ bolim.ikonka }}" aria-hidden="true"></i>
+    <p class="mb-0">{% blocktranslate with n=bolim.nomi %}«{{ n }}» bo'limi uchun resurslar hali tayyorlanmoqda.{% endblocktranslate %}</p>
+  </div>
+{% endif %}
+
+{% if boshqaruv and mavzular %}
+  <div class="rtr-card panel mb-4">
+    <h2 class="panel-title mb-2">Mavzular bo'yicha boshqarish</h2>
+    <p class="small text-muted-rtr">Mavzuga biriktirilgan resurs, atama va testlar shu yerdan tahrirlanadi.</p>
+    <ul class="plan-list plan-list--dot mb-0">
+      {% for m in mavzular %}<li><a href="{% url 'panel:resurs_bolim' m.pk bolim.slug %}">{{ m.tartib }}. {{ m.nomi }}</a></li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}

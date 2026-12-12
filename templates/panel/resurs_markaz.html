@@ -1,0 +1,15 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ joriy_nom }} — Resurslar markazi{% endblock %}
+{% block pf_sarlavha %}Resurslar markazi{% endblock %}
+{% block sarlavha %}{{ sarlavha }}{% endblock %}
+{% block crumbs %}{% for nom, url in yol %}<li><a href="{{ url }}">{{ nom|truncatechars:40 }}</a></li>{% endfor %}<li aria-current="page">{{ joriy_nom|truncatechars:40 }}</li>{% endblock %}
+{% block tepa_tugmalar %}
+  {% if tarkib_url %}<a class="btn-rtr btn-rtr--ghost" href="{{ tarkib_url }}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Natija va indikatorlar</a>{% endif %}
+  <a class="btn-rtr btn-rtr--ghost" href="{% url 'panel:resurs_jadval' %}"><i class="bi bi-grid-3x3" aria-hidden="true"></i> Mavzular jadvali</a>
+{% endblock %}
+
+{% block panel %}
+  {% if matn %}<p class="mb-3">{{ matn }}</p>{% endif %}
+  {% if markaz %}{% include 'resurs/_markaz.html' %}{% else %}{% include 'resurs/_royxat.html' %}{% endif %}
+{% endblock %}

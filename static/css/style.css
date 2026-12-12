@@ -2540,3 +2540,12 @@ body { background: var(--canvas); }
 .footer-links a:hover::after, .footer-contact a:hover::after, .footer-links a:focus-visible::after, .footer-contact a:focus-visible::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .footer-links a::after, .footer-contact a::after { transition: none; } }
 .res-media--kutish { padding: 2rem 1rem; text-align: center; }
+
+/* Resurslar markazi: yo'nalish / fan / natija / indikator kartochkalari */
+.rm-karta { display: flex; align-items: center; gap: .9rem; height: 100%; padding: 1rem 1.1rem; color: var(--c-text); }
+.rm-karta:hover { color: var(--c-text); }
+.rm-karta b { display: block; line-height: 1.35; overflow-wrap: anywhere; }
+.rm-karta small { display: block; margin-top: .3rem; color: var(--c-muted); }
+.rm-belgi { flex: 0 0 auto; min-width: 48px; height: 48px; padding: 0 .5rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-bg-alt); color: var(--c-primary-text); font-weight: 700; }
+.panel-fan a.rm-karta:not(.btn-rtr) { color: var(--pf-text); }
+.panel-fan .rm-karta small { color: var(--pf-muted); }

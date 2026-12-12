@@ -44,9 +44,9 @@
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
           <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' or j == 'topshiriq_indikator' or j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-upload" aria-hidden="true"></i> Topshiriq yuklash</a>
           <a href="{% url 'panel:javoblar' %}" class="{% if j == 'javoblar' or j == 'javob' %}active{% endif %}"><i class="bi bi-inbox" aria-hidden="true"></i> Javoblarni tekshirish{% if tekshiruv_kutilmoqda %} <span class="nav-count" title="Tekshirilmagan javoblar">{{ tekshiruv_kutilmoqda }}</span>{% endif %}</a>
-          <a href="{% url 'panel:resurslar' %}" class="{% if j == 'resurslar' or j == 'resurs_bolim' %}active{% endif %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi</a>
+          <a href="{% url 'panel:resurslar' %}" class="{% if j|slice:':6' == 'resurs' %}active{% endif %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi</a>
           <a href="{% url 'panel:talabalar' %}" class="{% if j == 'talabalar' or j == 'talaba' %}active{% endif %}"><i class="bi bi-people" aria-hidden="true"></i> O'zlashtirish</a>
-          <details class="pf-more"{% if j != 'bosh' and j != 'topshiriq_indikator' and j != 'javoblar' and j != 'javob' and j != 'resurslar' and j != 'resurs_bolim' and j != 'talabalar' and j != 'talaba' and j != 'baholash' and j != 'baholash_fan' and j != 'baholash_indikator' %} open{% endif %}>
+          <details class="pf-more"{% if j != 'bosh' and j != 'topshiriq_indikator' and j != 'javoblar' and j != 'javob' and j|slice:':6' != 'resurs' and j != 'talabalar' and j != 'talaba' and j != 'baholash' and j != 'baholash_fan' and j != 'baholash_indikator' %} open{% endif %}>
           <summary><i class="bi bi-gear" aria-hidden="true"></i> Boshqa sozlamalar</summary>
           <div class="panel-side-title">Fanlar</div>
           <a href="{% url 'panel:yonalish' %}" class="{% if j == 'yonalish' %}active{% endif %}"><i class="bi bi-signpost-split" aria-hidden="true"></i> Yo'nalishni tanlash</a>

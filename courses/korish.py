@@ -94,12 +94,17 @@ def _aylantir(manba: Path, maqsad: Path):
     return False
 
 
+def _prefiks(obj):
+    """Material — '', boshqa modellar (FanResursi) — o'z prefiksi: pk lar to'qnashmasin."""
+    return getattr(obj, 'kesh_prefiksi', '')
+
+
 def _kesh_yoli(material):
     try:
         vaqt = int(Path(material.fayl.path).stat().st_mtime)
     except (OSError, ValueError):
         return None
-    return Path(settings.MEDIA_ROOT) / 'korish' / f'{material.pk}-{vaqt}.pdf'
+    return Path(settings.MEDIA_ROOT) / 'korish' / f'{_prefiks(material)}{material.pk}-{vaqt}.pdf'
 
 
 def _url(yol: Path):
@@ -132,7 +137,8 @@ def pdf_url(material):
         if _xato_belgisi(yol).exists():      # avval aylanmagan — qayta urinmaymiz (fayl almashsa, nomi o'zgaradi)
             return None
         # Eski versiyalarni tozalash
-        for eski in [*yol.parent.glob(f'{material.pk}-*.pdf'), *yol.parent.glob(f'{material.pk}-*.xato')]:
+        nom = f'{_prefiks(material)}{material.pk}'
+        for eski in [*yol.parent.glob(f'{nom}-*.pdf'), *yol.parent.glob(f'{nom}-*.xato')]:
             eski.unlink(missing_ok=True)
         try:
             ok = _aylantir(Path(material.fayl.path), yol)
@@ -147,28 +153,28 @@ def pdf_url(material):
 
 def fonda_tayyorla(material):
     """Yuklangandan keyin PDF ni fonda tayyorlash (o'qituvchi kutib qolmaydi)."""
-    if not material.fayl or material.kengaytma not in OFIS_KENGAYTMALARI or material.pk in _ishlayapti:
+    kalit = (type(material), material.pk)
+    if not material.fayl or material.kengaytma not in OFIS_KENGAYTMALARI or kalit in _ishlayapti:
         return
     if 'test' in sys.argv:       # testlarda fon oqimi kerak emas
         return
-    _ishlayapti.add(material.pk)
+    _ishlayapti.add(kalit)
 
     def ish():
         try:
-            from courses.models import Material
-            m = Material.objects.filter(pk=material.pk).first()
+            m = kalit[0].objects.filter(pk=kalit[1]).first()
             if m:
                 pdf_url(m)
         finally:
-            _ishlayapti.discard(material.pk)
+            _ishlayapti.discard(kalit)
             from django.db import connection
             connection.close()
 
     threading.Thread(target=ish, daemon=True).start()
 
 
-def kesh_ochirish(material_pk):
-    for f in (Path(settings.MEDIA_ROOT) / 'korish').glob(f'{material_pk}-*.*'):
+def kesh_ochirish(pk, prefiks=''):
+    for f in (Path(settings.MEDIA_ROOT) / 'korish').glob(f'{prefiks}{pk}-*.*'):
         f.unlink(missing_ok=True)
 
 

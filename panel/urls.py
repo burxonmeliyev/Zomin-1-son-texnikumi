@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import baholash_views, fan_views, resurs_views, tarkib_views, talaba_views, views
+from . import baholash_views, fan_views, resurs_markaz_views, resurs_views, tarkib_views, talaba_views, views
 
 app_name = 'panel'
 
@@ -43,7 +43,12 @@ urlpatterns = [
     path('baholash/<int:fan_pk>/', baholash_views.baholash_fan, name='baholash_fan'),
     path('baholash/<int:fan_pk>/<str:kalit>/', baholash_views.baholash_indikator, name='baholash_indikator'),
 
-    path('resurslar/', resurs_views.resurslar, name='resurslar'),
+    path('resurslar/', resurs_markaz_views.yonalishlar_sahifasi, name='resurslar'),
+    path('resurslar/jadval/', resurs_views.resurslar, name='resurs_jadval'),
+    path('resurslar/yonalish/<int:pk>/', resurs_markaz_views.yonalish, name='resurs_yonalish'),
+    path('resurslar/fan/<int:pk>/', resurs_markaz_views.fan, name='resurs_fan'),
+    path('resurslar/fan/<int:pk>/natija/<int:raqam>/', resurs_markaz_views.natija, name='resurs_natija'),
+    path('resurslar/fan/<int:pk>/indikator/<str:kalit>/', resurs_markaz_views.indikator, name='resurs_indikator'),
     path('resurslar/<int:pk>/<slug:bolim>/', resurs_views.resurs_bolim, name='resurs_bolim'),
 
     path('javoblar/', talaba_views.javoblar, name='javoblar'),

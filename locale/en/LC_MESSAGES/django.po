@@ -2541,3 +2541,69 @@ msgstr "Time is up — the test was submitted automatically."
 
 msgid "Hisobingiz Telegram botga ulanmagan. Baho va yangiliklarni botdan oling."
 msgstr "Your account is not connected to the Telegram bot. Get grades and news through the bot."
+
+msgid "Resurslar"
+msgstr "Resources"
+
+msgid "Yo'nalishni tanlang"
+msgstr "Choose a programme"
+
+msgid "Yo'nalishni tanlang."
+msgstr "Choose a programme."
+
+msgid "Hozircha yo'nalishlar yo'q."
+msgstr "No programmes yet."
+
+msgid "Fanni tanlang"
+msgstr "Choose a subject"
+
+msgid "Bu yo'nalishda hali fanlar yo'q."
+msgstr "This programme has no subjects yet."
+
+msgid "O'qitish natijasini tanlang"
+msgstr "Choose a learning outcome"
+
+msgid "Bu fanda o'qitish natijalari hali kiritilmagan."
+msgstr "No learning outcomes have been added to this subject yet."
+
+msgid "Baholash indikatorini tanlang"
+msgstr "Choose an assessment criterion"
+
+msgid "Resurslar markazi"
+msgstr "Resource centre"
+
+msgid "%(n)s ta fan"
+msgstr "Subjects: %(n)s"
+
+msgid "%(n)s ta natija"
+msgstr "Outcomes: %(n)s"
+
+msgid "%(n)s ta indikator"
+msgstr "Criteria: %(n)s"
+
+msgid "Natija bo'yicha resurslar"
+msgstr "Resources for this outcome"
+
+msgid "Bu natijada indikatorlar kiritilmagan."
+msgstr "This outcome has no assessment criteria."
+
+msgid "Fan bo'yicha havolalar"
+msgstr "Subject links"
+
+msgid "Bo'limlar"
+msgstr "Sections"
+
+msgid "Mavzu resurslari"
+msgstr "Topic resources"
+
+msgid "Mashq, topshiriq va testlar"
+msgstr "Exercises, assignments and tests"
+
+msgid "Raqamli ta'lim resurslari"
+msgstr "Digital learning resources"
+
+msgid "Fayl"
+msgstr "File"
+
+msgid "Havola"
+msgstr "Link"

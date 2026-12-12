@@ -1,7 +1,7 @@
 """
 Resurslar markazi: har bir mavzuning 7 bo'limiga resurs yuklash.
 
-  /oqituvchi/resurslar/                         — barcha mavzular × 7 bo'lim jadvali
+  /oqituvchi/resurslar/jadval/                  — barcha mavzular × 7 bo'lim jadvali
   /oqituvchi/resurslar/<mavzu>/<bolim>/         — bitta bo'lim: ro'yxat + yuklash formasi
 """
 

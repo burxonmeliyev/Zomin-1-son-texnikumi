@@ -30,6 +30,9 @@
         <i class="bi bi-diagram-3" aria-hidden="true"></i><span>{% translate "Kasb fanlari" %}</span>
       </a>
       {% endif %}
+      <a class="side-link{% if ns == 'core' and joriy|slice:':6' == 'resurs' %} active{% endif %}" href="{% url 'core:resurslar' %}" title="{% translate "Resurslar" %}">
+        <i class="bi bi-folder2-open" aria-hidden="true"></i><span>{% translate "Resurslar" %}</span>
+      </a>
       <a class="side-link{% if joriy == 'glossariy' %} active{% endif %}" href="{% url 'courses:glossariy' %}" title="{% translate "Glossariy" %}">
         <i class="bi bi-book" aria-hidden="true"></i><span>{% translate "Glossariy" %}</span>
       </a>

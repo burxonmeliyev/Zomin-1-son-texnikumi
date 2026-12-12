@@ -203,7 +203,7 @@ class ResurslarMarkaziTest(TestCase):
 
     def test_jadval_va_barcha_bolimlar(self):
         from courses.bolimlar import BOLIMLAR
-        r = self.client.get(reverse('panel:resurslar'))
+        r = self.client.get(reverse('panel:resurs_jadval'))
         self.assertEqual(r.status_code, 200)
         for b in BOLIMLAR:
             self.assertContains(r, self.url(b['slug']))

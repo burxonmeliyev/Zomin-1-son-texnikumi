@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ joriy_nom }} — {% translate "Resurslar" %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
+      <ol>
+        <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
+        {% for nom, url in yol %}<li><a href="{{ url }}">{{ nom|truncatechars:50 }}</a></li>{% endfor %}
+        <li aria-current="page">{{ joriy_nom|truncatechars:50 }}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow">{% translate "Raqamli ta'lim resurslari" %}</span>
+    <h1 class="page-title page-title--md">{{ sarlavha }}</h1>
+    {% if matn %}<p class="page-lead">{{ matn }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section pt-4 pt-lg-5">
+  <div class="container">
+    {% if markaz %}{% include 'resurs/_markaz.html' %}{% else %}{% include 'resurs/_royxat.html' %}{% endif %}
+  </div>
+</section>
+{% endblock %}

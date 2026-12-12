@@ -52,3 +52,18 @@ def material_pdf_tayyorlash(sender, instance, **kwargs):
 def material_pdf_keshini_ochirish(sender, instance, **kwargs):
     from . import korish
     korish.kesh_ochirish(instance.pk)
+
+
+# --- Resurslar markazi (core.FanResursi): o'chirilganda fayl va PDF keshi ham o'chadi ---
+@receiver(post_delete, sender='core.FanResursi')
+def fan_resursi_faylini_ochirish(sender, instance, **kwargs):
+    from . import korish
+    if instance.fayl:
+        instance.fayl.delete(save=False)
+    korish.kesh_ochirish(instance.pk, instance.kesh_prefiksi)
+
+
+@receiver(post_save, sender='core.FanResursi')
+def fan_resursi_pdf_tayyorlash(sender, instance, **kwargs):
+    from . import korish
+    korish.fonda_tayyorla(instance)
