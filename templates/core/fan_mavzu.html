@@ -8,6 +8,17 @@
 
 <section class="section pt-4 pt-lg-5">
   <div class="container">
+    {% if qadam %}
+      <h2 class="section-title-sm mb-3">{% translate "Resurslar" %}</h2>
+      {% if fan.resurslar %}
+        <div class="rtr-card panel mb-4">
+          <ul class="fan-havolalar mb-0">{% for nom, url in fan.resurslar %}
+            <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
+        </div>
+      {% else %}
+        <p class="empty-note">{% translate "Bu mavzuga hali resurs joylanmagan." %}</p>
+      {% endif %}
+    {% else %}
     <div class="section-intro mb-4">
       <h2 class="section-title-sm">{% translate "Mavzu bo'yicha raqamli ta'lim resurslari" %}</h2>
       <p class="text-muted-rtr mb-0">{% translate "Kerakli bo'limni tanlang — har biri alohida sahifada ochiladi." %}</p>
@@ -35,6 +46,8 @@
         </div>
       {% endfor %}
     </div>
+
+    {% endif %}
 
     <nav class="pager" aria-label="{% translate "Mavzular bo'yicha o'tish" %}">
       {% if oldingi %}

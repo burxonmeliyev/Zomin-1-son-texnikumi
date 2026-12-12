@@ -8,7 +8,7 @@
   <div class="tl-page-head">
     <div>
       <h2 class="tl-page-title">{{ fan.nom }}</h2>
-      <p class="text-muted-rtr mb-0">{% translate "Darslar ketma-ket ochiladi: darsni o'qib, «O'rgandim» tugmasini bosing — keyingisi ochiladi." %}</p>
+      <p class="text-muted-rtr mb-0">{% translate "Mavzuni bosing — uning resurslari ochiladi." %}</p>
       <p class="mb-0"><a href="{% url 'talaba:fanlar' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% translate "Barcha fanlar" %}</a></p>
     </div>
     <div class="tl-mini-progress">
@@ -26,20 +26,18 @@
   <section class="rtr-card tl-group">
     <ul class="tl-topics">
       {% for q in qadamlar %}
-        <li class="tl-topic tl-topic--{% if q.tugagan %}organilgan{% elif q.ochiq %}jarayonda{% else %}yangi{% endif %}">
-          <span class="tl-topic-mark" aria-hidden="true">{% if q.tugagan %}<i class="bi bi-check-lg"></i>{% elif q.ochiq %}<i class="bi bi-play-fill"></i>{% else %}<i class="bi bi-lock"></i>{% endif %}</span>
+        <li class="tl-topic tl-topic--{% if q.tugagan %}organilgan{% else %}yangi{% endif %}">
+          <span class="tl-topic-mark" aria-hidden="true">{% if q.tugagan %}<i class="bi bi-check-lg"></i>{% else %}{{ q.mavzu.tartib }}{% endif %}</span>
           <div class="tl-topic-body min-w-0">
-            {% if q.ochiq %}<a class="tl-topic-name" href="{{ q.mavzu.url }}">{{ q.mavzu.tartib }}. {{ q.mavzu.nomi }}</a>
-            {% else %}<span class="tl-topic-name text-muted-rtr">{{ q.mavzu.tartib }}. {{ q.mavzu.nomi }}</span>{% endif %}
+            <a class="tl-topic-name" href="{{ q.mavzu.url }}">{{ q.mavzu.tartib }}. {{ q.mavzu.nomi }}</a>
             <div class="tl-topic-meta">
               <span>{{ q.mavzu.turi_nomi }}</span>
               {% if q.mavzu.soat %}<span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=q.mavzu.soat %}{{ n }} soat{% endblocktranslate %}</span>{% endif %}
+              {% if q.mavzu.materiallar_soni %}<span><i class="bi bi-paperclip" aria-hidden="true"></i> {% blocktranslate with n=q.mavzu.materiallar_soni %}{{ n }} ta resurs{% endblocktranslate %}</span>{% endif %}
             </div>
           </div>
           <div class="tl-topic-actions">
-            {% if q.tugagan %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ q.mavzu.url }}">{% translate "Takrorlash" %}</a>
-            {% elif q.ochiq %}<a class="btn-rtr btn-sm-rtr" href="{{ q.mavzu.url }}">{% translate "O'qish" %}</a>
-            {% else %}<span class="text-muted-rtr small"><i class="bi bi-lock" aria-hidden="true"></i> {% translate "Yopiq" %}</span>{% endif %}
+            <a class="btn-rtr-outline btn-sm-rtr" href="{{ q.mavzu.url }}">{% translate "Ochish" %}</a>
           </div>
         </li>
       {% empty %}

@@ -71,20 +71,18 @@
         {% for m in g.mavzular %}
           <li class="tl-topic tl-topic--{{ m.holat }}">
             <span class="tl-topic-mark" aria-hidden="true">
-              {% if m.qulf %}<i class="bi bi-lock"></i>{% elif m.holat == 'organilgan' %}<i class="bi bi-check-lg"></i>{% elif m.holat == 'jarayonda' %}<i class="bi bi-play-fill"></i>{% else %}{{ m.tartib }}{% endif %}
+              {% if m.holat == 'organilgan' %}<i class="bi bi-check-lg"></i>{% elif m.holat == 'jarayonda' %}<i class="bi bi-play-fill"></i>{% else %}{{ m.tartib }}{% endif %}
             </span>
             <div class="tl-topic-body min-w-0">
-              {% if m.qulf %}<span class="tl-topic-name text-muted-rtr">{{ m.tartib }}. {{ m.nomi }}</span>{% else %}<a class="tl-topic-name" href="{{ m.get_absolute_url }}">{{ m.tartib }}. {{ m.nomi }}</a>{% endif %}
+              <a class="tl-topic-name" href="{{ m.get_absolute_url }}">{{ m.tartib }}. {{ m.nomi }}</a>
               <div class="tl-topic-meta">
                 <span class="type-badge type-badge--{{ m.mashgulot_turi }}">{{ m.get_mashgulot_turi_display }}</span>
                 <span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=m.soat %}{{ n }} soat{% endblocktranslate %}</span>
                 {% if m.indikator %}<span class="outcome-code">{{ m.indikator.kodi }}</span>{% endif %}
                 {% if m.mat_soni %}<span><i class="bi bi-paperclip" aria-hidden="true"></i> {% blocktranslate with n=m.mat_soni %}{{ n }} material{% endblocktranslate %}</span>{% endif %}
-                {% if m.holat_obj and m.holat_obj.korilgan_bolimlar and m.holat != 'organilgan' %}<span><i class="bi bi-eye" aria-hidden="true"></i> {% blocktranslate with n=m.holat_obj.korilgan_bolimlar|length %}{{ n }}/7 bo'lim{% endblocktranslate %}</span>{% endif %}
               </div>
             </div>
             <div class="tl-topic-actions">
-              {% if m.qulf %}<span class="text-muted-rtr small"><i class="bi bi-lock" aria-hidden="true"></i> {% translate "Yopiq" %}</span>{% else %}
               {% if m.savol_soni %}
                 <a class="tl-chip{% if m.test %} tl-chip--done{% endif %}" href="{% url 'talaba:test' m.slug %}" title="Test: {% blocktranslate with n=m.savol_soni %}{{ n }} ta savol{% endblocktranslate %}">
                   <i class="bi bi-ui-checks" aria-hidden="true"></i> {% if m.test %}{{ m.test.foiz }}%{% else %}{% translate "Test" %}{% endif %}
@@ -98,7 +96,6 @@
               <a class="btn-rtr{% if m.holat == 'organilgan' %}-outline{% endif %} btn-sm-rtr" href="{{ m.get_absolute_url }}">
                 {% if m.holat == 'organilgan' %}{% translate "Takrorlash" %}{% elif m.holat == 'jarayonda' %}{% translate "Davom etish" %}{% else %}{% translate "Boshlash" %}{% endif %}
               </a>
-              {% endif %}
             </div>
           </li>
         {% endfor %}

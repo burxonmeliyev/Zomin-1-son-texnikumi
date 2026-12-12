@@ -22,12 +22,14 @@
       <a class="side-link{% if joriy == 'home' %} active{% endif %}" href="{% url 'core:home' %}"{% if joriy == 'home' %} aria-current="page"{% endif %} title="{% translate "Bosh sahifa" %}">
         <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>{% translate "Bosh sahifa" %}</span>
       </a>
+      {% if not user.profil.talabami %}
       <a class="side-link{% if ns == 'courses' and joriy != 'glossariy' and joriy != 'media' and joriy != 'qidiruv' %} active{% endif %}" href="{% url 'courses:dastur' %}" title="{% translate "Mundarija" %}">
         <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span>{% translate "Mundarija" %}</span>
       </a>
       <a class="side-link" href="{% url 'core:home' %}#fanlar" title="{{ sayt.mutaxassislik_nomi }}">
         <i class="bi bi-diagram-3" aria-hidden="true"></i><span>{% translate "Kasb fanlari" %}</span>
       </a>
+      {% endif %}
       <a class="side-link{% if joriy == 'glossariy' %} active{% endif %}" href="{% url 'courses:glossariy' %}" title="{% translate "Glossariy" %}">
         <i class="bi bi-book" aria-hidden="true"></i><span>{% translate "Glossariy" %}</span>
       </a>
@@ -40,8 +42,8 @@
 
       {% if user.profil.talabami %}
         <p class="side-label">{% translate "Mening o'qishim" %}</p>
-        <a class="side-link{% if ns == 'talaba' and joriy == 'mavzular' %} active{% endif %}" href="{% url 'talaba:mavzular' %}" title="{% translate "Mavzularim" %}">
-          <i class="bi bi-collection" aria-hidden="true"></i><span>{% translate "Mavzularim" %}</span>
+        <a class="side-link{% if ns == 'talaba' and joriy == 'fanlar' or ns == 'talaba' and joriy == 'fan' %} active{% endif %}" href="{% url 'talaba:fanlar' %}" title="{% translate "Fanlarim" %}">
+          <i class="bi bi-collection" aria-hidden="true"></i><span>{% translate "Fanlarim" %}</span>
         </a>
         <a class="side-link{% if ns == 'talaba' and joriy == 'testlar' or ns == 'talaba' and joriy == 'test' or ns == 'talaba' and joriy == 'test_natija' %} active{% endif %}" href="{% url 'talaba:testlar' %}" title="{% translate "Testlar" %}">
           <i class="bi bi-clipboard-check" aria-hidden="true"></i><span>{% translate "Testlar" %}</span>

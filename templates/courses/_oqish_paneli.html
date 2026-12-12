@@ -7,8 +7,7 @@
       <span class="min-w-0">
         <b>{% if oqish.organilgan %}{% translate "Mavzu o'rganilgan" %}{% else %}{% translate "Mavzu o'rganilmoqda" %}{% endif %}</b>
         <small class="text-muted-rtr d-block">
-          {% blocktranslate with n=oqish_bolimlar %}{{ n }}/7 bo'lim ko'rildi{% endblocktranslate %}
-          {% if test_savol_soni %} · {% translate "test:" %} {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}{% translate "topshirilmagan" %}{% endif %}{% endif %}
+          {% if test_savol_soni %}{% translate "test:" %} {% if test_eng_yaxshi is not None %}<b>{{ test_eng_yaxshi }}%</b>{% else %}{% translate "topshirilmagan" %}{% endif %}{% endif %}
           {% if mavzu_topshiriqlari %} {% translate "· topshiriq:" %} <b>{{ mashq_javoblari|length }}/{{ mavzu_topshiriqlari|length }}</b>{% endif %}
         </small>
       </span>
@@ -18,7 +17,7 @@
         <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'talaba:test' mavzu.slug %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> {% if test_eng_yaxshi is not None %}{% translate "Testni qayta topshirish" %}{% else %}{% translate "Testni topshirish" %}{% endif %}</a>
       {% endif %}
       {% if mavzu_topshiriqlari %}
-        <a class="btn-rtr-outline btn-sm-rtr" href="{% url 'courses:mavzu_bolim' mavzu.slug 'baholash' %}#topshiriqlar"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Topshiriqlar" %}</a>
+        <a class="btn-rtr-outline btn-sm-rtr" href="{{ mavzu.get_absolute_url }}#topshiriqlar"><i class="bi bi-clipboard-check" aria-hidden="true"></i> {% translate "Topshiriqlar" %}</a>
       {% endif %}
       <form method="post" action="{% url 'talaba:mavzu_organildi' mavzu.pk %}">
         {% csrf_token %}

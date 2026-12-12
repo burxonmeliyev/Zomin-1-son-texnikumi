@@ -110,28 +110,8 @@ def _talaba_konteksti(request, ctx, bolim_slug=None):
     return ctx
 
 
-def mavzu(request, slug):
-    """Mavzu bosh sahifasi: 7 ta bo'lim kartochkasi."""
-    ctx = _talaba_konteksti(request, _mavzu_konteksti(slug))
-    if ctx.get('talaba_rejimi'):
-        korilgan = set(ctx['oqish'].korilgan_bolimlar)
-        for b in ctx['bolimlar']:
-            b['korilgan'] = b['slug'] in korilgan
-    return render(request, 'courses/mavzu.html', ctx)
-
-
-RASM_KENGAYTMALARI = {'jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'}   # svg — avval yuklanganlar uchun
-VIDEO_KENGAYTMALARI = {'mp4', 'webm', 'mov'}
-AUDIO_KENGAYTMALARI = {'mp3', 'wav'}
-
-
-def mavzu_bolim(request, slug, bolim):
-    """Mavzuning bitta bo'limi alohida sahifada."""
-    b = BOLIM_BY_SLUG.get(bolim)
-    if b is None:
-        raise Http404(_("Bunday bo'lim yo'q"))
-    ctx = _talaba_konteksti(request, _mavzu_konteksti(slug), b['slug'])
-    royxat = [m for m in ctx['materiallar'] if m.turi in b['turlar']]
+def _korinishga_tayyorlash(royxat):
+    """Har bir materialga sahifada qanday ko'rsatilishini belgilaydi (rasm, video, pdf...)."""
     for m in royxat:
         k = m.kengaytma
         m.korinish = ('rasm' if k in RASM_KENGAYTMALARI else
@@ -148,6 +128,43 @@ def mavzu_bolim(request, slug, bolim):
             m.pdf_url = m.fayl.url
         if m.havola and not m.fayl:
             m.joylash_url = korish.joylash_havolasi(m.havola)
+
+
+def _talaba_mavzusi(request, ctx):
+    from core.models import KasbFani
+
+    obj = ctx['mavzu']
+    _korinishga_tayyorlash(ctx['materiallar'])
+    yonalish = request.user.profil.joriy_yonalish
+    ctx.update({
+        'atamalar': obj.atamalar.all(),
+        'talaba_fani': KasbFani.objects.filter(modul_ulangan=True, faol=True, yonalish=yonalish).first()
+        if yonalish else None,
+    })
+    return render(request, 'talaba/mavzu.html', ctx)
+
+
+def mavzu(request, slug):
+    """Mavzu sahifasi: talabaga barcha resurslar shu yerda, boshqalarga 7 ta bo'lim kartochkasi."""
+    ctx = _talaba_konteksti(request, _mavzu_konteksti(slug))
+    if ctx.get('talaba_rejimi'):
+        return _talaba_mavzusi(request, ctx)
+    return render(request, 'courses/mavzu.html', ctx)
+
+
+RASM_KENGAYTMALARI = {'jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'}   # svg — avval yuklanganlar uchun
+VIDEO_KENGAYTMALARI = {'mp4', 'webm', 'mov'}
+AUDIO_KENGAYTMALARI = {'mp3', 'wav'}
+
+
+def mavzu_bolim(request, slug, bolim):
+    """Mavzuning bitta bo'limi alohida sahifada."""
+    b = BOLIM_BY_SLUG.get(bolim)
+    if b is None:
+        raise Http404(_("Bunday bo'lim yo'q"))
+    ctx = _talaba_konteksti(request, _mavzu_konteksti(slug), b['slug'])
+    royxat = [m for m in ctx['materiallar'] if m.turi in b['turlar']]
+    _korinishga_tayyorlash(royxat)
     i = BOLIMLAR.index(b)
     ctx.update({
         'bolim': next(x for x in ctx['bolimlar'] if x['slug'] == b['slug']),

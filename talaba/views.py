@@ -61,12 +61,13 @@ def bosh_konteksti(user):
     ][:5]
     for x in navbatdagi:
         x.javob = javoblar.get(x.pk)
+    profil = profil_olish(user)
     return {
+        'qatorlar': _fan_qatorlari(user, profil.joriy_yonalish),
         'hisobot': hisobot,
         'davom_mavzu': mavzu,
         'davom_holat': holat,
         'davom_holati': MavzuHolati.objects.filter(user=user, mavzu=mavzu).first() if mavzu else None,
-        'natijalar_progress': servis.natijalar_boyicha(user),
         'navbatdagi_topshiriqlar': navbatdagi,
         'oxirgi_baholar': (TopshiriqJavobi.objects.filter(user=user, holati__in=[H.BAHOLANGAN, H.QAYTARILGAN])
                            .select_related('mashq__mavzu').order_by('-baholangan')[:4]),
@@ -102,18 +103,26 @@ def _foiz(qism, jami):
     return round(qism * 100 / jami) if jami else 0
 
 
+def _fan_qatorlari(user, yonalish):
+    """Yo'nalish fanlari va har birida o'rganilgan darslar soni."""
+    if yonalish is None:
+        return []
+    qatorlar = []
+    for f in KasbFani.objects.filter(yonalish=yonalish, faol=True):
+        royxat = ketma_ketlik.qadamlar(user, f)
+        tugagan = sum(1 for q in royxat if q['tugagan'])
+        qatorlar.append({'fan': f, 'jami': len(royxat), 'tugagan': tugagan, 'foiz': _foiz(tugagan, len(royxat))})
+    return qatorlar
+
+
 @talaba_kerak
 def fanlar(request):
     yonalish = request.profil.joriy_yonalish
     if yonalish is None:
         return redirect('talaba:yonalish')
-    qatorlar = []
-    for f in KasbFani.objects.filter(yonalish=yonalish, faol=True):
-        royxat = ketma_ketlik.qadamlar(request.user, f)
-        tugagan = sum(1 for q in royxat if q['tugagan'])
-        qatorlar.append({'fan': f, 'jami': len(royxat), 'tugagan': tugagan, 'foiz': _foiz(tugagan, len(royxat))})
     return render(request, 'talaba/fanlar.html', {
-        'profil': request.profil, 'yonalish': yonalish, 'qatorlar': qatorlar,
+        'profil': request.profil, 'yonalish': yonalish,
+        'qatorlar': _fan_qatorlari(request.user, yonalish),
     })
 
 
@@ -146,13 +155,10 @@ def fan_mavzu_organildi(request, pk, tartib):
     qadam = next((q for q in ketma_ketlik.qadamlar(request.user, obj, fm) if q['mavzu'].tartib == tartib), None)
     if qadam is None:
         raise Http404
-    if not qadam['ochiq']:
-        messages.warning(request, _("Bu dars hali yopiq. Avval oldingi darsni o'qib, «O'rgandim» tugmasini bosing."))
-        return redirect('talaba:fan', pk=obj.pk)
     FanMavzuHolati.objects.get_or_create(user=request.user, fan=obj, kalit=qadam['mavzu'].kalit)
     keyingi = ketma_ketlik.joriy_qadam(ketma_ketlik.qadamlar(request.user, obj, fm))
     if keyingi:
-        messages.success(request, _("Barakalla! Keyingi dars ochildi."))
+        messages.success(request, _("Barakalla! Keyingi darsga o'tdingiz."))
         return redirect(keyingi['mavzu'].url)
     messages.success(request, _("Tabriklaymiz! Bu fanning barcha darslarini o'rgandingiz."))
     return redirect('talaba:fan', pk=obj.pk)
@@ -185,10 +191,8 @@ def mavzular(request):
     if f['q']:
         qs = qs.filter(nomi__icontains=f['q'])
 
-    ochiq = ketma_ketlik.ochiq_modul_mavzulari(user)
     royxat = []
     for m in qs:
-        m.qulf = m.pk not in ochiq
         m.holat = servis.mavzu_holati_nomi(holatlar.get(m.pk))
         if f['holat'] and m.holat != f['holat']:
             continue
@@ -512,6 +516,5 @@ def baholarim(request):
         'hisobot': servis.talaba_hisoboti(request.user),
         'javoblar': javoblar,
         'urinishlar': TestUrinish.objects.filter(user=request.user).select_related('mavzu'),
-        'natijalar_progress': servis.natijalar_boyicha(request.user),
         'kabinet_url': reverse('accounts:kabinet'),
     })

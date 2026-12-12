@@ -12,26 +12,5 @@
     </div>
   </div>
 
-  <section class="rtr-card tl-group">
-    <ul class="tl-topics">
-      {% for q in qatorlar %}
-        <li class="tl-topic{% if q.jami and q.tugagan == q.jami %} tl-topic--organilgan{% endif %}">
-          <span class="tl-topic-mark" aria-hidden="true">{% if q.jami and q.tugagan == q.jami %}<i class="bi bi-check-lg"></i>{% else %}{{ forloop.counter }}{% endif %}</span>
-          <div class="tl-topic-body min-w-0">
-            <a class="tl-topic-name" href="{% url 'talaba:fan' q.fan.pk %}">{{ q.fan.nom }}</a>
-            <div class="tl-topic-meta">
-              <span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=q.fan.soat %}{{ n }} soat{% endblocktranslate %}</span>
-              <span>{% blocktranslate with a=q.tugagan b=q.jami %}{{ a }}/{{ b }} dars o'rganildi{% endblocktranslate %}</span>
-            </div>
-            <span class="tl-bar{% if q.foiz >= 100 %} tl-bar--ok{% endif %}" aria-hidden="true"><span style="width:{{ q.foiz }}%"></span></span>
-          </div>
-          <div class="tl-topic-actions">
-            <a class="btn-rtr btn-sm-rtr" href="{% url 'talaba:fan' q.fan.pk %}">{% if q.tugagan %}{% translate "Davom etish" %}{% else %}{% translate "Boshlash" %}{% endif %}</a>
-          </div>
-        </li>
-      {% empty %}
-        <li class="tl-topic">{% translate "Bu yo'nalishga hali fan qo'shilmagan." %}</li>
-      {% endfor %}
-    </ul>
-  </section>
+  {% include 'talaba/_fan_royxati.html' %}
 {% endblock %}

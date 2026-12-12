@@ -67,25 +67,5 @@
       <p class="text-muted-rtr mb-0">{% translate "Hali test topshirilmagan." %}</p>
     {% endif %}
   </div>
-
-  <div class="rtr-card panel">
-    <div class="panel-head"><h2 class="panel-title"><i class="bi bi-bullseye text-gold" aria-hidden="true"></i> {% translate "O'qitish natijalari bo'yicha" %}</h2></div>
-    <ul class="tl-outcomes">
-      {% for r in natijalar_progress %}
-        <li>
-          <a href="{% url 'talaba:mavzular' %}?natija={{ r.natija.raqami }}" class="tl-outcome">
-            <span class="outcome-list-num">{{ r.natija.raqami }}</span>
-            <span class="min-w-0 flex-grow-1">
-              <span class="tl-outcome-text">{{ r.natija.matni }}</span>
-              <span class="tl-bar{% if r.foiz >= 100 %} tl-bar--ok{% endif %}" aria-hidden="true"><span style="width:{{ r.foiz }}%"></span></span>
-            </span>
-            <span class="tl-outcome-num"><b>{{ r.foiz }}%</b></span>
-          </a>
-        </li>
-      {% empty %}
-        <li class="text-muted-rtr">{% translate "O'qitish natijalari hali kiritilmagan." %}</li>
-      {% endfor %}
-    </ul>
-  </div>
 {% endwith %}
 {% endblock %}
