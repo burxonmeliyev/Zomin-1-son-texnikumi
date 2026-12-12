@@ -2641,3 +2641,11 @@ msgstr "Fields of study"
 
 msgid "Natijani tanlang — uning mavzulari yon tomonda ochiladi."
 msgstr "Choose an outcome — its topics open on the side."
+
+#, python-format
+msgid "%(n)s ta mavzu"
+msgstr "%(n)s topics"
+
+#, python-format
+msgid "%(n)s-natija mavzulari"
+msgstr "Topics of outcome %(n)s"

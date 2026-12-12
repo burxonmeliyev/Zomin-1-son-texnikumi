@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% load i18n fan_tags %}
+{% load i18n %}
 
-{% block title %}{% translate "O'qitish natijalari" %} — {% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}{% endblock %}
+{% block title %}{{ sarlavha }} — {% translate "O'quv dasturi" %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
 {% block content %}
 <section class="page-head">
@@ -9,43 +9,63 @@
     <nav aria-label="{% translate "Joylashuv" %}" class="crumbs">
       <ol>
         <li><a href="{% url 'core:home' %}">{% translate "Bosh sahifa" %}</a></li>
-        <li aria-current="page">{% translate "O'quv dasturi" %}</li>
+        {% if yonalish or fan %}<li><a href="{% url 'courses:dastur' %}">{% translate "O'quv dasturi" %}</a></li>{% else %}<li aria-current="page">{% translate "O'quv dasturi" %}</li>{% endif %}
+        {% if fan %}
+          {% if yonalish %}<li><a href="{% url 'courses:dastur_yonalish' yonalish.pk %}">{{ yonalish.nomi }}</a></li>{% endif %}
+          <li aria-current="page">{{ fan.nom|truncatechars:50 }}</li>
+        {% elif yonalish %}<li aria-current="page">{{ yonalish.nomi }}</li>{% endif %}
       </ol>
     </nav>
-    <span class="eyebrow">{% if modul %}{{ modul.modul_nomi }}{% else %}{{ sayt.fan_nomi }}{% endif %}</span>
-    <h1 class="page-title">{% translate "O'qitish natijalari" %}</h1>
-    <p class="page-lead">{% blocktranslate with n=natijalar|length %}Modul {{ n }} ta o'qitish natijasidan iborat. O'rganishni boshlash uchun natijani tanlang — har birida baholash indikatorlari, nazariy va amaliy mashg'ulotlar (bitta guruhda) hamda alohida mustaqil ta'lim mavzulari joylashgan.{% endblocktranslate %}</p>
+    <span class="eyebrow">{% translate "O'quv dasturi" %}</span>
+    <h1 class="page-title page-title--md">{{ sarlavha }}</h1>
+    {% if fan and tanlangan %}<p class="page-lead">{% translate "Natijani tanlang — uning mavzulari yon tomonda ochiladi." %}</p>{% endif %}
   </div>
 </section>
 
 <section class="section pt-4 pt-lg-5">
   <div class="container">
-    {% if natijalar %}
-      <div class="outcome-grid">
-        {% for n in natijalar %}
-          <div data-animate="fade-up" style="--delay:{% widthratio forloop.counter0 1 60 %}ms">
-            <a class="rtr-card rtr-card--hover outcome-tile" href="{% natija_url n.raqami %}">
-              <div class="outcome-tile-head">
-                <span class="outcome-tile-num">{{ n.raqami|stringformat:"02d" }}</span>
-                <span class="outcome-label">{% blocktranslate with n=n.raqami %}{{ n }}-o'qitish natijasi{% endblocktranslate %}</span>
-              </div>
-              <p class="outcome-tile-text">{{ n.matni }}</p>
-              <div class="outcome-codes">
-                {% for i in n.indikatorlar.all %}<span class="outcome-code">{{ i.kodi }}</span>{% endfor %}
-              </div>
-              <dl class="outcome-stats">
-                <div><dt>{% translate "Indikator" %}</dt><dd>{{ n.ind_soni }}</dd></div>
-                <div><dt>{% translate "Mavzu" %}</dt><dd>{{ n.mavzu_soni }}</dd></div>
-                <div title="{% blocktranslate with a=n.nazariy_soat b=n.amaliy_soat %}Nazariy {{ a }} s + amaliy {{ b }} s{% endblocktranslate %}"><dt>{% translate "Naz.+amaliy" %}</dt><dd>{% blocktranslate with n=n.auditoriya_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
-                <div><dt>{% translate "Mustaqil" %}</dt><dd>{% blocktranslate with n=n.mustaqil_soat %}{{ n }} s{% endblocktranslate %}</dd></div>
-              </dl>
-              <span class="outcome-tile-go">{% translate "Natijaga o'tish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </a>
+    {% if fan %}
+      {% if tanlangan %}
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <h2 class="section-title-sm mb-3">{% translate "O'qitish natijalari" %}</h2>
+            <nav class="d-grid gap-2">
+              {% for n in fan.natijalar %}
+                <a class="rtr-card rtr-card--hover rm-karta dastur-natija{% if n.raqami == tanlangan.raqami %} active{% endif %}" href="?natija={{ n.raqami }}#mavzular"{% if n.raqami == tanlangan.raqami %} aria-current="true"{% endif %}>
+                  <span class="rm-belgi">{{ n.raqami }}</span>
+                  <span class="min-w-0 flex-grow-1"><b>{{ n.matni }}</b><small>{% blocktranslate with n=n.mavzular|length %}{{ n }} ta mavzu{% endblocktranslate %}</small></span>
+                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+              {% endfor %}
+            </nav>
           </div>
-        {% endfor %}
-      </div>
+          <div class="col-lg-7" id="mavzular">
+            <h2 class="section-title-sm mb-3">{% blocktranslate with n=tanlangan.raqami %}{{ n }}-natija mavzulari{% endblocktranslate %}</h2>
+            <section class="rtr-card tl-group">
+              <ul class="tl-topics">
+                {% for m in tanlangan.mavzular %}
+                  <li class="tl-topic">
+                    <span class="tl-topic-mark" aria-hidden="true">{{ m.tartib }}</span>
+                    <div class="tl-topic-body min-w-0">
+                      <a class="tl-topic-name" href="{{ m.url }}">{{ m.nomi }}</a>
+                      <div class="tl-topic-meta">
+                        <span>{{ m.turi_nomi }}</span>
+                        {% if m.soat %}<span><i class="bi bi-clock" aria-hidden="true"></i> {% blocktranslate with n=m.soat %}{{ n }} soat{% endblocktranslate %}</span>{% endif %}
+                      </div>
+                    </div>
+                  </li>
+                {% empty %}
+                  <li class="tl-topic">{% translate "O'qituvchi hali mavzu joylamagan." %}</li>
+                {% endfor %}
+              </ul>
+            </section>
+          </div>
+        </div>
+      {% else %}
+        <p class="empty-note">{% translate "Bu fanda o'qitish natijalari hali kiritilmagan." %}</p>
+      {% endif %}
     {% else %}
-      <p class="empty-note">{% translate "O'qitish natijalari hali kiritilmagan. Administrator ishchi dasturni import qilishi kerak." %}</p>
+      {% include 'resurs/_royxat.html' %}
     {% endif %}
   </div>
 </section>

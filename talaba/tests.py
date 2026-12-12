@@ -452,7 +452,7 @@ class RoyxatdaYonalishTest(TestCase):
 class YonalishCheklovTest(TestCase):
     """Talaba faqat o'ziga biriktirilgan yo'nalish dasturiga kira oladi."""
 
-    YOPIQ_SAHIFALAR = ('courses:dastur', 'talaba:mavzular', 'talaba:testlar', 'talaba:topshiriqlar',
+    YOPIQ_SAHIFALAR = ('talaba:mavzular', 'talaba:testlar', 'talaba:topshiriqlar',
                        'talaba:baholarim')
 
     def setUp(self):
@@ -482,9 +482,17 @@ class YonalishCheklovTest(TestCase):
         self.assertNotContains(r, self.m1.nomi)
         self.assertEqual(self.client.get(reverse('accounts:profil')).status_code, 200)
 
+    def test_dasturda_faqat_oz_yonalishi(self):
+        self.kirish('vali', oquv_guruhi=self.boshqa_guruh)
+        oz = Yonalish.objects.get(nomi="Kompyuter tizimlari")
+        r = self.client.get(reverse('courses:dastur'))
+        self.assertContains(r, reverse('courses:dastur_yonalish', args=[self.boshqa.pk]))
+        self.assertNotContains(r, reverse('courses:dastur_yonalish', args=[oz.pk]))
+        self.assertEqual(self.client.get(reverse('courses:dastur_yonalish', args=[oz.pk])).status_code, 404)
+
     def test_oz_yonalishi_talabasi_kiradi(self):
         self.kirish('ali')
-        for nom in self.YOPIQ_SAHIFALAR:
+        for nom in ('courses:dastur',) + self.YOPIQ_SAHIFALAR:
             self.assertEqual(self.client.get(reverse(nom)).status_code, 200, nom)
         self.assertEqual(self.client.get(self.m1.get_absolute_url()).status_code, 200)
         self.assertContains(self.client.get(reverse('accounts:kabinet')), "Kompyuter tizimlari")

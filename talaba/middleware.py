@@ -7,7 +7,9 @@ from .yonalish import GURUH_YOQ, faol_yonalishlar, request_holati
 YOPIQ_BOLIMLAR = {'courses', 'talaba'}       # /dastur/, /mavzu/..., /talaba/...
 KABINET = 'accounts:kabinet'                  # kabinet bosh sahifasi ham dastur ma'lumotlarini ko'rsatadi
 # Yo'nalish tanlash va o'z yo'nalishi fanlari modulga bog'liq emas
-ERKIN_SAHIFALAR = {'talaba:yonalish', 'talaba:fanlar', 'talaba:fan', 'talaba:fan_mavzu_organildi'}
+ERKIN_SAHIFALAR = {'talaba:yonalish', 'talaba:fanlar', 'talaba:fan', 'talaba:fan_mavzu_organildi',
+                   # O'quv dasturi daraxti: talabaga faqat o'z yo'nalishini ko'rsatadi (view ichida cheklanadi)
+                   'courses:dastur', 'courses:dastur_yonalish', 'courses:dastur_fan'}
 
 
 class YonalishNazoratiMiddleware:

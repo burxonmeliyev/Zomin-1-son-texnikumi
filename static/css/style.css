@@ -2531,3 +2531,5 @@ body { background: var(--canvas); }
 .dars-bolim[open] summary { border-bottom: 1px solid var(--c-border); }
 .dars-bolim-tana { padding: 1rem; }
 .dars-bolim-tana > .res-grid:last-child { margin-bottom: 0; }
+
+.dastur-natija.active { border-color: var(--c-primary); background: var(--c-primary-soft); }

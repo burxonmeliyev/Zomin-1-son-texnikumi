@@ -255,12 +255,22 @@ class TalabaSahifalariTest(TestCase):
     def tearDown(self):
         shutil.rmtree(self.papka, ignore_errors=True)
 
-    def test_dastur_5_ta_natija(self):
+    def test_dastur_yonalish_fan_natija_mavzular(self):
+        from akademik.models import Yonalish
+        from core.models import KasbFani
+        fan = KasbFani.objects.get(modul_ulangan=True)
+        y = Yonalish.objects.create(nomi='Sinov yo‘nalishi')
+        KasbFani.objects.filter(pk=fan.pk).update(yonalish=y)
         r = self.client.get('/dastur/')
-        self.assertEqual(r.status_code, 200)
-        self.assertEqual(len(r.context['natijalar']), 5)
-        for n in range(1, 6):      # natija kartalari yangi (fanga bog'langan) manzilga olib boradi
-            self.assertContains(r, f'href="/fan/kompyuter-tizimlari/natija/{n}/"')
+        self.assertContains(r, f'href="/dastur/yonalish/{y.pk}/"')
+        self.assertNotContains(r, '?natija=')
+        r = self.client.get(f'/dastur/yonalish/{y.pk}/')
+        self.assertContains(r, f'href="/dastur/fan/{fan.pk}/"')
+        r = self.client.get(f'/dastur/fan/{fan.pk}/?natija=2')
+        self.assertEqual(r.context['tanlangan'].raqami, 2)
+        self.assertEqual(len(r.context['fan'].natijalar), 5)
+        for m in r.context['tanlangan'].mavzular:
+            self.assertContains(r, f'href="{m.url}"')
 
     def test_eski_natija_manzili_yangisiga_yonaltiriladi(self):
         r = self.client.get('/dastur/natija/1/')

@@ -1,15 +1,19 @@
 """
 Talaba uchun o'quv sahifalari:
-  /dastur/                     — 5 ta o'qitish natijasi (kartochkalar)
+  /dastur/                     — yo'nalishlar
+  /dastur/yonalish/<pk>/       — yo'nalish fanlari
+  /dastur/fan/<pk>/            — fan natijalari va tanlangan natijaning mavzulari
   /dastur/natija/<raqam>/      — natija: indikatorlar, nazariy+amaliy va mustaqil ta'lim mavzulari, kriteriyalar
   /mavzu/<slug>/               — mavzu sahifasi
 """
 
 from django.core.paginator import Paginator
-from django.db.models import Count, Prefetch, Q, Sum
+from django.db.models import Count, Q, Sum
 from django.db.models.functions import Lower
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext
 
 from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
 from core.models import BlogPost
@@ -30,29 +34,49 @@ GURUHLAR = [
 
 
 def dastur(request):
-    natijalar = (
-        OqitishNatijasi.objects
-        .annotate(
-            ind_soni=Count('indikatorlar', distinct=True),
-            mavzu_soni=Count('indikatorlar__mavzular', distinct=True),
-            tayyor_soni=Count('indikatorlar__mavzular', distinct=True,
-                              filter=Q(indikatorlar__mavzular__holati=Mavzu.Holat.TAYYOR)),
-        )
-        .prefetch_related(Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.only('kodi', 'natija')))
-    )
-    # Soatlarni turlar bo'yicha alohida hisoblaymiz (bir so'rovda JOIN ko'payib ketmasligi uchun)
-    soatlar = {}
-    for qator in (Mavzu.objects.filter(indikator__isnull=False)
-                  .values('indikator__natija_id', 'mashgulot_turi').annotate(s=Sum('soat'))):
-        soatlar.setdefault(qator['indikator__natija_id'], {})[qator['mashgulot_turi']] = qator['s']
-    for n in natijalar:
-        s = soatlar.get(n.pk, {})
-        n.nazariy_soat = s.get(T.NAZARIY, 0)
-        n.amaliy_soat = s.get(T.AMALIY, 0) + s.get(T.LABORATORIYA, 0) + s.get(T.ISHLAB_CHIQARISH, 0)
-        n.mustaqil_soat = s.get(T.MUSTAQIL, 0)
-        n.auditoriya_soat = n.nazariy_soat + n.amaliy_soat
-        n.jami_soat = n.auditoriya_soat + n.mustaqil_soat
-    return render(request, 'courses/dastur.html', {'natijalar': natijalar})
+    """O'quv dasturi: faqat yo'nalishlar. Keyingi bosqichlar — fanlar, so'ng natija va mavzular."""
+    from core.models import KasbFani
+    from core.resurs_views import _yonalishlar
+    from core.resurs_xizmat import yonalish_kartalari
+
+    barcha, ruxsat = _yonalishlar(request)
+    kartalar = yonalish_kartalari(ruxsat, barcha, KasbFani.objects.filter(faol=True),
+                                  lambda y: reverse('courses:dastur_yonalish', args=[y.pk]))
+    return render(request, 'courses/dastur.html', {
+        'sarlavha': gettext("Yo'nalishni tanlang"), 'kartalar': kartalar,
+        'bosh_matn': gettext("Hozircha yo'nalishlar yo'q."),
+    })
+
+
+def dastur_yonalish(request, pk):
+    from core.models import KasbFani
+    from core.resurs_views import _yonalishlar
+    from core.resurs_xizmat import fan_kartalari, yonalish_fanlari_qs
+
+    barcha, ruxsat = _yonalishlar(request)
+    y = next((y for y in ruxsat if y.pk == pk), None)
+    if y is None:
+        raise Http404
+    fanlar = yonalish_fanlari_qs(y, barcha, KasbFani.objects.filter(faol=True)).order_by('tartib', 'pk')
+    return render(request, 'courses/dastur.html', {
+        'sarlavha': gettext("Fanni tanlang"), 'yonalish': y,
+        'kartalar': fan_kartalari(fanlar, lambda f: reverse('courses:dastur_fan', args=[f.pk])),
+        'bosh_matn': gettext("Bu yo'nalishda hali fanlar yo'q."),
+    })
+
+
+def dastur_fan(request, pk):
+    """Fanning natijalari; tanlangan natijaning (?natija=n) mavzulari yon tomonda."""
+    from core.resurs_views import _fan
+    from core.resurs_xizmat import fan_malumoti_ol
+
+    obj, y = _fan(request, pk)
+    fm = fan_malumoti_ol(obj)
+    tanlangan = next((n for n in fm.natijalar if str(n.raqami) == request.GET.get('natija')),
+                     fm.natijalar[0] if fm.natijalar else None)
+    return render(request, 'courses/dastur.html', {
+        'sarlavha': fm.nom, 'yonalish': y, 'fan': fm, 'tanlangan': tanlangan,
+    })
 
 
 def natija(request, raqami):

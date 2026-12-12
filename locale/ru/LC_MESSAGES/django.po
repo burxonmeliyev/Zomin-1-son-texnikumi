@@ -2641,3 +2641,11 @@ msgstr "Направления"
 
 msgid "Natijani tanlang — uning mavzulari yon tomonda ochiladi."
 msgstr "Выберите результат — его темы откроются сбоку."
+
+#, python-format
+msgid "%(n)s ta mavzu"
+msgstr "Тем: %(n)s"
+
+#, python-format
+msgid "%(n)s-natija mavzulari"
+msgstr "Темы результата %(n)s"
