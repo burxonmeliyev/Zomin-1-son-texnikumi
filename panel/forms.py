@@ -217,6 +217,10 @@ class MashqForm(_Asos, forms.ModelForm):
     def clean_fayl(self):
         return MaterialForm.clean_fayl(self)
 
+    def save(self, commit=True):
+        self.instance.joylangan = True          # o'qituvchi saqladi — talabalarga ochiladi
+        return super().save(commit)
+
 
 class MavzuTopshirigiForm(_Asos, forms.Form):
     """Mavzuning bitta topshirig'i: fayl va/yoki URL."""

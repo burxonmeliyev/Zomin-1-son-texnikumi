@@ -110,6 +110,6 @@ def bolimlar_holati(mavzu, materiallar=None, kriteriyalar_bor=False):
         elif b['slug'] == 'glossariy':
             soni = atamalar_soni
         elif b['slug'] == 'baholash':
-            soni += len(mavzu.savollar_royxati) + (1 if kriteriyalar_bor else 0) + mavzu.mashqlar.count()
+            soni += len(mavzu.savollar_royxati) + (1 if kriteriyalar_bor else 0) + mavzu.mashqlar.filter(joylangan=True).count()
         natija.append({**b, 'soni': soni})
     return natija

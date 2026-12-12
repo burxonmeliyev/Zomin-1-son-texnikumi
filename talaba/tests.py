@@ -561,3 +561,74 @@ class FanKetmaKetligiTest(TestCase):
         begona = KasbFani.objects.exclude(yonalish=self.y).first()
         self.assertNotContains(self.client.get(reverse('talaba:fanlar')), begona.nom)
         self.assertEqual(self.client.get(reverse('talaba:fan', args=[begona.pk])).status_code, 404)
+
+
+class OqituvchiJoylaganiKorinadiTest(TestCase):
+    """O'qituvchi joylamaguncha talabada test ham, topshiriq ham, baho ham ko'rinmaydi."""
+
+    def setUp(self):
+        from akademik.models import Yonalish
+        from core.models import FanResursi, KasbFani
+        self.FanResursi = FanResursi
+        yonalish = Yonalish.objects.create(nomi="Sinov yo'nalishi")
+        modul = Modul.objects.create(modul_nomi="Kompyuter tizimlari")
+        modul.yonalishlar.add(yonalish)
+        n = OqitishNatijasi.objects.create(modul=modul, raqami=1, matni="Yig'adi")
+        ind = BaholashIndikatori.objects.create(natija=n, kodi='1.1', matni="Qismlar")
+        self.mavzu = Mavzu.objects.create(indikator=ind, tartib=1, nomi="Protsessor mavzusi")
+        KasbFani.objects.update(yonalish=yonalish, faol=True)
+        self.fan = KasbFani.objects.filter(modul_ulangan=False).first()
+        if self.fan is None:
+            self.fan = KasbFani.objects.create(nom="Elektrotexnika fani", yonalish=yonalish, tartib=9)
+        self.fan.panel = {
+            'natijalar': [{'id': 'n1', 'raqam': 1, 'nom': "Natija"}],
+            'indikatorlar': [{'id': 'i1', 'natija': 'n1', 'matn': "Zanjir indikatori"}],
+        }
+        self.fan.save()
+        self.test_savoli = AmaliyMashq.objects.create(
+            mavzu=self.mavzu, turi='test', sarlavha="1-savol", topshiriq="?", variantlar="a\nb",
+            togri_javob=1, joylangan=False)
+        self.topshiriq = AmaliyMashq.objects.create(
+            mavzu=self.mavzu, turi='amaliy', sarlavha="Yashirin topshiriq", topshiriq="?", joylangan=False)
+        user = User.objects.create_user('nodir', password='Parol12345!x')
+        Profil.objects.update_or_create(user=user, defaults={'yonalish': yonalish})
+        self.client.force_login(user)
+
+    def test_joylanmaguncha_hech_narsa_korinmaydi(self):
+        r = self.client.get(reverse('talaba:testlar'))
+        self.assertEqual(r.context['guruhlar'], [])
+        r = self.client.get(reverse('talaba:topshiriqlar'))
+        self.assertEqual(r.context['guruhlar'], [])
+        self.assertNotContains(r, "Yashirin topshiriq")
+        r = self.client.get(reverse('accounts:kabinet'))
+        self.assertEqual(r.context['vazifalar'], [])
+        self.assertNotContains(r, "Yashirin topshiriq")
+        self.assertEqual(self.client.get(reverse('talaba:topshiriq', args=[self.topshiriq.pk])).status_code, 404)
+        self.assertRedirects(self.client.get(reverse('talaba:test', args=[self.mavzu.slug])),
+                             reverse('talaba:testlar'))
+        r = self.client.get(reverse('talaba:baholarim'))
+        self.assertContains(r, "Hozircha baholar yo")
+
+    def test_joylangani_fan_va_mavzu_bilan_chiqadi(self):
+        AmaliyMashq.objects.update(joylangan=True)
+        self.FanResursi.objects.create(fan=self.fan, indikator='i1', bolim='test', sarlavha="Zanjir testi",
+                                       havola="https://example.com/t")
+        r = self.client.get(reverse('talaba:testlar'))
+        self.assertContains(r, "Protsessor mavzusi")
+        self.assertContains(r, self.fan.nom)
+        self.assertContains(r, "Zanjir testi")
+        self.assertContains(r, "Zanjir indikatori")
+        r = self.client.get(reverse('talaba:topshiriqlar'))
+        self.assertContains(r, "Yashirin topshiriq")
+        r = self.client.get(reverse('accounts:kabinet'))
+        self.assertContains(r, "Yashirin topshiriq")
+        self.assertContains(r, "Zanjir testi")
+
+    def test_oqituvchi_saqlasa_korinadi(self):
+        from panel.forms import MashqForm
+        forma = MashqForm({'turi': 'amaliy', 'sarlavha': "Yashirin topshiriq", 'topshiriq': "?", 'tartib': 1},
+                          mavzu=self.mavzu, instance=self.topshiriq)
+        self.assertTrue(forma.is_valid(), forma.errors)
+        forma.save()
+        self.topshiriq.refresh_from_db()
+        self.assertTrue(self.topshiriq.joylangan)

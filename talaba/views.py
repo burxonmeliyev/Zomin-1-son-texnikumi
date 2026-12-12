@@ -30,7 +30,7 @@ from core.fan_xizmat import fan_malumoti
 from core.models import KasbFani, SaytMalumoti
 from courses.models import AmaliyMashq, Mavzu, OqitishNatijasi
 
-from . import ketma_ketlik, servis
+from . import joylangan, ketma_ketlik, servis
 from .decorators import talaba_kerak
 from .forms import JavobForm
 from .yonalish import faol_yonalishlar
@@ -48,6 +48,31 @@ def _keyingi(request, standart):
     return xavfsiz_yol(request, url, standart)      # /\evil.com kabi aylanma yo'llar ham to'siladi
 
 
+def _vazifalar(user, profil, javoblar):
+    """O'qituvchi bergan va hali bajarilmagan test va topshiriqlar — fan bo'yicha."""
+    topshirilgan = servis.eng_yaxshi_testlar(user)
+    savollar = servis.test_savollari_soni()
+    ishlar = [
+        {'nomi': m.nomi, 'mavzu': _('%(n)s-mavzu') % {'n': m.tartib}, 'turi': _("Test"), 'holat': 'bajarilmagan',
+         'url': reverse('talaba:test', args=[m.slug])}
+        for m in Mavzu.objects.filter(pk__in=savollar).exclude(pk__in=topshirilgan).order_by('tartib')
+    ]
+    for x in servis.topshiriqlar_qs().select_related('mavzu').order_by('mavzu__tartib', 'tartib', 'id'):
+        j = javoblar.get(x.pk)
+        if j is None or j.holati == H.QAYTARILGAN:
+            ishlar.append({
+                'nomi': x.sarlavha, 'mavzu': f"{_('%(n)s-mavzu') % {'n': x.mavzu.tartib}}: {x.mavzu.nomi}",
+                'turi': x.get_turi_display(), 'holat': 'qaytarilgan' if j else 'bajarilmagan',
+                'url': reverse('talaba:topshiriq', args=[x.pk]),
+            })
+
+    def fayllilar(fan, fm):
+        return ([{**r, 'turi': _("Test")} for r in joylangan.test_resurslari(fan, fm)]
+                + [{**r, 'turi': _("Topshiriq")} for r in joylangan.topshiriq_resurslari(fan, fm)])
+
+    return joylangan.guruhlar(profil, ishlar, fayllilar)
+
+
 # ==========================================================================
 # Bosh sahifa (accounts.kabinet talaba uchun shu kontekstni ishlatadi)
 # ==========================================================================
@@ -55,12 +80,6 @@ def bosh_konteksti(user):
     hisobot = servis.talaba_hisoboti(user)
     mavzu, holat = servis.davom_ettirish(user)
     javoblar = servis.javoblar_xaritasi(user)
-    navbatdagi = [
-        x for x in servis.topshiriqlar_qs().select_related('mavzu').order_by('mavzu__tartib', 'tartib', 'id')
-        if x.pk not in javoblar or javoblar[x.pk].holati == H.QAYTARILGAN
-    ][:5]
-    for x in navbatdagi:
-        x.javob = javoblar.get(x.pk)
     profil = profil_olish(user)
     return {
         'qatorlar': _fan_qatorlari(user, profil.joriy_yonalish),
@@ -68,7 +87,7 @@ def bosh_konteksti(user):
         'davom_mavzu': mavzu,
         'davom_holat': holat,
         'davom_holati': MavzuHolati.objects.filter(user=user, mavzu=mavzu).first() if mavzu else None,
-        'navbatdagi_topshiriqlar': navbatdagi,
+        'vazifalar': _vazifalar(user, profil, javoblar),
         'oxirgi_baholar': (TopshiriqJavobi.objects.filter(user=user, holati__in=[H.BAHOLANGAN, H.QAYTARILGAN])
                            .select_related('mashq__mavzu').order_by('-baholangan')[:4]),
         'oxirgi_testlar': TestUrinish.objects.filter(user=user).select_related('mavzu')[:4],
@@ -253,8 +272,9 @@ def testlar(request):
         m.savol_soni = savollar[m.pk]
         m.natija = natijalar.get(m.pk)
         m.baho = foizdan_baho(m.natija['foiz']) if m.natija else None
+    guruhlar = joylangan.guruhlar(request.profil, mavzular, joylangan.test_resurslari)
     return render(request, 'talaba/testlar.html', {
-        'profil': request.profil, 'mavzular': mavzular,
+        'profil': request.profil, 'mavzular': mavzular, 'guruhlar': guruhlar,
         'topshirilgan': sum(1 for m in mavzular if m.natija),
         'urinishlar': TestUrinish.objects.filter(user=request.user).select_related('mavzu')[:10],
     })
@@ -310,7 +330,7 @@ def javoblar_ochiqmi(sayt, urinish, urinishlar_soni):
 @talaba_kerak
 def test(request, slug):
     mavzu = get_object_or_404(Mavzu, slug=slug)
-    savollar = list(mavzu.mashqlar.filter(turi=M.TEST).order_by('tartib', 'id'))
+    savollar = list(mavzu.mashqlar.filter(turi=M.TEST, joylangan=True).order_by('tartib', 'id'))
     if not savollar:
         messages.info(request, _("Bu mavzu uchun test savollari hali kiritilmagan."))
         return redirect('talaba:testlar')
@@ -442,18 +462,29 @@ def topshiriqlar(request):
         sonlar[x.holat] += 1
         if not f['holat'] or f['holat'] == x.holat:
             royxat.append(x)
+    # Faylli / havolali topshiriqlar (javob yuborilmaydigan fanlar) holat filtrida qatnashmaydi
+    def fayllilar(fan, fm):
+        if f['holat'] or f['turi'] not in ('', M.AMALIY):
+            return []
+        return [r for r in joylangan.topshiriq_resurslari(fan, fm) if f['q'].lower() in r['nomi'].lower()]
+
+    guruhlar = joylangan.guruhlar(request.profil, royxat, fayllilar)
+    fayl_soni = sum(len(g['resurslar']) for g in guruhlar)
     return render(request, 'talaba/topshiriqlar.html', {
-        'profil': request.profil, 'topshiriqlar': royxat, 'f': f,
+        'profil': request.profil, 'guruhlar': guruhlar, 'f': f,
         'holatlar': [(k, nom, sonlar[k]) for k, nom in HOLAT_FILTRLARI],
         'turlar': [(t, M(t).label) for t in servis.TOPSHIRIQ_TURLARI],
-        'jami': sum(sonlar.values()),
+        'jami': sum(sonlar.values()) + fayl_soni,
     })
 
 
 @talaba_kerak
 def topshiriq(request, pk):
+    # Javob yuborgan talaba topshirig'ini keyin ham ko'ra oladi
+    ochiq = AmaliyMashq.objects.filter(Q(joylangan=True) | Q(javoblar__user=request.user)).values('pk')
     mashq = get_object_or_404(
-        AmaliyMashq.objects.select_related('mavzu__indikator'), pk=pk, turi__in=servis.TOPSHIRIQ_TURLARI,
+        AmaliyMashq.objects.select_related('mavzu__indikator'), pk=pk, pk__in=ochiq,
+        turi__in=servis.TOPSHIRIQ_TURLARI,
     )
     javob = TopshiriqJavobi.objects.filter(user=request.user, mashq=mashq).first()
     mumkin = javob is None or javob.tahrirlash_mumkin
@@ -511,10 +542,12 @@ def javob_fayli(request, pk):
 def baholarim(request):
     javoblar = (TopshiriqJavobi.objects.filter(user=request.user)
                 .select_related('mashq__mavzu').order_by('mashq__mavzu__tartib', 'mashq__tartib'))
+    urinishlar = TestUrinish.objects.filter(user=request.user).select_related('mavzu')
     return render(request, 'talaba/baholarim.html', {
         'profil': request.profil,
+        'fan_nomi': joylangan.modulli_fan_nomi(request.profil),
         'hisobot': servis.talaba_hisoboti(request.user),
         'javoblar': javoblar,
-        'urinishlar': TestUrinish.objects.filter(user=request.user).select_related('mavzu'),
+        'urinishlar': urinishlar,
         'kabinet_url': reverse('accounts:kabinet'),
     })

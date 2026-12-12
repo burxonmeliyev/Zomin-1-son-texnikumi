@@ -10,10 +10,13 @@
       <h2 class="tl-page-title">{% translate "Testlar" %}</h2>
       <p class="text-muted-rtr mb-0">{% translate "Har bir mavzu testini bir necha marta topshirish mumkin — eng yaxshi natija hisobga olinadi. Baho: 86%+ — 5, 71%+ — 4, 56%+ — 3." %}</p>
     </div>
-    <div class="tl-mini-progress"><b>{{ topshirilgan }}/{{ mavzular|length }}</b><small class="text-muted-rtr">{% translate "topshirildi" %}</small></div>
+    {% if mavzular %}<div class="tl-mini-progress"><b>{{ topshirilgan }}/{{ mavzular|length }}</b><small class="text-muted-rtr">{% translate "topshirildi" %}</small></div>{% endif %}
   </div>
 
-  {% if mavzular %}
+  {% if guruhlar %}
+    {% for g in guruhlar %}
+    <h3 class="section-title-sm mb-3"><i class="bi bi-collection text-gold" aria-hidden="true"></i> {{ g.nom }}</h3>
+    {% if g.mashqlar %}
     <div class="rtr-card table-card mb-4">
       <div class="table-scroll">
         <table class="data-table tl-table">
@@ -21,7 +24,7 @@
             <tr><th scope="col">№</th><th scope="col">{% translate "Mavzu" %}</th><th scope="col" class="num">{% translate "Savollar" %}</th><th scope="col">{% translate "Eng yaxshi natija" %}</th><th scope="col" class="num">{% translate "Urinish" %}</th><th scope="col"><span class="visually-hidden">{% translate "Amal" %}</span></th></tr>
           </thead>
           <tbody>
-            {% for m in mavzular %}
+            {% for m in g.mashqlar %}
               <tr>
                 <td class="fw-bold">{{ m.tartib }}</td>
                 <td class="cell-wide"><a class="fw-semibold" href="{{ m.get_absolute_url }}">{{ m.nomi }}</a></td>
@@ -40,6 +43,9 @@
         </table>
       </div>
     </div>
+    {% endif %}
+    {% include 'talaba/_fayllilar.html' with resurslar=g.resurslar %}
+    {% endfor %}
 
     {% if urinishlar %}
       <div class="rtr-card panel">

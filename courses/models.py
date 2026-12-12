@@ -450,6 +450,8 @@ class AmaliyMashq(models.Model):
     )
     ball = models.PositiveSmallIntegerField("Ball", null=True, blank=True)
     tartib = models.PositiveSmallIntegerField("Tartib raqami", default=1)
+    # O'qituvchi joylamagan (boshlang'ich to'plamdagi) mashq va testlar talabaga ko'rinmaydi
+    joylangan = models.BooleanField("Talabalarga ko'rinadi", default=True)
 
     class Meta:
         verbose_name = "Amaliy mashq / topshiriq"

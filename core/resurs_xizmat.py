@@ -172,7 +172,7 @@ def _bolimlar_tarkibi(fan, kalitlar, mavzular):
     if mavzular:
         materiallar = list(Material.objects.filter(mavzu__in=mavzular).select_related('mavzu'))
         atamalar = list(Atama.objects.filter(mavzu__in=mavzular).select_related('mavzu'))
-        mashqlar = list(AmaliyMashq.objects.filter(mavzu__in=mavzular).select_related('mavzu'))
+        mashqlar = list(AmaliyMashq.objects.filter(mavzu__in=mavzular, joylangan=True).select_related('mavzu'))
 
     bolimlar = []
     for b in MARKAZ_BOLIMLAR:

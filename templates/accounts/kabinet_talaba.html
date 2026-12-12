@@ -26,43 +26,31 @@
     <div class="flash flash--warning mb-4"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span><b>{% blocktranslate with n=h.qaytarilgan %}{{ n }} ta topshiriq{% endblocktranslate %}</b> {% translate "o'qituvchi tomonidan qayta ishlashga qaytarildi." %} <a href="{% url 'talaba:topshiriqlar' %}?holat=qaytarilgan">{% translate "Ko'rish va tuzatish" %}</a></span></div>
   {% endif %}
 
-  <div class="row g-4">
-    {# ---------- Navbatdagi topshiriqlar ---------- #}
-    <div class="col-xl-6">
-      <div class="rtr-card panel h-100">
-        <div class="panel-head">
-          <h2 class="panel-title"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "Navbatdagi topshiriqlar" %}</h2>
-          <a class="small" href="{% url 'talaba:topshiriqlar' %}">{% translate "Hammasi" %}</a>
-        </div>
-        {% if navbatdagi_topshiriqlar %}
-          <ul class="tl-list">
-            {% for x in navbatdagi_topshiriqlar %}
-              <li>
-                <a class="tl-list-row" href="{% url 'talaba:topshiriq' x.pk %}">
-                  <span class="tl-list-num">{{ x.mavzu.tartib }}</span>
-                  <span class="min-w-0 flex-grow-1">
-                    <b class="tl-list-title">{{ x.sarlavha }}</b>
-                    <small class="text-muted-rtr">{{ x.get_turi_display }}{% if x.ball %} · {% blocktranslate with n=x.ball %}{{ n }} ball{% endblocktranslate %}{% endif %}</small>
-                  </span>
-                  {% if x.javob %}<span class="tl-st tl-st--qaytarilgan">{% translate "Qaytarilgan" %}</span>{% else %}<span class="tl-st tl-st--bajarilmagan">{% translate "Bajarilmagan" %}</span>{% endif %}
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        {% else %}
-          <p class="text-muted-rtr mb-0"><i class="bi bi-check2-circle text-success" aria-hidden="true"></i> {% if h.jami_topshiriq %}{% translate "Barcha topshiriqlar yuborilgan." %}{% else %}{% translate "O'qituvchi hali topshiriq joylamagan." %}{% endif %}</p>
-        {% endif %}
+  {# ---------- O'qituvchi bergan vazifalar (bo'lmasa — ko'rinmaydi) ---------- #}
+  {% if vazifalar %}
+    <div class="rtr-card panel mb-4">
+      <div class="panel-head">
+        <h2 class="panel-title"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "O'qituvchi bergan vazifalar" %}</h2>
       </div>
+      {% for g in vazifalar %}
+        <h3 class="section-title-sm mb-2">{{ g.nom }}</h3>
+        <ul class="tl-list mb-3">
+          {% for x in g.mashqlar %}{% include 'accounts/_vazifa_qatori.html' %}{% endfor %}
+          {% for x in g.resurslar %}{% include 'accounts/_vazifa_qatori.html' %}{% endfor %}
+        </ul>
+      {% endfor %}
     </div>
+  {% endif %}
 
+  {% if oxirgi_baholar or oxirgi_testlar %}
+  <div class="row g-4">
     {# ---------- O'qituvchi baholari va test natijalari ---------- #}
-    <div class="col-xl-6">
+    <div class="col-12">
       <div class="rtr-card panel h-100">
         <div class="panel-head">
           <h2 class="panel-title"><i class="bi bi-award text-gold" aria-hidden="true"></i> {% translate "So'nggi natijalar" %}</h2>
           <a class="small" href="{% url 'talaba:baholarim' %}">{% translate "Baholarim" %}</a>
         </div>
-        {% if oxirgi_baholar or oxirgi_testlar %}
           <ul class="tl-list">
             {% for j in oxirgi_baholar %}
               <li>
@@ -89,11 +77,9 @@
               </li>
             {% endfor %}
           </ul>
-        {% else %}
-          <p class="text-muted-rtr mb-0">{% translate "Hali natijalar yo'q. Mavzuni o'rganib, testni topshiring yoki topshiriqni bajaring." %}</p>
-        {% endif %}
       </div>
     </div>
   </div>
+  {% endif %}
 {% endwith %}
 {% endblock %}

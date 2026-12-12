@@ -186,7 +186,7 @@
               <input type="checkbox" class="kop-belgi" name="tanlangan" value="{{ x.pk }}" form="kop-mashq" data-kop-belgi aria-label="Belgilash">
               <div class="material-row flex-grow-1">
                 <span class="material-ext">{% if x.turi == 'test' %}<i class="bi bi-ui-radios" aria-hidden="true"></i>{% elif x.turi == 'mustaqil' %}<i class="bi bi-person-workspace" aria-hidden="true"></i>{% else %}<i class="bi bi-tools" aria-hidden="true"></i>{% endif %}</span>
-                <span class="min-w-0"><b>{{ x.sarlavha }}{% if x.havola %} <i class="bi bi-link-45deg text-gold" title="Havola bor" aria-label="Havola bor"></i>{% endif %}</b><small>{{ x.get_turi_display }}{% if x.ball %} · {{ x.ball }} ball{% endif %} · {{ x.topshiriq|truncatechars:90 }}</small></span>
+                <span class="min-w-0"><b>{{ x.sarlavha }}{% if x.havola %} <i class="bi bi-link-45deg text-gold" title="Havola bor" aria-label="Havola bor"></i>{% endif %}</b><small>{% if not x.joylangan %}<b class="text-danger">Talabalarga ko'rinmaydi — ko'rsatish uchun tahrirlab saqlang.</b> {% endif %}{{ x.get_turi_display }}{% if x.ball %} · {{ x.ball }} ball{% endif %} · {{ x.topshiriq|truncatechars:90 }}</small></span>
               </div>
               <a class="icon-btn icon-btn--sm" href="?tahrir=mashq-{{ x.pk }}#mashq-forma" title="Tahrirlash" aria-label="«{{ x.sarlavha }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
               <form method="post" data-tasdiq="O'chirilsinmi?">

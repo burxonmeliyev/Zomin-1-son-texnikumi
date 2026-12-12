@@ -13,6 +13,7 @@
     </div>
   </div>
 
+  {% if javoblar or urinishlar %}
   <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
     <div class="col"><div class="rtr-card kpi"><span class="kpi-label">{% translate "O'zlashtirish" %}</span><span class="kpi-value">{{ h.foiz }}%</span><span class="kpi-note">{{ h.organilgan }}/{% blocktranslate with n=h.jami_mavzu %}{{ n }} mavzu{% endblocktranslate %}</span></div></div>
     <div class="col"><div class="rtr-card kpi tl-kpi--violet"><span class="kpi-label">{% translate "Topshiriqlar bahosi" %}</span><span class="kpi-value">{% if h.orta_baho is not None %}{{ h.orta_baho }}{% else %}—{% endif %}</span><span class="kpi-note">{% blocktranslate with n=h.baholangan %}{{ n }} ta baholangan{% endblocktranslate %}</span></div></div>
@@ -20,16 +21,18 @@
     <div class="col"><div class="rtr-card kpi tl-kpi--green"><span class="kpi-label">{% translate "Kutilmoqda" %}</span><span class="kpi-value">{{ h.tekshirilmoqda }}</span><span class="kpi-note">{% translate "tekshiruvdagi ish" %}</span></div></div>
   </div>
 
+  <h3 class="section-title-sm mb-3"><i class="bi bi-collection text-gold" aria-hidden="true"></i> {{ fan_nomi }}</h3>
+
+  {% if javoblar %}
   <div class="rtr-card panel mb-4">
     <div class="panel-head"><h2 class="panel-title"><i class="bi bi-clipboard-check text-gold" aria-hidden="true"></i> {% translate "Topshiriqlar" %}</h2><a class="small" href="{% url 'talaba:topshiriqlar' %}">{% translate "Barcha topshiriqlar" %}</a></div>
-    {% if javoblar %}
       <div class="table-scroll">
         <table class="data-table tl-table">
           <thead><tr><th scope="col">{% translate "Mavzu" %}</th><th scope="col">{% translate "Topshiriq" %}</th><th scope="col">{% translate "Holati" %}</th><th scope="col">{% translate "Baho" %}</th><th scope="col">{% translate "O'qituvchi izohi" %}</th></tr></thead>
           <tbody>
             {% for j in javoblar %}
               <tr>
-                <td class="fw-bold">{{ j.mashq.mavzu.tartib }}</td>
+                <td><b>{{ j.mashq.mavzu.tartib }}.</b> {{ j.mashq.mavzu.nomi }}</td>
                 <td class="cell-wide"><a class="fw-semibold" href="{% url 'talaba:topshiriq' j.mashq_id %}">{{ j.mashq.sarlavha }}</a><small class="d-block text-muted-rtr">{{ j.mashq.get_turi_display }} · {{ j.yuborilgan|date:"d.m.Y" }}</small></td>
                 <td><span class="tl-st tl-st--{{ j.holati }}">{{ j.get_holati_display }}</span></td>
                 <td>{% if j.baho %}<span class="grade grade--{{ j.baho }}">{{ j.baho }}</span>{% if j.ball is not None %} <small class="text-muted-rtr">{{ j.ball }}{% if j.mashq.ball %}/{{ j.mashq.ball }}{% endif %} {% translate "ball" %}</small>{% endif %}{% else %}—{% endif %}</td>
@@ -39,14 +42,12 @@
           </tbody>
         </table>
       </div>
-    {% else %}
-      <p class="text-muted-rtr mb-0">{% translate "Hali birorta topshiriq yuborilmagan." %}</p>
-    {% endif %}
   </div>
+  {% endif %}
 
+  {% if urinishlar %}
   <div class="rtr-card panel mb-4">
     <div class="panel-head"><h2 class="panel-title"><i class="bi bi-ui-checks text-gold" aria-hidden="true"></i> {% translate "Test urinishlari" %}</h2><a class="small" href="{% url 'talaba:testlar' %}">{% translate "Barcha testlar" %}</a></div>
-    {% if urinishlar %}
       <div class="table-scroll">
         <table class="data-table tl-table">
           <thead><tr><th scope="col">{% translate "Sana" %}</th><th scope="col">{% translate "Mavzu" %}</th><th scope="col" class="num">{% translate "To'g'ri" %}</th><th scope="col">{% translate "Natija" %}</th><th scope="col"><span class="visually-hidden">{% translate "Amal" %}</span></th></tr></thead>
@@ -63,9 +64,10 @@
           </tbody>
         </table>
       </div>
-    {% else %}
-      <p class="text-muted-rtr mb-0">{% translate "Hali test topshirilmagan." %}</p>
-    {% endif %}
   </div>
+  {% endif %}
+  {% else %}
+    <div class="empty-note"><i class="bi bi-award d-block fs-2 mb-2" aria-hidden="true"></i>{% translate "Hozircha baholar yo'q." %}</div>
+  {% endif %}
 {% endwith %}
 {% endblock %}

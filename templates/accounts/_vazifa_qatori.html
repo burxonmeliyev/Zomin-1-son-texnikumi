@@ -1,0 +1,9 @@
+{% load i18n %}<li>
+  <a class="tl-list-row" href="{{ x.url }}">
+    <span class="min-w-0 flex-grow-1">
+      <b class="tl-list-title">{{ x.nomi }}</b>
+      <small class="text-muted-rtr">{{ x.turi }} · {{ x.mavzu }}</small>
+    </span>
+    {% if x.holat == 'qaytarilgan' %}<span class="tl-st tl-st--qaytarilgan">{% translate "Qaytarilgan" %}</span>{% else %}<span class="tl-task-go">{% translate "Ochish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>{% endif %}
+  </a>
+</li>

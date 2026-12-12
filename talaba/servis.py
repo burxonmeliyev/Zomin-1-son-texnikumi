@@ -16,7 +16,7 @@ H = TopshiriqJavobi.Holat
 
 def topshiriqlar_qs():
     """Talaba bajarib yuboradigan topshiriqlar (testlardan tashqari)."""
-    return AmaliyMashq.objects.filter(turi__in=TOPSHIRIQ_TURLARI)
+    return AmaliyMashq.objects.filter(turi__in=TOPSHIRIQ_TURLARI, joylangan=True)
 
 
 def holatlar_xaritasi(user):
@@ -41,7 +41,7 @@ def test_savollari_soni():
     """{mavzu_id: test savollari soni}"""
     return {
         r['mavzu_id']: r['n']
-        for r in AmaliyMashq.objects.filter(turi=M.TEST).values('mavzu_id').annotate(n=Count('id'))
+        for r in AmaliyMashq.objects.filter(turi=M.TEST, joylangan=True).values('mavzu_id').annotate(n=Count('id'))
     }
 
 

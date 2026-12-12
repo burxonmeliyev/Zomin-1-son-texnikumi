@@ -117,7 +117,7 @@ def _talaba_konteksti(request, ctx, bolim_slug=None):
         return ctx
     mavzu = ctx['mavzu']
     holat = servis.bolimni_belgilash(request.user, mavzu, bolim_slug)
-    mashqlar = list(mavzu.mashqlar.all())
+    mashqlar = list(mavzu.mashqlar.filter(joylangan=True))
     javoblar = {j.mashq_id: j for j in TopshiriqJavobi.objects.filter(user=request.user, mashq__mavzu=mavzu)}
     for x in mashqlar:
         x.javob = javoblar.get(x.pk)
@@ -203,7 +203,7 @@ def mavzu_bolim(request, slug, bolim):
         'oldingi_bolim': BOLIMLAR[i - 1] if i > 0 else None,
         'keyingi_bolim': BOLIMLAR[i + 1] if i + 1 < len(BOLIMLAR) else None,
         'atamalar': ctx['mavzu'].atamalar.all() if b['slug'] == 'glossariy' else [],
-        'mashqlar': list(ctx['mavzu'].mashqlar.all()) if b['slug'] == 'baholash' else [],
+        'mashqlar': list(ctx['mavzu'].mashqlar.filter(joylangan=True)) if b['slug'] == 'baholash' else [],
     })
     ctx['test_bor'] = any(x.turi == 'test' for x in ctx['mashqlar'])
     indikator = ctx['mavzu'].indikator
