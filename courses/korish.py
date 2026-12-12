@@ -32,6 +32,7 @@ _PS_TAQDIMOT = r'''
 $ErrorActionPreference = 'Stop'
 $app = New-Object -ComObject PowerPoint.Application
 try {
+  $app.AutomationSecurity = 3
   $d = $app.Presentations.Open($args[0], $true, $false, $false)
   $d.SaveAs($args[1], 32)
   $d.Close()
@@ -41,6 +42,8 @@ _PS_MATN = r'''
 $ErrorActionPreference = 'Stop'
 $app = New-Object -ComObject Word.Application
 $app.Visible = $false
+$app.AutomationSecurity = 3
+$app.DisplayAlerts = 0
 try {
   $d = $app.Documents.Open($args[0], $false, $true)
   $d.ExportAsFixedFormat($args[1], 17)
@@ -69,7 +72,7 @@ def _aylantir(manba: Path, maqsad: Path):
         if soffice:
             profil = Path(tmp) / 'profil'
             r = subprocess.run(
-                [soffice, f'-env:UserInstallation={profil.as_uri()}', '--headless', '--convert-to', 'pdf',
+                [soffice, f'-env:UserInstallation={profil.as_uri()}', '--headless', '--safe-mode', '--convert-to', 'pdf',
                  '--outdir', tmp, str(manba)],
                 capture_output=True, timeout=240)
             tayyor = Path(tmp) / (manba.stem + '.pdf')
@@ -111,6 +114,10 @@ def tayyor_pdf_url(material):
     return _url(yol) if yol and yol.exists() else None
 
 
+def _xato_belgisi(yol: Path):
+    return yol.with_suffix('.xato')
+
+
 def pdf_url(material):
     """PDF URL; yo'q bo'lsa aylantiradi (tugaguncha kutadi)."""
     url = tayyor_pdf_url(material)
@@ -122,14 +129,19 @@ def pdf_url(material):
     with _qulf:
         if yol.exists():
             return _url(yol)
+        if _xato_belgisi(yol).exists():      # avval aylanmagan — qayta urinmaymiz (fayl almashsa, nomi o'zgaradi)
+            return None
         # Eski versiyalarni tozalash
-        for eski in yol.parent.glob(f'{material.pk}-*.pdf'):
+        for eski in [*yol.parent.glob(f'{material.pk}-*.pdf'), *yol.parent.glob(f'{material.pk}-*.xato')]:
             eski.unlink(missing_ok=True)
         try:
             ok = _aylantir(Path(material.fayl.path), yol)
         except Exception:   # noqa: BLE001 — aylantirib bo'lmasa sahifa baribir ochiladi
             log.exception("PDF ga aylantirib bo'lmadi: %s", material.pk)
             ok = False
+        if not ok:
+            _xato_belgisi(yol).parent.mkdir(parents=True, exist_ok=True)
+            _xato_belgisi(yol).touch()
     return _url(yol) if ok and yol.exists() else None
 
 
@@ -156,7 +168,7 @@ def fonda_tayyorla(material):
 
 
 def kesh_ochirish(material_pk):
-    for f in (Path(settings.MEDIA_ROOT) / 'korish').glob(f'{material_pk}-*.pdf'):
+    for f in (Path(settings.MEDIA_ROOT) / 'korish').glob(f'{material_pk}-*.*'):
         f.unlink(missing_ok=True)
 
 

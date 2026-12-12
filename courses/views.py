@@ -139,8 +139,10 @@ def mavzu_bolim(request, slug, bolim):
                       'audio' if k in AUDIO_KENGAYTMALARI else
                       'pdf' if k == 'pdf' else 'fayl')
         if k in korish.OFIS_KENGAYTMALARI:      # PPTX / DOCX — PDF ga aylantirilib, sayt ichida ochiladi
-            m.pdf_url = korish.pdf_url(m)
-            if m.pdf_url:
+            m.pdf_url = korish.tayyor_pdf_url(m)     # so'rov ichida aylantirilmaydi
+            if not m.pdf_url:
+                korish.fonda_tayyorla(m)             # fonda tayyorlanadi, keyingi ochishda tayyor bo'ladi
+            else:
                 m.korinish = 'pdf'
         elif k == 'pdf':
             m.pdf_url = m.fayl.url
