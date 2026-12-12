@@ -6,7 +6,7 @@
 
 {% block panel %}
   {% for f in fanlar %}
-    <details class="rtr-card panel pf-tree mb-3" data-fan data-num="{{ f.fan.tartib|stringformat:'02d' }}" data-nom="{{ f.fan.nom }}" data-soat="{{ f.fan.soat }}"{% if f.ochiq %} open{% endif %}>
+    <details class="rtr-card panel pf-tree mb-3" data-fan data-pk="{{ f.fan.pk }}" data-num="{{ f.fan.tartib|stringformat:'02d' }}" data-nom="{{ f.fan.nom }}" data-soat="{{ f.fan.soat }}"{% if f.ochiq %} open{% endif %}>
       <summary><i class="bi bi-collection" aria-hidden="true"></i> <span>{{ f.fan.nom }}</span></summary>
       {% for n in f.natijalar %}
         <details class="pf-tree-n"{% if f.ochiq and ochiq_natija == n.raqami|stringformat:'d' %} open{% endif %}>
@@ -50,6 +50,8 @@
     d.addEventListener('toggle', function () {
       var h = document.querySelector('[data-pane-head] .pf-title');
       if (!d.open || !h) return;
+      // Server ham eslab qolsin: boshqa bo'limga o'tganda shu fan tursin
+      fetch('?fan=' + d.dataset.pk, { credentials: 'same-origin' });
       var num = document.createElement('span'), soat = document.createElement('small');
       num.className = 'pf-num';
       num.textContent = d.dataset.num;

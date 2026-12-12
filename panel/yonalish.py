@@ -9,6 +9,7 @@ from akademik.models import Yonalish
 from core.models import KasbFani
 
 SESSIYA_KALITI = 'oqituvchi_yonalish'
+FAN_SESSIYA_KALITI = 'oqituvchi_fan'      # o'qituvchi hozir turgan fan (sahifa tepasida yoziladi)
 
 
 def yonalishlari(user):
@@ -31,4 +32,12 @@ def ruxsat_fanlar(user):
 
 
 def fan_yoki_404(request, pk):
-    return get_object_or_404(ruxsat_fanlar(request.user), pk=pk)
+    fan = get_object_or_404(ruxsat_fanlar(request.user), pk=pk)
+    request.session[FAN_SESSIYA_KALITI] = fan.pk
+    return fan
+
+
+def joriy_fan(request):
+    """Oxirgi kirilgan fan (hali ham ruxsat bor bo'lsa) yoki None."""
+    pk = request.session.get(FAN_SESSIYA_KALITI)
+    return ruxsat_fanlar(request.user).filter(pk=pk).first() if pk else None

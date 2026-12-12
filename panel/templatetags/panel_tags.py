@@ -41,8 +41,18 @@ def dastur_daraxti(context):
     return {'natijalar': natijalar, 'yol': yol}
 
 
-@register.simple_tag
-def panel_fan():
-    """Panel qaysi fanni boshqaradi: to'liq modul ulangan fan (Kompyuter tizimlari). Yo'q bo'lsa — None."""
+# Modul dasturini tahrirlaydigan sahifalar — ular har doim to'liq modulli fanga tegishli
+MODUL_SAHIFALARI = ('dastur', 'pasport', 'mavzu', 'natija', 'indikator', 'import', 'royxat', 'resurs_jadval',
+                    'resurs_bolim')
+
+
+@register.simple_tag(takes_context=True)
+def panel_fan(context):
+    """Sahifa tepasida yoziladigan fan: o'qituvchi turgan fan; modul sahifalarida — modulli fan."""
     from core.models import KasbFani
-    return KasbFani.objects.filter(modul_ulangan=True).first()
+
+    from ..yonalish import joriy_fan
+    request = context['request']
+    if request.resolver_match.url_name.startswith(MODUL_SAHIFALARI):
+        return KasbFani.objects.filter(modul_ulangan=True).first()
+    return joriy_fan(request)

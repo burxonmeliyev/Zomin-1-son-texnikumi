@@ -16,7 +16,7 @@ from superadmin.models import AmalJurnali, jurnalga_yoz
 
 from .decorators import oqituvchi_kerak
 from .forms import BahoTopshirigiForm, MavzuTopshirigiForm
-from .yonalish import fan_yoki_404, ruxsat_fanlar, tanlangan
+from .yonalish import FAN_SESSIYA_KALITI, fan_yoki_404, ruxsat_fanlar, tanlangan
 
 TOPSHIRIQ_TURLARI = (AmaliyMashq.Turi.AMALIY, AmaliyMashq.Turi.MUSTAQIL)
 TOPSHIRIQ_PREFIKSI = 'Topshiriq: '      # mavzuga o'qituvchi yuklaydigan bitta topshiriq
@@ -53,6 +53,7 @@ def topshiriq_daraxti(request):
         ochiq = str(fan.pk) == ochiq_fan
         if ochiq:
             tanlangan_fan = fan
+            request.session[FAN_SESSIYA_KALITI] = fan.pk
         fanlar.append({'fan': fan, 'natijalar': fm.natijalar, 'ochiq': ochiq,
                        'boshqa_mavzular': [m for m in fm.mavzular if not m.natija_raqami]})
     return render(request, 'panel/topshiriq_yuklash.html', {

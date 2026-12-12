@@ -1,7 +1,7 @@
 {% extends 'panel/_layout.html' %}
 
 {% block sahifa_nomi %}{{ joriy_nom }} — Resurslar markazi{% endblock %}
-{% block pf_sarlavha %}Resurslar markazi{% endblock %}
+{% block sarlavha_zaxira %}Resurslar markazi{% endblock %}
 {% block sarlavha %}{{ sarlavha }}{% endblock %}
 {% block crumbs %}{% for nom, url in yol %}<li><a href="{{ url }}">{{ nom|truncatechars:40 }}</a></li>{% endfor %}<li aria-current="page">{{ joriy_nom|truncatechars:40 }}</li>{% endblock %}
 {% block tepa_tugmalar %}

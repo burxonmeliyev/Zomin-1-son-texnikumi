@@ -77,6 +77,17 @@ class BaholashPanelTest(TestCase):
         self.client.post(self.url, self.maydonlar(**{'b5-topshiriq': 'x'}))
         self.assertEqual(BahoTopshirigi.objects.count(), 0)
 
+    def test_tepada_turgan_fan_yoziladi(self):
+        def sarlavha(nom):
+            html = self.client.get(reverse(nom)).content.decode()
+            return html.split('class="pf-title">')[1].split('</h1>')[0]
+
+        self.assertNotIn('Kompyuter tizimlari', sarlavha('panel:javoblar'))     # fan tanlanmagan
+        self.client.get(reverse('panel:baholash_fan', args=[self.fan.pk]))
+        for nom in ('panel:javoblar', 'panel:talabalar', 'panel:bosh', 'panel:resurslar'):
+            self.assertIn(self.fan.nom, sarlavha(nom), nom)
+        self.assertIn('Kompyuter tizimlari', sarlavha('panel:mavzular'))          # modul sahifasi
+
     def test_mavzuga_bitta_topshiriq_modulli_fan(self):
         from courses.models import AmaliyMashq, Mavzu
         modul = Modul.joriy() or Modul.objects.create(modul_nomi='Kompyuter tizimlari')
