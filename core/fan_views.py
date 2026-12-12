@@ -101,6 +101,8 @@ def fan_mavzu(request, slug, tartib):
     ctx, modulli = _mavzu_konteksti(request, slug, tartib)
     if ctx is None:
         return redirect(modulli.get_absolute_url())
+    if ctx['qadam'] and ctx['indikator']:       # talabaga shu sahifada topshiriqlar ham ko'rinadi
+        indikatorlarga_biriktir(ctx['fan_obj'].pk, [ctx['indikator']])
     return render(request, 'core/fan_mavzu.html', ctx)
 
 

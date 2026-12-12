@@ -6,6 +6,9 @@ app_name = 'panel'
 
 urlpatterns = [
     path('', views.bosh, name='bosh'),
+    path('dastur/', views.dastur, name='dastur'),
+    path('topshiriq/<int:fan_pk>/<str:kalit>/', baholash_views.topshiriq_indikator, name='topshiriq_indikator'),
+    path('topshiriq/<int:fan_pk>/<int:pk>/ochirish/', baholash_views.topshiriq_ochirish, name='topshiriq_ochirish'),
     path('pasport/', views.pasport, name='pasport'),
 
     path('yonalish/', fan_views.yonalish_tanlash, name='yonalish'),

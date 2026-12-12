@@ -10,12 +10,18 @@
   <div class="container">
     {% if qadam %}
       <h2 class="section-title-sm mb-3">{% translate "Resurslar" %}</h2>
+      {% if indikator.jadval.topshiriq_bor %}
+        <div class="rtr-card panel mb-4">
+          <h3 class="panel-title mb-2">{% translate "Topshiriqlar" %}</h3>
+          {% include 'core/_baho_jadvali.html' with jadval=indikator.jadval fan_pk=fan.pk %}
+        </div>
+      {% endif %}
       {% if fan.resurslar %}
         <div class="rtr-card panel mb-4">
           <ul class="fan-havolalar mb-0">{% for nom, url in fan.resurslar %}
             <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
         </div>
-      {% else %}
+      {% elif not indikator.jadval.topshiriq_bor %}
         <p class="empty-note">{% translate "Bu mavzuga hali resurs joylanmagan." %}</p>
       {% endif %}
     {% else %}

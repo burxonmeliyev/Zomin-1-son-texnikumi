@@ -75,3 +75,11 @@
   .pf-blob, .panel-fan [data-pane] > * { animation: none !important; }
   .pf-back, .pf-add { transition: none; }
 }
+
+/* Topshiriq yuklash daraxti va yig'iladigan menyu */
+.panel-fan .pf-tree summary { cursor: pointer; display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; }
+.panel-fan .pf-tree-n { margin: .5rem 0 0 .75rem; }
+.panel-fan .pf-tree-i { display: flex; align-items: center; gap: .6rem; margin: .35rem 0 0 1.25rem; padding: .6rem .75rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .15); color: var(--pf-text); }
+.panel-fan .pf-tree-i:hover { background: rgba(255, 255, 255, .1); }
+.panel-fan .pf-more summary { cursor: pointer; padding: .6rem .75rem; color: var(--pf-cyan); min-height: 44px; }
+@media (max-width: 767.98px) { .panel-fan .pf-more { flex: 0 0 auto; } .panel-fan .pf-more[open] { display: flex; align-items: center; gap: .4rem; } }

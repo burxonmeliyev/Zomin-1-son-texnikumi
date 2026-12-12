@@ -21,6 +21,7 @@ from courses.models import (
 )
 from courses.statistika import tayyorlik_hisoboti
 
+from .baholash_views import topshiriq_daraxti
 from .decorators import oqituvchi_kerak
 from .yonalish import tanlangan, yonalishlari
 from .forms import (
@@ -49,8 +50,14 @@ def _modul_kerak(request):
 # ==========================================================================
 @oqituvchi_kerak
 def bosh(request):
+    """O'qituvchi panelining bosh sahifasi — topshiriq yuklash."""
     if not request.user.is_superuser and tanlangan(request) is None and yonalishlari(request.user).exists():
         return redirect('panel:yonalish')
+    return topshiriq_daraxti(request)
+
+
+@oqituvchi_kerak
+def dastur(request):
     natijalar = OqitishNatijasi.objects.prefetch_related(
         Prefetch('indikatorlar', queryset=BaholashIndikatori.objects.annotate(
             mavzu_soni=Count('mavzular', distinct=True),

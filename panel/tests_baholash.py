@@ -76,3 +76,25 @@ class BaholashPanelTest(TestCase):
         self.client.force_login(User.objects.create_user('talaba1', password='x-Parol-123'))
         self.client.post(self.url, self.maydonlar(**{'b5-topshiriq': 'x'}))
         self.assertEqual(BahoTopshirigi.objects.count(), 0)
+
+    def test_indikatorga_tez_topshiriq_yuklash(self):
+        from courses.models import AmaliyMashq, Mavzu
+        modul = Modul.joriy() or Modul.objects.create(modul_nomi='Kompyuter tizimlari')
+        natija = OqitishNatijasi.objects.create(modul=modul, raqami=9, matni='Natija')
+        ind = BaholashIndikatori.objects.create(natija=natija, kodi='9.1', matni='Indikator')
+        mavzu = Mavzu.objects.create(indikator=ind, tartib=900, nomi='Sinov mavzusi')
+        fan = KasbFani.objects.get(modul_ulangan=True)
+        url = reverse('panel:topshiriq_indikator', args=[fan.pk, str(ind.pk)])
+        self.assertContains(self.client.get(reverse('panel:bosh')), url)
+        # bo'sh topshiriq qabul qilinmaydi
+        self.client.post(url, {'mavzu': mavzu.pk, 'sarlavha': 'Bo`sh'})
+        self.assertFalse(AmaliyMashq.objects.exists())
+        r = self.client.post(url, {'mavzu': mavzu.pk, 'sarlavha': 'Kabel',
+                                   'fayl': SimpleUploadedFile('t.pdf', b'%PDF-1.4')})
+        self.assertRedirects(r, url)
+        mashq = AmaliyMashq.objects.get()
+        self.assertEqual((mashq.turi, mashq.mavzu), ('amaliy', mavzu))
+        self.assertContains(self.client.get(url), 'Kabel')
+        self.client.post(reverse('panel:topshiriq_ochirish', args=[fan.pk, mashq.pk]))
+        self.assertFalse(AmaliyMashq.objects.exists())
+

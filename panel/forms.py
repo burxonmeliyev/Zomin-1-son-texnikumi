@@ -1,3 +1,4 @@
+from django.core.validators import URLValidator
 from django import forms
 from django.db.models import Max
 
@@ -214,6 +215,37 @@ class MashqForm(_Asos, forms.ModelForm):
 
     def clean_fayl(self):
         return MaterialForm.clean_fayl(self)
+
+
+class TopshiriqYuklashForm(_Asos, forms.ModelForm):
+    """Indikator bo'yicha tez topshiriq yuklash: matn, fayl yoki havoladan kamida bittasi."""
+    havola = forms.URLField(label="Havola", required=False, max_length=500, assume_scheme='https',
+                            validators=[URLValidator(schemes=['http', 'https'])])
+
+    class Meta:
+        model = AmaliyMashq
+        fields = ['mavzu', 'sarlavha', 'topshiriq', 'fayl', 'havola']
+        widgets = {'topshiriq': matn_maydon(3, "Talaba nima qilishi kerak?")}
+        labels = {'topshiriq': "Topshiriq matni", 'fayl': "Fayl"}
+
+    def __init__(self, *args, mavzular, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['mavzu'].queryset = mavzular
+        self.fields['mavzu'].initial = mavzular.first()
+        self.fields['topshiriq'].required = False
+        self.fields['sarlavha'].widget.attrs['placeholder'] = "Masalan: 1-amaliy topshiriq"
+        self._tayyorla()
+
+    def clean_fayl(self):
+        return MaterialForm.clean_fayl(self)
+
+    def clean(self):
+        d = super().clean()
+        if not self.errors and not (d.get('topshiriq') or d.get('fayl') or d.get('havola')):
+            raise forms.ValidationError("Topshiriq matni, fayl yoki havoladan kamida bittasini kiriting.")
+        if not d.get('topshiriq'):
+            d['topshiriq'] = "Topshiriq ilova qilingan fayl yoki havolada."
+        return d
 
 
 class HavolalarForm(_Asos, forms.Form):

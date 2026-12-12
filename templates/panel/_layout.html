@@ -3,7 +3,7 @@
 
 {% block title %}{% block sahifa_nomi %}O'qituvchi paneli{% endblock %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/panel-fan.css' %}?v=1">{% block panel_css %}{% endblock %}{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/panel-fan.css' %}?v=2">{% block panel_css %}{% endblock %}{% endblock %}
 
 {% block content %}
 {% with j=request.resolver_match.url_name %}
@@ -16,8 +16,10 @@
       <div class="min-w-0">
         <a class="pf-back" href="{% url 'core:home' %}#fanlar"><i class="bi bi-arrow-left" aria-hidden="true"></i> Fanlarga qaytish</a>
         <h1 class="pf-title">
+          {% block pf_sarlavha %}
           {% if fan %}<span class="pf-num">{{ fan.tartib|stringformat:"02d" }}</span> {{ fan.nom }} <small>· {{ fan.soat }} soat</small>
           {% else %}{% block sarlavha_zaxira %}O'qituvchi paneli{% endblock %}{% endif %}
+          {% endblock %}
         </h1>
         <p class="pf-sub">{% block sarlavha %}O'qituvchi paneli{% endblock %}</p>
         <nav aria-label="Joylashuv" class="crumbs crumbs--light">
@@ -30,15 +32,6 @@
       </div>
       <div class="pf-actions">
         {% block tepa_tugmalar %}{% endblock %}
-        <div class="dropdown">
-          <button class="pf-add dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-plus-lg" aria-hidden="true"></i> Qo'shish</button>
-          <ul class="dropdown-menu dropdown-menu-end pf-menu">
-            <li><a class="dropdown-item" href="{% url 'panel:fan_yangi' %}">Fan</a></li>
-            <li><a class="dropdown-item" href="{% url 'panel:natija_yangi' %}">O'qitish natijasi</a></li>
-            <li><a class="dropdown-item" href="{% url 'panel:indikator_yangi' %}">Baholash indikatori</a></li>
-            <li><a class="dropdown-item" href="{% url 'panel:mavzu_yangi' %}">Mavzu</a></li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
@@ -49,20 +42,21 @@
     <div class="row g-4">
       <div class="col-md-4 col-lg-3 side-col">
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
+          <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' or j == 'topshiriq_indikator' or j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-upload" aria-hidden="true"></i> Topshiriq yuklash</a>
+          <a href="{% url 'panel:javoblar' %}" class="{% if j == 'javoblar' or j == 'javob' %}active{% endif %}"><i class="bi bi-inbox" aria-hidden="true"></i> Javoblarni tekshirish{% if tekshiruv_kutilmoqda %} <span class="nav-count" title="Tekshirilmagan javoblar">{{ tekshiruv_kutilmoqda }}</span>{% endif %}</a>
+          <a href="{% url 'panel:resurslar' %}" class="{% if j == 'resurslar' or j == 'resurs_bolim' %}active{% endif %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi</a>
+          <a href="{% url 'panel:talabalar' %}" class="{% if j == 'talabalar' or j == 'talaba' %}active{% endif %}"><i class="bi bi-people" aria-hidden="true"></i> O'zlashtirish</a>
+          <details class="pf-more"{% if j != 'bosh' and j != 'topshiriq_indikator' and j != 'javoblar' and j != 'javob' and j != 'resurslar' and j != 'resurs_bolim' and j != 'talabalar' and j != 'talaba' and j != 'baholash' and j != 'baholash_fan' and j != 'baholash_indikator' %} open{% endif %}>
+          <summary><i class="bi bi-gear" aria-hidden="true"></i> Boshqa sozlamalar</summary>
           <div class="panel-side-title">Fanlar</div>
           <a href="{% url 'panel:yonalish' %}" class="{% if j == 'yonalish' %}active{% endif %}"><i class="bi bi-signpost-split" aria-hidden="true"></i> Yo'nalishni tanlash</a>
           <a href="{% url 'panel:fanlar' %}" class="{% if j == 'fanlar' or j == 'fan' or j == 'fan_ochirish' or j == 'tarkib' or j == 'tarkib_yangi' or j == 'tarkib_tahrir' or j == 'tarkib_ochirish' %}active{% endif %}"><i class="bi bi-collection" aria-hidden="true"></i> Barcha fanlar</a>
           <a href="{% url 'panel:fan_yangi' %}" class="{% if j == 'fan_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Yangi fan</a>
-          <a href="{% url 'panel:baholash' %}" class="{% if j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Baholash va topshiriqlar</a>
           <div class="panel-side-title">Dastur</div>
-          <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' %}active{% endif %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
+          <a href="{% url 'panel:dastur' %}" class="{% if j == 'dastur' %}active{% endif %}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Dastur tuzilmasi</a>
           {% dastur_daraxti %}
           <a href="{% url 'panel:pasport' %}" class="{% if j == 'pasport' %}active{% endif %}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Modul pasporti</a>
           <a href="{% url 'panel:mavzular' %}" class="{% if j == 'mavzular' or j == 'mavzu' %}active{% endif %}"><i class="bi bi-journal-text" aria-hidden="true"></i> Mavzular</a>
-          <a href="{% url 'panel:resurslar' %}" class="{% if j == 'resurslar' or j == 'resurs_bolim' %}active{% endif %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi</a>
-          <div class="panel-side-title">Talabalar</div>
-          <a href="{% url 'panel:javoblar' %}" class="{% if j == 'javoblar' or j == 'javob' %}active{% endif %}"><i class="bi bi-inbox" aria-hidden="true"></i> Javoblarni tekshirish{% if tekshiruv_kutilmoqda %} <span class="nav-count" title="Tekshirilmagan javoblar">{{ tekshiruv_kutilmoqda }}</span>{% endif %}</a>
-          <a href="{% url 'panel:talabalar' %}" class="{% if j == 'talabalar' or j == 'talaba' %}active{% endif %}"><i class="bi bi-people" aria-hidden="true"></i> O'zlashtirish</a>
           <div class="panel-side-title">Qo'shish</div>
           <a href="{% url 'panel:natija_yangi' %}" class="{% if j == 'natija_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> O'qitish natijasi</a>
           <a href="{% url 'panel:indikator_yangi' %}" class="{% if j == 'indikator_yangi' %}active{% endif %}"><i class="bi bi-plus-square" aria-hidden="true"></i> Baholash indikatori</a>
@@ -73,6 +67,7 @@
           <a href="{% url 'panel:import' %}" class="{% if j == 'import' %}active{% endif %}"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> Excel'dan import</a>
           <div class="panel-side-title">Sayt</div>
           <a href="{% url 'courses:dastur' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Talaba ko'rinishi</a>
+          </details>
         </nav>
       </div>
       <div class="col-md-8 col-lg-9 pane-col" data-pane>
