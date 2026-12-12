@@ -8,14 +8,37 @@ shu qatlamdan foydalanadi — tuzilma bir xil, farqi: kim qaysi yo'nalishni ko'r
 from django.db.models import Count
 from django.http import Http404
 from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
-from courses.bolimlar import BOLIMLAR
+from courses.bolimlar import BOLIM_BY_SLUG
+from courses.models import Material
 
 from .fan_xizmat import fan_malumoti, fan_slugi
 from .models import FanResursi, KasbFani
 from .yonalish import asosiy_yonalish
 
 NATIJA_PREFIKSI = 'natija-'
+MAVZU_PREFIKSI = 'mavzu-'        # bitta darsning o'z resurslari: «mavzu-<MavzuM.kalit>»
+
+
+def _markaz_bolimlari():
+    """Dars resurslarining 8 bo'limi. Saytdagi 7 bo'limdan farqi: ma'ruza matni birinchi, test alohida."""
+    T = Material.Turi
+    B = BOLIM_BY_SLUG
+    royxat = [
+        {**B['mavzular-toplami'], 'nomi': gettext_lazy("Ma'ruza matni"),
+         'izoh': gettext_lazy("Mashg'ulot maqsadi, reja va mavzu bayoni.")},
+        B['talim-texnologiyalari'], B['media'], B['vizual-didaktik'], B['taqdimot'], B['glossariy'],
+        {**B['baholash'], 'turlar': [T.MASHQ],
+         'izoh': gettext_lazy("Nazorat savollari, amaliy topshiriqlar va baholash kriteriyalari.")},
+        {'slug': 'test', 'ikonka': 'bi-ui-checks', 'nomi': gettext_lazy("Test"),
+         'izoh': gettext_lazy("Mavzu bo'yicha test savollari."), 'turlar': [T.TEST]},
+    ]
+    return [{**b, 'raqam': i} for i, b in enumerate(royxat, 1)]
+
+
+MARKAZ_BOLIMLAR = _markaz_bolimlari()
+MARKAZ_BOLIM_BY_SLUG = {b['slug']: b for b in MARKAZ_BOLIMLAR}
 
 
 def yonalish_fanlari_qs(yonalish, yonalishlar, qs=None):
@@ -46,9 +69,14 @@ def resurs_sonlari(fan, fm):
     return sonlar
 
 
+def mavzu_kalitlari(mavzular):
+    return [f'{MAVZU_PREFIKSI}{m.kalit}' for m in mavzular]
+
+
 def natija_kalitlari(natija):
     """Natijaga tegishli barcha resurs kalitlari."""
-    return [i.kalit for i in natija.indikatorlar] + [f'{NATIJA_PREFIKSI}{natija.raqami}']
+    return ([i.kalit for i in natija.indikatorlar] + [f'{NATIJA_PREFIKSI}{natija.raqami}']
+            + mavzu_kalitlari(natija.mavzular))
 
 
 def natija_yoki_404(fm, raqam):
@@ -67,6 +95,26 @@ def indikator_topish(fm, kalit):
         if not natija.indikatorlar and kalit == f'{NATIJA_PREFIKSI}{natija.raqami}':
             return natija, None
     raise Http404("Bunday indikator yo'q")
+
+
+def mavzu_joyi(fm, mavzu):
+    """(natija|None, indikator|None) — mavzu qaysi natija va indikatorga tegishli."""
+    natija = fm.natija(mavzu.natija_raqami) if mavzu.natija_raqami else None
+    for n in ([natija] if natija else fm.natijalar):
+        for ind in n.indikatorlar:
+            if any(m.kalit == mavzu.kalit for m in ind.mavzular):
+                return n, ind
+    return natija, None
+
+
+def kalit_joyi(fm, kalit):
+    """(natija, indikator, mavzu) — kalit indikator, natija yoki bitta mavzuniki bo'lishi mumkin."""
+    if kalit.startswith(MAVZU_PREFIKSI):
+        mavzu = next((m for m in fm.mavzular if f'{MAVZU_PREFIKSI}{m.kalit}' == kalit), None)
+        if mavzu is None:
+            raise Http404("Bunday mavzu yo'q")
+        return (*mavzu_joyi(fm, mavzu), mavzu)
+    return (*indikator_topish(fm, kalit), None)
 
 
 # ---------------------------------------------------------------------------
@@ -103,51 +151,98 @@ def indikator_kartalari(fan, fm, natija, url):
     if not natija.indikatorlar:
         kalit = f'{NATIJA_PREFIKSI}{natija.raqami}'
         return [{'url': url(kalit), 'belgi': '', 'ikonka': 'bi-folder2-open', 'nomi': _("Natija bo'yicha resurslar"),
-                 'izoh': _("Bu natijada indikatorlar kiritilmagan."), 'soni': sonlar.get(kalit, 0)}]
+                 'izoh': _("Bu natijada indikatorlar kiritilmagan."),
+                 'soni': sum(sonlar.get(k, 0) for k in natija_kalitlari(natija))}]
     return [{'url': url(i.kalit), 'belgi': i.kodi, 'ikonka': 'bi-clipboard-check', 'nomi': i.matni,
-             'izoh': _("Resurslar markazi"), 'soni': sonlar.get(i.kalit, 0)} for i in natija.indikatorlar]
+             'izoh': _("Resurslar markazi"),
+             'soni': sum(sonlar.get(k, 0) for k in [i.kalit, *mavzu_kalitlari(i.mavzular)])}
+            for i in natija.indikatorlar]
 
 
 # ---------------------------------------------------------------------------
-# Resurslar markazi (bitta indikator)
+# Bo'limlar tarkibi (resurslar markazi va dars sahifasi)
 # ---------------------------------------------------------------------------
-def markaz(fan, fm, kalit, soralgan_bolim=''):
-    """Indikatorning 7 bo'limi va tanlangan bo'limdagi hamma narsa."""
-    from courses.models import AmaliyMashq, Atama, Material, Mavzu
+def _bolimlar_tarkibi(fan, kalitlar, mavzular):
+    """8 bo'lim: yuklangan resurslar (`kalitlar`) + modulli fan mavzulariga biriktirilganlar (`mavzular`)."""
+    from courses.models import AmaliyMashq, Atama
     from courses.views import _korinishga_tayyorlash
 
-    natija, indikator = indikator_topish(fm, kalit)
-    yuklangan = list(FanResursi.objects.filter(fan=fan, indikator=kalit))
-    mavzular, materiallar, atamalar, mashqlar = [], [], [], []
-    if fm.modul and indikator:
-        mavzular = list(Mavzu.objects.filter(indikator_id=int(kalit)).order_by('tartib'))
+    yuklangan = list(FanResursi.objects.filter(fan=fan, indikator__in=kalitlar))
+    materiallar, atamalar, mashqlar = [], [], []
+    if mavzular:
         materiallar = list(Material.objects.filter(mavzu__in=mavzular).select_related('mavzu'))
         atamalar = list(Atama.objects.filter(mavzu__in=mavzular).select_related('mavzu'))
         mashqlar = list(AmaliyMashq.objects.filter(mavzu__in=mavzular).select_related('mavzu'))
 
     bolimlar = []
-    for b in BOLIMLAR:
-        n = sum(1 for r in yuklangan if r.bolim == b['slug']) + sum(1 for m in materiallar if m.turi in b['turlar'])
-        if b['slug'] == 'glossariy':
-            n += len(atamalar)
-        elif b['slug'] == 'baholash':
-            n += len(mashqlar)
-        bolimlar.append({**b, 'n': n})
+    for b in MARKAZ_BOLIMLAR:
+        slug = b['slug']
+        x = {**b,
+             'resurslar': [r for r in yuklangan if r.bolim == slug],
+             'mavzu_materiallari': [m for m in materiallar if m.turi in b['turlar']],
+             'atamalar': atamalar if slug == 'glossariy' else [],
+             'mashqlar': [m for m in mashqlar if (m.turi == AmaliyMashq.Turi.TEST) == (slug == 'test')]
+                         if slug in ('baholash', 'test') else []}
+        x['n'] = sum(len(x[k]) for k in ('resurslar', 'mavzu_materiallari', 'atamalar', 'mashqlar'))
+        bolimlar.append(x)
+    for x in bolimlar:
+        _korinishga_tayyorlash(x['resurslar'])
+        _korinishga_tayyorlash(x['mavzu_materiallari'])
+    return bolimlar
+
+
+def markaz(fan, fm, kalit, soralgan_bolim=''):
+    """Indikator (yoki bitta mavzu) bo'limlari va tanlangan bo'limdagi hamma narsa."""
+    from courses.models import Mavzu
+
+    natija, indikator, mavzu = kalit_joyi(fm, kalit)
+    mavzular = []
+    if fm.modul and mavzu:
+        mavzular = list(Mavzu.objects.filter(pk=int(mavzu.kalit)))
+    elif fm.modul and indikator:
+        mavzular = list(Mavzu.objects.filter(indikator_id=int(kalit)).order_by('tartib'))
+
+    bolimlar = _bolimlar_tarkibi(fan, [kalit], mavzular)
     tanlangan = (next((b for b in bolimlar if b['slug'] == soralgan_bolim), None)
                  or next((b for b in bolimlar if b['n']), bolimlar[0]))
-
-    slug = tanlangan['slug']
-    resurslar = [r for r in yuklangan if r.bolim == slug]
-    mavzu_materiallari = [m for m in materiallar if m.turi in tanlangan['turlar']]
-    _korinishga_tayyorlash(resurslar)
-    _korinishga_tayyorlash(mavzu_materiallari)
-    if indikator and slug == 'baholash':
+    if indikator and tanlangan['slug'] == 'baholash':
         from .baholash import indikatorlarga_biriktir
         indikatorlarga_biriktir(fan.pk, [indikator])
+    dars_mavzulari = [] if mavzu else (indikator.mavzular if indikator else natija.mavzular)
     return {
-        'natija': natija, 'indikator': indikator, 'kalit': kalit,
+        'natija': natija, 'indikator': indikator, 'kalit': kalit, 'mavzu_m': mavzu,
         'bolimlar': bolimlar, 'bolim': tanlangan, 'mavzular': mavzular,
-        'resurslar': resurslar, 'mavzu_materiallari': mavzu_materiallari,
-        'atamalar': atamalar if slug == 'glossariy' else [],
-        'mashqlar': mashqlar if slug == 'baholash' else [],
+        'jadval_bolimi': 'baholash' if tanlangan['slug'] == 'test' else tanlangan['slug'],
+        'dars_mavzulari': [(f'{MAVZU_PREFIKSI}{m.kalit}', m) for m in dars_mavzulari],
+        **{k: tanlangan[k] for k in ('resurslar', 'mavzu_materiallari', 'atamalar', 'mashqlar')},
     }
+
+
+def dars_bolimlari(fan, fm, mavzu, bayon=None):
+    """
+    Dars sahifasining 8 bo'limi: shu mavzuga, uning indikatoriga (yoki natijasiga) yuklanganlar.
+    `bayon` — modulli fanda courses.Mavzu obyekti (ma'ruza matni va nazorat savollari shundan olinadi).
+    """
+    natija, indikator = mavzu_joyi(fm, mavzu)
+    kalitlar = [f'{MAVZU_PREFIKSI}{mavzu.kalit}']
+    if indikator:
+        kalitlar.append(indikator.kalit)
+        from .baholash import indikatorlarga_biriktir
+        indikatorlarga_biriktir(fan.pk, [indikator])
+    elif natija and not natija.indikatorlar:
+        kalitlar.append(f'{NATIJA_PREFIKSI}{natija.raqami}')
+
+    bolimlar = _bolimlar_tarkibi(fan, kalitlar, [bayon] if bayon else [])
+    for b in bolimlar:
+        if b['slug'] == 'mavzular-toplami' and bayon and (bayon.maqsad or bayon.reja_bandlari or bayon.bayon):
+            b['n'] += 1
+        elif b['slug'] == 'baholash':
+            jadval = indikator.jadval if indikator else {}
+            if jadval.get('topshiriq_bor') or (indikator and indikator.kriteriyalar):
+                b['jadval'] = jadval
+                b['n'] += 1
+            if bayon and bayon.savollar_royxati:
+                b['n'] += 1
+    birinchi = next((b for b in bolimlar if b['n']), bolimlar[0])
+    birinchi['ochiq'] = True
+    return bolimlar

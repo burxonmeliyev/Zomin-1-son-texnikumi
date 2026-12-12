@@ -1,0 +1,65 @@
+{% load i18n %}{# Dars sahifasi: 8 bo'lim shu sahifaning o'zida ochiladi. Kerak: dars_bolimlari, fan_pk; modulli fanda: dars (courses.Mavzu) #}
+<div class="dars-bolimlar mb-4">
+  {% for b in dars_bolimlari %}
+    <details class="rtr-card dars-bolim" id="bolim-{{ b.slug }}"{% if b.ochiq %} open{% endif %}>
+      <summary>
+        <i class="bi {{ b.ikonka }} dars-bolim-ikonka" aria-hidden="true"></i>
+        <span class="dars-bolim-nom">{{ b.raqam }}. {{ b.nomi }}</span>
+        {% if b.n %}<span class="bolim-badge bolim-badge--ok">{% translate "Bor" %}</span>{% else %}<span class="bolim-badge">{% translate "Tayyorlanmoqda" %}</span>{% endif %}
+        <i class="bi bi-chevron-down dars-bolim-strelka" aria-hidden="true"></i>
+      </summary>
+      <div class="dars-bolim-tana">
+        {% if b.slug == 'mavzular-toplami' and dars %}
+          {% if dars.maqsad %}<p><b>{% translate "Maqsad:" %}</b> {{ dars.maqsad|linebreaksbr }}</p>{% endif %}
+          {% if dars.reja_bandlari %}<ol class="plan-list">{% for r in dars.reja_bandlari %}<li>{{ r }}</li>{% endfor %}</ol>{% endif %}
+          {% if dars.bayon %}<div class="prose mb-3">{{ dars.bayon|safe }}</div>{% endif %}
+        {% endif %}
+
+        {% if b.resurslar or b.mavzu_materiallari %}
+          <div class="res-grid">
+            {% for m in b.resurslar %}{% include 'courses/_material_korinish.html' %}{% endfor %}
+            {% for m in b.mavzu_materiallari %}{% include 'courses/_material_korinish.html' %}{% endfor %}
+          </div>
+        {% endif %}
+
+        {% if b.atamalar %}
+          <dl class="glos-list mb-0">
+            {% for a in b.atamalar %}<div class="glos-item"><dt>{{ a.atama }}{% if a.inglizcha %} <span class="glos-en">({{ a.inglizcha }})</span>{% endif %}</dt><dd>{{ a.tarifi|linebreaksbr }}</dd></div>{% endfor %}
+          </dl>
+        {% endif %}
+
+        {% if b.slug == 'baholash' %}
+          {% if mavzu_topshiriqlari %}
+            <ul class="tl-list mb-3" id="topshiriqlar">
+              {% for x in mavzu_topshiriqlari %}
+                <li>
+                  <a class="tl-list-row" href="{% url 'talaba:topshiriq' x.pk %}">
+                    <span class="min-w-0 flex-grow-1"><b class="tl-list-title">{{ x.sarlavha }}</b><small class="text-muted-rtr">{{ x.get_turi_display }}</small></span>
+                    {% if not x.javob %}<span class="tl-st tl-st--bajarilmagan">{% translate "Bajarilmagan" %}</span>
+                    {% elif x.javob.holati == 'yuborilgan' %}<span class="tl-st tl-st--yuborilgan">{% translate "Tekshirilmoqda" %}</span>
+                    {% elif x.javob.holati == 'qaytarilgan' %}<span class="tl-st tl-st--qaytarilgan">{% translate "Qaytarilgan" %}</span>
+                    {% else %}<span class="grade grade--{{ x.javob.baho }}">{{ x.javob.get_baho_display }}</span>{% endif %}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% elif b.mashqlar %}
+            <ul class="plan-list plan-list--dot">{% for x in b.mashqlar %}<li><a href="{% url 'courses:mavzu_bolim' dars.slug 'baholash' %}">{{ x.sarlavha }}</a></li>{% endfor %}</ul>
+          {% endif %}
+          {% if dars.savollar_royxati %}
+            <h3 class="panel-title mb-2">{% translate "Nazorat savollari" %}</h3>
+            <ol class="plan-list">{% for s in dars.savollar_royxati %}<li>{{ s }}</li>{% endfor %}</ol>
+          {% endif %}
+          {% if b.jadval %}{% include 'core/_baho_jadvali.html' with jadval=b.jadval fan_pk=fan_pk %}{% endif %}
+        {% endif %}
+
+        {% if b.slug == 'test' and b.mashqlar %}
+          <p class="mb-2">{% blocktranslate with n=b.mashqlar|length %}{{ n }} ta test savoli{% endblocktranslate %}</p>
+          <a class="btn-rtr" href="{% url 'talaba:test' dars.slug %}"><i class="bi bi-play-fill" aria-hidden="true"></i> {% translate "Testni boshlash" %}</a>
+        {% endif %}
+
+        {% if not b.n %}<p class="empty-note mb-0">{% translate "O'qituvchi hali resurs joylamagan." %}</p>{% endif %}
+      </div>
+    </details>
+  {% endfor %}
+</div>

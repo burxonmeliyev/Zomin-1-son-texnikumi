@@ -2607,3 +2607,37 @@ msgstr "Файл"
 
 msgid "Havola"
 msgstr "Ссылка"
+
+msgid "Ma'ruza matni"
+msgstr "Текст лекции"
+
+msgid "Mashg'ulot maqsadi, reja va mavzu bayoni."
+msgstr "Цель занятия, план и изложение темы."
+
+msgid "Nazorat savollari, amaliy topshiriqlar va baholash kriteriyalari."
+msgstr "Контрольные вопросы, практические задания и критерии оценки."
+
+msgid "Mavzu bo'yicha test savollari."
+msgstr "Тестовые вопросы по теме."
+
+msgid "Dars resurslari"
+msgstr "Ресурсы урока"
+
+msgid "Foydali havolalar"
+msgstr "Полезные ссылки"
+
+msgid "Bor"
+msgstr "Есть"
+
+#, python-format
+msgid "%(n)s ta test savoli"
+msgstr "Тестовых вопросов: %(n)s"
+
+msgid "O'qituvchi hali resurs joylamagan."
+msgstr "Преподаватель ещё не добавил ресурсы."
+
+msgid "Yo'nalishlar"
+msgstr "Направления"
+
+msgid "Natijani tanlang — uning mavzulari yon tomonda ochiladi."
+msgstr "Выберите результат — его темы откроются сбоку."

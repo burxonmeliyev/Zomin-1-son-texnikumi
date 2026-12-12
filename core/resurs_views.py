@@ -104,7 +104,11 @@ def indikator(request, pk, kalit):
     obj, y = _fan(request, pk)
     fm = xizmat.fan_malumoti_ol(obj)
     ctx = xizmat.markaz(obj, fm, kalit, request.GET.get('bolim', ''))
-    ind = ctx['indikator']
-    yol = _yol(y, fm, ctx['natija']) + [(ind.kodi if ind else _("Resurslar"), None)]
+    ind, mavzu = ctx['indikator'], ctx['mavzu_m']
+    yol = _yol(y, fm, ctx['natija'])
+    if mavzu:
+        yol.append((_("%(n)s-mavzu") % {'n': mavzu.tartib}, None))
+    else:
+        yol.append((ind.kodi if ind else _("Resurslar"), None))
     return _sahifa(request, _("Resurslar markazi"), yol, markaz=True, fan_pk=obj.pk,
-                   matn=ind.matni if ind else ctx['natija'].matni, **ctx)
+                   matn=mavzu.nomi if mavzu else ind.matni if ind else ctx['natija'].matni, **ctx)

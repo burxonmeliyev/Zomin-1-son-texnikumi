@@ -8,51 +8,15 @@
 
 <section class="section pt-4 pt-lg-5">
   <div class="container">
-    {% if qadam %}
-      <h2 class="section-title-sm mb-3">{% translate "Resurslar" %}</h2>
-      {% if indikator.jadval.topshiriq_bor %}
-        <div class="rtr-card panel mb-4">
-          <h3 class="panel-title mb-2">{% translate "Topshiriqlar" %}</h3>
-          {% include 'core/_baho_jadvali.html' with jadval=indikator.jadval fan_pk=fan.pk %}
-        </div>
-      {% endif %}
-      {% if fan.resurslar %}
-        <div class="rtr-card panel mb-4">
-          <ul class="fan-havolalar mb-0">{% for nom, url in fan.resurslar %}
-            <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
-        </div>
-      {% elif not indikator.jadval.topshiriq_bor %}
-        <p class="empty-note">{% translate "Bu mavzuga hali resurs joylanmagan." %}</p>
-      {% endif %}
-    {% else %}
-    <div class="section-intro mb-4">
-      <h2 class="section-title-sm">{% translate "Mavzu bo'yicha raqamli ta'lim resurslari" %}</h2>
-      <p class="text-muted-rtr mb-0">{% translate "Kerakli bo'limni tanlang — har biri alohida sahifada ochiladi." %}</p>
-    </div>
+    <h2 class="section-title-sm mb-3">{% translate "Dars resurslari" %}</h2>
+    {% include 'resurs/_dars.html' with fan_pk=fan.pk %}
 
-    <div class="bolim-grid">
-      {% for b in bolimlar %}
-        <div>
-          <a class="rtr-card rtr-card--hover bolim-tile{% if not b.soni %} bolim-tile--bosh{% endif %}" href="{% url 'core:fan_mavzu_bolim' fan.slug mavzu.tartib b.slug %}">
-            <div class="bolim-tile-head">
-              <span class="bolim-tile-icon" aria-hidden="true"><i class="bi {{ b.ikonka }}"></i></span>
-              <span class="bolim-tile-num">{{ b.raqam }}</span>
-            </div>
-            <h3 class="bolim-tile-title">{{ b.nomi }}</h3>
-            <p class="bolim-tile-text">{{ b.izoh }}</p>
-            <div class="bolim-tile-foot">
-              {% if b.soni %}
-                <span class="bolim-badge bolim-badge--ok"><i class="bi bi-check2-circle" aria-hidden="true"></i> {% blocktranslate with n=b.soni %}{{ n }} ta resurs{% endblocktranslate %}</span>
-              {% else %}
-                <span class="bolim-badge">{% translate "Tayyorlanmoqda" %}</span>
-              {% endif %}
-              <span class="bolim-tile-go">{% translate "Ochish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            </div>
-          </a>
-        </div>
-      {% endfor %}
-    </div>
-
+    {% if fan.resurslar %}
+      <div class="rtr-card panel mb-4">
+        <h3 class="panel-title mb-2">{% translate "Foydali havolalar" %}</h3>
+        <ul class="fan-havolalar mb-0">{% for nom, url in fan.resurslar %}
+          <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
+      </div>
     {% endif %}
 
     <nav class="pager" aria-label="{% translate "Mavzular bo'yicha o'tish" %}">

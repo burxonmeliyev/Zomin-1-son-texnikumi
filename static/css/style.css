@@ -2549,3 +2549,15 @@ body { background: var(--canvas); }
 .rm-belgi { flex: 0 0 auto; min-width: 48px; height: 48px; padding: 0 .5rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--c-border); border-radius: var(--r-card); background: var(--c-bg-alt); color: var(--c-primary-text); font-weight: 700; }
 .panel-fan a.rm-karta:not(.btn-rtr) { color: var(--pf-text); }
 .panel-fan .rm-karta small { color: var(--pf-muted); }
+
+/* Dars sahifasidagi 8 bo'lim */
+.dars-bolimlar { display: grid; gap: .6rem; }
+.dars-bolim summary { display: flex; align-items: center; gap: .75rem; padding: .9rem 1rem; cursor: pointer; list-style: none; font-weight: 600; }
+.dars-bolim summary::-webkit-details-marker { display: none; }
+.dars-bolim-ikonka { font-size: 1.25rem; color: var(--c-primary-text); }
+.dars-bolim-nom { flex: 1; min-width: 0; }
+.dars-bolim-strelka { transition: transform .15s var(--ease); }
+.dars-bolim[open] .dars-bolim-strelka { transform: rotate(180deg); }
+.dars-bolim[open] summary { border-bottom: 1px solid var(--c-border); }
+.dars-bolim-tana { padding: 1rem; }
+.dars-bolim-tana > .res-grid:last-child { margin-bottom: 0; }

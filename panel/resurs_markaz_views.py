@@ -20,7 +20,6 @@ from django.urls import reverse
 from akademik.models import Yonalish
 from core import resurs_xizmat as xizmat
 from core.models import FanResursi
-from courses.bolimlar import BOLIM_BY_SLUG
 from courses.models import RUXSAT_ETILGAN_KENGAYTMALAR
 
 from .decorators import oqituvchi_kerak
@@ -128,9 +127,9 @@ def indikator(request, pk, kalit):
     obj = fan_yoki_404(request, pk)
     fm = xizmat.fan_malumoti_ol(obj)
     if request.method == 'POST':
-        xizmat.indikator_topish(fm, kalit)          # noto'g'ri kalitga yozilmaydi
+        xizmat.kalit_joyi(fm, kalit)              # noto'g'ri kalitga yozilmaydi
         bolim = request.POST.get('bolim', '')
-        if bolim not in BOLIM_BY_SLUG:
+        if bolim not in xizmat.MARKAZ_BOLIM_BY_SLUG:
             raise Http404("Bunday bo'lim yo'q")
         if request.POST.get('amal') == 'ochirish':
             qiymat = request.POST.get('obyekt', '')
@@ -142,8 +141,14 @@ def indikator(request, pk, kalit):
             _yuklash(request, obj, kalit, bolim)
         return redirect(f"{request.path}?bolim={bolim}")
     ctx = xizmat.markaz(obj, fm, kalit, request.GET.get('bolim', ''))
-    ind = ctx['indikator']
-    yol = _yol(request.user, obj, fm, ctx['natija']) + [(ind.kodi if ind else "Resurslar", None)]
+    ind, mavzu = ctx['indikator'], ctx['mavzu_m']
+    yol = _yol(request.user, obj, fm, ctx['natija'])
+    if mavzu:
+        if ind:
+            yol.append((ind.kodi, reverse('panel:resurs_indikator', args=[obj.pk, ind.kalit])))
+        yol.append((f"{mavzu.tartib}-mavzu", None))
+    else:
+        yol.append((ind.kodi if ind else "Resurslar", None))
     return _sahifa(request, "Resurslarni yuklash", yol, markaz=True, fan_pk=obj.pk, boshqaruv=True,
-                   matn=ind.matni if ind else ctx['natija'].matni,
+                   matn=mavzu.nomi if mavzu else ind.matni if ind else ctx['natija'].matni,
                    ruxsat=', '.join(RUXSAT_ETILGAN_KENGAYTMALAR), max_mb=MAX_FAYL_MB, **ctx)

@@ -133,11 +133,18 @@ def _korinishga_tayyorlash(royxat):
 def _talaba_mavzusi(request, ctx):
     from core.models import KasbFani
 
+    from core.fan_xizmat import fan_malumoti, modul_fani
+    from core.resurs_xizmat import dars_bolimlari
+
     obj = ctx['mavzu']
-    _korinishga_tayyorlash(ctx['materiallar'])
+    fan = modul_fani()
+    if fan:
+        fm = fan_malumoti(fan)
+        dars = next((m for m in fm.mavzular if m.kalit == str(obj.pk)), None)
+        if dars:
+            ctx.update({'dars_bolimlari': dars_bolimlari(fan, fm, dars, obj), 'fan_pk': fan.pk})
     yonalish = request.user.profil.joriy_yonalish
     ctx.update({
-        'atamalar': obj.atamalar.all(),
         'talaba_fani': KasbFani.objects.filter(modul_ulangan=True, faol=True, yonalish=yonalish).first()
         if yonalish else None,
     })

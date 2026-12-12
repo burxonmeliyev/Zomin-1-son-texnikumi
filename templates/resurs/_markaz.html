@@ -1,4 +1,4 @@
-{% load i18n %}{# Indikatorning resurslar markazi: 7 bo'lim. boshqaruv=True — o'qituvchi (yuklash, o'chirish) #}
+{% load i18n %}{# Indikator yoki mavzuning resurslar markazi: 8 bo'lim. boshqaruv=True — o'qituvchi (yuklash, o'chirish) #}
 <nav class="res-tabs mb-4" aria-label="{% translate "Bo'limlar" %}">
   {% for x in bolimlar %}
     <a href="?bolim={{ x.slug }}" class="res-tab{% if x.slug == bolim.slug %} active{% endif %}"{% if x.slug == bolim.slug %} aria-current="page"{% endif %}>
@@ -95,7 +95,18 @@
     <h2 class="panel-title mb-2">Mavzular bo'yicha boshqarish</h2>
     <p class="small text-muted-rtr">Mavzuga biriktirilgan resurs, atama va testlar shu yerdan tahrirlanadi.</p>
     <ul class="plan-list plan-list--dot mb-0">
-      {% for m in mavzular %}<li><a href="{% url 'panel:resurs_bolim' m.pk bolim.slug %}">{{ m.tartib }}. {{ m.nomi }}</a></li>{% endfor %}
+      {% for m in mavzular %}<li><a href="{% url 'panel:resurs_bolim' m.pk jadval_bolimi %}">{{ m.tartib }}. {{ m.nomi }}</a></li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+
+{% if dars_mavzulari %}
+  <div class="rtr-card panel mb-4">
+    <h2 class="panel-title mb-2">{% if boshqaruv %}Har bir mavzuga alohida yuklash{% else %}{% translate "Mavzular" %}{% endif %}</h2>
+    {% if boshqaruv %}<p class="small text-muted-rtr">Yuqoridagi yuklash shu indikatorning barcha mavzularida ko'rinadi. Faqat bitta darsga tegishli resurs uchun mavzuni tanlang.</p>{% endif %}
+    <ul class="plan-list plan-list--dot mb-0">
+      {% for kalit_m, m in dars_mavzulari %}<li><a href="{% if boshqaruv %}{% url 'panel:resurs_indikator' fan_pk kalit_m %}{% else %}{% url 'core:resurs_indikator' fan_pk kalit_m %}{% endif %}?bolim={{ bolim.slug }}">{{ m.tartib }}. {{ m.nomi }}</a></li>{% endfor %}
     </ul>
   </div>
 {% endif %}

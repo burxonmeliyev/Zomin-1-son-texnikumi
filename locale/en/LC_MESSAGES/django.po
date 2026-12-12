@@ -2607,3 +2607,37 @@ msgstr "File"
 
 msgid "Havola"
 msgstr "Link"
+
+msgid "Ma'ruza matni"
+msgstr "Lecture notes"
+
+msgid "Mashg'ulot maqsadi, reja va mavzu bayoni."
+msgstr "Lesson goal, outline and topic text."
+
+msgid "Nazorat savollari, amaliy topshiriqlar va baholash kriteriyalari."
+msgstr "Review questions, practical tasks and assessment criteria."
+
+msgid "Mavzu bo'yicha test savollari."
+msgstr "Test questions on the topic."
+
+msgid "Dars resurslari"
+msgstr "Lesson resources"
+
+msgid "Foydali havolalar"
+msgstr "Useful links"
+
+msgid "Bor"
+msgstr "Available"
+
+#, python-format
+msgid "%(n)s ta test savoli"
+msgstr "%(n)s test questions"
+
+msgid "O'qituvchi hali resurs joylamagan."
+msgstr "The teacher has not added resources yet."
+
+msgid "Yo'nalishlar"
+msgstr "Fields of study"
+
+msgid "Natijani tanlang — uning mavzulari yon tomonda ochiladi."
+msgstr "Choose an outcome — its topics open on the side."

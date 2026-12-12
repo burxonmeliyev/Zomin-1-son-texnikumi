@@ -7,6 +7,7 @@ from talaba.ketma_ketlik import mavzu_qadami
 
 from .baholash import indikatorlarga_biriktir
 from .fan_xizmat import fan_malumoti, fan_topish, mavzu_bolimlari, pasport_qatorlari
+from .resurs_xizmat import dars_bolimlari
 
 
 def _fan_yoki_404(request, slug):
@@ -101,8 +102,7 @@ def fan_mavzu(request, slug, tartib):
     ctx, modulli = _mavzu_konteksti(request, slug, tartib)
     if ctx is None:
         return redirect(modulli.get_absolute_url())
-    if ctx['qadam'] and ctx['indikator']:       # talabaga shu sahifada topshiriqlar ham ko'rinadi
-        indikatorlarga_biriktir(ctx['fan_obj'].pk, [ctx['indikator']])
+    ctx['dars_bolimlari'] = dars_bolimlari(ctx['fan_obj'], ctx['fan'], ctx['mavzu'])
     return render(request, 'core/fan_mavzu.html', ctx)
 
 
