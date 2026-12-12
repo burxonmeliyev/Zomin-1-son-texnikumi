@@ -3,7 +3,7 @@
 
 {% block title %}{% block sahifa_nomi %}O'qituvchi paneli{% endblock %} — {{ sayt.muassasa_qisqa_nomi }}{% endblock %}
 
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/panel-fan.css' %}?v=2">{% block panel_css %}{% endblock %}{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/panel-fan.css' %}?v=3">{% block panel_css %}{% endblock %}{% endblock %}
 
 {% block content %}
 {% with j=request.resolver_match.url_name %}
@@ -17,7 +17,8 @@
         <a class="pf-back" href="{% url 'core:home' %}#fanlar"><i class="bi bi-arrow-left" aria-hidden="true"></i> Fanlarga qaytish</a>
         <h1 class="pf-title">
           {% block pf_sarlavha %}
-          {% if fan %}<span class="pf-num">{{ fan.tartib|stringformat:"02d" }}</span> {{ fan.nom }} <small>· {{ fan.soat }} soat</small>
+          {% if kurs_fani %}<span class="pf-num">{{ kurs_fani.tartib|stringformat:"02d" }}</span> {{ kurs_fani.nom }} <small>· {{ kurs_fani.soat }} soat</small>
+          {% elif fan %}<span class="pf-num">{{ fan.tartib|stringformat:"02d" }}</span> {{ fan.nom }} <small>· {{ fan.soat }} soat</small>
           {% else %}{% block sarlavha_zaxira %}O'qituvchi paneli{% endblock %}{% endif %}
           {% endblock %}
         </h1>
@@ -42,11 +43,11 @@
     <div class="row g-4">
       <div class="col-md-4 col-lg-3 side-col">
         <nav class="cabinet-nav rtr-card panel-side" aria-label="Panel menyusi">
-          <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' or j == 'topshiriq_indikator' or j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-upload" aria-hidden="true"></i> Topshiriq yuklash</a>
+          <a href="{% url 'panel:bosh' %}" class="{% if j == 'bosh' or j == 'topshiriq_mavzu' or j == 'baholash' or j == 'baholash_fan' or j == 'baholash_indikator' %}active{% endif %}"><i class="bi bi-upload" aria-hidden="true"></i> Topshiriq yuklash</a>
           <a href="{% url 'panel:javoblar' %}" class="{% if j == 'javoblar' or j == 'javob' %}active{% endif %}"><i class="bi bi-inbox" aria-hidden="true"></i> Javoblarni tekshirish{% if tekshiruv_kutilmoqda %} <span class="nav-count" title="Tekshirilmagan javoblar">{{ tekshiruv_kutilmoqda }}</span>{% endif %}</a>
           <a href="{% url 'panel:resurslar' %}" class="{% if j|slice:':6' == 'resurs' %}active{% endif %}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Resurslar markazi</a>
           <a href="{% url 'panel:talabalar' %}" class="{% if j == 'talabalar' or j == 'talaba' %}active{% endif %}"><i class="bi bi-people" aria-hidden="true"></i> O'zlashtirish</a>
-          <details class="pf-more"{% if j != 'bosh' and j != 'topshiriq_indikator' and j != 'javoblar' and j != 'javob' and j|slice:':6' != 'resurs' and j != 'talabalar' and j != 'talaba' and j != 'baholash' and j != 'baholash_fan' and j != 'baholash_indikator' %} open{% endif %}>
+          <details class="pf-more"{% if j != 'bosh' and j != 'topshiriq_mavzu' and j != 'javoblar' and j != 'javob' and j|slice:':6' != 'resurs' and j != 'talabalar' and j != 'talaba' and j != 'baholash' and j != 'baholash_fan' and j != 'baholash_indikator' %} open{% endif %}>
           <summary><i class="bi bi-gear" aria-hidden="true"></i> Boshqa sozlamalar</summary>
           <div class="panel-side-title">Fanlar</div>
           <a href="{% url 'panel:yonalish' %}" class="{% if j == 'yonalish' %}active{% endif %}"><i class="bi bi-signpost-split" aria-hidden="true"></i> Yo'nalishni tanlash</a>

@@ -81,5 +81,7 @@
 .panel-fan .pf-tree-n { margin: .5rem 0 0 .75rem; }
 .panel-fan .pf-tree-i { display: flex; align-items: center; gap: .6rem; margin: .35rem 0 0 1.25rem; padding: .6rem .75rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .15); color: var(--pf-text); }
 .panel-fan .pf-tree-i:hover { background: rgba(255, 255, 255, .1); }
+.panel-fan .pf-tree-h { display: flex; gap: .6rem; margin: .75rem 0 0 .5rem; font-weight: 600; }
+.panel-fan .pf-tree-bosh { margin: .35rem 0 0 1.25rem; opacity: .7; }
 .panel-fan .pf-more summary { cursor: pointer; padding: .6rem .75rem; color: var(--pf-cyan); min-height: 44px; }
 @media (max-width: 767.98px) { .panel-fan .pf-more { flex: 0 0 auto; } .panel-fan .pf-more[open] { display: flex; align-items: center; gap: .4rem; } }

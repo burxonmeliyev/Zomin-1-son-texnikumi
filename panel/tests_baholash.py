@@ -6,7 +6,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from core.fan_xizmat import barcha_fanlar, fan_malumoti
-from core.models import BahoTopshirigi, KasbFani
+from core.models import BahoTopshirigi, FanResursi, KasbFani
 from courses.models import BaholashIndikatori, Modul, OqitishNatijasi
 
 
@@ -77,24 +77,41 @@ class BaholashPanelTest(TestCase):
         self.client.post(self.url, self.maydonlar(**{'b5-topshiriq': 'x'}))
         self.assertEqual(BahoTopshirigi.objects.count(), 0)
 
-    def test_indikatorga_tez_topshiriq_yuklash(self):
+    def test_mavzuga_bitta_topshiriq_modulli_fan(self):
         from courses.models import AmaliyMashq, Mavzu
         modul = Modul.joriy() or Modul.objects.create(modul_nomi='Kompyuter tizimlari')
         natija = OqitishNatijasi.objects.create(modul=modul, raqami=9, matni='Natija')
         ind = BaholashIndikatori.objects.create(natija=natija, kodi='9.1', matni='Indikator')
         mavzu = Mavzu.objects.create(indikator=ind, tartib=900, nomi='Sinov mavzusi')
         fan = KasbFani.objects.get(modul_ulangan=True)
-        url = reverse('panel:topshiriq_indikator', args=[fan.pk, str(ind.pk)])
+        url = reverse('panel:topshiriq_mavzu', args=[fan.pk, str(mavzu.pk)])
         self.assertContains(self.client.get(reverse('panel:bosh')), url)
-        # bo'sh topshiriq qabul qilinmaydi
-        self.client.post(url, {'mavzu': mavzu.pk, 'sarlavha': 'Bo`sh'})
+        self.client.post(url, {})                                   # bo'sh — qabul qilinmaydi
         self.assertFalse(AmaliyMashq.objects.exists())
-        r = self.client.post(url, {'mavzu': mavzu.pk, 'sarlavha': 'Kabel',
-                                   'fayl': SimpleUploadedFile('t.pdf', b'%PDF-1.4')})
+        r = self.client.post(url, {'fayl': SimpleUploadedFile('t.pdf', b'%PDF-1.4')})
         self.assertRedirects(r, url)
+        self.client.post(url, {'havola': 'https://example.com/a'})  # ikkinchi saqlash — o'sha topshiriq
         mashq = AmaliyMashq.objects.get()
-        self.assertEqual((mashq.turi, mashq.mavzu), ('amaliy', mavzu))
-        self.assertContains(self.client.get(url), 'Kabel')
-        self.client.post(reverse('panel:topshiriq_ochirish', args=[fan.pk, mashq.pk]))
+        self.assertTrue(mashq.fayl)
+        self.assertEqual((mashq.turi, mashq.mavzu, mashq.havola), ('amaliy', mavzu, 'https://example.com/a'))
+        self.client.post(reverse('panel:mavzu_topshirigini_ochirish', args=[fan.pk, str(mavzu.pk)]))
         self.assertFalse(AmaliyMashq.objects.exists())
 
+    def test_mavzuga_bitta_topshiriq_modulsiz_fan(self):
+        mavzu = self.fm.mavzular[0]
+        url = reverse('panel:topshiriq_mavzu', args=[self.fan.pk, mavzu.kalit])
+        daraxt = self.client.get(reverse('panel:bosh'), {'fan': self.fan.pk})
+        self.assertContains(daraxt, url)
+        self.assertEqual(daraxt.context['kurs_fani'], self.fan)     # tepada tanlangan fan yoziladi
+        for yomon in ({'havola': 'javascript:alert(1)'}, {'fayl': SimpleUploadedFile('x.html', b'<script>')}):
+            self.assertEqual(self.client.post(url, yomon).status_code, 200)
+        self.assertFalse(FanResursi.objects.exists())
+        self.client.post(url, {'fayl': SimpleUploadedFile('t.pdf', b'%PDF-1.4'), 'havola': 'https://example.com/a'})
+        self.client.post(url, {'fayl': SimpleUploadedFile('y.pdf', b'%PDF-1.4'), 'havola': 'https://example.com/b'})
+        self.assertEqual(FanResursi.objects.count(), 2)             # bitta fayl va bitta havola
+        self.client.logout()
+        sayt = self.client.get(f'/fan/{self.fm.slug}/mavzu/{mavzu.tartib}/')
+        self.assertContains(sayt, 'https://example.com/b')
+        self.client.force_login(User.objects.get(username='bosh'))
+        self.client.post(reverse('panel:mavzu_topshirigini_ochirish', args=[self.fan.pk, mavzu.kalit]))
+        self.assertFalse(FanResursi.objects.exists())

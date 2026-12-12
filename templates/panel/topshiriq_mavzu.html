@@ -1,0 +1,43 @@
+{% extends 'panel/_layout.html' %}
+
+{% block sahifa_nomi %}{{ mavzu.tartib }}-mavzu: topshiriq{% endblock %}
+{% block sarlavha %}{% if indikator %}{{ indikator.kodi }} · {% endif %}{{ mavzu.tartib }}-mavzu{% endblock %}
+{% block crumbs %}<li><a href="{% url 'panel:bosh' %}?fan={{ kurs_fani.pk }}{% if natija %}&amp;natija={{ natija.raqami }}{% endif %}">Topshiriq yuklash</a></li><li aria-current="page">{{ mavzu.tartib }}-mavzu</li>{% endblock %}
+
+{% block panel %}
+  <div class="rtr-card panel mb-4"><p class="mb-0"><span class="outcome-code">{{ mavzu.tartib }}-mavzu</span> {{ mavzu.nomi }}</p></div>
+
+  <form method="post" enctype="multipart/form-data" class="rtr-card panel auth-form mb-3" novalidate>
+    {% csrf_token %}
+    <h2 class="panel-title mb-3">Topshiriq</h2>
+    {% if form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ form.non_field_errors|join:" " }}</span></div>{% endif %}
+    {% if fayl %}<p class="mb-3"><a class="btn-rtr-outline btn-sm-rtr" href="{{ fayl.url }}" download><i class="bi bi-download" aria-hidden="true"></i> Yuklangan fayl</a> <small class="text-muted-rtr">Yangi fayl tanlasangiz, almashtiriladi.</small></p>{% endif %}
+    {% for field in form %}{% include 'accounts/_field.html' with field=field %}{% endfor %}
+    <button type="submit" class="btn-rtr"><i class="bi bi-upload" aria-hidden="true"></i> {% if bor %}Saqlash{% else %}Yuklash{% endif %}</button>
+  </form>
+
+  {% if bor %}
+    <form method="post" action="{% url 'panel:mavzu_topshirigini_ochirish' kurs_fani.pk mavzu.kalit %}" class="mb-4">
+      {% csrf_token %}
+      <button type="submit" class="btn-rtr-outline btn-sm-rtr"><i class="bi bi-trash" aria-hidden="true"></i> Topshiriqni o'chirish</button>
+    </form>
+  {% endif %}
+
+  {% if boshqalar %}
+    <div class="rtr-card panel">
+      <h2 class="panel-title mb-3">Shu mavzudagi boshqa topshiriqlar</h2>
+      {% for x in boshqalar %}
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="flex-grow-1 min-w-0"><b>{{ x.sarlavha }}</b> <small class="text-muted-rtr d-block">{{ x.javob_soni }} ta javob</small></span>
+          {% if x.fayl %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ x.fayl.url }}" download><i class="bi bi-download" aria-hidden="true"></i> Fayl</a>{% endif %}
+          {% if not x.javob_soni %}
+            <form method="post" action="{% url 'panel:topshiriq_ochirish' kurs_fani.pk x.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="icon-btn icon-btn--sm icon-btn--danger" title="O'chirish" aria-label="O'chirish"><i class="bi bi-trash" aria-hidden="true"></i></button>
+            </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,33 +1,61 @@
 {% extends 'panel/_layout.html' %}
 
 {% block sahifa_nomi %}Topshiriq yuklash{% endblock %}
-{% block pf_sarlavha %}Topshiriq yuklash{% endblock %}
-{% block sarlavha %}Fan → natija → indikator{% endblock %}
+{% block sarlavha %}Fan → natija → indikator va mavzu{% endblock %}
 {% block crumbs %}<li aria-current="page">Topshiriq yuklash</li>{% endblock %}
 
 {% block panel %}
   {% for f in fanlar %}
-    <details class="rtr-card panel pf-tree mb-3">
+    <details class="rtr-card panel pf-tree mb-3" data-fan data-num="{{ f.fan.tartib|stringformat:'02d' }}" data-nom="{{ f.fan.nom }}" data-soat="{{ f.fan.soat }}"{% if f.ochiq %} open{% endif %}>
       <summary><i class="bi bi-collection" aria-hidden="true"></i> <span>{{ f.fan.nom }}</span></summary>
       {% for n in f.natijalar %}
-        <details class="pf-tree-n">
+        <details class="pf-tree-n"{% if f.ochiq and ochiq_natija == n.raqami|stringformat:'d' %} open{% endif %}>
           <summary><span class="outcome-code">{{ n.raqami }}-natija</span> <span>{{ n.matni }}</span></summary>
           {% for i in n.indikatorlar %}
-            <a class="pf-tree-i" href="{% url 'panel:topshiriq_indikator' f.fan.pk i.kalit %}">
-              <span class="outcome-code">{{ i.kodi }}</span>
-              <span class="flex-grow-1 min-w-0">{{ i.matni }}</span>
-              {% if i.topshiriq_soni %}<span class="type-badge">{{ i.topshiriq_soni }} topshiriq</span>{% endif %}
-              <i class="bi bi-upload" aria-hidden="true"></i>
-            </a>
+            <div class="pf-tree-h"><span class="outcome-code">{{ i.kodi }}</span> <span>{{ i.matni }}</span></div>
+            {% for m in i.mavzular %}
+              {% include 'panel/_topshiriq_mavzu_qatori.html' with fan_pk=f.fan.pk %}
+            {% empty %}
+              <p class="pf-tree-bosh">Bu indikatorda mavzu yo'q.</p>
+            {% endfor %}
           {% empty %}
-            <p class="text-muted-rtr mb-0">Bu natijada indikator yo'q.</p>
+            {% for m in n.mavzular %}
+              {% include 'panel/_topshiriq_mavzu_qatori.html' with fan_pk=f.fan.pk %}
+            {% empty %}
+              <p class="pf-tree-bosh">Bu natijada indikator va mavzu yo'q.</p>
+            {% endfor %}
           {% endfor %}
         </details>
       {% empty %}
-        <p class="text-muted-rtr mb-0">Bu fanda o'qitish natijalari hali kiritilmagan.</p>
+        {% if not f.boshqa_mavzular %}<p class="text-muted-rtr mb-0">Bu fanda o'qitish natijalari hali kiritilmagan.</p>{% endif %}
       {% endfor %}
+      {% if f.boshqa_mavzular %}
+        <details class="pf-tree-n">
+          <summary><span>Natijaga bog'lanmagan mavzular</span></summary>
+          {% for m in f.boshqa_mavzular %}
+            {% include 'panel/_topshiriq_mavzu_qatori.html' with fan_pk=f.fan.pk %}
+          {% endfor %}
+        </details>
+      {% endif %}
     </details>
   {% empty %}
     <div class="rtr-card panel"><p class="mb-0">Hali fan qo'shilmagan. <a href="{% url 'panel:fan_yangi' %}">Fan qo'shish</a></p></div>
   {% endfor %}
+{% endblock %}
+
+{% block panel_js %}
+<script nonce="{{ request.csp_nonce }}">
+  // Ochilgan fan nomi sahifa tepasida yoziladi
+  document.querySelectorAll('[data-pane] details[data-fan]').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      var h = document.querySelector('[data-pane-head] .pf-title');
+      if (!d.open || !h) return;
+      var num = document.createElement('span'), soat = document.createElement('small');
+      num.className = 'pf-num';
+      num.textContent = d.dataset.num;
+      soat.textContent = '· ' + d.dataset.soat + ' soat';
+      h.replaceChildren(num, ' ' + d.dataset.nom + ' ', soat);
+    });
+  });
+</script>
 {% endblock %}

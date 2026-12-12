@@ -1,10 +1,11 @@
-from django.core.validators import URLValidator
+from django.core.validators import FileExtensionValidator, URLValidator
 from django import forms
 from django.db.models import Max
 
 from accounts.forms import BootstrapMixin
 from core.models import BahoTopshirigi
 from courses.models import (
+    RUXSAT_ETILGAN_KENGAYTMALAR,
     Adabiyot, AmaliyMashq, Atama, BaholashIndikatori, BaholashKriteriyasi, ImtihonTalabi,
     Material, Mavzu, Modul, OqitishNatijasi,
 )
@@ -217,35 +218,23 @@ class MashqForm(_Asos, forms.ModelForm):
         return MaterialForm.clean_fayl(self)
 
 
-class TopshiriqYuklashForm(_Asos, forms.ModelForm):
-    """Indikator bo'yicha tez topshiriq yuklash: matn, fayl yoki havoladan kamida bittasi."""
-    havola = forms.URLField(label="Havola", required=False, max_length=500, assume_scheme='https',
+class MavzuTopshirigiForm(_Asos, forms.Form):
+    """Mavzuning bitta topshirig'i: fayl va/yoki URL."""
+    fayl = forms.FileField(label="Fayl", required=False,
+                           validators=[FileExtensionValidator(RUXSAT_ETILGAN_KENGAYTMALAR)])
+    havola = forms.URLField(label="URL havola", required=False, max_length=500, assume_scheme='https',
                             validators=[URLValidator(schemes=['http', 'https'])])
 
-    class Meta:
-        model = AmaliyMashq
-        fields = ['mavzu', 'sarlavha', 'topshiriq', 'fayl', 'havola']
-        widgets = {'topshiriq': matn_maydon(3, "Talaba nima qilishi kerak?")}
-        labels = {'topshiriq': "Topshiriq matni", 'fayl': "Fayl"}
-
-    def __init__(self, *args, mavzular, **kwargs):
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['mavzu'].queryset = mavzular
-        self.fields['mavzu'].initial = mavzular.first()
-        self.fields['topshiriq'].required = False
-        self.fields['sarlavha'].widget.attrs['placeholder'] = "Masalan: 1-amaliy topshiriq"
+        self.fields['havola'].widget.attrs['placeholder'] = "https://..."
         self._tayyorla()
 
     def clean_fayl(self):
-        return MaterialForm.clean_fayl(self)
-
-    def clean(self):
-        d = super().clean()
-        if not self.errors and not (d.get('topshiriq') or d.get('fayl') or d.get('havola')):
-            raise forms.ValidationError("Topshiriq matni, fayl yoki havoladan kamida bittasini kiriting.")
-        if not d.get('topshiriq'):
-            d['topshiriq'] = "Topshiriq ilova qilingan fayl yoki havolada."
-        return d
+        f = self.cleaned_data.get('fayl')
+        if f and f.size > MAX_FAYL_MB * 1024 * 1024:
+            raise forms.ValidationError(f"Fayl hajmi {MAX_FAYL_MB} MB dan oshmasligi kerak.")
+        return f
 
 
 class HavolalarForm(_Asos, forms.Form):
