@@ -2539,3 +2539,4 @@ body { background: var(--canvas); }
 }
 .footer-links a:hover::after, .footer-contact a:hover::after, .footer-links a:focus-visible::after, .footer-contact a:focus-visible::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .footer-links a::after, .footer-contact a::after { transition: none; } }
+.res-media--kutish { padding: 2rem 1rem; text-align: center; }

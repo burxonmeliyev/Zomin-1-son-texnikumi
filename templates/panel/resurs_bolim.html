@@ -51,7 +51,7 @@
   {# ===================== MATERIALLAR (fayllar) ===================== #}
   {% if material_form %}
     <div class="rtr-card panel mb-4">
-      <div class="panel-head"><h2 class="panel-title">Yuklangan fayllar</h2><span class="text-muted-rtr small">{{ materiallar|length }} ta</span></div>
+      <div class="panel-head"><h2 class="panel-title">Yuklangan resurslar</h2><span class="text-muted-rtr small">{{ materiallar|length }} ta</span></div>
       {% if materiallar %}
         {% include 'panel/_kop_ochirish.html' with tur='material' soni=materiallar|length nomi='fayl' %}
         <ul class="material-list">
@@ -62,7 +62,6 @@
                 <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
                 <span class="min-w-0"><b>{{ m.sarlavha }}</b><small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small></span>
               </a>
-              <a class="icon-btn icon-btn--sm" href="?tahrir=material-{{ m.pk }}#forma" title="Tahrirlash" aria-label="«{{ m.sarlavha }}» ni tahrirlash"><i class="bi bi-pencil" aria-hidden="true"></i></a>
               <form method="post" data-tasdiq="«{{ m.sarlavha }}» o'chirilsinmi?">
                 {% csrf_token %}<input type="hidden" name="amal" value="ochirish"><input type="hidden" name="obyekt" value="material-{{ m.pk }}">
                 <button type="submit" class="btn-danger-rtr btn-sm-rtr" title="O'chirish" aria-label="«{{ m.sarlavha }}» ni o'chirish"><i class="bi bi-trash" aria-hidden="true"></i> <span class="d-none d-xl-inline">O'chirish</span></button>
@@ -75,13 +74,13 @@
       {% endif %}
     </div>
 
-    {% if tahrir_tur != 'material' %}
+    {% if True %}
       {# --- Tezkor: bir nechta faylni birdaniga --- #}
       <form method="post" enctype="multipart/form-data" class="rtr-card panel mb-4 auth-form" novalidate>
         {% csrf_token %}<input type="hidden" name="amal" value="kop_fayl">
         <div class="panel-head">
-          <h2 class="panel-title"><i class="bi bi-cloud-arrow-up text-gold" aria-hidden="true"></i> Tezkor yuklash</h2>
-          <div class="d-flex align-items-center gap-2">
+          <h2 class="panel-title"><i class="bi bi-cloud-arrow-up text-gold" aria-hidden="true"></i> Yuklash</h2>
+          <div class="d-flex align-items-center gap-2"{% if bolim.turlar|length < 2 %} hidden{% endif %}>
             <label class="form-label small mb-0" for="kop-turi">Turi</label>
             <select class="form-select form-select-sm" id="kop-turi" name="turi">
               {% for v, l in material_form.fields.turi.choices %}<option value="{{ v }}">{{ l }}</option>{% endfor %}
@@ -106,7 +105,7 @@
             {% for e in havola_form.havolalar.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% empty %}<p class="form-text mb-0">Har qatorda bitta havola (YouTube, Google Drive, sayt). Sarlavha: «Sarlavha | URL».</p>{% endfor %}
           </div>
         </div>
-        <p class="form-text mt-2 mb-3">Fayl, havola yoki ikkalasini birga yuklashingiz mumkin. Sarlavha fayl nomidan yoki sayt nomidan olinadi.</p>
+        <p class="form-text mt-2 mb-3">Fayl, havola yoki ikkalasini birga yuklashingiz mumkin. Sarlavha fayl nomidan olinadi. PPTX va DOCX fayllar sayt ichida ochiladi.</p>
         <div class="d-flex align-items-center gap-3 flex-wrap">
           <button type="submit" class="btn-rtr"><i class="bi bi-upload" aria-hidden="true"></i> Yuklash</button>
           {% if materiallar %}
@@ -119,28 +118,6 @@
       </form>
     {% endif %}
 
-    {# --- Bitta material (sarlavha, izoh, havola bilan) --- #}
-    <form method="post" enctype="multipart/form-data" class="rtr-card panel mb-4 auth-form upload-box" id="forma" novalidate>
-      {% csrf_token %}<input type="hidden" name="amal" value="material">
-      {% if tahrir_tur == 'material' %}<input type="hidden" name="tahrir" value="material-{{ tahrir_obj.pk }}">{% endif %}
-      <div class="panel-head">
-        <h2 class="panel-title">{% if tahrir_tur == 'material' %}<i class="bi bi-pencil text-gold" aria-hidden="true"></i> «{{ tahrir_obj.sarlavha }}» ni tahrirlash{% else %}<i class="bi bi-file-earmark-plus text-gold" aria-hidden="true"></i> Bitta material qo'shish (izoh yoki havola bilan){% endif %}</h2>
-      </div>
-      {% if material_form.non_field_errors %}<div class="flash flash--danger mb-3"><i class="bi bi-x-octagon" aria-hidden="true"></i><span>{{ material_form.non_field_errors|join:" " }}</span></div>{% endif %}
-      <div class="row g-3">
-        <div class="col-sm-5">{% include 'accounts/_field.html' with field=material_form.turi %}</div>
-        <div class="col-sm-7">{% include 'accounts/_field.html' with field=material_form.sarlavha %}</div>
-        <div class="col-sm-7">{% include 'accounts/_field.html' with field=material_form.fayl %}</div>
-        <div class="col-sm-5">{% include 'accounts/_field.html' with field=material_form.havola %}</div>
-        <div class="col-sm-9">{% include 'accounts/_field.html' with field=material_form.izoh %}</div>
-        <div class="col-sm-3">{% include 'accounts/_field.html' with field=material_form.tartib %}</div>
-      </div>
-      <p class="form-text">Fayl yuklang <b>yoki</b> havola kiriting (masalan YouTube video).</p>
-      <div class="d-flex gap-2 flex-wrap">
-        <button type="submit" class="btn-rtr"><i class="bi bi-check2" aria-hidden="true"></i> Saqlash</button>
-        {% if tahrir_tur == 'material' %}<a class="btn-rtr-outline" href="{% url 'panel:resurs_bolim' mavzu.pk bolim.slug %}">Bekor qilish</a>{% endif %}
-      </div>
-    </form>
   {% endif %}
 
   {# ===================== GLOSSARIY ===================== #}

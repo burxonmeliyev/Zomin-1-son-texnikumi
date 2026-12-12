@@ -117,7 +117,7 @@ def _csp(nonce):
         "img-src 'self' data: https:",
         "font-src 'self' data:",
         "media-src 'self' https:",
-        f"frame-src 'self' {YOUTUBE}",
+        f"frame-src 'self' {YOUTUBE} https://drive.google.com https://docs.google.com",
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",

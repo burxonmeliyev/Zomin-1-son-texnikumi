@@ -37,3 +37,18 @@ def mashq_eski_faylini_ochirish(sender, instance, **kwargs):
     eski = AmaliyMashq.objects.filter(pk=instance.pk).first()
     if eski and eski.fayl and eski.fayl.name != (instance.fayl.name if instance.fayl else None):
         eski.fayl.delete(save=False)
+
+# --- Ofis fayllarini (PPTX, DOCX) sayt ichida ko'rsatish uchun PDF tayyorlash ---
+from django.db.models.signals import post_save  # noqa: E402
+
+
+@receiver(post_save, sender=Material)
+def material_pdf_tayyorlash(sender, instance, **kwargs):
+    from . import korish
+    korish.fonda_tayyorla(instance)
+
+
+@receiver(post_delete, sender=Material)
+def material_pdf_keshini_ochirish(sender, instance, **kwargs):
+    from . import korish
+    korish.kesh_ochirish(instance.pk)

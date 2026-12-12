@@ -14,6 +14,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
 from core.models import BlogPost
 
+from . import korish
 from .models import Atama, BaholashIndikatori, BaholashKriteriyasi, Material, Mavzu, OqitishNatijasi
 from django.utils.translation import gettext_lazy as _
 
@@ -137,6 +138,14 @@ def mavzu_bolim(request, slug, bolim):
                       'video' if k in VIDEO_KENGAYTMALARI else
                       'audio' if k in AUDIO_KENGAYTMALARI else
                       'pdf' if k == 'pdf' else 'fayl')
+        if k in korish.OFIS_KENGAYTMALARI:      # PPTX / DOCX — PDF ga aylantirilib, sayt ichida ochiladi
+            m.pdf_url = korish.pdf_url(m)
+            if m.pdf_url:
+                m.korinish = 'pdf'
+        elif k == 'pdf':
+            m.pdf_url = m.fayl.url
+        if m.havola and not m.fayl:
+            m.joylash_url = korish.joylash_havolasi(m.havola)
     i = BOLIMLAR.index(b)
     ctx.update({
         'bolim': next(x for x in ctx['bolimlar'] if x['slug'] == b['slug']),

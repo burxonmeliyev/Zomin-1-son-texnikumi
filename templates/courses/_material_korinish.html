@@ -2,14 +2,18 @@
 <figure class="rtr-card res-item res-item--{{ m.korinish }}">
   {% if not m.fayl and m.youtube_id %}
     <div class="res-media res-media--video"><iframe src="https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}" title="{{ m.sarlavha }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  {% elif not m.fayl and m.joylash_url %}
+    <div class="res-media res-media--pdf"><iframe src="{{ m.joylash_url }}" title="{{ m.sarlavha }}" loading="lazy" allowfullscreen></iframe></div>
   {% elif m.fayl and m.korinish == 'rasm' %}
-    <a href="{{ m.fayl.url }}" target="_blank" rel="noopener" class="res-media"><img src="{{ m.fayl.url }}" alt="{{ m.sarlavha }}" loading="lazy"></a>
+    <div class="res-media"><img src="{{ m.fayl.url }}" alt="{{ m.sarlavha }}" loading="lazy"></div>
   {% elif m.fayl and m.korinish == 'video' %}
     <div class="res-media"><video controls preload="metadata" src="{{ m.fayl.url }}"></video></div>
   {% elif m.fayl and m.korinish == 'audio' %}
     <div class="res-media res-media--audio"><audio controls preload="none" src="{{ m.fayl.url }}"></audio></div>
-  {% elif m.fayl and m.korinish == 'pdf' %}
-    <div class="res-media res-media--pdf"><iframe src="{{ m.fayl.url }}" title="{{ m.sarlavha }}" loading="lazy"></iframe></div>
+  {% elif m.fayl and m.korinish == 'pdf' and m.pdf_url %}
+    <div class="res-media res-media--pdf"><iframe src="{{ m.pdf_url }}#view=FitH" title="{{ m.sarlavha }}" loading="lazy" allowfullscreen></iframe></div>
+  {% elif m.fayl and m.kengaytma in 'ppt pptx doc docx' %}
+    <div class="res-media res-media--pdf res-media--kutish"><p class="text-muted-rtr mb-0"><i class="bi bi-hourglass-split" aria-hidden="true"></i> {% translate "Fayl ko'rish uchun tayyorlanmoqda. Birozdan keyin sahifani yangilang." %}</p></div>
   {% endif %}
   <figcaption class="res-cap">
     <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
@@ -18,7 +22,7 @@
       <small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small>
       {% if m.izoh %}<span class="res-izoh">{{ m.izoh|linebreaksbr }}</span>{% endif %}
     </span>
-    <a class="btn-rtr-outline btn-sm-rtr" href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}" target="_blank" rel="noopener"{% if m.fayl %} download{% endif %}>
+    <a class="btn-rtr-outline btn-sm-rtr" href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}"{% if m.fayl %} download{% else %} target="_blank" rel="noopener"{% endif %}>
       {% if m.fayl %}<i class="bi bi-download" aria-hidden="true"></i> {% translate "Yuklab olish" %}{% else %}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Ochish" %}{% endif %}
     </a>
   </figcaption>
