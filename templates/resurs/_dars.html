@@ -1,4 +1,4 @@
-{% load i18n %}{# Dars sahifasi: 8 bo'lim shu sahifaning o'zida ochiladi. Kerak: dars_bolimlari, fan_pk; modulli fanda: dars (courses.Mavzu) #}
+{% load i18n %}{# Dars sahifasi: 8 bo'lim shu sahifaning o'zida ochiladi. Kerak: dars_bolimlari, fan_pk; b.yuklash_url — o'qituvchiga «Resurs yuklash» tugmasi; modulli fanda: dars (courses.Mavzu) #}
 <div class="dars-bolimlar mb-4">
   {% for b in dars_bolimlari %}
     <details class="rtr-card dars-bolim" id="bolim-{{ b.slug }}"{% if b.ochiq %} open{% endif %}>
@@ -59,6 +59,9 @@
         {% endif %}
 
         {% if not b.n %}<p class="empty-note mb-0">{% translate "O'qituvchi hali resurs joylamagan." %}</p>{% endif %}
+        {% if b.yuklash_url %}
+          <p class="dars-yuklash mb-0 mt-3"><a class="btn-rtr-outline btn-sm-rtr" href="{{ b.yuklash_url }}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {% blocktranslate with n=b.nomi %}«{{ n }}» ga resurs yuklash (fayl yoki URL){% endblocktranslate %}</a></p>
+        {% endif %}
       </div>
     </details>
   {% endfor %}

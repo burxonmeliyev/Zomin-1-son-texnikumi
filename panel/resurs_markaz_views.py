@@ -149,6 +149,7 @@ def indikator(request, pk, kalit):
         yol.append((f"{mavzu.tartib}-mavzu", None))
     else:
         yol.append((ind.kodi if ind else "Resurslar", None))
-    return _sahifa(request, "Resurslarni yuklash", yol, markaz=True, fan_pk=obj.pk, boshqaruv=True,
+    sayt_url = reverse('core:fan_mavzu', args=[fm.slug, mavzu.tartib]) if mavzu else ''
+    return _sahifa(request, "Resurslarni yuklash", yol, markaz=True, fan_pk=obj.pk, boshqaruv=True, sayt_url=sayt_url,
                    matn=mavzu.nomi if mavzu else ind.matni if ind else ctx['natija'].matni,
                    ruxsat=', '.join(RUXSAT_ETILGAN_KENGAYTMALAR), max_mb=MAX_FAYL_MB, **ctx)

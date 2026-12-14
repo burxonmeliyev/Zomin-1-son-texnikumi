@@ -35,6 +35,7 @@
               <span class="bolim-tile-go">{% translate "Ochish" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
             </div>
           </a>
+          {% if b.yuklash_url %}<a class="btn-rtr-outline btn-sm-rtr mt-2" href="{{ b.yuklash_url }}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {% translate "Resurs yuklash" %}</a>{% endif %}
         </div>
       {% endfor %}
     </div>

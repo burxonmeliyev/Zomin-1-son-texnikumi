@@ -134,24 +134,38 @@ def _talaba_konteksti(request, ctx, bolim_slug=None):
     return ctx
 
 
+def _havola_kengaytmasi(havola):
+    """URL manzilidagi fayl kengaytmasi (https://.../video.mp4?x=1 -> 'mp4') yoki ''."""
+    from urllib.parse import urlparse
+    yol = urlparse(havola or '').path.rsplit('/', 1)[-1]
+    return yol.rsplit('.', 1)[-1].lower() if '.' in yol else ''
+
+
 def _korinishga_tayyorlash(royxat):
-    """Har bir materialga sahifada qanday ko'rsatilishini belgilaydi (rasm, video, pdf...)."""
+    """
+    Har bir materialga sahifada qanday ko'rsatilishini belgilaydi (rasm, video, pdf...).
+    Fayl ham, URL havola ham sayt ichida ochiladi: `manba_url` — ko'rsatiladigan manzil.
+    """
     for m in royxat:
-        k = m.kengaytma
-        m.korinish = ('rasm' if k in RASM_KENGAYTMALARI else
+        havola = bool(m.havola and not m.fayl)
+        k = _havola_kengaytmasi(m.havola) if havola else m.kengaytma
+        m.manba_url = m.havola if havola else (m.fayl.url if m.fayl else '')
+        m.korinish = ('rasm' if k in RASM_KENGAYTMALARI - {'svg'} or (not havola and k == 'svg') else
                       'video' if k in VIDEO_KENGAYTMALARI else
                       'audio' if k in AUDIO_KENGAYTMALARI else
                       'pdf' if k == 'pdf' else 'fayl')
-        if k in korish.OFIS_KENGAYTMALARI:      # PPTX / DOCX — PDF ga aylantirilib, sayt ichida ochiladi
+        if not havola and k in korish.OFIS_KENGAYTMALARI:      # PPTX / DOCX — PDF ga aylantirilib, sayt ichida ochiladi
             m.pdf_url = korish.tayyor_pdf_url(m)     # so'rov ichida aylantirilmaydi
             if not m.pdf_url:
                 korish.fonda_tayyorla(m)             # fonda tayyorlanadi, keyingi ochishda tayyor bo'ladi
             else:
                 m.korinish = 'pdf'
         elif k == 'pdf':
-            m.pdf_url = m.fayl.url
-        if m.havola and not m.fayl:
+            m.pdf_url = m.manba_url
+        if havola:
             m.joylash_url = korish.joylash_havolasi(m.havola)
+            # Oddiy veb-sahifa ham sayt ichidagi oynada ochiladi (sayt ruxsat bersa)
+            m.sahifa_url = m.havola if m.korinish == 'fayl' and not m.joylash_url else ''
 
 
 def _talaba_mavzusi(request, ctx):
@@ -166,7 +180,10 @@ def _talaba_mavzusi(request, ctx):
         fm = fan_malumoti(fan)
         dars = next((m for m in fm.mavzular if m.kalit == str(obj.pk)), None)
         if dars:
-            ctx.update({'dars_bolimlari': dars_bolimlari(fan, fm, dars, obj), 'fan_pk': fan.pk})
+            from panel.yonalish import bolimlarga_yuklash_url
+            ctx.update({'dars_bolimlari': bolimlarga_yuklash_url(request.user, fan, dars.kalit,
+                                                                 dars_bolimlari(fan, fm, dars, obj)),
+                        'fan_pk': fan.pk})
     yonalish = request.user.profil.joriy_yonalish
     ctx.update({
         'talaba_fani': KasbFani.objects.filter(modul_ulangan=True, faol=True, yonalish=yonalish).first()
@@ -180,6 +197,9 @@ def mavzu(request, slug):
     ctx = _talaba_konteksti(request, _mavzu_konteksti(slug))
     if ctx.get('talaba_rejimi'):
         return _talaba_mavzusi(request, ctx)
+    from core.fan_xizmat import modul_fani
+    from panel.yonalish import bolimlarga_yuklash_url
+    bolimlarga_yuklash_url(request.user, modul_fani(), ctx['mavzu'].pk, ctx['bolimlar'])
     return render(request, 'courses/mavzu.html', ctx)
 
 
@@ -206,6 +226,9 @@ def mavzu_bolim(request, slug, bolim):
         'mashqlar': list(ctx['mavzu'].mashqlar.filter(joylangan=True)) if b['slug'] == 'baholash' else [],
     })
     ctx['test_bor'] = any(x.turi == 'test' for x in ctx['mashqlar'])
+    from core.fan_xizmat import modul_fani
+    from panel.yonalish import resurs_yuklash_url
+    ctx['resurs_yuklash_url'] = resurs_yuklash_url(request.user, modul_fani(), ctx['mavzu'].pk, b['slug'])
     indikator = ctx['mavzu'].indikator
     if b['slug'] == 'baholash' and indikator:
         from core.baholash import jadval

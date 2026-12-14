@@ -204,6 +204,10 @@
           </div>
         {% endif %}
 
+        {% if resurs_yuklash_url %}
+          <p class="mb-4"><a class="btn-rtr-outline btn-sm-rtr" href="{{ resurs_yuklash_url }}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {% translate "Resurs yuklash (fayl yoki URL)" %}</a></p>
+        {% endif %}
+
         {% if not bolim.soni %}
           <div class="rtr-card panel empty-bolim">
             <i class="bi {{ bolim.ikonka }}" aria-hidden="true"></i>

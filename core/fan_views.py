@@ -102,7 +102,9 @@ def fan_mavzu(request, slug, tartib):
     ctx, modulli = _mavzu_konteksti(request, slug, tartib)
     if ctx is None:
         return redirect(modulli.get_absolute_url())
-    ctx['dars_bolimlari'] = dars_bolimlari(ctx['fan_obj'], ctx['fan'], ctx['mavzu'])
+    from panel.yonalish import bolimlarga_yuklash_url
+    ctx['dars_bolimlari'] = bolimlarga_yuklash_url(request.user, ctx['fan_obj'], ctx['mavzu'].kalit,
+                                                   dars_bolimlari(ctx['fan_obj'], ctx['fan'], ctx['mavzu']))
     return render(request, 'core/fan_mavzu.html', ctx)
 
 
@@ -118,8 +120,12 @@ def fan_mavzu_bolim(request, slug, tartib, bolim):
     i = [b['slug'] for b in BOLIMLAR].index(bolim)
     if bolim == 'baholash' and ctx['indikator']:
         indikatorlarga_biriktir(ctx['fan_obj'].pk, [ctx['indikator']])
+    from panel.yonalish import resurs_yuklash_url
+    dars = next((b for b in dars_bolimlari(ctx['fan_obj'], ctx['fan'], ctx['mavzu']) if b['slug'] == bolim), None)
     ctx.update({
         'bolim': tanlangan,
+        'yuklangan_resurslar': dars['resurslar'] if dars else [],
+        'resurs_yuklash_url': resurs_yuklash_url(request.user, ctx['fan_obj'], ctx['mavzu'].kalit, bolim),
         'oldingi_bolim': ctx['bolimlar'][i - 1] if i > 0 else None,
         'keyingi_bolim': ctx['bolimlar'][i + 1] if i + 1 < len(ctx['bolimlar']) else None,
     })

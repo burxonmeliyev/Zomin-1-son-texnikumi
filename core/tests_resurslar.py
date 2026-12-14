@@ -32,6 +32,7 @@ class ResurslarMarkaziTest(TestCase):
             'natijalar': [{'id': 'n1', 'raqam': 1, 'nom': "Birinchi natija"},
                           {'id': 'n2', 'raqam': 2, 'nom': "Indikatorsiz natija"}],
             'indikatorlar': [{'id': 'i1', 'natija': 'n1', 'matn': "Birinchi indikator"}],
+            'mavzular': [{'id': 'm1', 'nom': "Nazariy: Birinchi dars", 'soat': 2, 'natija': 'n1'}],
         })
         cls.oqituvchi = User.objects.create_superuser('boss', 'b@example.com', 'parol12345!')
 
@@ -109,3 +110,41 @@ class ResurslarMarkaziTest(TestCase):
         fan.save()
         r = self.client.get(self._url('core:resurs_indikator', fan.pk, material.mavzu.indikator_id) + '?bolim=media')
         self.assertContains(r, material.sarlavha)
+
+    def test_dars_sahifasidan_yuklash_va_sayt_ichida_korish(self):
+        from core.fan_xizmat import fan_slugi
+        dars_url = reverse('core:fan_mavzu', args=[fan_slugi(self.fan), 1])
+        yuklash_url = self._url('panel:resurs_indikator', self.fan.pk, 'mavzu-m1')
+
+        self.assertNotContains(self.client.get(dars_url), yuklash_url)       # mehmonga tugma yo'q
+        self.client.force_login(self.oqituvchi)
+        self.assertContains(self.client.get(dars_url), f'{yuklash_url}?bolim=media')
+        self.assertContains(self.client.get(yuklash_url + '?bolim=media'), dars_url)   # «Dars sahifasida ko'rish»
+
+        self.client.post(yuklash_url, {'bolim': 'media', 'havolalar': (
+            "Video | https://example.com/dars.mp4\nSahifa | https://example.com/maqola\n"
+            "Vimeo | https://vimeo.com/123456")})
+        self.assertEqual(FanResursi.objects.filter(indikator='mavzu-m1').count(), 3)
+        self.client.logout()
+        r = self.client.get(dars_url)
+        self.assertContains(r, '<video controls preload="metadata" src="https://example.com/dars.mp4">', html=False)
+        self.assertContains(r, 'src="https://example.com/maqola"')
+        self.assertContains(r, 'https://player.vimeo.com/video/123456')
+        self.assertIn("frame-src 'self' https:", r['Content-Security-Policy'])
+        r = self.client.get(reverse('core:fan_mavzu_bolim', args=[fan_slugi(self.fan), 1, 'media']))
+        self.assertContains(r, 'https://example.com/dars.mp4')
+
+    def test_modulli_fan_darsida_yuklash_tugmasi(self):
+        fan = KasbFani.objects.filter(modul_ulangan=True).first() or KasbFani.objects.create(
+            nom="Modul fani", soat=10, modul_ulangan=True)
+        fan.faol, fan.yonalish = True, self.y
+        fan.save()
+        natija, _ = OqitishNatijasi.objects.get_or_create(
+            modul=Modul.joriy() or Modul.objects.create(modul_nomi='M'), raqami=9, defaults={'matni': "N"})
+        mavzu = Mavzu.objects.create(indikator=BaholashIndikatori.objects.create(natija=natija, kodi='9.1', matni="I"),
+                                     tartib=998, nomi="Modul darsi")
+        yuklash = reverse('panel:resurs_bolim', args=[mavzu.pk, 'media'])
+        self.assertNotContains(self.client.get(mavzu.get_absolute_url()), yuklash)
+        self.client.force_login(self.oqituvchi)
+        self.assertContains(self.client.get(mavzu.get_absolute_url()), yuklash)
+        self.assertContains(self.client.get(reverse('courses:mavzu_bolim', args=[mavzu.slug, 'media'])), yuklash)

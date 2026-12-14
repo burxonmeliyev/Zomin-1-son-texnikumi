@@ -5,6 +5,7 @@
 {% block sarlavha %}{{ sarlavha }}{% endblock %}
 {% block crumbs %}{% for nom, url in yol %}<li><a href="{{ url }}">{{ nom|truncatechars:40 }}</a></li>{% endfor %}<li aria-current="page">{{ joriy_nom|truncatechars:40 }}</li>{% endblock %}
 {% block tepa_tugmalar %}
+  {% if sayt_url %}<a class="btn-rtr btn-rtr--ghost" href="{{ sayt_url }}" target="_blank" rel="noopener"><i class="bi bi-eye" aria-hidden="true"></i> Dars sahifasida ko'rish</a>{% endif %}
   {% if tarkib_url %}<a class="btn-rtr btn-rtr--ghost" href="{{ tarkib_url }}"><i class="bi bi-diagram-3" aria-hidden="true"></i> Natija va indikatorlar</a>{% endif %}
   <a class="btn-rtr btn-rtr--ghost" href="{% url 'panel:resurs_jadval' %}"><i class="bi bi-grid-3x3" aria-hidden="true"></i> Mavzular jadvali</a>
 {% endblock %}

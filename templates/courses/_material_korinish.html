@@ -1,19 +1,21 @@
-{% load i18n %}{# Bitta materialni turiga qarab ko'rsatish: rasm / video / audio / pdf / fayl / havola #}
+{% load i18n %}{# Bitta material (fayl yoki URL) sayt ichida turiga qarab: rasm / video / audio / pdf / joylangan pleyer / veb-sahifa #}
 <figure class="rtr-card res-item res-item--{{ m.korinish }}">
   {% if not m.fayl and m.youtube_id %}
     <div class="res-media res-media--video"><iframe src="https://www.youtube-nocookie.com/embed/{{ m.youtube_id }}" title="{{ m.sarlavha }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   {% elif not m.fayl and m.joylash_url %}
-    <div class="res-media res-media--pdf"><iframe src="{{ m.joylash_url }}" title="{{ m.sarlavha }}" loading="lazy" allowfullscreen></iframe></div>
-  {% elif m.fayl and m.korinish == 'rasm' %}
-    <div class="res-media"><img src="{{ m.fayl.url }}" alt="{{ m.sarlavha }}" loading="lazy"></div>
-  {% elif m.fayl and m.korinish == 'video' %}
-    <div class="res-media"><video controls preload="metadata" src="{{ m.fayl.url }}"></video></div>
-  {% elif m.fayl and m.korinish == 'audio' %}
-    <div class="res-media res-media--audio"><audio controls preload="none" src="{{ m.fayl.url }}"></audio></div>
-  {% elif m.fayl and m.korinish == 'pdf' and m.pdf_url %}
+    <div class="res-media res-media--pdf"><iframe src="{{ m.joylash_url }}" title="{{ m.sarlavha }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  {% elif m.korinish == 'rasm' and m.manba_url %}
+    <div class="res-media"><img src="{{ m.manba_url }}" alt="{{ m.sarlavha }}" loading="lazy" referrerpolicy="no-referrer"></div>
+  {% elif m.korinish == 'video' and m.manba_url %}
+    <div class="res-media"><video controls preload="metadata" src="{{ m.manba_url }}"></video></div>
+  {% elif m.korinish == 'audio' and m.manba_url %}
+    <div class="res-media res-media--audio"><audio controls preload="none" src="{{ m.manba_url }}"></audio></div>
+  {% elif m.korinish == 'pdf' and m.pdf_url %}
     <div class="res-media res-media--pdf"><iframe src="{{ m.pdf_url }}#view=FitH" title="{{ m.sarlavha }}" loading="lazy" allowfullscreen></iframe></div>
   {% elif m.fayl and m.kengaytma in 'ppt pptx doc docx' %}
     <div class="res-media res-media--pdf res-media--kutish"><p class="text-muted-rtr mb-0"><i class="bi bi-hourglass-split" aria-hidden="true"></i> {% translate "Fayl ko'rish uchun tayyorlanmoqda. Birozdan keyin sahifani yangilang." %}</p></div>
+  {% elif m.sahifa_url %}
+    <div class="res-media res-media--pdf"><iframe src="{{ m.sahifa_url }}" title="{{ m.sarlavha }}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
   {% endif %}
   <figcaption class="res-cap">
     <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
@@ -21,6 +23,7 @@
       <b>{{ m.sarlavha }}</b>
       <small>{{ m.get_turi_display }}{% if m.hajm_matn %} · {{ m.hajm_matn }}{% endif %}</small>
       {% if m.izoh %}<span class="res-izoh">{{ m.izoh|linebreaksbr }}</span>{% endif %}
+      {% if m.sahifa_url %}<small class="d-block text-muted-rtr">{% translate "Sahifa bu oynada ochilmasa, «Ochish» tugmasini bosing." %}</small>{% endif %}
     </span>
     <a class="btn-rtr-outline btn-sm-rtr" href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}"{% if m.fayl %} download{% else %} target="_blank" rel="noopener"{% endif %}>
       {% if m.fayl %}<i class="bi bi-download" aria-hidden="true"></i> {% translate "Yuklab olish" %}{% else %}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Ochish" %}{% endif %}

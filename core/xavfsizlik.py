@@ -21,8 +21,6 @@ from django.utils.http import url_has_allowed_host_and_scheme
 
 log = logging.getLogger('xavfsizlik')
 
-YOUTUBE = 'https://www.youtube-nocookie.com https://www.youtube.com'
-
 
 def _sozlama(kalit, standart):
     return getattr(settings, 'XAVFSIZLIK', {}).get(kalit, standart)
@@ -117,7 +115,7 @@ def _csp(nonce):
         "img-src 'self' data: https:",
         "font-src 'self' data:",
         "media-src 'self' https:",
-        f"frame-src 'self' {YOUTUBE} https://drive.google.com https://docs.google.com",
+        "frame-src 'self' https:",                   # YouTube, Google, Vimeo va o'qituvchi qo'shgan sahifalar (sandbox bilan)
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",

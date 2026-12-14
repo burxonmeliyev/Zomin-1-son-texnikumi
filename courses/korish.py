@@ -179,7 +179,7 @@ def kesh_ochirish(pk, prefiks=''):
 
 
 def joylash_havolasi(havola):
-    """Google Drive / Docs havolasini sahifaga joylash mumkin bo'lgan manzilga aylantiradi (aks holda '')."""
+    """Google Drive / Docs, Vimeo, Rutube havolasini sahifaga joylash mumkin bo'lgan manzilga aylantiradi (aks holda '')."""
     import re
     m = re.match(r'https://drive\.google\.com/file/d/([\w-]+)', havola or '')
     if m:
@@ -188,4 +188,10 @@ def joylash_havolasi(havola):
     if m:
         qism = 'embed' if m.group(1) == 'presentation' else 'preview'
         return f'https://docs.google.com/{m.group(1)}/d/{m.group(2)}/{qism}'
+    m = re.match(r'https://(?:www\.)?vimeo\.com/(?:video/)?(\d+)', havola or '')
+    if m:
+        return f'https://player.vimeo.com/video/{m.group(1)}'
+    m = re.match(r'https://(?:www\.)?rutube\.ru/video/([0-9a-f]{32})', havola or '')
+    if m:
+        return f'https://rutube.ru/play/embed/{m.group(1)}'
     return ''

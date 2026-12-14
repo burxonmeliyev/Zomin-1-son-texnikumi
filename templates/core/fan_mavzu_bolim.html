@@ -41,7 +41,7 @@
                 <li><a href="{{ url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {{ nom }}</a></li>{% endfor %}</ul>
             </div>
           {% endif %}
-          <p class="empty-note">{% translate "Mashg'ulot maqsadi, reja va mavzu bayoni hali tayyorlanmoqda." %}</p>
+          {% if not yuklangan_resurslar %}<p class="empty-note">{% translate "Mashg'ulot maqsadi, reja va mavzu bayoni hali tayyorlanmoqda." %}</p>{% endif %}
 
         {% elif bolim.slug == 'baholash' %}
           {% if indikator %}
@@ -54,8 +54,17 @@
             <p class="empty-note">{% translate "Nazorat savollari, test va baholash kriteriyalari hali kiritilmagan." %}</p>
           {% endif %}
 
-        {% else %}
+        {% elif not yuklangan_resurslar %}
           <p class="empty-note">{% blocktranslate with n=bolim.nomi %}«{{ n }}» bo'limi uchun resurslar hali tayyorlanmoqda.{% endblocktranslate %}</p>
+        {% endif %}
+
+        {% if yuklangan_resurslar %}
+          <div class="res-grid mb-4{% if bolim.slug == 'vizual-didaktik' %} res-grid--gallery{% endif %}">
+            {% for m in yuklangan_resurslar %}{% include 'courses/_material_korinish.html' %}{% endfor %}
+          </div>
+        {% endif %}
+        {% if resurs_yuklash_url %}
+          <p class="mb-4"><a class="btn-rtr-outline btn-sm-rtr" href="{{ resurs_yuklash_url }}"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {% translate "Resurs yuklash (fayl yoki URL)" %}</a></p>
         {% endif %}
 
         <nav class="pager" aria-label="{% translate "Bo'limlar bo'yicha o'tish" %}">
