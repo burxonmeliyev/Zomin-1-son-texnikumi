@@ -34,20 +34,22 @@ python -m venv .venv || goto :xato
 rem 2) Sozlamalar fayli
 if not exist ".env" copy ".env.example" ".env" >nul
 
-rem 3) Baza. Yangi bazada o'quv dasturi yuklanadi va super admin yaratiladi
-set "YANGI_BAZA=0"
-if not exist "db.sqlite3" set "YANGI_BAZA=1"
-
+rem 3) Baza. Bo'sh bazaga o'quv dasturi yuklanadi; super admin yo'q bo'lsa yaratish so'raladi
+rem    (fayl bor-yo'qligiga emas, ichidagi ma'lumotga qaraladi: bo'sh/chala baza ham tuzatiladi)
 echo Baza tekshirilmoqda...
 "%PY%" manage.py migrate --noinput >nul || goto :xato
+"%PY%" manage.py baza_tayyorla
+if errorlevel 4 goto :xato
+if errorlevel 3 goto :superadmin
+if errorlevel 1 goto :xato
+goto :bot
 
-if "%YANGI_BAZA%"=="1" (
-    echo Yangi baza: o'quv dasturi yuklanmoqda...
-    "%PY%" manage.py loaddata data\boshlangich_malumot.json || goto :xato
-    echo.
-    echo Super admin hisobini yarating ^(login va parol so'raladi^):
-    "%PY%" manage.py createsuperuser || goto :xato
-)
+:superadmin
+echo.
+echo Super admin hisobini yarating ^(login va parol so'raladi^):
+"%PY%" manage.py createsuperuser || goto :xato
+
+:bot
 
 rem 4) Telegram bot: .env da token bo'lsa, alohida oynada ^(ikkinchi nusxa ochilmaydi^)
 findstr /r /c:"^TELEGRAM_BOT_TOKEN=." .env >nul || goto :sayt
@@ -71,8 +73,8 @@ echo.
 echo  Sayt ishga tushdi:  http://127.0.0.1:%PORT%/
 echo  To'xtatish uchun shu oynani va bot oynasini yoping.
 echo.
-rem Server tayyor bo'lishi uchun brauzer 3 soniyadan keyin ochiladi
-start "" /b cmd /c "timeout /t 3 /nobreak >nul & start "" http://127.0.0.1:%PORT%/"
+rem Brauzer server javob bera boshlagach ochiladi (sekin kompyuterda ham "sahifa topilmadi" chiqmaydi)
+start "" /b powershell -NoProfile -WindowStyle Hidden -Command "for ($i = 0; $i -lt 90; $i++) { try { (New-Object Net.Sockets.TcpClient('127.0.0.1', %PORT%)).Close(); break } catch { Start-Sleep -Milliseconds 700 } }; Start-Process 'http://127.0.0.1:%PORT%/'"
 "%PY%" manage.py runserver 127.0.0.1:%PORT%
 goto :eof
 
