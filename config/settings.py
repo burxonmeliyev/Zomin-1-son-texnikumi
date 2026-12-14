@@ -197,7 +197,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'      # collectstatic uchun
 
 # --- Media fayllar (yuklangan rasmlar) --------------------------------------
 MEDIA_URL = 'media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path(env('DJANGO_MEDIA_ROOT') or BASE_DIR / 'media')   # serverda: doimiy disk (volume)
 
 
 # O'qituvchilarni avtomatik tasdiqlash va ro'yxatdan o'tishni yoqish/o'chirish:
