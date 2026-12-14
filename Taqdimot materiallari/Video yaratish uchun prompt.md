@@ -36,6 +36,7 @@ Sen professional ta'limiy video rejissyori va diktorsan. Quyidagi loyiha haqida 
 - **Platforma 10 tagacha yo'nalishni**, har bir yo'nalishda **50 tagacha fanni** qo'llab-quvvatlaydi.
 - **Tillar:** o'zbek, rus, ingliz. Yorug' va qorong'i rejim. Telefon, planshet va kompyuterga moslashgan.
 - **Sifat:** 342 ta avtomatik test bilan tekshirilgan.
+- **Aloqa (buyurtma uchun):** telefon +998 91 208 07 98, Telegram @urol_ostonoqulov.
 
 ---
 
@@ -99,14 +100,17 @@ Sen professional ta'limiy video rejissyori va diktorsan. Quyidagi loyiha haqida 
 **12-sahna. BUYURTMA BO'YICHA MOSLASHTIRISH — asosiy xabar (3:20 – 3:45)**
 *Ekranda:* ekranda turli yo'nalish kartochkalari aylanib chiqadi (Kompyuter tarmoqlari, Elektrotexnika, Avtomobil, Qurilish, Tikuvchilik, Oshpazlik, Iqtisodiyot, Tibbiyot va h.k.), ularning har biri platforma ichiga «joylashadi». Katta sariq (#FFC83D) yozuv:
 **«Hamma yo'nalishni buyurtmangizga moslab beramiz!»**
-Pastida: «10 tagacha yo'nalish · har birida 50 tagacha fan · o'z logotipingiz va ma'lumotlaringiz».
+Pastida: «10 tagacha yo'nalish · har birida 50 tagacha fan · o'z logotipingiz va ma'lumotlaringiz». Ekranning pastki burchagida: «📞 +998 91 208 07 98 · Telegram: @urol_ostonoqulov».
 *Diktor (ishonchli, biroz ko'tarinki ohangda):*
 «Va eng muhimi! Bu platforma faqat bitta mutaxassislik uchun emas. Biz uni **istalgan yo'nalish va mutaxassislikka buyurtma asosida to'g'rilab, moslab bera olamiz**. Platformaga o'nta yo'nalish, har bir yo'nalishga ellikta fan qo'shish mumkin. Sizning texnikumingiz, kollejingiz yoki o'quv markazingiz uchun — o'z logotipingiz, fanlaringiz, o'quv dasturingiz va materiallaringiz bilan tayyorlab beramiz. Qaysi yo'nalish bo'lmasin — biz hamma yo'nalishni buyurtmaga moslab bera olamiz!»
 
 **13-sahna. Yakun va aloqa (3:45 – 4:00)**
-*Ekranda:* logotip, «Raqamli ta'lim resursi — LMS platforma», «Zomin tumani 1-son texnikumi», muallif va dasturchi ismlari, aloqa uchun joy (telefon / Telegram — keyin qo'shiladi). Oxirida: «Buyurtma uchun biz bilan bog'laning!»
+*Ekranda:* logotip, «Raqamli ta'lim resursi — LMS platforma», «Zomin tumani 1-son texnikumi», muallif va dasturchi ismlari. Katta va aniq yozuv bilan aloqa ma'lumotlari (telefon va Telegram ikonkalari bilan), kamida 5 soniya ekranda tursin:
+📞 **+998 91 208 07 98**
+✈️ Telegram: **@urol_ostonoqulov**
+Oxirida: «Buyurtma uchun biz bilan bog'laning!»
 *Diktor:*
-«Raqamli ta'lim resursi — bilimga zamonaviy yo'l. Buyurtma va hamkorlik uchun biz bilan bog'laning. E'tiboringiz uchun rahmat!»
+«Raqamli ta'lim resursi — bilimga zamonaviy yo'l. Buyurtma va hamkorlik uchun biz bilan bog'laning: telefon — plus to'qqiz yuz to'qson sakkiz, to'qson bir, ikki yuz sakkiz, nol yetti, to'qson sakkiz. Telegram — urol_ostonoqulov. E'tiboringiz uchun rahmat!»
 
 ---
 
