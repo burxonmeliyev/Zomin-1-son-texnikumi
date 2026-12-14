@@ -39,3 +39,6 @@ logs/
 *.log
 Thumbs.db
 .DS_Store
+
+# Ko'chma Python (fleshkaga_tayyorlash.bat yaratadi)
+python/

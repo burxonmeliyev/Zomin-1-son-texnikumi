@@ -112,6 +112,11 @@ yoki virtual muhitni faollashtirmasdan to'g'ridan-to'g'ri ishlating:
 
 ## 3. Har kuni ishga tushirish
 
+**Bitta harakat:** `ishga_tushirish.bat` ga ikki marta bosing. Sayt ochiladi, `.env` da token bo'lsa bot ham alohida oynada ishga tushadi.
+
+**Boshqa kompyuterga olib borish:** avval shu kompyuterda `fleshkaga_tayyorlash.bat` ni ishga tushiring (`python\` papkasi yaratiladi), keyin loyiha papkasini ko'chiring. U yerda Python o'rnatish shart emas.
+Diqqat: `db.sqlite3` va `.env` ham papka bilan ketadi. Bot bir vaqtda faqat bitta kompyuterda ishlasin.
+
 **Eng oson yo'l:** loyiha papkasidagi `ishga_tushirish.bat` fayliga ikki marta bosing.
 U bazani tekshiradi, serverni ishga tushiradi va brauzerda saytni ochadi. Fleshkadan ham ishlaydi.
 Birinchi marta `.venv` bo'lmasa, uni o'zi yaratib paketlarni o'rnatadi (faqat shu safar internet kerak).

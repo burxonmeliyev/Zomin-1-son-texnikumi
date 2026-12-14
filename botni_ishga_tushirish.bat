@@ -5,13 +5,19 @@ setlocal
 cd /d "%~dp0"
 title Telegram bot
 
-if not exist ".venv\Scripts\python.exe" (
+set "PYTHONIOENCODING=utf-8"
+set "PYTHONNOUSERSITE=1"
+set "PYTHONHOME="
+set "PYTHONPATH="
+
+set "PY=python\python.exe"
+if not exist "%PY%" set "PY=.venv\Scripts\python.exe"
+if not exist "%PY%" (
     echo Avval ishga_tushirish.bat ni bir marta ishga tushiring.
     pause
     exit /b 1
 )
 
-set "PYTHONIOENCODING=utf-8"
-".venv\Scripts\python.exe" manage.py migrate --noinput >nul
-".venv\Scripts\python.exe" manage.py telegram_polling
+"%PY%" manage.py migrate --noinput >nul
+"%PY%" manage.py telegram_polling
 pause
