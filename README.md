@@ -630,6 +630,28 @@ Asosiy qolgan ish — **kontent**: 48 ta mavzuning bayoni, materiallari, glossar
 
 ---
 
+## 13a. Mualliflik huquqini himoya qilish
+
+Loyiha boshqa kompyuterga lokal ko'chirilganda muallifni o'zgartirib, loyihani
+o'zlashtirib olishning oldini olish uchun quyidagilar qo'yilgan:
+
+| Chora | Qayerda | Nima beradi |
+|---|---|---|
+| **Koddan keladigan muallif** | `config/settings.py` → `MUALLIFLIK` | Footer va sayt muallif/dasturchi ismini admin paneldan EMAS, faqat shu koddan oladi. O'zgartirish uchun kodga kirish kerak |
+| **LICENSE fayli** | `LICENSE` | Rasmiy foydalanish shartlari; sudda "bilmasdim" uzrini yo'q qiladi |
+| **Mualliflik sarlavhasi** | muhim `.py` fayllar boshida | Har bir nusxada muallif ko'rinadi |
+| **Yashirin belgi (watermark)** | `ZMN-1STX-LMS-OOA-MBI-2027` | O'zlashtirilgan nusxani isbotlash uchun noyob iz |
+| **Butunlik nazorati** | `core/apps.py` → `ready()` | Muallif o'zgartirilsa `logs/` ga ogohlantirish yoziladi (dasturni to'xtatmaydi) |
+
+> **Muhim:** to'liq manba kod birovning qo'lida bo'lsa, o'zgartirishni texnik jihatdan
+> 100% to'sib bo'lmaydi. Eng kuchli himoya — **huquqiy**: dastur yaratilgan paytdan
+> mualliflik huquqi avtomatik himoyalanadi (O'zR "Mualliflik huquqi..." qonuni), GitHub
+> commit tarixi sana va muallifni muhrlaydi, qo'shimcha ravishda EHM dasturini Intellektual
+> mulk agentligida ro'yxatdan o'tkazib guvohnoma olish mumkin. Fleshka uchun kodni `.pyc`
+> (kompilyatsiya qilingan) holida tarqatish ham oddiy o'zgartirishni qiyinlashtiradi.
+
+---
+
 ## 14. Xavfsizlik va serverga joylash
 
 ### Loyihadagi himoya choralari

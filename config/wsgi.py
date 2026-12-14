@@ -1,3 +1,11 @@
+# =============================================================================
+#  Raqamli ta'lim resursi — LMS platforma
+#  © 2026-2027 Ostonoqulov O'rol Alisher o'g'li (muallif)
+#  © 2026-2027 Meliyev Burxon Ilxomovich (dasturchi)
+#  Zomin tumani 1-son texnikumi. Barcha huquqlar himoyalangan.
+#  Mualliflik ma'lumotlarini o'zgartirish taqiqlanadi. Litsenziya: LICENSE fayli.
+#  Watermark: ZMN-1STX-LMS-OOA-MBI-2027
+# =============================================================================
 """
 WSGI config for config project.
 

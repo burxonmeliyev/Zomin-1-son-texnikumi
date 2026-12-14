@@ -1,3 +1,11 @@
+# =============================================================================
+#  Raqamli ta'lim resursi — LMS platforma
+#  © 2026-2027 Ostonoqulov O'rol Alisher o'g'li (muallif)
+#  © 2026-2027 Meliyev Burxon Ilxomovich (dasturchi)
+#  Zomin tumani 1-son texnikumi. Barcha huquqlar himoyalangan.
+#  Mualliflik ma'lumotlarini o'zgartirish taqiqlanadi. Litsenziya: LICENSE fayli.
+#  Watermark: ZMN-1STX-LMS-OOA-MBI-2027
+# =============================================================================
 """
 config loyihasi sozlamalari.
 
@@ -78,6 +86,21 @@ CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
 # Qidiruv tizimlari uchun (meta teglar va schema.org JSON-LD) va saytda ko'rinadigan ism.
 DASTURCHI_SEO = "Meliyev Burxon Ilxomovich"
 DASTURCHI = "Burxon Meliyev Ilxomovich"
+
+
+# --- Mualliflik huquqi (DIQQAT: bu qiymatlarni o'zgartirish taqiqlanadi) -----
+# Bu qatorlar admin paneldan EMAS, faqat shu kod faylidan o'qiladi. Saytning
+# footer qismida va "Muallif haqida" bo'limida doimiy ko'rinadi. Ularni
+# o'zgartirish yoki o'chirish loyiha mualliflik huquqini buzadi (O'zbekiston
+# Respublikasi "Mualliflik huquqi va turdosh huquqlar to'g'risida"gi qonuni).
+# Yashirin belgi (watermark) — o'zlashtirishni isbotlash uchun, o'chirmang:
+MUALLIFLIK = {
+    'muallif': "Ostonoqulov O'rol Alisher o'g'li",
+    'dasturchi': "Meliyev Burxon Ilxomovich",
+    'muassasa': "Zomin tumani 1-son texnikumi",
+    'yil': 2027,
+    'belgi': "ZMN-1STX-LMS-OOA-MBI-2027",   # noyob identifikator (watermark)
+}
 
 
 # --- Ilovalar ---------------------------------------------------------------
