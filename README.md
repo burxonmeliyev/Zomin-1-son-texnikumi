@@ -647,8 +647,34 @@ o'zlashtirib olishning oldini olish uchun quyidagilar qo'yilgan:
 > 100% to'sib bo'lmaydi. Eng kuchli himoya — **huquqiy**: dastur yaratilgan paytdan
 > mualliflik huquqi avtomatik himoyalanadi (O'zR "Mualliflik huquqi..." qonuni), GitHub
 > commit tarixi sana va muallifni muhrlaydi, qo'shimcha ravishda EHM dasturini Intellektual
-> mulk agentligida ro'yxatdan o'tkazib guvohnoma olish mumkin. Fleshka uchun kodni `.pyc`
-> (kompilyatsiya qilingan) holida tarqatish ham oddiy o'zgartirishni qiyinlashtiradi.
+> mulk agentligida ro'yxatdan o'tkazib guvohnoma olish mumkin.
+
+### Kompilyatsiya qilingan (.pyc) nusxa — fleshka uchun
+
+Boshqa kompyuterga kodni **o'qib/o'zgartirib bo'lmaydigan** holda berish uchun:
+
+```
+1. ishga_tushirish.bat        (bir marta — .venv va paketlar)
+2. fleshkaga_tayyorlash.bat   (ko'chma python\ papkasi qo'shiladi)
+3. pyc_tarqatish.bat          (_tarqatish\ papkasi tayyorlanadi)
+```
+
+`pyc_tarqatish.bat` (yoki `python\python.exe -s tarqatish_tayyorlash.py`) loyihaning
+**asl kodiga tegmaydi**, alohida `_tarqatish\` papkasiga nusxa oladi va undagi barcha
+Python kodini `.pyc` (bayt-kod) ga aylantirib, `.py` manbalarni o'chiradi. Shu `_tarqatish\`
+papkasini fleshkaga ko'chiring — unda `ishga_tushirish.bat` odatdagidek ishlaydi.
+
+- Nusxada **`config/settings.py`, modellar va butun loyiha mantig'i** faqat `.pyc` holida —
+  matn muharririda ochib bo'lmaydi. Mualliflik ma'lumoti (`MUALLIFLIK`) ham shu yerda.
+- `manage.py`, `config/wsgi.py`, `config/asgi.py` — standart ishga tushirish fayllari, manba
+  qoladi (maxfiyligi yo'q).
+- Shablon (`.html`), stil (`.css`), skript (`.js`) va data fayllari o'qiladigan qoladi —
+  ularda loyiha mantig'i yo'q.
+- Shaxsiy ma'lumotlar **ko'chirilmaydi**: `db.sqlite3` va `.env` nusxaga qo'shilmaydi; yangi
+  kompyuterda birinchi ishga tushirishda yangi baza yaratiladi.
+- **Muhim:** `.pyc` kompilyatsiya qilgan Python versiyasiga (3.12) bog'liq, shuning uchun skript
+  loyiha ichidagi `python\` bilan ishlaydi — fleshkadagi Python bilan mos keladi. Tajribali odam
+  `.pyc` ni qaytara oladi, lekin oddiy foydalanuvchi uchun bu jiddiy to'siq.
 
 ---
 

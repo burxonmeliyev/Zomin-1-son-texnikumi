@@ -45,3 +45,6 @@ python/
 
 # Har kompyuterda yorliq_yaratish.bat yaratadi
 *.lnk
+
+# Kompilyatsiya qilingan tarqatish nusxasi (pyc_tarqatish.bat natijasi)
+_tarqatish/
