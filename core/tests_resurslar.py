@@ -123,13 +123,15 @@ class ResurslarMarkaziTest(TestCase):
 
         self.client.post(yuklash_url, {'bolim': 'media', 'havolalar': (
             "Video | https://example.com/dars.mp4\nSahifa | https://example.com/maqola\n"
-            "Vimeo | https://vimeo.com/123456")})
-        self.assertEqual(FanResursi.objects.filter(indikator='mavzu-m1').count(), 3)
+            "Vimeo | https://vimeo.com/123456\nIchki | https://localhost/kirish/")})
+        self.assertEqual(FanResursi.objects.filter(indikator='mavzu-m1').count(), 4)
         self.client.logout()
         r = self.client.get(dars_url)
         self.assertContains(r, '<video controls preload="metadata" src="https://example.com/dars.mp4">', html=False)
         self.assertContains(r, 'src="https://example.com/maqola"')
         self.assertContains(r, 'https://player.vimeo.com/video/123456')
+        self.assertNotContains(r, 'src="https://localhost/kirish/"')        # o'z sayti oynaga olinmaydi
+        self.assertNotContains(r, 'allow-forms')
         self.assertIn("frame-src 'self' https:", r['Content-Security-Policy'])
         r = self.client.get(reverse('core:fan_mavzu_bolim', args=[fan_slugi(self.fan), 1, 'media']))
         self.assertContains(r, 'https://example.com/dars.mp4')

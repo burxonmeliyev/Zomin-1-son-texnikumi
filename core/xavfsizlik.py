@@ -115,7 +115,8 @@ def _csp(nonce):
         "img-src 'self' data: https:",
         "font-src 'self' data:",
         "media-src 'self' https:",
-        "frame-src 'self' https:",                   # YouTube, Google, Vimeo va o'qituvchi qo'shgan sahifalar (sandbox bilan)
+        "frame-src 'self' https:",                   # YouTube, Google, Vimeo va o'qituvchi qo'shgan sahifalar:
+                                                     # begonasi sandbox'da (formasiz), skriptlar baribir faqat nonce bilan
         "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",

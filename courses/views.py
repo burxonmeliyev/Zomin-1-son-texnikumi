@@ -141,6 +141,16 @@ def _havola_kengaytmasi(havola):
     return yol.rsplit('.', 1)[-1].lower() if '.' in yol else ''
 
 
+def _oz_saytimiz(havola):
+    """Saytning o'z manzili: bunday sahifa sandbox'li oynada ochilmaydi (sandbox'dan chiqib ketish xavfi)."""
+    from urllib.parse import urlparse
+
+    from django.conf import settings
+    host = (urlparse(havola).hostname or '').lower()
+    hostlar = {h.lower().lstrip('.') for h in settings.ALLOWED_HOSTS if h != '*'} | {'localhost', '127.0.0.1'}
+    return any(host == h or host.endswith('.' + h) for h in hostlar)
+
+
 def _korinishga_tayyorlash(royxat):
     """
     Har bir materialga sahifada qanday ko'rsatilishini belgilaydi (rasm, video, pdf...).
@@ -165,7 +175,8 @@ def _korinishga_tayyorlash(royxat):
         if havola:
             m.joylash_url = korish.joylash_havolasi(m.havola)
             # Oddiy veb-sahifa ham sayt ichidagi oynada ochiladi (sayt ruxsat bersa)
-            m.sahifa_url = m.havola if m.korinish == 'fayl' and not m.joylash_url else ''
+            m.sahifa_url = (m.havola if m.korinish == 'fayl' and not m.joylash_url
+                            and m.havola.startswith('https://') and not _oz_saytimiz(m.havola) else '')
 
 
 def _talaba_mavzusi(request, ctx):

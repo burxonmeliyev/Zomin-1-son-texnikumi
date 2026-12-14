@@ -15,7 +15,7 @@
   {% elif m.fayl and m.kengaytma in 'ppt pptx doc docx' %}
     <div class="res-media res-media--pdf res-media--kutish"><p class="text-muted-rtr mb-0"><i class="bi bi-hourglass-split" aria-hidden="true"></i> {% translate "Fayl ko'rish uchun tayyorlanmoqda. Birozdan keyin sahifani yangilang." %}</p></div>
   {% elif m.sahifa_url %}
-    <div class="res-media res-media--pdf"><iframe src="{{ m.sahifa_url }}" title="{{ m.sarlavha }}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+    <div class="res-media res-media--pdf"><iframe src="{{ m.sahifa_url }}" title="{{ m.sarlavha }}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
   {% endif %}
   <figcaption class="res-cap">
     <span class="material-ext">{% if m.kengaytma %}{{ m.kengaytma|upper }}{% else %}<i class="bi bi-link-45deg" aria-hidden="true"></i>{% endif %}</span>
