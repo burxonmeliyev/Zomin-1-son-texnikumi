@@ -42,3 +42,6 @@ Thumbs.db
 
 # Ko'chma Python (fleshkaga_tayyorlash.bat yaratadi)
 python/
+
+# Har kompyuterda yorliq_yaratish.bat yaratadi
+*.lnk
