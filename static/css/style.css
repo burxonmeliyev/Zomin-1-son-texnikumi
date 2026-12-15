@@ -2511,6 +2511,18 @@ body { background: var(--canvas); }
 @media (prefers-reduced-motion: reduce) { .footer-links a::after, .footer-contact a::after { transition: none; } }
 .res-media--kutish { padding: 2rem 1rem; text-align: center; }
 
+/* Materialni to'liq ekranda ko'rish. .is-tola — brauzer Fullscreen API'ni bermasa (iPhone) */
+.res-tola-panel { display: none; }
+.res-media:fullscreen { display: flex; flex-direction: column; width: 100%; height: 100%; border: 0; background: #111; }
+.res-media.is-tola { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; border: 0; background: #111; }
+.res-media:fullscreen .res-tola-panel, .res-media.is-tola .res-tola-panel { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .75rem; background: #111; color: #fff; }
+.res-tola-panel b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+.res-tola-chiq { flex: 0 0 auto; min-height: 40px; padding: .3rem .9rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: var(--r-btn); background: transparent; color: #fff; font-weight: 600; }
+.res-tola-chiq:hover, .res-tola-chiq:focus-visible { background: #fff; color: #111; }
+.res-media:fullscreen > :is(iframe, img, video), .res-media.is-tola > :is(iframe, img, video) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: auto; object-fit: contain; }
+html.tola-ochiq { overflow: hidden; }
+.tola-ajdod { transform: none !important; filter: none !important; backdrop-filter: none !important; animation: none !important; contain: none !important; will-change: auto !important; overflow: visible !important; z-index: 3000 !important; }
+
 /* Resurslar markazi: yo'nalish / fan / natija / indikator kartochkalari */
 .rm-karta { display: flex; align-items: center; gap: .9rem; height: 100%; padding: 1rem 1.1rem; color: var(--c-text); }
 .rm-karta:hover { color: var(--c-text); }

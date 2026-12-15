@@ -129,6 +129,8 @@ class ResurslarMarkaziTest(TestCase):
         r = self.client.get(dars_url)
         self.assertContains(r, '<video controls preload="metadata" src="https://example.com/dars.mp4">', html=False)
         self.assertContains(r, 'src="https://example.com/maqola"')
+        self.assertContains(r, 'data-tola-och')                             # «To'liq ekran» tugmasi
+        self.assertContains(r, 'data-tola-chiq')
         self.assertContains(r, 'https://player.vimeo.com/video/123456')
         self.assertNotContains(r, 'src="https://localhost/kirish/"')        # o'z sayti oynaga olinmaydi
         self.assertNotContains(r, 'allow-forms')

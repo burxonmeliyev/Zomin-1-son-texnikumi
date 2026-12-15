@@ -2649,3 +2649,7 @@ msgstr "%(n)s topics"
 #, python-format
 msgid "%(n)s-natija mavzulari"
 msgstr "Topics of outcome %(n)s"
+
+#: templates/courses/_material_korinish.html
+msgid "To'liq ekran"
+msgstr "Full screen"

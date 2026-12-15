@@ -2649,3 +2649,7 @@ msgstr "Тем: %(n)s"
 #, python-format
 msgid "%(n)s-natija mavzulari"
 msgstr "Темы результата %(n)s"
+
+#: templates/courses/_material_korinish.html
+msgid "To'liq ekran"
+msgstr "На весь экран"
