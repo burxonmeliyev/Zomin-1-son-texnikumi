@@ -136,6 +136,29 @@ class ResurslarMarkaziTest(TestCase):
         r = self.client.get(reverse('core:fan_mavzu_bolim', args=[fan_slugi(self.fan), 1, 'media']))
         self.assertContains(r, 'https://example.com/dars.mp4')
 
+    def test_html_dars_sahifasi_sandboxda_ochiladi(self):
+        from django.http import HttpResponse
+        from django.test import RequestFactory
+
+        from core.fan_xizmat import fan_slugi
+        from core.xavfsizlik import XavfsizlikSarlavhalariMiddleware
+
+        self.client.force_login(self.oqituvchi)
+        self.client.post(self._url('panel:resurs_indikator', self.fan.pk, 'i1'), {
+            'bolim': 'baholash', 'fayllar': SimpleUploadedFile('interaktiv_test.html', b'<script>1</script>')})
+        r = FanResursi.objects.get(bolim='baholash')
+        self.client.logout()
+        sahifa = self.client.get(reverse('core:fan_mavzu', args=[fan_slugi(self.fan), 1]))
+        self.assertContains(sahifa, f'<iframe src="{r.fayl.url}"')
+        self.assertContains(sahifa, 'sandbox="allow-scripts allow-popups allow-modals allow-downloads"')
+
+        # Fayl to'g'ridan-to'g'ri ochilsa ham sayt manbasidan ajratilgan (allow-same-origin yo'q)
+        mw = XavfsizlikSarlavhalariMiddleware(lambda req: HttpResponse('<p>x</p>', content_type='text/html'))
+        csp = mw(RequestFactory().get(r.fayl.url))['Content-Security-Policy']
+        self.assertIn('sandbox allow-scripts', csp)
+        self.assertNotIn('allow-same-origin', csp)
+        self.assertNotIn('allow-forms', csp)
+
     def test_modulli_fan_darsida_yuklash_tugmasi(self):
         fan = KasbFani.objects.filter(modul_ulangan=True).first() or KasbFani.objects.create(
             nom="Modul fani", soat=10, modul_ulangan=True)

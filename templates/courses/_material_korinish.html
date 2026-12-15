@@ -12,6 +12,8 @@
     <div class="res-media res-media--audio"><audio controls preload="none" src="{{ m.manba_url }}"></audio></div>
   {% elif m.korinish == 'pdf' and m.pdf_url %}
     <div class="res-media res-media--pdf"><iframe src="{{ m.pdf_url }}#view=FitH" title="{{ m.sarlavha }}" loading="lazy" allowfullscreen></iframe></div>
+  {% elif m.korinish == 'html' and m.manba_url %}
+    <div class="res-media res-media--pdf"><iframe src="{{ m.manba_url }}" title="{{ m.sarlavha }}" loading="lazy" sandbox="allow-scripts allow-popups allow-modals allow-downloads" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
   {% elif m.fayl and m.kengaytma in 'ppt pptx doc docx' %}
     <div class="res-media res-media--pdf res-media--kutish"><p class="text-muted-rtr mb-0"><i class="bi bi-hourglass-split" aria-hidden="true"></i> {% translate "Fayl ko'rish uchun tayyorlanmoqda. Birozdan keyin sahifani yangilang." %}</p></div>
   {% elif m.sahifa_url %}
@@ -25,6 +27,7 @@
       {% if m.izoh %}<span class="res-izoh">{{ m.izoh|linebreaksbr }}</span>{% endif %}
       {% if m.sahifa_url %}<small class="d-block text-muted-rtr">{% translate "Sahifa bu oynada ochilmasa, «Ochish» tugmasini bosing." %}</small>{% endif %}
     </span>
+    {% if m.korinish == 'html' %}<a class="btn-rtr-outline btn-sm-rtr" href="{{ m.fayl.url }}" target="_blank" rel="noopener"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> {% translate "To'liq ekranda" %}</a>{% endif %}
     <a class="btn-rtr-outline btn-sm-rtr" href="{% if m.fayl %}{{ m.fayl.url }}{% else %}{{ m.havola }}{% endif %}"{% if m.fayl %} download{% else %} target="_blank" rel="noopener"{% endif %}>
       {% if m.fayl %}<i class="bi bi-download" aria-hidden="true"></i> {% translate "Yuklab olish" %}{% else %}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> {% translate "Ochish" %}{% endif %}
     </a>

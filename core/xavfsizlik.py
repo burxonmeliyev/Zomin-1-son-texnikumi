@@ -5,6 +5,7 @@ Sayt xavfsizligi: sarlavhalar (CSP), brute-force himoyasi, xavfsiz redirect.
         * Content-Security-Policy (inline skriptlar faqat nonce bilan: {{ request.csp_nonce }})
         * Permissions-Policy, Cross-Origin-Resource-Policy
         * /media/ fayllari uchun «sandbox» — yuklangan fayl ichidagi skript ishlamaydi
+          (HTML dars sahifasining skripti ishlaydi, lekin sayt manbasidan ajratilgan holda)
         * tizimga kirgan foydalanuvchi sahifalari keshlanmaydi (Cache-Control: no-store)
     Kirish cheklovi — login + IP va IP bo'yicha xato urinishlar sanaladi, oshsa vaqtincha blok.
     xavfsiz_yol() — faqat sayt ichidagi manzilga qaytarish (open redirect himoyasi).
@@ -132,6 +133,12 @@ def _csp(nonce):
 
 MEDIA_CSP = ("default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; "
              "frame-ancestors 'self'; sandbox")
+# Yuklangan HTML (interaktiv dars sahifasi): skriptlari ishlaydi, lekin sandbox'da — «allow-same-origin» yo'q,
+# ya'ni sahifa begona (opaque) manbada ochiladi: sayt cookie/sessiyasi, CSRF tokeni va boshqa sahifalarga kira olmaydi.
+# Formalar va yuqori oynani boshqarish ham taqiqlangan. To'g'ridan-to'g'ri ochilsa ham shu qoida ishlaydi.
+HTML_CSP = ("default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; "
+            "sandbox allow-scripts allow-popups allow-modals allow-downloads")
+HTML_IFRAME_SANDBOX = 'allow-scripts allow-popups allow-modals allow-downloads'
 PERMISSIONS = ('accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), '
                'payment=(), usb=(), browsing-topics=(), '
                f'fullscreen=(self "https://www.youtube-nocookie.com" "https://www.youtube.com")')
@@ -154,10 +161,12 @@ class XavfsizlikSarlavhalariMiddleware:
 
         if request.path.startswith(self.media):
             # Yuklangan fayllar: PDF brauzerda ochilsin, qolganlari (SVG/HTML va h.k.) — sandbox
-            if 'application/pdf' not in h.get('Content-Type', ''):
-                h['Content-Security-Policy'] = MEDIA_CSP
-            else:
+            if 'application/pdf' in h.get('Content-Type', ''):
                 h['Content-Security-Policy'] = "frame-ancestors 'self'"
+            elif request.path.lower().endswith(('.html', '.htm')):
+                h['Content-Security-Policy'] = HTML_CSP
+            else:
+                h['Content-Security-Policy'] = MEDIA_CSP
             h['X-Frame-Options'] = 'SAMEORIGIN'          # PDF material sahifa ichidagi iframe'da ochiladi
             h.setdefault('Cross-Origin-Resource-Policy', 'same-origin')
             return javob

@@ -57,7 +57,7 @@ class BaholashPanelTest(TestCase):
 
     def test_xavfli_fayl_va_havola_rad_etiladi(self):
         for yomon in ({'b5-havola': 'javascript:alert(1)'}, {'b5-havola': 'ftp://example.com/x'},
-                      {'b5-fayl': SimpleUploadedFile('x.html', b'<script>')}):
+                      {'b5-fayl': SimpleUploadedFile('x.exe', b'MZ')}):
             self.assertEqual(self.client.post(self.url, self.maydonlar(**yomon)).status_code, 200)
         self.assertEqual(BahoTopshirigi.objects.count(), 0)
 
@@ -114,7 +114,7 @@ class BaholashPanelTest(TestCase):
         daraxt = self.client.get(reverse('panel:bosh'), {'fan': self.fan.pk})
         self.assertContains(daraxt, url)
         self.assertEqual(daraxt.context['kurs_fani'], self.fan)     # tepada tanlangan fan yoziladi
-        for yomon in ({'havola': 'javascript:alert(1)'}, {'fayl': SimpleUploadedFile('x.html', b'<script>')}):
+        for yomon in ({'havola': 'javascript:alert(1)'}, {'fayl': SimpleUploadedFile('x.exe', b'MZ')}):
             self.assertEqual(self.client.post(url, yomon).status_code, 200)
         self.assertFalse(FanResursi.objects.exists())
         self.client.post(url, {'fayl': SimpleUploadedFile('t.pdf', b'%PDF-1.4'), 'havola': 'https://example.com/a'})

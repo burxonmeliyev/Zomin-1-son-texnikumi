@@ -19,7 +19,8 @@ from .bolimlar import BOLIM_BY_SLUG, BOLIMLAR, bolimlar_holati
 from core.models import BlogPost
 
 from . import korish
-from .models import Atama, BaholashIndikatori, BaholashKriteriyasi, Material, Mavzu, OqitishNatijasi
+from .models import (HTML_KENGAYTMALARI, Atama, BaholashIndikatori, BaholashKriteriyasi, Material, Mavzu,
+                     OqitishNatijasi)
 from django.utils.translation import gettext_lazy as _
 
 T = Mavzu.MashgulotTuri
@@ -163,7 +164,8 @@ def _korinishga_tayyorlash(royxat):
         m.korinish = ('rasm' if k in RASM_KENGAYTMALARI - {'svg'} or (not havola and k == 'svg') else
                       'video' if k in VIDEO_KENGAYTMALARI else
                       'audio' if k in AUDIO_KENGAYTMALARI else
-                      'pdf' if k == 'pdf' else 'fayl')
+                      'pdf' if k == 'pdf' else
+                      'html' if not havola and k in HTML_KENGAYTMALARI else 'fayl')
         if not havola and k in korish.OFIS_KENGAYTMALARI:      # PPTX / DOCX — PDF ga aylantirilib, sayt ichida ochiladi
             m.pdf_url = korish.tayyor_pdf_url(m)     # so'rov ichida aylantirilmaydi
             if not m.pdf_url:

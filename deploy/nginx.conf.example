@@ -73,7 +73,13 @@ server {
             add_header Content-Security-Policy "frame-ancestors 'self'" always;
             add_header X-Frame-Options SAMEORIGIN always;
         }
-        location ~* \.(html?|svg|xml|js)$ { add_header Content-Disposition attachment always; add_header Content-Security-Policy "sandbox" always; }
+        # HTML dars sahifasi sayt ichida ochiladi, lekin sandbox'da (sayt cookie/sessiyasiga kira olmaydi) — core/xavfsizlik.py HTML_CSP
+        location ~* \.html?$ {
+            add_header X-Content-Type-Options nosniff always;
+            add_header Content-Security-Policy "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; sandbox allow-scripts allow-popups allow-modals allow-downloads" always;
+            add_header X-Frame-Options SAMEORIGIN always;
+        }
+        location ~* \.(svg|xml|js)$ { add_header Content-Disposition attachment always; add_header Content-Security-Policy "sandbox" always; }
     }
 
     location = /kirish/ {

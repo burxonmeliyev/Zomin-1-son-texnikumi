@@ -35,7 +35,9 @@ RUXSAT_ETILGAN_KENGAYTMALAR = [
     'jpg', 'jpeg', 'png', 'gif', 'webp',     # SVG yo'q: ichida JavaScript bo'lishi mumkin (XSS)
     'mp4', 'avi', 'mkv', 'flv', 'mov', 'webm',
     'mp3', 'wav',
+    'html', 'htm',                           # interaktiv dars sahifasi: faqat sandbox'da ochiladi (core/xavfsizlik.py)
 ]
+HTML_KENGAYTMALARI = {'html', 'htm'}
 
 
 def _qatorlar(matn):
