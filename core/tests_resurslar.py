@@ -150,7 +150,7 @@ class ResurslarMarkaziTest(TestCase):
         self.client.logout()
         sahifa = self.client.get(reverse('core:fan_mavzu', args=[fan_slugi(self.fan), 1]))
         self.assertContains(sahifa, f'<iframe src="{r.fayl.url}"')
-        self.assertContains(sahifa, 'sandbox="allow-scripts allow-popups allow-modals allow-downloads"')
+        self.assertContains(sahifa, 'sandbox="allow-scripts allow-popups allow-modals"')
 
         # Fayl to'g'ridan-to'g'ri ochilsa ham sayt manbasidan ajratilgan (allow-same-origin yo'q)
         mw = XavfsizlikSarlavhalariMiddleware(lambda req: HttpResponse('<p>x</p>', content_type='text/html'))
@@ -158,6 +158,7 @@ class ResurslarMarkaziTest(TestCase):
         self.assertIn('sandbox allow-scripts', csp)
         self.assertNotIn('allow-same-origin', csp)
         self.assertNotIn('allow-forms', csp)
+        self.assertIn("form-action 'none'", csp)
 
     def test_modulli_fan_darsida_yuklash_tugmasi(self):
         fan = KasbFani.objects.filter(modul_ulangan=True).first() or KasbFani.objects.create(

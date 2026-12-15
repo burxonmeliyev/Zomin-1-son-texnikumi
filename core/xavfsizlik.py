@@ -136,9 +136,9 @@ MEDIA_CSP = ("default-src 'none'; img-src 'self' data:; media-src 'self'; style-
 # Yuklangan HTML (interaktiv dars sahifasi): skriptlari ishlaydi, lekin sandbox'da — «allow-same-origin» yo'q,
 # ya'ni sahifa begona (opaque) manbada ochiladi: sayt cookie/sessiyasi, CSRF tokeni va boshqa sahifalarga kira olmaydi.
 # Formalar va yuqori oynani boshqarish ham taqiqlangan. To'g'ridan-to'g'ri ochilsa ham shu qoida ishlaydi.
-HTML_CSP = ("default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; "
-            "sandbox allow-scripts allow-popups allow-modals allow-downloads")
-HTML_IFRAME_SANDBOX = 'allow-scripts allow-popups allow-modals allow-downloads'
+# HTML ni faqat o'qituvchi/admin yuklaydi; shunda ham forma yuborish va yuklab olishga majburlash taqiqlangan.
+HTML_CSP = ("default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; form-action 'none'; "
+            "frame-ancestors 'self'; sandbox allow-scripts allow-popups allow-modals")
 PERMISSIONS = ('accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), '
                'payment=(), usb=(), browsing-topics=(), '
                f'fullscreen=(self "https://www.youtube-nocookie.com" "https://www.youtube.com")')
